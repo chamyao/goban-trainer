@@ -571,7 +571,7 @@ function townPlace(wrap, st, pl) {
     if (!spots || !scene.isConnected) return;
     scene.style.backgroundImage = `url(assets/town/scene/${key}.webp?v=1)`; scene.classList.add("painted", "pt-painted-people");
     scene.querySelectorAll(".pt-vn").forEach(e => e.remove());
-    for (const [id, r] of Object.entries(spots)) {
+    for (const [id, r] of Object.entries(spots).sort((x, y) => y[1][2] * y[1][3] - x[1][2] * x[1][3])) {   // (bigger first: one inside another stays tappable on top)
       const p = here.find(x => x.id === id), partner = TOWN.partners[id];
       if (!p && !partner) continue;
       const label = p ? p.name : partner.name, beat = p && (st.beat || {})[p.id];
