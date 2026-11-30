@@ -103,7 +103,7 @@ body.season-halloween :is(.controls, .rv-actions, .sgf-loader, .modal) button.pr
 body.season-halloween :is(.controls, .rv-actions) button.active { border-image-source: url("assets/ui/halloween/btn-pumpkin.png"); color: #2a1206; text-shadow: none; }
 body.season-halloween :is(.controls, .nav-row, .rv-nav, .rv-actions) button:disabled { filter: grayscale(.7) brightness(.8); opacity: .6; }
 /* the plain buttons elsewhere (no painted plate): night violet with an orange edge */
-body.season-halloween button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal) button):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
+body.season-halloween button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal, .tk-map, .tk-scroll-wrap) button):not([class*="tk-"]):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
   background-color: #2d2340; color: #f0e2ff; border-color: #8a6aa8; }
 
 /* --- the board in the haunted-wood frame: a jack-o'-lantern on each corner; the board itself stays wood --- */
@@ -239,7 +239,7 @@ body.season-harvest :is(.controls, .rv-actions, .sgf-loader, .modal) button.prim
 body.season-harvest :is(.controls, .rv-actions) button.active { border-image-source: url("assets/ui/harvest/btn-wheat.png"); color: #2a1206; text-shadow: none; }
 body.season-harvest :is(.controls, .nav-row, .rv-nav, .rv-actions) button:disabled { filter: grayscale(.7) brightness(.8); opacity: .6; }
 /* the plain buttons elsewhere (no painted plate): night violet with an orange edge */
-body.season-harvest button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal) button):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
+body.season-harvest button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal, .tk-map, .tk-scroll-wrap) button):not([class*="tk-"]):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
   background-color: #3c2412; color: #f8ead2; border-color: #b08a4a; }
 
 /* --- the board in the haunted-wood frame: a jack-o'-lantern on each corner; the board itself stays wood --- */
@@ -375,7 +375,7 @@ body.season-winter :is(.controls, .rv-actions, .sgf-loader, .modal) button.prima
 body.season-winter :is(.controls, .rv-actions) button.active { border-image-source: url("assets/ui/winter/btn-ornament.png"); color: #fff4e6; text-shadow: 0 1px 1px rgba(60, 0, 0, .8); }
 body.season-winter :is(.controls, .nav-row, .rv-nav, .rv-actions) button:disabled { filter: grayscale(.7) brightness(.8); opacity: .6; }
 /* the plain buttons elsewhere (no painted plate): night violet with an orange edge */
-body.season-winter button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal) button):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
+body.season-winter button:not(:is(.controls, .nav-row, .rv-nav, .rv-actions, .sgf-loader, .modal, .tk-map, .tk-scroll-wrap) button):not([class*="tk-"]):not(.theme-chip):not(.engine-chip):not(.auth-chip):not(.music-btn):not([class^="ev-"]) {
   background-color: #1f3048; color: #eef4fb; border-color: #8aa4c4; }
 
 /* --- the board in the haunted-wood frame: a jack-o'-lantern on each corner; the board itself stays wood --- */
