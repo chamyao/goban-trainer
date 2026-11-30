@@ -1073,8 +1073,10 @@ function worldScenes() {
         return this.goal(`${g.objective}${n}${away ? ` (${this.placeName(g.place)})` : ""}`,
           g.objective_zh ? `${g.objective_zh}${n ? `（${k}/${need.length}）` : ""}${away ? `（${this.placeZh(g.place)}）` : ""}` : "");
       }
+      // the place in brackets, unless the objective already names it ("The bakery on Jongno, before work. (The bakery)": Testing)
+      const named = (q.objective || "").toLowerCase().includes(String(this.placeName(q.place)).toLowerCase().replace(/^the /, ""));
       if (this.available(q)) return q.place === this.placeId ? this.goal(q.objective, q.objective_zh)
-        : this.goal(`${q.objective} (${this.placeName(q.place)})`, q.objective_zh ? `${q.objective_zh}（${this.placeZh(q.place)}）` : "");
+        : this.goal(named ? q.objective : `${q.objective} (${this.placeName(q.place)})`, q.objective_zh ? `${q.objective_zh}（${this.placeZh(q.place)}）` : "");
       const lead = this.leadsTo(q);
       const ways = [...new Set(lead.map(p => p.role === "short" ? `the shortcut at ${this.placeName(p.place)}` : this.placeName(p.place)))];
       const waysZh = [...new Set(lead.map(p => p.role === "short" ? `${this.placeZh(p.place)}的捷径` : this.placeZh(p.place)))];
