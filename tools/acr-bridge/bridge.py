@@ -8,8 +8,9 @@ nothing more: it streams the ACR table window you pick to the site's #/acr page 
 YOU make there. It never reads the cards, never decides, never acts on its own, and carries no assistance of any kind.
 
 Runs on the Mac where ACR runs:
-    pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
-    python3 tools/acr-bridge/bridge.py            # prints a token: paste it into the site's ACR page once
+    python3 -m venv tools/acr-bridge/.venv        # once
+    tools/acr-bridge/.venv/bin/pip install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
+    tools/acr-bridge/.venv/bin/python tools/acr-bridge/bridge.py   # prints a token: paste it into the site's page once
 macOS asks once for Screen Recording (to see the window) and Accessibility (to click in it) for your terminal app.
 In ACR, turn Screen Shield off (allowed by ACR support), or the window comes out black.
 
@@ -276,7 +277,7 @@ def main():
     else:
         if sys.platform != "darwin": sys.exit("The bridge runs on the Mac where ACR runs (or use --fake to test).")
         try: backend = MacBackend()
-        except ImportError: sys.exit("Needs pyobjc: pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices")
+        except ImportError: sys.exit("Needs pyobjc. Once: python3 -m venv tools/acr-bridge/.venv && tools/acr-bridge/.venv/bin/pip install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices\nThen run: tools/acr-bridge/.venv/bin/python tools/acr-bridge/bridge.py")
     srv = serve(backend, token, a.port)
     print(f"ACR bridge on http://127.0.0.1:{a.port}{'  (fake: a test picture)' if a.fake else ''}")
     print(f"Token (paste it into the site's ACR page once): {token}")

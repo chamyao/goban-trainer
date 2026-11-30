@@ -56,7 +56,7 @@ const ACRTable = (() => {
       h("div", { class: "cat-title" }, "Your ACR or Ignition table, played from here"),
       h("p", {}, "A view of your own table window, with your clicks sent back to it. It never reads your cards or helps: every action is yours."),
       h("ol", {}, [
-        h("li", {}, ["On the Mac where you play: ", h("code", {}, "pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices"), ", then ", h("code", {}, "python3 tools/acr-bridge/bridge.py"), "."]),
+        h("li", {}, ["On the Mac where you play, in the goban-trainer folder, once: ", h("code", {}, "python3 -m venv tools/acr-bridge/.venv && tools/acr-bridge/.venv/bin/pip install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices"), ". Then each time: ", h("code", {}, "tools/acr-bridge/.venv/bin/python tools/acr-bridge/bridge.py"), "."]),
         h("li", {}, "Allow your terminal app Screen Recording and Accessibility when macOS asks (System Settings → Privacy & Security)."),
         h("li", {}, "In ACR, turn Screen Shield off (ACR support said you may), or the picture comes out black. Ignition plays in the browser: drag its table into a window of its own."),
         h("li", {}, "Paste the token the bridge printed below. If the browser asks to reach devices on your local network, allow it (Chrome or Firefox; Safari may refuse a local connection).")]),

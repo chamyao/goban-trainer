@@ -10,8 +10,9 @@ the site. It never reads cards, never decides and never acts on its own. There's
 ## On the Mac where ACR runs
 
 ```sh
-pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
-python3 tools/acr-bridge/bridge.py
+python3 -m venv tools/acr-bridge/.venv     # once (Homebrew's Python won't install packages system-wide)
+tools/acr-bridge/.venv/bin/pip install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
+tools/acr-bridge/.venv/bin/python tools/acr-bridge/bridge.py     # each time
 ```
 
 1. It prints a token, which is kept in `~/.acr-bridge-token`. Paste it into the site's ACR page (Poker → "Your ACR table →").
