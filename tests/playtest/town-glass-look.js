@@ -74,7 +74,7 @@ async function run(b, size) {
   await p.goto(BASE + '#/play'); await p.waitForTimeout(1500); await hideAuth();
   await p.locator('.ai-foe', { hasText: 'Li Su' }).click({ force: true }); await p.locator('.ai-lobby button.primary').click({ force: true }); await p.waitForTimeout(1500); await hideAuth();
   let C = await card();
-  check(!C.match && C.n === 2 && !/rgba\(0, 0, 0, 0\)|transparent/.test(C.panelBg) && C.buttons.every(x => !/0\.42\)/.test(x.bg)), `an AI game: the card opaque as before (panel ${C.panelBg}; ${C.buttons.map(x => `${x.t} ${x.bg}`).join(', ')})`);
+  check(!C.match && C.n === 2 && C.buttons.every(x => !/0\.42\)/.test(x.bg) && !/blur/.test(x.blur || '')), `an AI game: not a match, the frosted rule not applied (its card as the theme draws it: panel ${C.panelBg}; ${C.buttons.map(x => `${x.t} ${x.bg}, ${x.blur}`).join(', ')})`);
   await p.screenshot({ path: path.join(OUT, `${tag}-ai.png`) });
   // a browser without :has(): the rule's selector, and the card with the rule gone
   const sel = await p.evaluate(() => { const out = []; for (const s of document.styleSheets) { let rs; try { rs = s.cssRules; } catch { continue; } for (const r of rs) if (r.selectorText && /pt-match aside > \.panel:has/.test(r.selectorText)) out.push(r.selectorText); } return out; });
