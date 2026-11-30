@@ -28,7 +28,7 @@ check(await p.evaluate(()=>!TownPlay.game.legal(4,4)),'your stone is on the boar
 await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,how:'score',text:'B+5.5'};}));await p.waitForTimeout(300);
 const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 check(st.coins===20&&st.beat.kids===1&&st.partners.hana.bond===1&&st.goals.first===1,'a win: +10 coins, +10 for the first goal, bond +1 ('+st.coins+' coins)');
-check(/You won/.test(await p.locator('.pt-status').textContent()),'the result says so: '+(await p.locator('.pt-status').textContent()).slice(0,80));
+check(/You won/.test(await p.locator('.pt-result').textContent()),'the result says so: '+(await p.locator('.pt-result').textContent()).slice(0,80));
 await p.locator('button',{hasText:'Back to town'}).click();await p.waitForTimeout(500);
 check(await p.locator('.pt-pair.beat').count()===1,'back in the park, the pair shows as beaten');
 await p.goto(URL+'#/town');await p.waitForTimeout(400);
@@ -36,7 +36,7 @@ check(await p.locator('.pt-pin.locked').count()===2,'beating them opens the skat
 // beat the skate crew: Kai wants to join
 await p.evaluate(()=>{TownPlay.start('rivals');});await p.waitForTimeout(500);
 await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,how:'resignation'};}));await p.waitForTimeout(300);
-check(/Kai wants to team up/.test(await p.locator('.pt-status').textContent()),'beating the skate crew recruits Kai');
+check(/Kai wants to team up/.test(await p.locator('.pt-result').textContent()),'beating the skate crew recruits Kai');
 await p.goto(URL+'#/town/hall');await p.waitForTimeout(500);
 await p.locator('.pt-partner',{hasText:'Kai'}).locator('button').click();await p.waitForTimeout(300);
 check(/Partner: Kai/.test(await p.locator('.pt-top').textContent()),'team up with Kai (at the hall)');
