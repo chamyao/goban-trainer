@@ -207,10 +207,12 @@ const Avatars = (() => {
     if (fixed && fixedWho === id) { if (!fixed.isConnected) document.body.append(fixed); return fixed; }
     if (fixed) fixed.remove();
     const lead = h("img", { class: "avatar-lead", alt: "" });
-    loadPortraits().then(m => { const f = face(who, m); if (f) lead.src = f; });
-    lead.addEventListener("click", () => { if (tucked()) return tuck(false); say(moment("tap")); });   // (tappable where it stands clear of the board: a wide screen; tucked, anywhere)
+    const town = who.startsWith("town:") ? who.slice(5) : "";
+    if (town) lead.src = `assets/town/people/${town}.webp?v=1`;   // (town.js townPic: the partner's waist-up portrait)
+    else loadPortraits().then(m => { const f = face(who, m); if (f) lead.src = f; });
+    lead.addEventListener("click", () => { if (tucked()) return tuck(false); if (!foeShown()) say(moment("tap")); });   // (tappable where it stands clear of the board: a wide screen; tucked, anywhere)
     const tuckBtn = h("button", { class: "avatar-tuck", type: "button", title: "Tuck the avatar away", "aria-label": "Tuck the avatar away", onclick: () => tuck(!tucked()) }, "▾");
-    fixed = h("div", { class: "avatar-fixed" + (tucked() ? " tucked" : ""), hidden: "" }, [h("div", { class: "avatar-dlg", hidden: "" }, [h("div", { class: "avatar-name" }, name(who)), h("div", { class: "avatar-say" })]), lead, tuckBtn]);
+    fixed = h("div", { class: "avatar-fixed" + (tucked() ? " tucked" : ""), hidden: "" }, [h("div", { class: "avatar-dlg", hidden: "" }, [h("div", { class: "avatar-name" }, town ? ((typeof TOWN !== "undefined" && TOWN.partners[town] || {}).name || town) : name(who)), h("div", { class: "avatar-say" })]), lead, tuckBtn]);
     document.body.classList.toggle("avatar-tucked", tucked());
     fixedWho = id;
     document.body.append(fixed);
@@ -222,7 +224,10 @@ const Avatars = (() => {
     .find(r => r.querySelector(":scope > aside"));
   // a game against an avatar (#/ai): that avatar stands in the corner in place of yours (apo110: "the opponent avatar in
   // play should replace the user avatar"), and keeps quiet (its lines are a companion's, not an opponent's)
-  const foeShown = () => location.hash.startsWith("#/ai") && typeof AIPlay !== "undefined" && AIPlay.game && AIPlay.game.S.foe ? AIPlay.game.S.foe.who : "";
+  // a Baduk Society match (#/town/play, town.js): your partner stands there instead (the user: "the characters should
+  // appear instead of the avatar"), quiet the same way
+  const townShown = () => location.hash.startsWith("#/town/play") && typeof TownPlay !== "undefined" && TownPlay.game && TownPlay.game.S.pair ? `town:${TownPlay.game.S.pair.partnerId}` : "";
+  const foeShown = () => townShown() || (location.hash.startsWith("#/ai") && typeof AIPlay !== "undefined" && AIPlay.game && AIPlay.game.S.foe ? AIPlay.game.S.foe.who : "");
   function mount() {
     pending = false;
     const who = foeShown() || picked(), row = who && boardRow(), playing = !!who && /^#\/(play|friend)/.test(location.hash);
