@@ -13,17 +13,20 @@ await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{co
 check(/moved into the flat by the river/.test(await p.locator('.pt-intro').textContent())&&/Society holds its Cup/.test(await p.locator('.pt-intro').textContent()),'the intro: you arrive, Hana and the Cup');
 await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
 check(await p.locator('.pt-stamps i').count()===4&&await p.locator('.pt-stamps i.on').count()===0,'the top bar: four empty stamps');
+check(/Next: Win the stamp from the Lee siblings at the riverside park/.test(await p.locator('.pt-next').textContent()),'a Next line from the start: the first stamp');
 check(/Bond 0 · Acquaintance/.test(await p.locator('.pt-top').textContent()),'the top bar: the bond by name');
 // win the park: the result panel, a stamp, the skate park opens, a bond level
 await play('kids',true);
 const res=await p.locator('.pt-result').textContent();
 check(/You won · B\+6.5/.test(res)&&/Stamp collected! \(1\/4\)/.test(res)&&/Skate park is open/.test(res),'the result panel: won, a stamp, the skate park open');
-check(/bond level 1, Teammate/.test(res),'the result panel: the bond level up, named');
+check(/Bond 0 · Acquaintance/.test(res)&&/1\/2/.test(res),'the result panel: the bond bar (a win is +1: the Critic, round 2)');
 // rematch ladder: the siblings a rank stronger, for more coins
 await p.goto(URL+'#/town/park');await p.waitForTimeout(500);
 check(/19k & 18k/.test(await p.locator('.pt-tag').first().textContent())&&/1 rank stronger/.test(await p.locator('.pt-talkbox').textContent())&&/15 coins/.test(await p.locator('.pt-talkbox').textContent()),'beaten pairs come back a rank stronger, for more coins');
 // the skate crew, then the rival pair turns up there
 await play('rivals',true);
+check(/bond level 1, Teammate/.test(await p.locator('.pt-result').textContent()),'a second win: bond level 1, named');
+check(/Next: Hana has something to tell you at the Society hall/.test(await p.locator('.pt-result').textContent()),'the result panel says what\'s next: a new bond talk first');
 await p.goto(URL+'#/town/skate');await p.waitForTimeout(500);
 check(await p.locator('.pt-pair').count()===2&&/Blue Hour duo/.test(await p.locator('.pt-talkbox').textContent()),'the skate park: the rival pair turns up and speaks first');
 const c0=(await T()).coins;await play('rival1',false,4);
@@ -44,10 +47,10 @@ check(/All four stamps! The Society Cup is open/.test(await p.locator('.pt-resul
 await p.goto(URL+'#/town');await p.goto(URL+'#/town/hall');await p.waitForTimeout(400);
 check(/quarter-final/.test(await p.locator('.pt-cup').textContent()),'the Cup: the quarter-final next');
 await play('cup1',true);check(/On to the semi-final/.test(await p.locator('.pt-result').textContent()),'the quarter-final won: on to the semi-final');
-await play('cup2',false);check(/Out of the Cup/.test(await p.locator('.pt-result').textContent())&&(await T()).cup.round===0,'a semi-final loss ends the run');
-await play('cup1',true);await play('cup2',true);await play('cup3',true);
+await play('cup2',false);check(/semi-final waits for you at the hall/.test(await p.locator('.pt-result').textContent())&&(await T()).cup.round===1,'a semi-final loss: try the semi-final again (not back to the quarter-final)');
+await play('cup2',true);await play('cup3',true);
 const fin=await p.locator('.pt-result').textContent();
-check(/Society Cup champions/.test(fin)&&(await T()).cup.champion===1&&(await T()).goals.champ===1,'the final won: champions, the goal paid');
+check(/Hana grips the trophy/.test(fin)&&/Society Cup champions/.test(fin)&&(await T()).cup.champion===1&&(await T()).goals.champ===1,'the final won: champions, the goal paid');
 await p.locator('button',{hasText:'Back to town'}).click();await p.waitForTimeout(500);
 check(/#\/town\/hall/.test(p.url())&&/Champions/.test(await p.locator('.pt-cup').textContent()),'back to the hall: the Cup shows you as champions');
 check(/🏆 Champion/.test(await p.locator('.pt-top').textContent()),'the top bar: champion');

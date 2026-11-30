@@ -1493,3 +1493,27 @@ body.pt-match .byo-voice { display: none; }
 .pt-res-champ { padding: 8px 10px; border-radius: 8px; background: linear-gradient(90deg, #fff4d1, #ffe8a3); color: #5a4100; }
 .pt-cup { margin-bottom: 10px; border: 2px solid #d4a63a; }
 .pt-pair.rival .pt-tag { border-color: #3b5bdb; }
+
+/* Baduk Society, after the Critic's round 2 */
+.pt-next { display: block; margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: #fff4e6; color: #7a3306; border: 2px solid #e8590c; text-decoration: none; font-weight: 500; }
+.pt-next:hover { background: #ffe8cc; }
+.pt-stamps { font-size: 20px; gap: 5px; padding: 2px 8px; border-radius: 10px; background: rgba(0,0,0,.05); }
+.pt-res-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+/* buttons in town: its own look (the light page left them as plain grey defaults) */
+.pt-town button, .pt-result button, .pt-hints button { font: 600 14px/1.2 system-ui, -apple-system, sans-serif; padding: 8px 14px; border-radius: 9px; border: 2px solid #e8590c; background: #fff; color: #8a3a08; cursor: pointer; }
+.pt-town button.primary, .pt-result button.primary { background: #e8590c; color: #fff; }
+.pt-town button:disabled, .pt-hints button:disabled { opacity: .45; cursor: default; }
+.pt-town button:hover:not(:disabled), .pt-result button:hover:not(:disabled) { filter: brightness(1.06); }
+.pt-town .pt-pair { border: none !important; padding: 0; background: none !important; }
+/* people in a scene, waist-up at its foot, in its light */
+.pt-town .pt-pair.pt-vn { bottom: 0; transform: translateX(-50%); }
+.pt-vn .pt-figs { height: 64cqh; align-items: flex-end; }
+.pt-vn .pt-figs img { height: 100%; filter: drop-shadow(0 0 10px rgba(0,0,0,.25)); }
+.pt-vn .pt-figs img + img { margin-left: -16%; }
+.pt-vn .pt-tag { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); }
+.pt-scene[data-place="skate"] .pt-vn img { filter: drop-shadow(0 0 10px rgba(0,0,0,.25)) sepia(.25) saturate(1.15) hue-rotate(-14deg) brightness(.9); }
+.pt-scene[data-place="club"] .pt-vn img { filter: drop-shadow(0 0 10px rgba(0,0,0,.25)) sepia(.32) saturate(1.1) brightness(.88); }
+.pt-scene[data-place="park"] .pt-vn img { filter: drop-shadow(0 0 10px rgba(0,0,0,.25)) sepia(.12) brightness(.98); }
+.pt-scene[data-place="plaza"] .pt-vn img { filter: drop-shadow(0 0 10px rgba(0,0,0,.25)) brightness(1.02) saturate(.95); }
+.pt-vn:hover .pt-figs img { transform: translateY(-4px); }
+@media (max-width: 700px) { .pt-vn .pt-figs { height: 74cqh; } .pt-vn .pt-tag { bottom: 4px; } }
