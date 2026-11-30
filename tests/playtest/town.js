@@ -8,9 +8,11 @@ const URL=(process.env.PLAYTEST_URL||'http://localhost:8765')+'/index.html';
 await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
 check(await p.locator('.pt-intro').count()===1,'first visit: your name');
 await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
-check(await p.locator('.pt-pair').count()===4,'the park: four pairs');
+check(await p.locator('.pt-pin').count()===6,'the town map: six places');
+check(await p.locator('.pt-pin.locked').count()===3,'the skate park, plaza and club open one after another (three locked)');
 check(/Hana/.test(await p.locator('.pt-top').textContent()),'Hana is your first partner');
-await p.locator('.pt-pair').first().click();await p.waitForTimeout(300);
+await p.locator('.pt-pin',{hasText:'Riverside park'}).click();await p.waitForTimeout(500);
+check(await p.locator('.pt-pair').count()===1,'the park scene: the Lee siblings');
 await p.locator('.pt-talk button.primary').click();await p.waitForTimeout(800);
 check(/#\/town\/play/.test(p.url()),'the game opens');
 const seats=await p.locator('.pt-seat').allTextContents();
@@ -27,15 +29,18 @@ await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,h
 const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 check(st.coins===20&&st.beat.kids===1&&st.partners.hana.bond===2&&st.goals.first===1,'a win: +10 coins, +10 for the first goal, bond 2 ('+st.coins+' coins)');
 check(/You won/.test(await p.locator('.pt-status').textContent()),'the result says so: '+(await p.locator('.pt-status').textContent()).slice(0,80));
-await p.locator('button',{hasText:'Back to the park'}).click();await p.waitForTimeout(500);
-check(await p.locator('.pt-pair.beat').count()===1,'the park shows the pair as beaten');
+await p.locator('button',{hasText:'Back to town'}).click();await p.waitForTimeout(500);
+check(await p.locator('.pt-pair.beat').count()===1,'back in the park, the pair shows as beaten');
+await p.goto(URL+'#/town');await p.waitForTimeout(400);
+check(await p.locator('.pt-pin.locked').count()===2,'beating them opens the skate park');
 // beat the skate crew: Kai wants to join
 await p.evaluate(()=>{TownPlay.start('rivals');});await p.waitForTimeout(500);
 await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,how:'resignation'};}));await p.waitForTimeout(300);
 check(/Kai wants to team up/.test(await p.locator('.pt-status').textContent()),'beating the skate crew recruits Kai');
-await p.goto(URL+'#/town');await p.waitForTimeout(500);
+await p.goto(URL+'#/town/hall');await p.waitForTimeout(500);
 await p.locator('.pt-partner',{hasText:'Kai'}).locator('button').click();await p.waitForTimeout(300);
-check(/Partner: Kai/.test(await p.locator('.pt-top').textContent()),'team up with Kai');
+check(/Partner: Kai/.test(await p.locator('.pt-top').textContent()),'team up with Kai (at the hall)');
+await p.goto(URL+'#/town/shop');await p.waitForTimeout(500);
 // the shop: a gift raises the bond
 const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 await p.locator('.pt-gift').first().click();await p.waitForTimeout(300);
