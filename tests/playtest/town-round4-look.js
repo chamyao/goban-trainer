@@ -91,6 +91,18 @@ async function run(b, size) {
   const card = await p.evaluate(new Function(`${r} const e = document.querySelector('.pt-say.pt-offer'), svg = document.querySelector('#root .board-card svg'); if (e) e.scrollIntoView({ block: 'center' });
     return e ? { text: e.innerText.replace(/\\s+/g, ' '), btns: [...e.querySelectorAll('button')].map(b => b.textContent.trim()), face: !!(e.querySelector('img') || {}).naturalWidth, box: r(e), board: r(svg), vw: innerWidth } : null;`));
   check(at != null && at >= 90 && card && /^Hana: "They've got this one\. Call it/.test(card.text) && card.btns.join('|') === 'Call it|Keep playing', `late in a hopeless game (move ${at}), Hana offers to call it: "${card && card.text.slice(0, 110)}" [${card && card.btns.join(' / ')}]`);
+  // its buttons in the site's style (as Pass / Resign: the .controls buttons), a fingertip's size, clear of the board
+  const btn = await p.evaluate(() => { const cs = e => { const c = getComputedStyle(e), R = e.getBoundingClientRect(); return { bg: c.backgroundColor, color: c.color, radius: c.borderRadius, border: c.borderTopWidth + ' ' + c.borderTopStyle, font: c.fontSize + ' ' + c.fontWeight, w: Math.round(R.width), h: Math.round(R.height), x: R.left, y: R.top, r: R.right, b: R.bottom }; };
+    const card = document.querySelector('.pt-say.pt-offer'), call = card && [...card.querySelectorAll('button')].find(b => /Call it/.test(b.textContent)), keep = card && [...card.querySelectorAll('button')].find(b => /Keep playing/.test(b.textContent));
+    const pass = [...document.querySelectorAll('#root button')].find(b => b.textContent.trim() === 'Pass'), resign = [...document.querySelectorAll('#root button')].find(b => b.textContent.trim() === 'Resign');
+    return call && keep ? { call: cs(call), keep: cs(keep), pass: pass && cs(pass), resign: resign && cs(resign), callPrimary: call.classList.contains('primary') || !!call.closest('.controls'), inControls: !!call.closest('.controls') } : null; });
+  if (btn) {
+    const same = (a, c) => a && c && a.radius === c.radius && a.border === c.border && a.font === c.font;
+    check(same(btn.keep, btn.pass) || same(btn.keep, btn.resign), `"Keep playing" looks like the site's Pass/Resign (keep: ${btn.keep.bg}, radius ${btn.keep.radius}, ${btn.keep.font}; pass: ${btn.pass && `${btn.pass.bg}, radius ${btn.pass.radius}, ${btn.pass.font}`})`);
+    check(btn.call.bg !== btn.keep.bg && btn.call.radius === btn.keep.radius && btn.call.font.split(' ')[0] === btn.keep.font.split(' ')[0], `"Call it" is the primary of the two (call: ${btn.call.bg} on ${btn.call.color}; keep: ${btn.keep.bg})`);
+    check(btn.call.h >= 40 && btn.keep.h >= 40 && btn.call.w >= 88 && btn.keep.w >= 88, `a fingertip's size (Call it ${btn.call.w}x${btn.call.h}, Keep playing ${btn.keep.w}x${btn.keep.h})`);
+    check(Math.abs(btn.call.y - btn.keep.y) < 2 && Math.abs(btn.call.w - btn.keep.w) < 4, `side by side, two equal columns (${Math.round(btn.call.x)}–${Math.round(btn.call.r)} and ${Math.round(btn.keep.x)}–${Math.round(btn.keep.r)})`);
+  } else check(false, 'the offer card has its two buttons');
   if (card) { check(!ov(card.box, card.board) && card.box.r <= card.vw + 1 && card.box.x >= -1, `the offer card clear of the board, on screen (${Math.round(ov(card.box, card.board))} px²)`); await p.screenshot({ path: path.join(OUT, `${tag}-offer.png`) }); }
   if (card) {
     await tap(p.locator('.pt-say.pt-offer button', { hasText: 'Call it' })); await p.waitForTimeout(1000);
