@@ -201,6 +201,12 @@ function viewTownPlay() {
   root.append(wrap);
   P.listeners.clear();
   if (!P.game && !P.resume()) { location.hash = "#/town"; return; }
+  // each match has its own painted place behind the board, apart from the site's theme (the user: "fresh backgrounds
+  // for each of the matches separate from the site theme"): assets/town/match/<pair>.webp, the park until it's painted
+  document.body.classList.add("pt-match");
+  const bg = `assets/town/match/${P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
+  document.body.style.setProperty("--pt-bg", `url(${fall})`);
+  const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${bg})`); }; im.src = bg;
   const rerender = () => {
     if (!wrap.isConnected) { P.listeners.delete(rerender); return; }
     const g = P.game; wrap.textContent = "";
