@@ -1,5 +1,5 @@
 // The seasonal look (theme-seasonal.css, app.js Theme): Seasonal is the default and picks the season by the date
-// (Oct 1 - Nov 2 Halloween); Classic turns it off; never on a story playthrough.
+// (Oct 1 - Nov 2 Halloween); Classic turns it off; the stories wear it too (the user: "make the tk misaeng etc have the site theme carry over").
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 (async()=>{
 const b=await chromium.launch();let fails=0;const check=(ok,w)=>{if(!ok)fails++;console.log((ok?'ok   ':'FAIL ')+w);};
@@ -12,5 +12,5 @@ const c=await at('2026-11-03T12:00:00');check(!/season-/.test(await cls(c)),'Nov
 await a.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
 await a.selectOption('#themeSelect','classic');await a.waitForTimeout(300);check(!/season-/.test(await cls(a)),'Classic turns it off');
 await a.selectOption('#themeSelect','seasonal');await a.waitForTimeout(300);check(/season-halloween/.test(await cls(a)),'Seasonal turns it back on');
-await a.goto('http://localhost:8765/#/tk/1');await a.waitForTimeout(1500);check(!/season-/.test(await cls(a)),'never on a story playthrough');
+await a.goto('http://localhost:8765/#/tk/1');await a.waitForTimeout(1500);check(/season-halloween/.test(await cls(a)),'on a story playthrough too (#/tk/1)');
 console.log(fails?`seasonal-theme: ${fails} failed`:'seasonal-theme: all ok');await b.close();process.exit(fails?1:0);})();

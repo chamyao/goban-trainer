@@ -5945,7 +5945,9 @@ async function route() {
   Review.els = null;
   Review.giveBack();   // (a game borrowed by another page)
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  Theme.apply(parts[0] === "tk" || (parts[0] === "town" && parts[1] === "play"));   // (a Baduk Society match has its own painted scene, town.js)
+  // the stories (#/tk: Three Kingdoms, Misaeng, Red Chamber) wear the site's theme too (the user: "make the tk misaeng etc
+  // have the site theme carry over"); only a Baduk Society match keeps its own painted scene (town.js)
+  Theme.apply(parts[0] === "town" && parts[1] === "play");
   document.body.classList.remove("pt-match", "pt-bright");
   // a story's opening scroll left open when you leave the story (the Library tab, Back) stayed over the page and
   // took its clicks: it goes with the story
