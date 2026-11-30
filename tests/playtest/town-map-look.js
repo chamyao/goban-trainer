@@ -42,16 +42,16 @@ async function run(b, size) {
     const clip = x => !!x && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1);
     const M = document.querySelector('.pt-map'), Lst = document.querySelector('.pt-place-list');
     return { painted: !!M && M.classList.contains('painted'), bg: M ? getComputedStyle(M).backgroundImage.slice(0, 60) : '', map: M && r(M),
-      pins: [...document.querySelectorAll('.pt-pin')].map(e => { const t = e.querySelector('.pt-pin-tag'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-pin-icon');
+      pins: [...document.querySelectorAll('.pt-pin')].map(e => { const t = e.querySelector('.pt-pin-tag'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-pin-icon') || e;   // (no emoji icon since 816c1113: the sign itself, a padlock image when locked)
         const ts = t.getBoundingClientRect(), mid = shown(t) && document.elementFromPoint(ts.left + ts.width / 2, ts.top + ts.height / 2);
-        return { name: bb.textContent, sub: sm ? sm.textContent : '', locked: e.classList.contains('locked'), beat: e.classList.contains('beat'), icon: ic.textContent, href: e.getAttribute('href') || '',
+        return { name: bb.textContent, sub: sm ? sm.textContent : '', locked: e.classList.contains('locked'), beat: e.classList.contains('beat'), icon: e.querySelector('.pt-pin-icon') ? ic.textContent : (e.querySelector('.pt-lock, .pt-lock-txt') ? '🔒' : ''), href: e.getAttribute('href') || '',
           tagShown: shown(t), subShown: shown(sm), tag: r(t), icon_: r(ic), fb: parseFloat(getComputedStyle(bb).fontSize), fs: sm ? parseFloat(getComputedStyle(sm).fontSize) : 0,
           clip: shown(t) && (clip(t) || clip(bb) || clip(sm)), ontop: !shown(t) || (!!mid && (t === mid || t.contains(mid) || e.contains(mid))) }; }),
       list: shown(Lst) ? [...Lst.querySelectorAll('.pt-place-row')].map(e => { const bb = e.querySelector('b'), sm = e.querySelector('small'), R = r(e);
-        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-place-ic') || {}).textContent, link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
+        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-place-ic') || {}).textContent || (e.querySelector('.pt-lock, .pt-lock-txt') ? '🔒' : ''), link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
           fb: parseFloat(getComputedStyle(bb).fontSize), fs: parseFloat(getComputedStyle(sm).fontSize), clip: clip(e) || clip(bb) || clip(sm), in: R.x >= 0 && R.r <= innerWidth + 1, box: R }; }) : null }; });
   let M = await map();
-  const narrow = !M.pins.some(x => x.tagShown);
+  const narrow = !!M.list;   // (phones: the place list under the map; the signs there show their names only)
   check(M.pins.length === 6, `the map: six places (${M.pins.map(x => x.name).join(', ')})`);
   const locked = M.pins.filter(x => x.locked);
   check(locked.map(x => x.name).join(',') === 'Skate park,Office plaza,Go club' && locked.every(x => x.icon === '🔒'), `a fresh save: three places locked (${locked.map(x => `${x.name} ${x.icon}`).join(', ')})`);
