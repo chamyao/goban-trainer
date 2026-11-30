@@ -56,7 +56,7 @@ const TOWN = {
     { id: "cup2", cup: 2, bg: "match/cup", name: "Cup semi-final: the go club seniors", coins: 40,
       a: { name: "Mr. Oh", pic: "oh", kyu: 8, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 7, pro: "otake" },
       hi: "Mrs. Han: The Cup brings out the best in old bones. Don't go easy on us.", after: "Mr. Oh: Go on, then. The final's waiting.", lost: "Mrs. Han: Not this year, young ones." },
-    { id: "cup3", cup: 3, rival: true, bg: "match/cup", name: "Cup final: the Blue Hour duo", coins: 100,
+    { id: "cup3", cup: 3, rival: true, bg: "scene/cup-final", bg2: "match/cup", name: "Cup final: the Blue Hour duo", coins: 100,
       a: { name: "Dae-ho", pic: "daeho", kyu: 6, pro: "kato" }, b: { name: "Mina", pic: "mina", kyu: 5, pro: "goseigen" },
       hi: "Dae-ho: Told you it'd be us. Mina, let's finish it.", after: "Mina: ...Well played. Next season we'll be waiting.", lost: "Dae-ho: Ha! The Cup's ours. Come back next season." },
   ],
@@ -186,7 +186,7 @@ const TownPlay = {
     const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
     S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b,
-      bg: pair.bg || `match/${pair.id}`, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
+      bg: pair.bg || `match/${pair.id}`, bg2: pair.bg2, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
     // hints (the user: "for each bond level, you can give or recieve an additional hint per game"): one per bond level,
     // either asked of your partner (where they'd play your move) or given to them (you tap their next move)
     S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
@@ -417,7 +417,8 @@ function viewTownPlay() {
   document.body.classList.add("pt-match"); document.body.classList.toggle("pt-bright", P.game.S.pair.id === "office");   // (the office plaza is bright in the middle)
   const bg = `assets/town/${P.game.S.pair.bg || "match/" + P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
   document.body.style.setProperty("--pt-bg", `url(${fall})`);
-  const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${bg})`); }; im.src = bg;
+  const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${im.src})`); };
+  im.onerror = () => { const b2 = P.game.S.pair.bg2; if (b2 && !im.dataset.two) { im.dataset.two = 1; im.src = `assets/town/${b2}.webp?v=1`; } }; im.src = bg;
   const rerender = () => {
     if (!wrap.isConnected) { P.listeners.delete(rerender); return; }
     const g = P.game; wrap.textContent = "";
@@ -519,6 +520,13 @@ function viewTown(placeId) {
   wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."), list);
 }
 
+// the painted-in scenes' regions (assets/town/scene/hotspots.json), and whether a scene's painting is there
+let townSpots = null;
+function townScene(key) {
+  townSpots = townSpots || fetch("assets/town/scene/hotspots.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return townSpots.then(all => all[key] ? new Promise(ok => { const im = new Image(); im.onload = () => ok(all[key]); im.onerror = () => ok(null); im.src = `assets/town/scene/${key}.webp?v=1`; }) : null);
+}
+
 // a place: its painted scene, and who's there
 function townPlace(wrap, st, pl) {
   const pt = TOWN.partners[st.partner];
@@ -550,6 +558,24 @@ function townPlace(wrap, st, pl) {
       h("div", { class: "pt-tag" }, [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`)])]));
   });
   if (here.length) talk(here.find(p => p.rival && !(st.beat || {})[p.id]) || here[0]);   // (someone new speaks first)
+  // the scene with its people painted in (the user: "feel free to paint the characters in the scene as well ... we are
+  // optimizing the product"): assets/town/scene/<key>.webp and its people's regions (hotspots.json); tapping someone
+  // painted there opens their talk. Until a place's painting is in, the waist-up stand-ins above remain.
+  const key = { park: "park-kids", plaza: "plaza-office", skate: here.some(p => p.id === "rival1") ? "skate-both" : "skate-crew",
+    club: here.some(p => p.id === "rival2") ? "club-both" : "club-seniors", hall: `hall-${st.partner}` }[pl.id];
+  if (key) townScene(key).then(spots => {
+    if (!spots || !scene.isConnected) return;
+    scene.style.backgroundImage = `url(assets/town/scene/${key}.webp?v=1)`; scene.classList.add("painted", "pt-painted-people");
+    scene.querySelectorAll(".pt-vn").forEach(e => e.remove());
+    for (const [id, r] of Object.entries(spots)) {
+      const p = here.find(x => x.id === id), partner = TOWN.partners[id];
+      if (!p && !partner) continue;
+      const label = p ? p.name : partner.name, beat = p && (st.beat || {})[p.id];
+      scene.append(h("button", { class: "pt-hot" + (p && p.rival && !beat ? " new" : ""), style: `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`, "aria-label": label,
+        onclick: () => { if (p) return talk(p); const b = [...box.querySelectorAll(".pt-partner button")].find(x => x.textContent.startsWith(`Talk with ${partner.name}`)); if (b) b.click(); else { const tb = h("div", { class: "sgf-loader pt-talkbox" }, [h("b", {}, partner.name), h("p", {}, `"${partner.hi}"`)]); box.prepend(tb); tb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } } },
+        [h("span", { class: "pt-hot-tag" }, [h("b", {}, label), p ? h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`) : ""])]));
+    }
+  });
   if (pl.id === "shop") {
     // one gift per partner per game played (the Critic, round 1: gifts had no cap and no choice)
     const meP = st.partners[st.partner] || {}, giftOk = meP.giftAt == null || meP.giftAt < (st.played || 0);

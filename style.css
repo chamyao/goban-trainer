@@ -1534,3 +1534,14 @@ body.pt-townbg .pt-top { padding: 6px 10px; border-radius: 10px; background: rgb
 body.pt-townbg .pt-bond small { color: #d8d2c6; }
 body.pt-townbg .pt-stamps { background: rgba(255,255,255,.12); }
 body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }
+
+/* people painted into a scene: tap them (a glow on hover and focus; a soft pulse on someone new) */
+.pt-town .pt-hot { position: absolute; padding: 0; border: none !important; background: none !important; border-radius: 40%; cursor: pointer; }
+.pt-town .pt-hot:hover, .pt-town .pt-hot:focus-visible { background: radial-gradient(ellipse at center, rgba(255,214,150,.28), rgba(255,214,150,0) 70%) !important; outline: none; }
+.pt-hot.new { animation: ptHot 2.4s ease-in-out infinite; }
+@keyframes ptHot { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,200,120,0); } 50% { box-shadow: 0 0 28px 6px rgba(255,200,120,.35); } }
+.pt-hot-tag { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); display: flex; flex-direction: column; align-items: center; white-space: nowrap;
+  padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,.92); color: #222; border: 2px solid #e8590c; font-size: 12px; pointer-events: none; }
+.pt-hot-tag small { color: #555; }
+.pt-painted-people .pt-hot .pt-hot-tag { bottom: auto; top: calc(100% - 26px); transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .pt-hot.new { animation: none; } }
