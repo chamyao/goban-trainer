@@ -214,6 +214,7 @@ const Avatars = (() => {
     const tuckBtn = h("button", { class: "avatar-tuck", type: "button", title: "Tuck the avatar away", "aria-label": "Tuck the avatar away", onclick: () => tuck(!tucked()) }, "▾");
     fixed = h("div", { class: "avatar-fixed" + (tucked() ? " tucked" : ""), hidden: "" }, [h("div", { class: "avatar-dlg", hidden: "" }, [h("div", { class: "avatar-name" }, town ? ((typeof TOWN !== "undefined" && TOWN.partners[town] || {}).name || town) : name(who)), h("div", { class: "avatar-say" })]), lead, tuckBtn]);
     document.body.classList.toggle("avatar-tucked", tucked());
+    if (town) fixed.append(h("div", { class: "avatar-tag" }, (typeof TOWN !== "undefined" && TOWN.partners[town] || {}).name || town));   // (a quiet partner: the name under the portrait, the speech box staying shut)
     fixedWho = id;
     document.body.append(fixed);
     return fixed;
