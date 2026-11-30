@@ -307,8 +307,8 @@ const TOWN_PLACES = [
   { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [56, 16], art: "match/rivals", after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
   { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [76, 62], art: "match/office", after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
   { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [86, 34], art: "match/club", after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
-  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
-  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: "park", blurb: "The notice board, and where partners meet." },
+  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], art: "shop", blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
+  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: "hall", blurb: "The notice board, and where partners meet." },
 ];
 const townOpen = (pl, st) => !pl.after || !!(st.beat || {})[pl.after] || !!(st.beat || {})[pl.pair];   // (or already beaten there)
 
@@ -335,6 +335,7 @@ function viewTown(placeId) {
   if (place && townOpen(place, st)) { crumbs.append(" / ", place.name); return townPlace(wrap, st, place); }
   // the map: the river, the roads, a pin for each place (locked ones say what opens them)
   const map = h("div", { class: "pt-map" });
+  { const im = new Image(); im.onload = () => { map.style.backgroundImage = `url(${im.src})`; map.classList.add("painted"); }; im.src = "assets/town/map.webp?v=1"; }   // (Graphics' painted map over the drawn one, once it's in)
   map.innerHTML = `<svg class="pt-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <rect width="100" height="100" fill="#dfe8c8"/>
     <path d="M-5 92 C 15 86, 30 100, 50 96 S 80 88, 105 94 L105 105 L-5 105Z" fill="#9fc6dd"/>
@@ -357,7 +358,7 @@ function viewTown(placeId) {
 function townPlace(wrap, st, pl) {
   const pt = TOWN.partners[st.partner];
   const scene = h("div", { class: "pt-scene pt-scene-one" }, [h("div", { class: "pt-place" }, `${pl.icon} ${pl.name}`)]);
-  if (pl.art) { const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = `assets/town/${pl.art}.webp?v=1`; }
+  if (pl.art) { const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.onerror = () => { if (!img.dataset.fell) { img.dataset.fell = 1; img.src = "assets/town/park.webp?v=1"; } }; img.src = `assets/town/${pl.art}.webp?v=1`; }   // (the park until a place is painted)
   const back = h("a", { class: "pt-back", href: "#/town" }, "← Town map");
   const box = h("div", { class: "pt-talk" });
   wrap.append(back, scene, h("div", { class: "meta-sub" }, pl.blurb), box);
