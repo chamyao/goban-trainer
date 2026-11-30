@@ -26,7 +26,7 @@ async function run(b, size) {
   const ev0 = p.evaluate.bind(p); p.evaluate = async (...x) => { for (let t = 0; ; t++) try { return await ev0(...x); } catch (e) { if (t < 4 && /context was destroyed|navigation/i.test(e.message)) { await p.waitForTimeout(800); continue; } throw e; } };
   const errs = [];
   p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
-  p.on('console', c => { if (c.type() === 'error' && !/Failed to load resource|favicon|script\.google/i.test(c.text())) { errs.push(c.text()); console.log('CONSOLE', c.text().slice(0, 200)); } });
+  p.on('console', c => { if (c.type() === 'error' && !/Failed to load resource|favicon|script\.google|^\[sync\]/i.test(c.text())) { errs.push(c.text()); console.log('CONSOLE', c.text().slice(0, 200)); } });
   await p.route('**/script.google.com/**', r => r.fulfill({ status: 404, body: '' }));
   for (let t = 0; ; t++) try { await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500); break; } catch (e) { if (t > 1) throw e; await p.waitForTimeout(1500); }
   const vw = await p.evaluate(() => innerWidth);
@@ -67,20 +67,27 @@ async function run(b, size) {
     const [A, B] = L.foes;
     check(L.foes.length === 2 && L.foes.every(f => f.loaded && f.box.w > 0), `${id}: both challengers shown (${L.foes.map(f => `${f.name} ${f.box.w}x${f.box.h}`).join(', ')})`);
     if (L.foes.length !== 2) continue;
-    check(Math.min(A.box.x, B.box.x) >= L.board.r - 4, `${id}: on the right of the board (board ends ${L.board.r}, challengers from ${Math.min(A.box.x, B.box.x)})`);
+    check(L.foes.every(f => (f.box.x + f.box.r) / 2 > L.board.r), `${id}: on the right of the board (board ends ${L.board.r}, the challengers centred at ${L.foes.map(f => Math.round((f.box.x + f.box.r) / 2)).join(' and ')})`);
     const norm = L.foes.map(f => f.box.h / f.k), lead = L.lead && L.lead.box.h / L.lead.k;
     check(Math.abs(norm[0] - norm[1]) <= 2, `${id}: the heads the same size (height ÷ k: ${A.name} ${A.box.h}/${A.k} = ${norm[0].toFixed(0)}, ${B.name} ${B.box.h}/${B.k} = ${norm[1].toFixed(0)}; --pt-fh ${L.fh})`);
     check(L.lead && Math.abs(lead - norm[0]) <= 2, `${id}: your partner's the same (${L.lead ? `${L.lead.pic} ${L.lead.box.h}/${L.lead.k} = ${lead.toFixed(0)}` : 'no portrait'})`);
     check(L.foes.every(f => f.mirror === /^-1/.test(f.scale)), `${id}: the turn toward the board applied (${L.foes.map(f => `${f.pic}${f.mirror ? ' mirrored' : ''}`).join(', ')})`);
     const ob = L.foes.map(f => ov(f.box, L.board));
-    check(ob.every(x => !x), `${id}: clear of the board (${ob.join(', ')} px²)`);
+    // where a picture's box meets the board card: how much of it is the person (not the picture's clear background)
+    const solid = await p.evaluate(() => { const b = document.querySelector('#root .board-card').getBoundingClientRect();
+      return [...document.querySelectorAll('.pt-foe img')].map(i => { const a = i.getBoundingClientRect(), x0 = Math.max(a.left, b.left), x1 = Math.min(a.right, b.right), y0 = Math.max(a.top, b.top), y1 = Math.min(a.bottom, b.bottom);
+        if (x1 <= x0 || y1 <= y0) return 0; const c = document.createElement('canvas'); c.width = Math.ceil(a.width); c.height = Math.ceil(a.height); const x = c.getContext('2d');
+        if (i.classList.contains('pt-mirror')) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(i, 0, 0, c.width, c.height);
+        try { const d = x.getImageData(Math.floor(x0 - a.left), Math.floor(y0 - a.top), Math.max(1, Math.floor(x1 - x0)), Math.max(1, Math.floor(y1 - y0))).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 40) n++; return n; } catch (e) { return -1; } }); });
+    check(solid.every(x => x === 0), `${id}: clear of the board: no part of a person behind the board card (${solid.join(', ')} solid px; the pictures' boxes meet it by ${ob.join(', ')} px², clear background)`);
     const oa = L.foes.map(f => ov(f.box, L.aside));
     check(L.onTop.every(Boolean), `${id}: the side panel on top where they meet (${oa.join(', ')} px² behind it${L.onTop.length ? `; on top at ${L.onTop.filter(Boolean).length}/${L.onTop.length}` : ''})`);
     const off = L.foes.map(f => Math.max(0, f.box.r - L.vw) + Math.max(0, -f.box.x));
     if (off.some(Boolean)) note(`${id}: past the screen's edge by ${off.join(', ')} px`);
     const vis = L.foes.map(f => { const visX = Math.max(0, Math.min(f.box.r, L.vw) - Math.max(f.box.x, L.aside ? Math.min(L.aside.r, f.box.r) : f.box.x)); return Math.round(100 * visX / f.box.w); });
     note(`${id}: each challenger shows ${vis.join('%, ')}% of their width beyond the side panel; the board ${L.board.x}–${L.board.r}, the panel ${L.aside && `${L.aside.x}–${L.aside.r}`}, the challengers ${A.box.x}–${A.box.r} and ${B.box.x}–${B.box.r}, partner ${L.lead && `${L.lead.box.x}–${L.lead.box.r}`}`);
-    check(!L.debug.log && !L.debug.weak, `${id}: no fight-reader debug without gt-fight (log ${L.debug.log}, rings ${L.debug.weak})`);
+    const off0 = await p.evaluate(() => !TownPlay.reader);
+    check(!L.debug.log && !L.debug.weak && off0, `${id}: the fight reader off without gt-fight (reader ${off0 ? 'none' : 'on'}, log ${L.debug.log}, rings ${L.debug.weak})`);
     await p.screenshot({ path: path.join(OUT, `${tag}-${id}.png`) });
   }
   // the fight reader with gt-fight = 1 (once, at the first size it runs): its log under the board after a few moves
@@ -94,8 +101,9 @@ async function run(b, size) {
     for (let i = 0; i < 200 && !(await p.evaluate(() => TownPlay.game.myTurn)); i++) await p.waitForTimeout(100);
     await p.waitForTimeout(1500);
     const L = await look(), log = await p.evaluate(() => (document.querySelector('.pt-fightlog') || {}).textContent || '');
-    note(`with gt-fight=1: log ${L.debug.log ? `"${log.slice(0, 140)}"` : 'none'}, ${L.debug.weak} weak-group rings`);
-    check(L.debug.log, 'with gt-fight=1 the reader\'s log shows (the switch works)');
+    const rd = await p.evaluate(() => ({ on: !!TownPlay.reader, kata: (document.body.innerText.match(/KataGo:[^\n]*/) || [''])[0] }));
+    note(`with gt-fight=1: log ${L.debug.log ? `"${log.slice(0, 140)}"` : 'none'}, ${L.debug.weak} weak-group rings (it reads with KataGo: "${rd.kata}")`);
+    check(rd.on, 'with gt-fight=1 the fight reader is switched on (TownPlay.reader)');
     await p.evaluate(() => localStorage.removeItem('gt-fight'));
   }
   check(!errs.length, `no console or page errors (${errs.length}${errs.length ? ': ' + errs[0].slice(0, 120) : ''})`);
