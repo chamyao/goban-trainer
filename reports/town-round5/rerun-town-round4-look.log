@@ -1,0 +1,43 @@
+--- 1280x800 (1280px)
+ok   the places' names capitalised (Riverside Park, Skate Park, Office Plaza, Go Club, Corner Shop, Society Hall)
+ok   the crumbs: "Baduk Society / Skate Park"
+ok   the opener as a talk card: "Mr. Park: "Our lunch break is short. Shall we?"", with a face
+ok   the opener card clear of the board (0 px²)
+ok   no partner bubble at the start (the bubble is only the partner's line)
+ok   no "Opponent's move." during the others' turns
+ok   the opener card goes once the game is under way (gone at move 4)
+ok   late in a hopeless game (move 100), Hana offers to call it: "Hana: "They've got this one. Call it, and we'll go again?" Call it Keep playing" [Call it / Keep playing]
+ok   "Keep playing" looks like the site's Pass/Resign (keep: rgb(250, 248, 242), radius 10px, 14px 600; pass: rgb(250, 248, 242), radius 10px, 14px 600)
+ok   "Call it" is the primary of the two (call: rgb(43, 42, 38) on rgb(255, 255, 255); keep: rgb(250, 248, 242))
+ok   a fingertip's size (Call it 145x41, Keep playing 145x41)
+ok   side by side, two equal columns (914–1058 and 1067–1212)
+ok   the offer card clear of the board, on screen (0 px²)
+ok   "Call it": a resignation, counted as a game lost ("You lost"; "You lost Hana: "I'll think about that game tonight." Ms. Ito: A good lunch break. Same time tomorrow, if you l")
+ok   "Call it" pays as a loss played out: +2 coins (300 → 302), bond unchanged (2), the losing streak 1, games played 3 → 4
+ok   "Keep playing": the card goes, the game goes on, no second offer (not again)
+ok   five gifts, the new two at +4 for 60 and +6 for 120 (Juice from the machine · +1 bond · 5 🪙 | Convenience-store snack · +2 bond · 12 🪙 | A go book · +3 bond · 25 🪙 | Tickets to a pro title match · +4 bond · 60 🪙 | A kaya board, their name on the drawer · +6 bond · 120 🪙)
+ok   Tickets: −60 coins (300 → 240), +4 bond (2 → 6); then the shelf waits for a game
+ok   kaya board: −120 coins (240 → 120), +6 bond (6 → 12); then the shelf waits for a game
+ok   no page errors (0)
+--- iPhone 13 (390px)
+ok   the places' names capitalised (Riverside Park, Skate Park, Office Plaza, Go Club, Corner Shop, Society Hall)
+ok   the crumbs: "Baduk Society / Skate Park"
+ok   the opener as a talk card: "Mr. Park: "Our lunch break is short. Shall we?"", with a face
+ok   the opener card clear of the board (0 px²)
+ok   no partner bubble at the start (the bubble is only the partner's line)
+ok   no "Opponent's move." during the others' turns
+ok   the opener card goes once the game is under way (gone at move 4)
+ok   late in a hopeless game (move 100), Hana offers to call it: "Hana: "They've got this one. Call it, and we'll go again?" Call it Keep playing" [Call it / Keep playing]
+ok   "Keep playing" looks like the site's Pass/Resign (keep: rgb(250, 248, 242), radius 10px, 14px 600; pass: rgb(250, 248, 242), radius 10px, 14px 600)
+ok   "Call it" is the primary of the two (call: rgb(43, 42, 38) on rgb(255, 255, 255); keep: rgb(250, 248, 242))
+ok   a fingertip's size (Call it 144x41, Keep playing 144x41)
+ok   side by side, two equal columns (47–191 and 200–343)
+ok   the offer card clear of the board, on screen (0 px²)
+ok   "Call it": a resignation, counted as a game lost ("You lost"; "You lost Hana: "I'll think about that game tonight." Ms. Ito: A good lunch break. Same time tomorrow, if you l")
+ok   "Call it" pays as a loss played out: +2 coins (300 → 302), bond unchanged (2), the losing streak 1, games played 3 → 4
+ok   "Keep playing": the card goes, the game goes on, no second offer (not again)
+ok   five gifts, the new two at +4 for 60 and +6 for 120 (Juice from the machine · +1 bond · 5 🪙 | Convenience-store snack · +2 bond · 12 🪙 | A go book · +3 bond · 25 🪙 | Tickets to a pro title match · +4 bond · 60 🪙 | A kaya board, their name on the drawer · +6 bond · 120 🪙)
+ok   Tickets: −60 coins (300 → 240), +4 bond (2 → 6); then the shelf waits for a game
+ok   kaya board: −120 coins (240 → 120), +6 bond (6 → 12); then the shelf waits for a game
+ok   no page errors (0)
+town-round4-look: all ok

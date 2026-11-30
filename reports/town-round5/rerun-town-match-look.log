@@ -1,0 +1,29 @@
+--- 1280x800 (1280x800)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 18,769 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
+ok   no sideways scroll
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- iPhone 13 (390x664)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   phone: no fixed partner portrait over the board (her face is in the seat chips)
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
+ok   no sideways scroll
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 13691 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+town-match-look: all ok
