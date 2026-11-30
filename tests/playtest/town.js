@@ -41,4 +41,22 @@ const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 await p.locator('.pt-gift').first().click();await p.waitForTimeout(300);
 const after=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 check(after.coins===before.coins-5&&after.partners.kai.bond===before.partners.kai.bond+1,'a gift: -5 coins, +1 bond');
+// hints (one per bond level): ask your partner (a green mark), or guide their next move (you tap it)
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.partner='hana';s.partners.hana.bond=5;s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));});
+await p.evaluate(()=>TownPlay.start('office'));await p.waitForTimeout(600);
+check(await p.evaluate(()=>TownPlay.game.S.hints)===2&&/Hints: 2 of 2/.test(await p.locator('.pt-hints').textContent()),'bond level 2: two hints this game');
+await p.locator('.pt-hints button',{hasText:'Ask Hana'}).click();
+for(let i=0;i<40;i++){await p.waitForTimeout(250);if(await p.locator('circle.pt-hint').count())break;}
+check(await p.locator('circle.pt-hint').count()===1&&await p.evaluate(()=>TownPlay.hintsLeft())===1,'asking Hana: a green mark where she would play, one hint left');
+await p.locator('.pt-hints button',{hasText:"Guide Hana"}).click();await p.waitForTimeout(200);
+check(await p.evaluate(()=>TownPlay.hintsLeft())===0&&await p.locator('.pt-hints button',{hasText:'Cancel guiding'}).count()===1,'guiding uses the last hint');
+await p.evaluate(()=>TownPlay.move(2,6));
+for(let i=0;i<60;i++){await p.waitForTimeout(250);const q=await p.evaluate(()=>[TownPlay.game.S.moves.length,TownPlay.game.myTurn]);if(q[0]===2&&q[1])break;}
+check(/Tap where Hana should play/.test(await p.locator('.pt-status').textContent()),'on Hana\'s turn the game waits for your tap');
+const spot=await p.evaluate(()=>{for(const [c,r] of [[6,2],[6,6],[2,2],[4,4],[3,5]]) if(TownPlay.game.legal(c,r)) return [c,r];});
+await p.evaluate(s=>TownPlay.move(s[0],s[1]),spot);await p.waitForTimeout(300);
+const m2=await p.evaluate(()=>TownPlay.game.S.moves[2]);
+check(m2[0]===spot[0]&&m2[1]===spot[1]&&await p.evaluate(()=>TownPlay.game.colorOf(2))===1,'Hana plays where you tapped ('+JSON.stringify(m2)+')');
+for(let i=0;i<40;i++){await p.waitForTimeout(250);const q=await p.evaluate(()=>[TownPlay.game.S.moves.length,TownPlay.game.myTurn]);if(q[0]===4&&q[1])break;}
+check(await p.evaluate(()=>TownPlay.game.S.moves.length)===4,'then the game goes on (their second plays)');
 await b.close();process.exit(fails?1:0);})();

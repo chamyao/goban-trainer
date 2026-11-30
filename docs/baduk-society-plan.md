@@ -27,7 +27,9 @@ names, characters or art from any other game.
   people with their own strength and style; some pairs fit well together and some clash.
 - **Partners are the collection:** Hana to start; Kai (beat the skate crew), Yuna (beat the go club seniors), more
   later. Each has a strength, a style and a **bond** (2 per win together, 1 per loss, more from gifts). Bond levels will
-  unlock lines, an outfit and later a small edge.
+  unlock lines and an outfit. **Hints** (the user: "for each bond level, you can give or recieve an additional hint per
+  game"): each bond level gives one hint a game. You can **ask** your partner on your move (their network at full
+  strength, shown as a green mark), or **guide** them: on their next turn the game waits and they play where you tap.
 - **Coins:** a win pays the pair's coins and a loss pays 2. They're spent at the corner shop on gifts (bond); outfits
   and cosmetics come later.
 - **Notice board:** goals that pay coins (first win, three pairs beaten, every pair, bond 3, three partners). Later

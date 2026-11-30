@@ -67,7 +67,7 @@ const Town = {
 let PairGameClass = null;
 const pairGame = (S, me) => new (PairGameClass || (PairGameClass = class extends FriendGame {
   seat(i) { return i % 4; }   // 0 you (Black), 1 their first (White), 2 your partner (Black), 3 their second (White)
-  get myTurn() { return this.phase === "play" && this.seat(this.S.moves.length) === 0; }
+  get myTurn() { const k = this.seat(this.S.moves.length); return this.phase === "play" && (k === 0 || (k === 2 && !!this.S.guiding)); }   // (guiding: you tap your partner's move)
   get title() { const P = this.S.pair; return `Pair go · ${this.S.names[BLACK]} & ${P.partner.name} vs ${P.a.name} & ${P.b.name}`; }
   player(color) { const P = this.S.pair; return { username: color === BLACK ? `${this.S.names[BLACK]} & ${P.partner.name}` : `${P.a.name} & ${P.b.name}` }; }
 }))(S, me);
@@ -81,6 +81,9 @@ const TownPlay = {
     const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
     S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: pt.kyu, pro: pt.pro }, a: pair.a, b: pair.b };
+    // hints (the user: "for each bond level, you can give or recieve an additional hint per game"): one per bond level,
+    // either asked of your partner (where they'd play your move) or given to them (you tap their next move)
+    S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
     st.game = S; Town.save(st);
     this.game = pairGame(S, { role: "host", color: BLACK, token: null });
     this.status = `${pair.a.name}: "${pair.hi}"`;
@@ -102,8 +105,45 @@ const TownPlay = {
     });
     if (this.game.S.phase === "stone removal") this.markDead();
   },
+  hintsLeft() { const S = this.game.S; return Math.max(0, (S.hints || 0) - (S.hintsUsed || 0)); },
+  // receive: your partner's network, at its full strength, on your move; a green mark where they'd play it
+  async askHint() {
+    const g = this.game; if (!g.myTurn || g.S.guiding || !this.hintsLeft() || this.thinking) return;
+    const P = g.S.pair, seq0 = g.S.seq;
+    this.thinking = true; this.status = `${P.partner.name} is thinking about your move…`; this.emit();
+    try {
+      const grid = g.replay().grid, sz = g.S.size;
+      const a = await OwnPlay.analyze(g, grid, BLACK, AI_TIERS[P.partner.kyu <= 8 ? "7k" : "10k"].url(P.partner.pro));
+      if (this.game !== g || g.S.seq !== seq0) return;
+      let best = -1, top = -1;
+      for (let i = 0; i < sz * sz; i++) if (a.policy[i] > top && g.legal(i % sz, Math.floor(i / sz))) { top = a.policy[i]; best = i; }
+      if (best < 0) { this.status = `${P.partner.name} has no idea either.`; return; }
+      this.change(S => { S.hintsUsed = (S.hintsUsed || 0) + 1; S.hint = { idx: best, at: S.moves.length }; });
+      this.status = `${P.partner.name} would play at the green mark.`;
+    } catch (e) { console.error("[town] hint", e); this.status = `${P.partner.name} couldn't think of one.`; }
+    finally { this.thinking = false; this.emit(); }
+  },
+  // give: on your partner's next turn the game waits for you to tap where they play
+  guide(on) {
+    const g = this.game; if (g.phase !== "play") return;
+    if (on && (!this.hintsLeft() || g.S.guiding)) return;
+    this.change(S => { if (on) { S.guiding = 1; S.hintsUsed = (S.hintsUsed || 0) + 1; } else if (S.guiding) { S.guiding = 0; S.hintsUsed = Math.max(0, (S.hintsUsed || 0) - 1); } });
+    this.status = on ? `You'll tap ${g.S.pair.partner.name}'s next move.` : "";
+    this.emit(); if (!on) this.maybeAI();
+  },
+  overlay(goban, g) {
+    const h0 = g.S.hint; if (!h0 || h0.at !== g.S.moves.length || g.phase !== "play") return;
+    const sz = g.S.size, c = h0.idx % sz, r = Math.floor(h0.idx / sz);
+    goban.el("circle", { cx: goban.px(c), cy: goban.py(r), r: goban.cell * 0.38, fill: "#2f9e44", "fill-opacity": 0.45, stroke: "#2f9e44", "stroke-width": 2.5, "pointer-events": "none", class: "pt-hint" });
+  },
   move(c, r) {
     const g = this.game;
+    if (g.phase === "play" && g.seat(g.S.moves.length) === 2 && g.S.guiding) {   // your partner's move, guided by you
+      if (c >= 0 && !g.legal(c, r)) { g.error = "Not there."; return this.emit(); }
+      g.error = ""; this.status = c >= 0 ? `${g.S.pair.partner.name} plays where you pointed.` : `${g.S.pair.partner.name} passes, as you said.`;
+      this.change(S => { S.guiding = 0; });
+      this.play(c, r); this.maybeAI(); return;
+    }
     if (this.thinking || !g.myTurn || !g.legal(c, r)) { g.error = c >= 0 && g.myTurn && !this.thinking ? "Not there (a ko must wait a move)." : ""; return this.emit(); }
     g.error = ""; this.status = "";
     this.play(c, r);
@@ -115,6 +155,7 @@ const TownPlay = {
     const g = this.game;
     if (!g || g.phase !== "play" || g.myTurn || this.thinking) return;
     const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
+    if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
     const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
     try {
@@ -210,10 +251,17 @@ function viewTownPlay() {
   const rerender = () => {
     if (!wrap.isConnected) { P.listeners.delete(rerender); return; }
     const g = P.game; wrap.textContent = "";
-    const next = g.phase === "play" && !g.myTurn ? `${P.seatName(g.S.moves.length)}'s move.` : "";   // (yours: the board says so)
+    const k = g.S.moves.length, guided = g.phase === "play" && g.seat(k) === 2 && g.S.guiding;
+    const next = guided ? `Tap where ${g.S.pair.partner.name} should play.` : g.phase === "play" && !g.myTurn ? `${P.seatName(k)}'s move.` : "";   // (yours: the board says so)
     const order = h("div", { class: "pt-order" }, [0, 1, 2, 3].map(i => h("span", { class: "pt-seat" + (g.phase === "play" && g.seat(g.S.moves.length) === i ? " now" : "") + (i % 2 ? " w" : " b") }, P.seatName(i))));
     const retry = !P.thinking && g.phase === "play" && !g.myTurn ? h("button", { onclick: () => P.maybeAI() }, "Retry") : "";
-    g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, P.status || next), retry]);
+    const name = g.S.pair.partner.name, left = P.hintsLeft(), live = g.phase === "play";
+    const hints = live && (g.S.hints || 0) ? h("div", { class: "row pt-hints" }, [
+      h("span", { class: "meta-sub" }, `Hints: ${left} of ${g.S.hints} (bond)`),
+      (b => (b.disabled = !(g.myTurn && !g.S.guiding && left && !P.thinking), b))(h("button", { onclick: () => P.askHint() }, `Ask ${name}`)),
+      g.S.guiding ? h("button", { onclick: () => P.guide(false) }, "Cancel guiding")
+        : (b => (b.disabled = !left, b))(h("button", { onclick: () => P.guide(true) }, `Guide ${name}'s next move`))]) : "";
+    g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();

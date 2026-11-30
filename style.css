@@ -1402,3 +1402,4 @@ body.has-avatar main { padding-bottom: calc(32vh + 12px); }
 body.pt-match { background: #1c2333 var(--pt-bg, none) center / cover no-repeat fixed; }
 body.pt-match .pt-play { padding-top: 8px; }
 body.pt-match .pt-play > * { backdrop-filter: blur(1px); }
+.pt-hints { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
