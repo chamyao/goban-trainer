@@ -3,6 +3,7 @@ Pro), so the face, hair, pose, framing and style stay and only the clothes chang
 (851-labs/background-remover) onto a canvas the size of the source, the figure where it stood, so a skin swaps in 1:1.
 
     python3 tools/gen_skins.py [SKIN ...]     # -> assets/tk/portraits/skins/<skin>.webp (+ raw/<skin>.png), ~$0.05 each
+    python3 tools/gen_skins.py --threequarter SKIN       # a sample: the skin extended down to the knee (raw/<skin>.threequarter.webp)
     python3 tools/gen_skins.py --fix SKIN "instruction"   # an edit of the skin itself; the old one kept as raw/<skin>.orig.webp
 
 REPLICATE_API_TOKEN comes from the environment. One try each; fix a skin by editing it again, never by repainting.
@@ -90,9 +91,45 @@ def edit(skin, fix=None):
     print(f"  {skin}: {cut.size} from {src_id} ({W}x{H})")
 
 
+def threequarter(skin):
+    """A sample, not the live skin: the skin as it stands, set high on a taller 3:4 canvas, and the figure painted on
+    down to the knee (the whole skirt and some leg below), everything else kept. Cut out and cropped to the figure."""
+    from gen_stills import fetch, http
+    from build_portraits import cut_851
+    src = Image.open(OUT / f"{skin}.webp").convert("RGBA")
+    PW, PH = 768, 1024
+    k = 700 / src.height
+    fig = src.resize((round(src.width * k), 700), Image.LANCZOS)
+    pad = Image.new("RGB", (PW, PH), "white"); pad.paste(fig, ((PW - fig.width) // 2, 16), fig)
+    buf = io.BytesIO(); pad.save(buf, "JPEG", quality=93)
+    prompt = ("Edit this image. Extend the figure downward into the empty white space below to show her as a three-quarter "
+              "length portrait, from the top of her hat down to just below the knee: the rest of the green elf dress and "
+              "its full red-and-white fur hem, and her legs below it in red-and-white striped stockings. Both arms and "
+              "hands are complete and fully inside the frame, relaxed at her sides, holding nothing. Keep everything "
+              "already there exactly the same: her face, hair, hat with the bell, earrings, necklace, dress, black belt "
+              "with the gold buckle, the anime painting style and soft lighting. Plain flat pure white background.")
+    h = {"Authorization": f"Bearer {os.environ['REPLICATE_API_TOKEN']}", "Prefer": "wait"}
+    r = http("https://api.replicate.com/v1/models/bytedance/seedream-5-pro/predictions",
+             {"input": {"prompt": prompt, "aspect_ratio": "3:4", "size": "1K", "output_format": "png",
+                        "image_input": ["data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()]}}, h)
+    while r.get("status") not in ("succeeded", "failed", "canceled"):
+        time.sleep(2); r = http(r["urls"]["get"], headers=h)
+    if r["status"] != "succeeded":
+        sys.exit(f"{skin}: {r['status']} {r.get('error')}")
+    out = r["output"]
+    raw = Image.open(io.BytesIO(fetch(out[0] if isinstance(out, list) else out))).convert("RGB")
+    raw.save(OUT / "raw" / f"{skin}.threequarter.png")
+    cut = cut_851(raw)
+    cut = cut.crop(cut.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox())
+    cut.save(OUT / "raw" / f"{skin}.threequarter.webp", quality=90)
+    print(f"  {skin}: three-quarter sample {cut.size}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["--fix"]:
+    if a[:1] == ["--threequarter"]:
+        threequarter(a[1])
+    elif a[:1] == ["--fix"]:
         edit(a[1], a[2])
     else:
         for s in a or SKINS:
