@@ -35,7 +35,7 @@ async function run(b, size) {
     const wk = document.getElementById('wukong'), cs = wk && getComputedStyle(wk), R = wk && wk.getBoundingClientRect();
     const bs = getComputedStyle(document.body);
     return { hash: location.hash, wukong: !!wk, wkShown: !!wk && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0 && R.width > 0 && R.height > 0,
-      attach: bs.backgroundAttachment, img: bs.backgroundImage.slice(0, 50), bodyH: Math.round(document.body.getBoundingClientRect().height), docH: document.documentElement.scrollHeight };
+      attach: bs.backgroundAttachment, img: bs.backgroundImage, bodyH: Math.round(document.body.getBoundingClientRect().height), docH: document.documentElement.scrollHeight };
   });
   // 1. the town map, a place, a match: no mascot
   for (const [where, go] of [['map', null], ['park', '#/town/park'], ['play', 'play']]) {
@@ -49,7 +49,7 @@ async function run(b, size) {
   // the body is as tall as the page), compared with the bottom of the list on the screenshot
   await p.goto(BASE + '#/town'); await p.waitForTimeout(2000);
   const L = await look(), narrow = W <= 700;
-  if (!/url\(/.test(L.img)) note(`no seasonal picture on the body (${L.img}): the site's season is off`);
+  if (!/url\(/.test(L.img)) note(`no seasonal picture on the body (${L.img.slice(0, 60)}): the site's season is off`);
   else if (narrow) {
     const list = await p.evaluate(() => { const e = document.querySelector('.pt-place-list'); if (!e) return null; const R = e.getBoundingClientRect(); return { top: Math.round(R.top + scrollY), bottom: Math.round(R.bottom + scrollY) }; });
     check(L.attach.split(',').every(a => a.trim() === 'scroll'), `phone: the seasonal background scrolls with the page (background-attachment: ${L.attach})`);
