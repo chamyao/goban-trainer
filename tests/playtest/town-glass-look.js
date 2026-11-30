@@ -1,5 +1,5 @@
 // Baduk Society match: the Pass / Resign card see-through (main 191ddfb2, style.css v200: aside > .panel:has(> .rv-actions)
-// transparent on body.pt-match, the buttons frosted, rgba(255,253,247,.42) + blur(2px)), live, at each width:
+// transparent on body.pt-match, the buttons frosted, rgba(255,253,247,.55 since v201) + blur(2px)), live, at each width:
 // - each button's text against what's behind it (a clip shot with the text made invisible): WCAG contrast per pixel,
 //   median and 10th percentile, by tests/playtest/glass-contrast.py; the challengers moved behind the card first where
 //   they're beside it, so the darkest case is measured;
@@ -47,7 +47,7 @@ async function run(b, size) {
     await p.evaluate(() => Promise.all([...document.querySelectorAll('.pt-foe img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
     const C = await card();
     check(C.match && C.n === 2 && /rgba\(0, 0, 0, 0\)|transparent/.test(C.panelBg) && C.panelShadow === 'none', `${id}: the card see-through on a match (panel ${C.panelBg}, shadow ${C.panelShadow})`);
-    check(C.buttons.every(x => /rgba\(255, 253, 247, 0\.42\)/.test(x.bg) && /blur/.test(x.blur || '')), `${id}: the buttons frosted (${C.buttons.map(x => `${x.t}: ${x.bg}, ${x.blur}`).join('; ')})`);
+    check(C.buttons.every(x => { const a = /rgba\(255, 253, 247, (0\.\d+)\)/.exec(x.bg); return a && +a[1] >= 0.4 && +a[1] < 0.9 && /blur/.test(x.blur || ''); }), `${id}: the buttons frosted (${C.buttons.map(x => `${x.t}: ${x.bg}, ${x.blur}`).join('; ')})`);
     check(C.buttons.every(x => x.h >= 40 && x.w >= 88), `${id}: a fingertip's size (${C.buttons.map(x => `${x.t} ${x.w}x${x.h}`).join(', ')})`);
     // the buttons in view, then the text made invisible: what's behind it, shot
     await p.locator('#root .rv-actions').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
@@ -74,7 +74,7 @@ async function run(b, size) {
   await p.goto(BASE + '#/play'); await p.waitForTimeout(1500); await hideAuth();
   await p.locator('.ai-foe', { hasText: 'Li Su' }).click({ force: true }); await p.locator('.ai-lobby button.primary').click({ force: true }); await p.waitForTimeout(1500); await hideAuth();
   let C = await card();
-  check(!C.match && C.n === 2 && C.buttons.every(x => !/0\.42\)/.test(x.bg) && !/blur/.test(x.blur || '')), `an AI game: not a match, the frosted rule not applied (its card as the theme draws it: panel ${C.panelBg}; ${C.buttons.map(x => `${x.t} ${x.bg}, ${x.blur}`).join(', ')})`);
+  check(!C.match && C.n === 2 && C.buttons.every(x => !/rgba\(255, 253, 247, 0\.\d+\)/.test(x.bg) && !/blur/.test(x.blur || '')), `an AI game: not a match, the frosted rule not applied (its card as the theme draws it: panel ${C.panelBg}; ${C.buttons.map(x => `${x.t} ${x.bg}, ${x.blur}`).join(', ')})`);
   await p.screenshot({ path: path.join(OUT, `${tag}-ai.png`) });
   // a browser without :has(): the rule's selector, and the card with the rule gone
   const sel = await p.evaluate(() => { const out = []; for (const s of document.styleSheets) { let rs; try { rs = s.cssRules; } catch { continue; } for (const r of rs) if (r.selectorText && /pt-match aside > \.panel:has/.test(r.selectorText)) out.push(r.selectorText); } return out; });
@@ -86,7 +86,7 @@ async function run(b, size) {
     await p.evaluate(() => TownPlay.start('office')); await p.waitForTimeout(1500); await hideAuth();
     await p.evaluate(() => { for (const s of document.styleSheets) { let rs; try { rs = s.cssRules; } catch { continue; } for (let i = rs.length - 1; i >= 0; i--) if (rs[i].selectorText && /:has\(> \.rv-actions\)/.test(rs[i].selectorText)) s.deleteRule(i); } });
     const D = await card();
-    check(!/rgba\(0, 0, 0, 0\)|transparent/.test(D.panelBg) && D.buttons.every(x => !/0\.42\)/.test(x.bg)), `without :has(): the match card opaque, the buttons as the site's (panel ${D.panelBg}; ${D.buttons.map(x => x.bg).join(', ')})`);
+    check(!/rgba\(0, 0, 0, 0\)|transparent/.test(D.panelBg) && D.buttons.every(x => !/rgba\(255, 253, 247, 0\.\d+\)/.test(x.bg)), `without :has(): the match card opaque, the buttons as the site's (panel ${D.panelBg}; ${D.buttons.map(x => x.bg).join(', ')})`);
   }
   check(!errs.length, `no page errors (${errs.length})`);
   await ctx.close();
