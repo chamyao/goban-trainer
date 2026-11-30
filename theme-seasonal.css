@@ -427,3 +427,12 @@ body.season-winter .avatar-tile, body.season-winter .avatar-card { color: #1d2a3
 body:is(.season-halloween, .season-harvest, .season-winter) .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 body:is(.season-halloween, .season-harvest, .season-winter) .controls button { min-width: 0; white-space: normal; line-height: 1.15; letter-spacing: .02em; }
 body:is(.season-halloween, .season-harvest, .season-winter) .controls button:is(.primary, .high-roller) { grid-column: 1 / -1; white-space: nowrap; }   /* (the long ones, a row each) */
+
+/* phones and tablets: the seasonal wall scrolls with the page and repeats all the way down. Fixed, it covered only the
+   first screen in some browsers (Testing: the background stopped partway down Baduk Society's long place list, the
+   rows below on plain dark); iOS ignores "fixed" anyway. The shading gradient stretches over the whole page. */
+@media (hover: none), (max-width: 700px) {
+  body.season-halloween { background-attachment: scroll; background-size: auto, 100% 100%, 768px 768px; }
+  body.season-harvest { background-attachment: scroll; background-size: auto, 100% 100%, 640px 640px; }
+  body.season-winter { background-attachment: scroll; background-size: auto, 100% 100%, 720px 720px; }
+}

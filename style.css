@@ -391,6 +391,7 @@ aside { width: 300px; display: flex; flex-direction: column; gap: 14px; }
 .wukong-toggle.off { opacity: .45; filter: grayscale(1); }
 /* not over a story scroll (Chapter 1 on a fresh save) */
 body:has(.tk-scroll-wrap) .wukong-toggle, body:has(.tk-scroll-wrap) #wukong { visibility: hidden; }
+body:has(.pt-town) #wukong, body:has(.pt-play) #wukong { visibility: hidden; }   /* Baduk Society has its own people (Testing: on phones he walked over the place list) */
 
 
 /* Romance of the Three Kingdoms campaign */
