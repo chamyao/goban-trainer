@@ -1429,21 +1429,6 @@ body.pt-match { background: linear-gradient(rgba(10,14,24,.28), rgba(10,14,24,.2
 body.pt-match.pt-bright { background: linear-gradient(rgba(10,14,24,.42), rgba(10,14,24,.42)) center / cover no-repeat fixed, var(--pt-bg, none) center / cover no-repeat fixed #1c2333; }
 @media (max-width: 700px) { .pt-tag { font-size: 10px; } .pt-portrait { height: 84px; } }
 
-/* Baduk Society match: the two opponents on the right, your partner in the avatar's corner on the left (avatars.js) */
-.pt-foes { position: fixed; right: 8px; bottom: 0; z-index: 4; pointer-events: none; display: flex; align-items: flex-end; gap: 0; }
-.pt-foe { margin: 0; display: flex; flex-direction: column; align-items: center; transition: transform .2s ease, filter .2s ease; filter: brightness(.82); }
-.pt-foe + .pt-foe { margin-left: -24px; }
-.pt-foe img { display: block; height: 30vh; width: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }
-.pt-foe figcaption { margin: -6px 0 8px; padding: 1px 8px; border-radius: 6px; background: rgba(16,12,20,.82); color: #ffd98a; font: 700 12px/1.5 system-ui, sans-serif; }
-.pt-foe.now { filter: none; transform: translateY(-6px); }
-.pt-foe.now figcaption { background: #e8590c; color: #fff; }
-body.pt-match main { padding-bottom: calc(30vh + 12px); }
-@media (max-width: 1279px) {   /* (narrow: small round faces, clear of the board) */
-  .pt-foe img { height: 58px; width: 58px; object-fit: cover; object-position: 50% 6%; border-radius: 50%; border: 2px solid #ffd98a; background: #2a2038; margin-bottom: 4px; }
-  .pt-foe + .pt-foe { margin-left: 6px; }
-  .pt-foe figcaption { margin: 0 0 8px; }
-}
-
 /* Baduk Society: the town map and its places */
 .pt-map { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
 .pt-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }

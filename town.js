@@ -288,11 +288,6 @@ function viewTownPlay() {
         : (b => (b.disabled = !left, b))(h("button", { onclick: () => P.guide(true) }, `Guide ${name}'s next move`))]) : "";
     g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
-    // the two opponents, standing on the right (the user: "the corner avatar is partner and the opponents should be
-    // represented on the right"); your partner takes the avatar's corner on the left (avatars.js townShown)
-    const now = g.phase === "play" ? g.seat(k) : -1;
-    wrap.append(h("div", { class: "pt-foes", "aria-hidden": "true" }, [[1, SP.a], [3, SP.b]].map(([i, who]) =>
-      h("figure", { class: "pt-foe" + (now === i ? " now" : "") }, [h("img", { src: townFig(who.pic), alt: "" }), h("figcaption", {}, who.name)]))));
   };
   P.listeners.add(rerender); rerender();
   P.maybeAI();
