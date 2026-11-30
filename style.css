@@ -1522,3 +1522,15 @@ body.pt-match .byo-voice { display: none; }
 body .tk-worlds a.tk-world:not(.on) { color: #5c5546; }
 body.theme-tavern .tk-head .sub { color: #e8cf9a; }
 body.theme-tavern .tk-head h2 .zh, body[class*="season-"] .tk-head h2 .zh { color: #ffa08c; }
+
+/* Baduk Society's pages on their own painting, blurred and darkened, not a blank page (the user) */
+body.pt-townbg { background: #1c2333; }
+body.pt-townbg::before { content: ""; position: fixed; inset: -30px; z-index: -1; pointer-events: none;
+  background: var(--pt-bg, none) center / cover no-repeat; filter: blur(14px) brightness(.5) saturate(1.1); }
+body.pt-townbg .pt-top, body.pt-townbg .pt-top b, body.pt-townbg .pt-back, body.pt-townbg .pt-map-hint,
+body.pt-townbg .pt-town > .meta-sub { color: #f3eee4; }
+body.pt-townbg .pt-back { text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+body.pt-townbg .pt-top { padding: 6px 10px; border-radius: 10px; background: rgba(10,14,24,.45); }
+body.pt-townbg .pt-bond small { color: #d8d2c6; }
+body.pt-townbg .pt-stamps { background: rgba(255,255,255,.12); }
+body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }

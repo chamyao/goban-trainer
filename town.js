@@ -459,6 +459,11 @@ function viewTown(placeId) {
   crumbs.textContent = ""; root.textContent = "";
   crumbs.append(h("a", { href: "#/town" }, "Baduk Society"));
   const wrap = h("div", { class: "pt-town" }); root.append(wrap);
+  // the page sits on its own painting, blurred and darkened (the user: "I just dont want the white blank background";
+  // the site's theme stays off here, its holly and snow over summer paintings: the Critic, round 1)
+  document.body.classList.add("pt-townbg");
+  const pg = TOWN_PLACES.find(p => p.id === placeId), art = pg && pg.art && pg.art[0];
+  document.body.style.setProperty("--pt-bg", `url(assets/town/${art || "map"}.webp?v=1)`);
   let st = Town.load();
   if (!st) {   // your character: a name for now (looks come with the art)
     const name = h("input", { class: "rec-field", placeholder: "Your name", maxlength: 16, value: (typeof Sync !== "undefined" && Sync.username) || "" });

@@ -5949,7 +5949,7 @@ async function route() {
   // have the site theme carry over"); Baduk Society keeps its own look throughout, its painted scenes free of the season's
   // holly and snow (town.js; the Critic, round 1: three visual languages in a minute)
   Theme.apply(parts[0] === "town");
-  document.body.classList.remove("pt-match", "pt-bright");
+  document.body.classList.remove("pt-match", "pt-bright", "pt-townbg");
   // a story's opening scroll left open when you leave the story (the Library tab, Back) stayed over the page and
   // took its clicks: it goes with the story
   if (parts[0] !== "tk") for (const w of document.querySelectorAll("body > .tk-scroll-wrap")) w.remove();
