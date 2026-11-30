@@ -303,12 +303,12 @@ function viewTownPlay() {
 // the town (#/town) and a scene for each place (#/town/<place>), one pair of challengers in each, a place opening when
 // the one before it is won
 const TOWN_PLACES = [
-  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [18, 58], art: "match/kids", blurb: "Benches under the trees. The Lee siblings practise here after school." },
-  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [56, 16], art: "match/rivals", after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
-  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [76, 62], art: "match/office", after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
-  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [86, 34], art: "match/club", after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
-  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
-  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: "park", blurb: "The notice board, and where partners meet." },
+  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [18, 58], art: ["match/kids"], blurb: "Benches under the trees. The Lee siblings practise here after school." },
+  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [56, 16], art: ["match/rivals"], after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
+  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [76, 62], art: ["match/office"], after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
+  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [86, 34], art: ["match/club"], after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
+  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], art: ["shop"], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
+  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: ["hall", "park"], blurb: "The notice board, and where partners meet." },
 ];
 const townOpen = (pl, st) => !pl.after || !!(st.beat || {})[pl.after] || !!(st.beat || {})[pl.pair];   // (or already beaten there)
 
@@ -350,6 +350,8 @@ function viewTown(placeId) {
       h("span", { class: "pt-pin-icon" }, open ? pl.icon : "🔒"),
       h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, !open ? `Beat ${need ? need.name : "the last pair"}` : pair ? `${pair.name}${beat ? " · beaten" : ""}` : pl.id === "shop" ? "Gifts" : "Notice board · partners")])]));
   });
+  // the painted map (Graphics: assets/town/map.webp, the places where TOWN_PLACES puts them), over the drawn one once it loads
+  const mimg = new Image(); mimg.onload = () => { map.style.backgroundImage = `url(${mimg.src})`; map.classList.add("painted"); }; mimg.src = "assets/town/map.webp?v=1";
   wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."));
 }
 
@@ -357,7 +359,9 @@ function viewTown(placeId) {
 function townPlace(wrap, st, pl) {
   const pt = TOWN.partners[st.partner];
   const scene = h("div", { class: "pt-scene pt-scene-one" }, [h("div", { class: "pt-place" }, `${pl.icon} ${pl.name}`)]);
-  if (pl.art) { const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = `assets/town/${pl.art}.webp?v=1`; }
+  // the painted scene (Graphics), the first of its art that loads (the shop and the hall: theirs once painted)
+  const paint = (list) => { if (!list.length) return; const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.onerror = () => paint(list.slice(1)); img.src = `assets/town/${list[0]}.webp?v=1`; };
+  paint(pl.art || []);
   const back = h("a", { class: "pt-back", href: "#/town" }, "← Town map");
   const box = h("div", { class: "pt-talk" });
   wrap.append(back, scene, h("div", { class: "meta-sub" }, pl.blurb), box);

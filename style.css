@@ -1465,3 +1465,5 @@ body.pt-match main { padding-bottom: calc(30vh + 12px); }
   .pt-pin-tag small { display: none; }
   .pt-panels-2 { grid-template-columns: 1fr; }
 }
+.pt-map { background-size: cover; background-position: center; }
+.pt-map.painted .pt-map-svg { display: none; }
