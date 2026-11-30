@@ -9,7 +9,9 @@ const URL=(process.env.PLAYTEST_URL||'http://localhost:8765')+'/index.html';
 const T=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 const finish=(win,moves=30)=>p.evaluate(([w,m])=>TownPlay.change(S=>{for(let i=0;i<m;i++)S.moves.push([-1,-1]);S.phase='finished';S.result={winner:w?1:2,how:'score',text:w?'B+6.5':'W+3.5'};}),[win,moves]);
 const play=async(id,win,moves)=>{await p.evaluate(i=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));TownPlay.start(i);},id);await p.waitForTimeout(400);await finish(win,moves);await p.waitForTimeout(300);};
-await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
+// (ready: the game's code in, and the site's own reload on a cold load over: the page the same for a second)
+const ready=async()=>{for(let t=0;t<20;t++){try{await p.waitForFunction(()=>typeof TownPlay!=='undefined'&&document.readyState==='complete',null,{timeout:5000});const u=p.url();await p.waitForTimeout(1000);if(p.url()===u&&await p.evaluate(()=>typeof TownPlay!=='undefined'))return;}catch(e){await p.waitForTimeout(500);}}};
+await p.goto(URL+'#/town');await ready();await p.waitForTimeout(500);await p.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
 check(/moved into the flat by the river/.test(await p.locator('.pt-intro').textContent())&&/Society holds its Cup/.test(await p.locator('.pt-intro').textContent()),'the intro: you arrive, Hana and the Cup');
 await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
 check(await p.locator('.pt-stamps i').count()===4&&await p.locator('.pt-stamps i.on').count()===0,'the top bar: four empty stamp slots');

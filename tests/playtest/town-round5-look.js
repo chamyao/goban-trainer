@@ -33,9 +33,11 @@ async function run(b, size) {
   const tap = async (loc, o = {}) => { if (touch) await loc.tap(o); else await loc.click(o); };
   for (let t = 0; ; t++) try { await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500); break; } catch (e) { if (t > 1) throw e; await p.waitForTimeout(1500); }
   console.log(`--- ${size} (${await p.evaluate(() => innerWidth)}px)`);
+  // (ready: the game's code in, and a cold load's own reload over)
+  const ready = async () => { for (let t = 0; t < 20; t++) { try { await p.waitForFunction(() => typeof TownPlay !== 'undefined' && document.readyState === 'complete', null, { timeout: 5000 }); await p.waitForTimeout(600); if (await ev0(() => typeof TownPlay !== 'undefined')) return; } catch (e) { await p.waitForTimeout(500); } } };
   const hideAuth = () => p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
   const go = async (st, hash) => { await p.evaluate(s => { localStorage.setItem('gt-town', JSON.stringify(s)); localStorage.setItem('gt-username', 'playtest-town'); const pr = JSON.parse(localStorage.getItem('gt-progress') || '{}'); delete pr.town; localStorage.setItem('gt-progress', JSON.stringify(pr)); }, st);
-    await p.goto(BASE + '#/play'); await p.waitForTimeout(150); await p.goto(BASE + hash); await p.reload(); await p.waitForTimeout(1200); await hideAuth(); };
+    await p.goto(BASE + '#/play'); await p.waitForTimeout(150); await p.goto(BASE + hash); await p.reload(); await ready(); await p.waitForTimeout(600); await hideAuth(); };
   const st0 = () => p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn, phase: g.phase }; });
   const waitMine = async (ms = 30000) => { const t = Date.now(); let q = await st0(); while (!q.my && q.phase === 'play' && Date.now() - t < ms) { await p.waitForTimeout(100); q = await st0(); } return q; };
   const pick = () => p.evaluate(() => { const g = TownPlay.game, N = g.S.size; for (let r = 1; r < N; r += 2) for (let c = 1; c < N; c += 2) if (g.legal(c, r)) return [c, r]; });
@@ -158,7 +160,7 @@ async function run(b, size) {
   await waitMine();
   const sv = await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('gt-progress') || '{}'), t = JSON.parse(localStorage.getItem('gt-town')); return { has: !!pr.town, at: pr.town && pr.town.at, n: pr.town && pr.town.s.game && pr.town.s.game.moves.length, local: t.game && t.game.moves.length, live: TownPlay.game.S.moves.length, created: TownPlay.game.S.created }; });
   check(sv.has && sv.at > Date.now() - 600000 && sv.n === sv.live && sv.local === sv.live, `the season in the synced progress: progress.town stamped ${sv.at ? new Date(sv.at).toISOString().slice(11, 19) : '–'}, its game at move ${sv.n} (live ${sv.live}, this browser ${sv.local})`);
-  await p.reload(); await p.waitForTimeout(1500); await hideAuth();
+  await p.reload(); await ready(); await p.waitForTimeout(500); await hideAuth();
   if (!/town\/play/.test(p.url())) { await p.goto(BASE + '#/town/play'); await p.waitForTimeout(1200); }
   const back = await p.evaluate(() => TownPlay.game && { n: TownPlay.game.S.moves.length, created: TownPlay.game.S.created });
   check(back && back.n === sv.live && back.created === sv.created && (await drawn()).stones === await stonesAt(sv.live), `a reload: the same game back at move ${back && back.n}`);
@@ -179,7 +181,7 @@ async function run(b, size) {
   check(mg.newer, 'Sync.mergeInto: a newer remote copy is adopted into this browser (gt-town)');
   // an old save (gt-town only): seeded into progress.town once, stamped 1
   const seed = await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('gt-progress')); delete pr.town; localStorage.setItem('gt-progress', JSON.stringify(pr)); return true; });
-  await p.reload(); await p.waitForTimeout(1500);
+  await p.reload(); await ready(); await p.waitForTimeout(500);
   const sd = await p.evaluate(() => { Town.load(); const pr = JSON.parse(localStorage.getItem('gt-progress')); return pr.town ? { at: pr.town.at, coins: pr.town.s.coins } : null; });
   check(seed && sd && sd.at <= Date.now(), `an old save: seeded into progress.town (at ${sd && sd.at}${sd && sd.at === 1 ? ', stamped old' : ', stamped by a save since'})`);
 
