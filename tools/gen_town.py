@@ -44,6 +44,21 @@ SCENES = {
                   "and a small game clock, warm pendant lamps, a polished wooden floor, shelves of go books and a "
                   "large window at the back. The middle of the picture is calm and softly lit, a little darker, with "
                   "no strong detail in the centre. No people at all, empty room. " + "{LOOK}",
+    "map": "A painted illustrated map of a small modern neighbourhood seen from slightly above at an angle, like a "
+           "cosy game world map: a winding river runs through it with two small bridges, and roads link six places: "
+           "a riverside park with trees and a little playground at the left middle; a small concrete skate park near "
+           "the top middle-right; an office plaza with a fountain and a few glass towers at the right lower middle; a "
+           "two-storey go club above a bakery with a hanging lantern at the right upper middle; a small corner shop "
+           "at the top left; a small community hall with a notice board outside at the bottom middle. Houses, trees "
+           "and little gardens fill the gaps, with an open patch of ground or plaza in front of each of the six places. "
+           "No people, no cars, no readable text or labels anywhere. " + "{LOOK}",
+    "shop": "Inside a cosy little corner convenience shop in the late afternoon: a glowing drinks fridge on the left, "
+            "shelves of colourful snacks, a small wooden shelf of go books and a go board on display, a counter with "
+            "a till at the right, warm light through the front window. No people at all. " + "{LOOK}",
+    "hall": "Inside a small neighbourhood community hall: a big cork notice board covered in pinned paper notes and "
+            "flyers with no readable writing on the back wall, a few low wooden go tables with boards and stone bowls, "
+            "folding chairs, warm ceiling lights, a polished wooden floor, windows with afternoon light. No people at "
+            "all. " + "{LOOK}",
     "park": "A wide view of a small city park in late afternoon golden light, seen at eye level as a game background: "
             "on the left a round stone go table with a go board on it and two stone stools under a big leafy shade "
             "tree; wooden park benches; a round stone fountain toward the back; a drinks vending machine with glowing "
@@ -172,13 +187,17 @@ def paint(name):
     dest = OUT / f"{name}.webp"; rawp = OUT / "raw" / f"{name}.webp"
     dest.parent.mkdir(parents=True, exist_ok=True); rawp.parent.mkdir(parents=True, exist_ok=True)
     raw.save(rawp, quality=95)
-    im = raw.resize((1920, 1080), Image.LANCZOS)
+    W, H = (1920, 1200) if name == "map" else (1920, 1080)   # the map is 16:10: the 16:9 painting's sides trimmed
+    if W / H != raw.width / raw.height:
+        cw = round(raw.height * W / H); x0 = (raw.width - cw) // 2
+        raw = raw.crop((x0, 0, x0 + cw, raw.height))
+    im = raw.resize((W, H), Image.LANCZOS)
     for q in (82, 75, 68, 60):
         buf = io.BytesIO(); im.save(buf, "WEBP", quality=q, method=6)
-        if buf.tell() < 400_000:
+        if buf.tell() < (450_000 if name == "map" else 400_000):
             break
     dest.write_bytes(buf.getvalue())
-    print(f"  {name}: {raw.size} -> 1920x1080, {buf.tell() // 1024} KB (q{q})")
+    print(f"  {name}: {raw.size} -> {W}x{H}, {buf.tell() // 1024} KB (q{q})")
 
 
 if __name__ == "__main__":
