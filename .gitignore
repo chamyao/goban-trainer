@@ -3,3 +3,5 @@ dist/
 .DS_Store
 vendor/
 __pycache__/
+assets/events/raw/
+tools/acr-bridge/.venv/

@@ -463,6 +463,7 @@ def compile_map(m, kit, out_dir):
             **({"trigger": s["trigger"]} if s.get("trigger") else {}), **({"use": s["use"]} if s.get("use") else {}),
             **({"needs": json.dumps(s["needs"] if isinstance(s["needs"], list) else [s["needs"]])} if s.get("needs") else {}),
             **({"sight": json.dumps(s["sight"])} if s.get("sight") else {}),
+            **({"via": json.dumps(s["via"])} if s.get("via") else {}),   # the goal marker's way round (tiles)
             **({"floors": json.dumps(s["floors"])} if s.get("floors") else {}),   # a lift's floors: [{label, to}] (tk-modern.js)
             **{k: s[k] for k in ("delivers", "when", "fires", "takes", "opens", "gives", "gives_when") if s.get(k)},
             **{k: json.dumps([place_step(l)[0] for l in s[k]], ensure_ascii=False) for k in ("give", "given") if s.get(k)},
@@ -479,6 +480,7 @@ def compile_map(m, kit, out_dir):
                                                             (SEEN.get(n["watch"]["seen"], []) if isinstance(n["watch"].get("seen"), str) else n["watch"].get("seen") or [])]},
                                     ensure_ascii=False)} if n.get("watch") else {}),
             **({"rider": json.dumps(n["rider"])} if n.get("rider") else {}),   # a chase rider (tk-world chaseStep)
+            **({"speaker": json.dumps(n["speaker"], ensure_ascii=False)} if n.get("speaker") else {}),   # [English, Chinese], over the sprite's name
             # the loud town (tk-feats.js): news to pass on to the neighbours named; and a blocker who gives way when faced
             **({"gossip": json.dumps(n["gossip"])} if n.get("gossip") else {}),
             # the trade loop (Misaeng, tk-modern.js): a seller, a passer-by to offer to, the rival seller

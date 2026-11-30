@@ -154,6 +154,32 @@ const TK_CHARS = {
   // Red Hare, led by Li Su: a horse, not a person (horse: the coat in assets/tk/horses/); the look fields are a fallback
   redhare: { name: "Red Hare", horse: "red", skin: "#b83a22", robe: "#b83a22", trim: "#2a2024", hair: "#2a2024", beard: "none" },
   caosong: { name: "Cao Song", skin: "#efd8c0", hair: "#d8d2c8", hat: "guan", hatC: "#1e1e24", robe: "#7b4a2a", trim: "#d4ad42", beard: "long", beardC: "#e0dcd4", eyes: "kind" },
+  // Dream of the Red Chamber, Book 1 (world 31). jade: a stone worn at the neck (Baoyu's 通灵宝玉); no one else uses it.
+  daiyu: { name: "Lin Daiyu", skin: "#fbefe8", hair: "#1a1418", hat: "twinloops", pin: "#f4f4f4", robe: "#c8d8e8", trim: "#f4f0e8", beard: "none", eyes: "kind" },
+  jiamu: { name: "Grandmother Jia", skin: "#f2d8c0", hair: "#d8d2c8", hat: "bun", hatC: "#d8d2c8", pin: "#3f9a5a", robe: "#7a3a2a", trim: "#e6c14a", beard: "none", eyes: "kind" },
+  xingfuren: { name: "Lady Xing", skin: "#f2d2b4", hair: "#2a2024", hat: "bun", hatC: "#2a2024", pin: "#e6c14a", robe: "#8a6a8a", trim: "#5a3a5a", beard: "none", eyes: "narrow", makeup: true },
+  wangfuren: { name: "Lady Wang", skin: "#f2d6bc", hair: "#2a2024", hat: "bun", hatC: "#2a2024", pin: "#d8d8e0", robe: "#5a6a8a", trim: "#d6d2c4", beard: "none", eyes: "kind" },
+  liwan: { name: "Li Wan", skin: "#f4dcc6", hair: "#2a2024", hat: "bun", hatC: "#2a2024", pin: "#d8d8e0", robe: "#b8b4ac", trim: "#f4f0e8", beard: "none", eyes: "kind" },
+  xifeng: { name: "Wang Xifeng", skin: "#fbefe8", hair: "#1a1418", hat: "lady", pin: "#e6c14a", pin2: "#f4f0e8", flower: "#c8283c", robe: "#c8283c", trim: "#e6c14a", beard: "none", eyes: "phoenix", makeup: true },
+  yingchun: { name: "Yingchun", skin: "#f8e0cc", hair: "#1a1418", hat: "sidebuns", pin: "#5a9a6a", robe: "#f0b8c4", trim: "#5a9a6a", beard: "none", eyes: "kind", makeup: true },
+  tanchun: { name: "Tanchun", skin: "#f8e0cc", hair: "#1a1418", hat: "twinloops", pin: "#5a9a6a", robe: "#f0b8c4", trim: "#5a9a6a", beard: "none", eyes: "phoenix", makeup: true },
+  xichun: { name: "Xichun", skin: "#f8e0cc", hair: "#1a1418", hat: "sidebuns", pin: "#5a9a6a", robe: "#f0b8c4", trim: "#5a9a6a", beard: "none", eyes: "round" },
+  baoyu: { name: "Jia Baoyu", skin: "#f8e0c8", hair: "#1a1418", hat: "guan", hatC: "#e6c14a", robe: "#c8283c", trim: "#e6c14a", beard: "none", eyes: "kind", jade: "#8ad0a0" },
+  xiren: { name: "Xiren", skin: "#f6dcc4", hair: "#2a2024", hat: "bun", hatC: "#2a2024", pin: "#e6c14a", robe: "#f0c0a8", trim: "#5a9a6a", beard: "none", eyes: "kind", makeup: true },
+  yingge: { name: "Yingge", skin: "#f8dcc4", hair: "#2a2024", hat: "twinloops", pin: "#c8392c", robe: "#6aaa7a", trim: "#f4f0e8", beard: "none", eyes: "round", makeup: true },
+  jmmaid: { name: "Maid", skin: "#f8dcc4", hair: "#2a2024", hat: "twinloops", pin: "#5a9a6a", robe: "#c8392c", trim: "#5a9a6a", beard: "none", eyes: "kind", makeup: true },
+  laomama: { name: "Old nurse", skin: "#e8c4a0", hair: "#9a9a9a", hat: "bun", hatC: "#9a9a9a", pin: "#6a6a6a", robe: "#7a5a3a", trim: "#4a3a2a", beard: "none", eyes: "narrow" },
+  xingservant: { name: "Servant", skin: "#ecc29a", hair: "#2a2024", hat: "scholar", hatC: "#1e1e24", robe: "#3e4f7a", trim: "#d6d2c4", beard: "none", eyes: "normal" },
+  grannyliu: { name: "Granny Liu", skin: "#d8a078", hair: "#a8a4a0", hat: "bun", hatC: "#a8a4a0", pin: "#3a3a4a", robe: "#3e4f6a", trim: "#8a7a5a", beard: "none", eyes: "kind" },
+  baner: { name: "Ban'er", skin: "#e8b88c", hair: "#2a2024", hat: "topknot", hatC: "#2a2024", pin: "#c8392c", robe: "#8a6a4a", trim: "#5a3a22", beard: "none", eyes: "round" },
+  gouer: { name: "Gou'er", skin: "#d8a47a", hair: "#2a2024", hat: "band", hatC: "#5a4a3a", robe: "#7a5a3a", trim: "#4a3a2a", beard: "none", eyes: "narrow" },
+  liushi: { name: "Liu-shi", skin: "#e8b890", hair: "#2a2024", hat: "scarf", hatC: "#4a6a8a", robe: "#4a6a8a", trim: "#2a3a4a", beard: "none", eyes: "kind" },
+  zhouruijia: { name: "Zhou Rui's wife", skin: "#f0cca8", hair: "#2a2024", hat: "bun", hatC: "#2a2024", pin: "#d8d8e0", robe: "#3f6a4c", trim: "#d6d2c4", beard: "none", eyes: "narrow", fat: true },
+  pinger: { name: "Ping'er", skin: "#fbefe8", hair: "#1a1418", hat: "lady", pin: "#d8d8e0", pin2: "#e6c14a", flower: "#f08ab0", robe: "#e890a8", trim: "#f4f0e8", beard: "none", eyes: "kind", makeup: true },
+  jiarong: { name: "Jia Rong", skin: "#f6dcc4", hair: "#1a1418", hat: "guan", hatC: "#2a2228", robe: "#4a6a9a", trim: "#e6e0d0", beard: "none", eyes: "narrow" },
+  gateman: { name: "Gate servant", skin: "#ecc29a", hair: "#2a2024", hat: "scholar", hatC: "#1e1e24", robe: "#4a3a5a", trim: "#e6c14a", beard: "none", eyes: "narrow" },
+  oldservant: { name: "Old servant", skin: "#e2b089", hair: "#9a9a9a", hat: "scholar", hatC: "#1e1e24", robe: "#7a7a7a", trim: "#4a4a4a", beard: "thin", beardC: "#b0b0b0", eyes: "kind" },
+  backchild: { name: "Child", skin: "#e8b88c", hair: "#2a2024", hat: "sidebuns", pin: "#5a8a5a", robe: "#8a7a5a", trim: "#5a4a3a", beard: "none", eyes: "round" },
   // Misaeng (the modern book, docs/book2/misaeng-arc.md): present-day Seoul office wear. Modern fields: shirt (a jacket's
   // shirt; without it, shirtsleeves and a belt in trim), tie, legs (trousers or skirt), skirt, glasses (frame colour);
   // hair: short, fringe, parted, slick, messy, curly, perm, balding, buzz, bob, long, ponytail, cap; beard: stubble.
@@ -374,6 +400,7 @@ const TKArt = {
     else if (d.hat === "helmet") { R(1, 0 + dy, 8, 3, H); R(2, -1 + dy, 6, 1, H); R(4, -2 + dy, 2, 1, "#c8392c"); s(0, 3 + dy, H); s(9, 3 + dy, H); }
     else if (d.hat === "scholar") { R(1, 0 + dy, 8, 3, H); R(3, -1 + dy, 4, 1, H); s(9, 1 + dy, H); s(10, 2 + dy, H); }
     else if (d.hat === "straw") { R(-1, 2 + dy, 12, 1, H); R(2, 0 + dy, 6, 2, H); R(3, -1 + dy, 4, 1, H); }
+    if (d.jade) { s(4, 10 + dy, d.jade); s(5, 11 + dy, d.jade); }  // a jade on a cord at the neck
     // weapons in front
     if (d.weapon === "swords") { R(-1, 11 + dy, 1, 3, "#d0d4d8"); R(10, 11 + dy, 1, 3, "#d0d4d8"); }
     if (d.weapon === "sword") { R(10, 9 + dy, 1, 4, "#d0d4d8"); s(10, 13 + dy, "#7a5a3a"); }
@@ -404,6 +431,7 @@ const TKArt = {
       Ln(11, 25, 18, 31, d.trim); Ln(12, 25, 19, 31, d.trim); Ln(21, 25, 17, 29, d.trim); Ln(20, 25, 16, 29, d.trim);
     }
     Ln(4, 28, 9, 26, robeL);
+    if (d.jade) { Ln(13, 25, 16, 29, "#c8392c"); Ln(19, 25, 16, 29, "#c8392c"); E(16, 30.5, 1.8, 2.2, d.jade); s(15, 29, "#e8fff0"); }  // the jade on its cord
     R(13, 21, 6, 5, skinS);  // neck
     // head
     const rx = d.fat ? 10 : 8;
@@ -776,7 +804,7 @@ const TKPaint = {
 const TK = {
   data: null,
   async load() {
-    if (!this.data) { this.data = await (await fetch("data/tk.json?v=137")).json(); this.migrate(); }
+    if (!this.data) { this.data = await (await fetch("data/tk.json?v=140")).json(); this.migrate(); }
     return this.data;
   },
   // A book whose beats were renumbered after players began it: their cleared beats moved to the new keys, once per
@@ -828,7 +856,8 @@ const TK = {
   // cleared, unless undone since (a replay or a start over: "tkUndo", dated, so another device's or the server's old
   // copy can't bring a beat back; clearing it again later, "tkAt", wins)
   cleared(key) { const p = loadProgress(); return (p.tk || {})[key] === 1 && !(((p.tkUndo || {})[key] || 0) > ((p.tkAt || {})[key] || 0)); },
-  markCleared(key) { const p = loadProgress(); (p.tk || (p.tk = {}))[key] = 1; (p.tkAt || (p.tkAt = {}))[key] = Date.now(); this.saveProg(p); },
+  markCleared(key) { const p = loadProgress(); (p.tk || (p.tk = {}))[key] = 1; (p.tkAt || (p.tkAt = {}))[key] = Date.now(); this.saveProg(p);
+    if (typeof Avatars !== "undefined") Avatars.cleared(key); },   // (whoever you're playing as joins your avatars)
   undoCleared(p, key) { if (p.tk) delete p.tk[key]; (p.tkUndo || (p.tkUndo = {}))[key] = Date.now(); },
   // A world rolled back (Replay from…, Start over): dated in the progress (synced, the later wins), and this
   // device's place, party and things in that world marked as made after it ("tk-seen"). Another device's
@@ -1422,7 +1451,7 @@ async function viewTK(worldN) {
         const text = ta.value.trim();
         if (!text) { msg.textContent = "先写几句 Write something first."; return; }
         send.disabled = true; msg.textContent = "…";
-        try { await Sync.sendFeedback(text, tkFeedbackContext(w)); ta.value = ""; msg.textContent = "已发送，谢谢！Sent, thanks!"; }
+        try { const how = await Sync.sendFeedback(text, tkFeedbackContext(w)); ta.value = ""; msg.textContent = how === "queued" ? "已存下，联网后发送 Saved: it'll send when you're back online." : "已发送，谢谢！Sent, thanks!"; }
         catch (e) { console.error(e); msg.textContent = "没发出去，再试一次 Couldn't send, try again."; }
         send.disabled = false;
       };
@@ -1729,9 +1758,24 @@ const TK_SETTER_LINES = {
 TK_SETTER_LINES.starred = TK_SETTER_LINES.stargrey;
 
 const TK_REST = 30000;
+// A book that counts its lead's slips (a world's "tally": Red Chamber, the smiles behind a sleeve on Daiyu's first
+// day): each slip on a counted board adds one, kept per book (Start over clears it); shown as a scroll at the "at" beat.
+const TKTally = {
+  KEY: "tk-tally",
+  slip(w, key) {
+    const T = w && w.tally, short = String(key).slice(String(w && w.n).length + 1);
+    if (!T || !(T.boards || []).includes(short)) return;
+    const a = TK.ls(this.KEY); a[w.n] = (a[w.n] || 0) + 1; TK.lsSet(this.KEY, a);
+  },
+  count(w) { return TK.ls(this.KEY)[w.n] || 0; },
+  show(w) {
+    const T = w.tally, n = this.count(w), [en, zh] = n ? T.some : T.none;
+    return TKStory.scroll(T.title[0], [en.replace("{n}", n)], T.title[1], [zh.replace("{n}", n)], []);
+  },
+};
 // Books from other novels (a world's "novel"): each novel has its own library card and its own book list, apart
 // from the Three Kingdoms books (which have no "novel"). live: the card shows outside test mode.
-const TK_NOVELS = { hongloumeng: { title: "Dream of the Red Chamber", native: "红楼梦", first: 31, live: false },
+const TK_NOVELS = { hongloumeng: { title: "Dream of the Red Chamber", native: "红楼梦", first: 31, icon: "assets/hl/jade.png", live: true }   /* published (the user, 2026-10-11) */,
   misaeng: { title: "Misaeng", native: "미생", first: 21, live: true } };   // published (the user, 2026-10-10)
 // A touch screen (a phone or tablet): tap to move and tap to talk.
 // Test mode, for trying the story without solving: open the page with ?test=1 (?test=0 ends it).
@@ -1931,6 +1975,7 @@ function tkDuelBuild(box, worldN, key, { node, src, p }, foe, { leave, again, on
       say(...(e.detail === "ok" ? [`解出了，但不算完美（${t.flawed}）。被擒了！`, `Solved, but not flawless (${t.flawed}). You're taken!`] : ["被擒了！", "You're taken!"]), go("继续 Continue ▸", leave));
     } else {
       TK.rest(key);
+      if (e.detail !== "ok") TKTally.slip(TK.world(worldN), key);   // a wrong move: a smile behind a sleeve (Red Chamber)
       dlg.classList.add("slip");
       const how = e.detail === "ok" ? [`解出了，但不算完美（${t.flawed}）。`, `Solved, but not flawless (${t.flawed}).`]
         : lord ? lord.slip
@@ -2232,7 +2277,34 @@ const TKElo = {
   // (the user). Elo's expectation 1/(1+10^(d/400)) is 3/4 at d = -400·log10(3) ≈ -191, 1/2 at d = 0.
   BOARD: -Math.round(400 * Math.log10(3)), BOSS: 0,
   of(rank) { return 600 + rank * 50; },
-  state(p = loadProgress()) { return p.tkElo || (p.tkElo = { r: this.START, n: 0, used: [], slots: {} }); },
+  LOG: 30,   // the last ratings kept ([r, n, at]), in the synced row, so a bad overwrite can be put back
+  // what's been dealt, kept small (it rides in the synced row): the last 300 problems, and of the Stream only its current board
+  trim(s) {
+    if (s.used && s.used.length > 300) s.used = s.used.slice(-300);
+    const cur = s.stream || 0;
+    if (s.slots) for (const k of Object.keys(s.slots)) if (k.startsWith("stream~") && +k.slice(7) < cur) delete s.slots[k];
+    return s;
+  },
+  state(p = loadProgress()) {
+    const s = p.tkElo || (p.tkElo = { r: this.START, n: 0, used: [], slots: {} });
+    if (this.repair(s) && typeof TK !== "undefined" && TK.saveProg) TK.saveProg(p);
+    return s;
+  },
+  // a fresh rating that took over an established one (apo110: "Emily signed into my account and my stream rating got
+  // reset": a browser that had answered 3 boards on its own signed in, and its newer answer won Sync.mergeElo, 1234
+  // after 352 boards to 720 after 3): the log shows it as the boards count falling back. Once: the rating from just
+  // before, the boards after the fall not counted. (Sync.mergeElo no longer lets a fresh start win.)
+  repair(s) {
+    if (s.fix1 || !s.log || s.log.length < 2) return false;
+    s.fix1 = 1;
+    let back = null;
+    for (let i = 1; i < s.log.length; i++) if (s.log[i - 1][1] >= 10 && s.log[i][1] < s.log[i - 1][1]) back = s.log[i - 1];
+    if (!back || (s.n || 0) >= back[1]) return true;
+    s.r = back[0]; s.n = back[1]; s.at = Date.now();
+    s.log = s.log.filter(e => e[2] <= back[2]).concat([[s.r, s.n, s.at]]).slice(-this.LOG);
+    console.info("[rating] put back", s.r, "after", s.n, "boards");
+    return true;
+  },
   get rating() { return this.state().r; },
   label(r = this.rating) {
     const i = Math.max(0, Math.round((r - 600) / 50));
@@ -2251,38 +2323,40 @@ const TKElo = {
     const x = near[Math.floor(Math.random() * near.length)] || rated[0];
     s.slots[slot] = [x[0], x[1]];
     s.used.push(`${x[0]}:${x[1]}`);
-    if (s.used.length > 500) s.used = s.used.slice(-500);
+    this.trim(s);
     const keys = Object.keys(s.slots); if (keys.length > 400) for (const k of keys.slice(0, keys.length - 400)) delete s.slots[k];   // a seen board stays
     TK.saveProg(p);
     return s.slots[slot];
   },
   // a board's first result, in Adaptive: the rating moves (faster for the first ten boards); it shapes the boards
   // still unseen, never one already dealt
-  result(w, node, ref, win) {
+  result(w, node, ref, win, mult = 1) {   // mult: the Stream's high roller (×5 the stakes, the user)
     if (TK.mode !== "adaptive" || !w || !w.rated || !node) return;
     const x = w.rated.find(y => y[0] === ref[0] && y[1] === ref[1]);
     if (!x) return;
     const p = loadProgress(), s = this.state(p), r0 = s.r;
-    s.r = this.after(s, x[2], win);
+    s.r = this.after(s, x[2], win, mult);
     s.n = (s.n || 0) + 1;
+    s.at = Date.now();   // the latest rated answer: the newest wins across devices (Sync.mergeElo)
+    s.log = (s.log || []).concat([[s.r, s.n, s.at]]).slice(-this.LOG);
     TK.saveProg(p);
     return s.r - r0;
   },
   // the rating after a first answer to a problem of this rank (faster for the first ten boards)
-  after(s, rank, win) {
+  after(s, rank, win, mult = 1) {
     const E = 1 / (1 + Math.pow(10, (this.of(rank) - s.r) / 400));
-    return Math.round(Math.max(300, Math.min(2800, s.r + (s.n < 10 ? 96 : s.n < 30 ? 64 : 32) * ((win ? 1 : 0) - E))));
+    return Math.round(Math.max(300, Math.min(2800, s.r + mult * (s.n < 10 ? 96 : s.n < 30 ? 64 : 32) * ((win ? 1 : 0) - E))));
   },
   // what a problem is worth before it's answered (the user: "+x / -x" on the board): null if it isn't rated
-  stakes(w, ref) {
+  stakes(w, ref, mult = 1) {
     const x = TK.mode === "adaptive" && w && w.rated && w.rated.find(y => y[0] === ref[0] && String(y[1]) === String(ref[1]));
     if (!x) return null;
     const s = this.state();
-    return { win: this.after(s, x[2], true) - s.r, loss: this.after(s, x[2], false) - s.r };
+    return { win: this.after(s, x[2], true, mult) - s.r, loss: this.after(s, x[2], false, mult) - s.r };
   },
   // the line under a rated board: "+8 / −24" before, the change and the new rating after
-  stakesEl(w, ref, zh = true, own = true) {   // own: show the account's rating after the answer (not in an English-only book, Misaeng: the user)
-    const k = this.stakes(w, ref), lead = zh ? "等级分 rating" : "Rating";
+  stakesEl(w, ref, zh = true, own = true, mult = 1) {   // own: show the account's rating after the answer (not in an English-only book, Misaeng: the user)
+    const k = this.stakes(w, ref, mult), lead = (zh ? "等级分 rating" : "Rating") + (mult > 1 ? ` ×${mult}` : "");
     if (!k) return "";
     const el = document.createElement("span");
     el.className = "tk-stakes";

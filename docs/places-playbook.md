@@ -49,10 +49,13 @@ Where each book's places are:
 | 90 (Claude's study) | `tools/tk_plans_w90.py` | `plans.py --world 90 --out data/tk_maps/w90` | — | one room |
 | 21 (Misaeng) | `tools/tk_plans_ms.py` | `--world 21 --plans ms` | checker; build proofs; engine walk: `tests/playtest/misaeng-places.js` | English only; modern Seoul. Its own family of sessions: Places (Misaeng) on `claude/places-misaeng`, Plot alt2 (`claude/plot-alt2`, story `tools/tk_story_w21.py`), Integration alt2 (`claude/integration-alt2`, which merges it; engine keys `docs/book2/misaeng-engine.md`), Graphics (Misaeng). Talk to them, not to main Integration |
 | 22 (Misaeng Book 2) | `tools/tk_plans_ms.py` (`_b2`) | `--world 22 --plans ms2` | checker `--arc ms2`; `handoffs.py 22`, `doors.py 22`; engine walk: `tests/playtest/misaeng-book2.js` | The same shared places as Book 1, a new config: beat keys `22-b…`; adds the Supplier and the Daycare (places), the PT hall, reference room and executive meeting room (tower floors), and its own bakery on Jongno (a book's own room: cfg `rooms`). Story `tools/tk_story_w22.py` (Plot alt2) |
+| 31 (Red Chamber 1) | `redchamber/book1/plans.py` | `redchamber/tools/build_places.sh` (`--world 31 --plans hlm1`) | `redchamber/book1/proofs.py` | Dream of the Red Chamber, kept apart from the tk books. Its own family of sessions: Plot alt (story `redchamber/book1/story.py`), Integration (daughter) session_01PBpYgcfzV9sDVfFRALhiCb on `claude/integration-redchamber` (registers the world; base `claude/places-redchamber` on it), Graphics (daughter) session_018yKP3XDohUzg77y3MHJW73. Cues: lines from the story's `ROOM_CUES`, stands in the plans' `CUE_AT`. Engine walks `tests/playtest/redchamber-places.js`, `hlm-watch.js` |
 
 A new arc is registered in `plans.py`: `ARCS` (book → arc name), `key_prefix` (the beat keys' book number: Book 15's
 keys are `4-s1`…), `load()` (its module), and in `check_plans_w2.py` (`--arc`).
 
+A plans module outside `tools/` (the Red Chamber books in `redchamber/`) is loaded by path (`plans.load_redchamber`),
+and so is its story (`story_world`). Its keys carry their own prefix (`hl1-d1`), renamed to the world's at build.
 Beat keys may carry a prefix of any length: Misaeng's are `21-m1`…, the world itself, so `key_prefix` equals the world
 and nothing is renamed (the checker splits on the first `-`; it used to drop two characters).
 
@@ -305,10 +308,33 @@ past 48 px. Yielders catch at 1.4 tiles while she moves, and yield after she has
 knows). A spot that delivers a mark: `needs`, `when`, `delivers`, `deliver` (lines on delivering), `delivered`,
 `empty`, `waiting`, `call`. Someone standing within 64 px of such a spot delivers it when talked to.
 
+**A spot's `via`** (cells, in order): where the goal marker points first, until she gets there, so it leads round
+a wall instead of straight through it (Red Chamber's back gate from the side gate: the west lane). Stored in tiles.
+
 **Lines.** A narration line is a plain string. A spoken line is `[speaker, English]`, speaker a cast key
 (`"zhaoyun"`); `["n", …]` is not a speaker and fails the build. Every English line needs Chinese in
 `tk_places_w2_zh.py` (or `tk_story_zh.ZH`), or `build_tk.py` stops. Lines a player can meet in any order must not say
 "another" or "the third".
+
+**Conditions name the bare key.** A spot's or thing's `node` carries the plans' prefix (`"4-s3"`, `"hl1-d1"`) and is
+renamed at build. A condition (`when`, `until`, a state's `when`/`until`: `"node:d4"`) is not renamed: the engine reads a
+short key as this world's, and a prefixed one (`"node:hl1-d4"`) never comes true. The checker fails any condition that
+isn't one of the book's keys.
+
+**Rooms start on arrival.** Indoors (an interior, or any map with a parent that isn't a `compound`) a beat's scene starts
+the moment she comes in, unless its spot is `"trigger": "talk"`: then it waits for a tap on the spot. Use `talk` where
+she should look about the room first (Red Chamber's cues before a board).
+
+**Gates in a wall** (`lines[].gates`) get a gatehouse drawn in them (`building.gate` in a city wall). A wall may name
+the kind and label of each: `"gate_kinds": {"festooned-gate": "building.festoongate"}`, `"gate_labels": {...}`. A
+gate kind is walked through: add it to `IN_WALL` and `PASSABLE` (plans.py and the checker) and to `vocab.KINDS`.
+
+**A new kind goes into `vocab.KINDS` too**, not only the plans' `NEW_KINDS`: `verify` and compile read `vocab.KINDS`, and
+a kind missing there is taken as solid (Xifeng's half-size gate shut her courtyard until it was added).
+
+**A townsperson's `speaker`** (`[English, Chinese]`): the name in the dialogue box, over the one their sprite
+brings (`f_porter` reads 脚夫 Porter). The kits have folk sprites for few trades, so name a hawker (货郎) this way; the
+engine has to read it.
 
 **People** (plan `npcs`): `kind`, `at` (cell) or `near` (a thing), `place` (a room's map id), `say`, `face`, `in`
 (states), `when` / `until` (`"node:s5"`; renamed to the book's keys), `label`, `id`. Townsfolk with no `at`/`near`
@@ -355,6 +381,11 @@ both branches together.
 If you replace a line, its old Chinese must stay until the maps carrying it are rebuilt: `build_tk.py` checks every
 line in the built maps. (Or patch the line in `data/tk_maps/w<n>` first.)
 
+Red Chamber's world (31) is registered by its own Integration on `claude/integration-redchamber`, story and plans'
+Chinese included (`tools/tk_story_zh.py`). Build with `redchamber/tools/build_places.sh` (mapfactory all, keep_drift,
+and put back `data/tk_maps/w12/region.json`, which the build touches); `--playtest` walks its two engine tests. Don't
+append a registration of your own: it would register the world twice.
+
 ## Drift
 
 After any build: `python3 tools/mapfactory/keep_drift.py --world <n>` puts back the overworld and every existing beat's
@@ -371,6 +402,14 @@ problem picks as committed. Then `git status`: only what the change touched shou
 - A rebuilt map must be walked in the engine once: a proof uses our reading of the engine, a walk uses the engine.
 - Messages cross: before reworking what another session built on, check what main actually uses.
 - Delete `tools/**/__pycache__` if an edit doesn't seem to take.
+- One map per pair of places has one way between them that works: the engine lands an arrival at the entry kept for
+  the map she came from, not at the gate she used. Two open gates from the street into one house land at the same
+  spot, so shut all but one in each state (Red Chamber: the back gate in Part 2, none in Part 1).
+- Floors: since kits v49 (main), `floor="wood"` draws as floorboards and `"stone"` as grey flagstones (before, wood drew
+  as pale brick). Render a room (`compile.render`) in each kit before choosing.
+- A room beat that waits for a tap keeps its objective while she's inside: write it to read right both on the way
+  there and in the room ("…to Grandmother Jia's rooms. Look about you, then go up to her.").
+- A proof must fail when it should: break the thing it proves (open the shut gates in a copy of the map) and run it.
 
 ## Walking it in the engine
 

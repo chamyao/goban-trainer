@@ -223,7 +223,7 @@ const TownArt = {
 /* ---------- DOM overlay: goal, dialogue with portraits and voice ---------- */
 const TownUI = {
   // who -> portrait file (assets/tk/portraits/portraits.json, tools/build_portraits.py), fetched once
-  portraits: {}, PORTRAIT_V: 17,
+  portraits: {}, PORTRAIT_V: 19,
   loadPortraits() {
     if (!this._pp) this._pp = fetch(`assets/tk/portraits/portraits.json?v=${this.PORTRAIT_V}`).then(r => r.ok ? r.json() : {})
       .catch(() => ({})).then(m => { this.portraits = m; for (const f of Object.values(m)) new Image().src = `assets/tk/portraits/${f}?v=${this.PORTRAIT_V}`; });
@@ -250,7 +250,7 @@ const TownUI = {
       if (!st) { $(".town-dlg").hidden = true; $(".town-dim").hidden = true; $(".town-portrait").hidden = true; open = false; TKVoice.stop(); const d = done; done = null; d && d(); return; }
       const said = st[0] === "say", who = said ? st[1] : null;
       const [en, zh, vid] = said ? [st[2], st[3], st[4]] : [st[1], st[2], st[3]];
-      $(".town-who").textContent = who ? tkName(who) : "";
+      $(".town-who").textContent = who ? (said && Array.isArray(st[5]) ? `${st[5][1]} ${st[5][0]}` : tkName(who)) : "";   // a name the map gave him (tk-world.js addNpc "speaker")
       // the words type themselves out; Enter shows the rest at once
       const Z = typeof zh === "string" ? zh : "", E = en || "", dur = Math.min(2600, Math.max(Z.length / 32, E.length / 75) * 1000), t0 = performance.now();
       clearInterval(typing);
@@ -298,6 +298,13 @@ const TownUI = {
           const sp = Object.assign(document.createElement("button"), { type: "button", className: "town-goal-go town-goal-news", textContent: "传开消息 Spread the news" });
           sp.onclick = e => { e.stopPropagation(); scene.spreadNews(); };
           g.append(sp);
+        }
+        let watch = null; try { watch = scene.watchCues && scene.player && scene.watchCues(); } catch { watch = null; }
+        if (watch) {   // look at the people in the room before stepping up (a world's "watch": Red Chamber)
+          const inside = !!((scene.region.places.find(x => x.id === scene.placeId) || {}).parent);   // a room, or out in the street
+          const wb = Object.assign(document.createElement("button"), { type: "button", className: "town-goal-go town-goal-watch", textContent: inside ? "察看 Watch the room" : "察看 Look around" });
+          wb.onclick = e => { e.stopPropagation(); scene.watchRoom(); };
+          g.append(wb);
         }
         if (there) {   // "Take me there" (apo110): walks you all the way, place after place
           const go = Object.assign(document.createElement("button"), { type: "button", className: "town-goal-go", textContent: "带我去 Take me there" });

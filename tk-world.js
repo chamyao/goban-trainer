@@ -41,7 +41,7 @@ const WorldData = {
     }
     return this.regions[n];
   },
-  has(n) { return (n >= 1 && n <= 3) || (n >= 12 && n <= 15) || n === 21 || n === 22 || n === 90; },   // 21, 22: Misaeng Books 1 and 2  // worlds whose places have been built (12: Book 2; 13: the Cao Cao arc, a test book; 90: the study where you talk with Claude)
+  has(n) { return (n >= 1 && n <= 3) || (n >= 12 && n <= 15) || n === 21 || n === 22 || n === 31 || n === 90; },   // 21, 22: Misaeng Books 1 and 2; 31: Red Chamber Book 1  // worlds whose places have been built (12: Book 2; 13: the Cao Cao arc, a test book; 90: the study where you talk with Claude)
   // "1-zhuo-county-c-elder": a challenger in a place, drawing from the world's problems.
   node(w, key) {
     const region = this.regions[w.n];
@@ -256,12 +256,12 @@ function worldScenes() {
       this.opts = this.game.worldOpts;
       const { w, kit } = this.opts;
       this.load.json("region", `data/tk_maps/w${w.n}/region.json?v=122`);
-      this.load.json("kit", `assets/tk/kits/${kit}.json?v=53`);
+      this.load.json("kit", `assets/tk/kits/${kit}.json?v=54`);
       this.load.json("cutscenes", `data/tk_maps/w${w.n}/cutscenes.json?v=125`);
     }
     create() {
       const { w, kit: kitName } = this.opts, region = this.cache.json.get("region"), kit = this.cache.json.get("kit");
-      for (const [s, path] of Object.entries(kit.sheets)) this.load.image(`kit-${s}`, `${path}?v=53`);   // the sheets change with the kits: same key
+      for (const [s, path] of Object.entries(kit.sheets)) this.load.image(`kit-${s}`, `${path}?v=54`);   // the sheets change with the kits: same key
       const [fw, fh] = kit.folk.frame;
       for (const [s, path] of Object.entries(kit.folk.sheets)) this.load.spritesheet(`folk-${s}`, path, { frameWidth: fw, frameHeight: fh });
       // story people the kit draws itself (generated walking sheets: rows down, up, left, right x 4 steps)
@@ -354,6 +354,7 @@ function worldScenes() {
           ...(p.needs ? { needs: J(p.needs), delivers: p.delivers || o.name, when: p.when || "", empty: J(p.empty), waiting: J(p.waiting), call: J(p.call),
                           deliver: J(p.deliver), delivered: J(p.delivered) } : {}),
           sight: p.sight ? JSON.parse(p.sight) : null, fires: p.fires || "",
+          via: p.via ? JSON.parse(p.via).map(([x, y]) => ({ x: x * this.tw, y: y * this.tw })) : null,   // tiles the goal leads through first (Red Chamber g3: round by the west lane)
           opens: p.opens || "", takes: !!p.takes, floors: p.floors ? JSON.parse(p.floors) : null,
           ...(p.gives ? { gives: p.gives, givesWhen: p.gives_when || "", give: J(p.give), given: J(p.given) } : {}) };   // a thing that gives an item when searched (Misaeng: the lobby's bins)   // Misaeng (tk-modern.js): a spot that opens the audit board; a delivery that takes the thing   // a sight puzzle: it plays once one watcher sees you and another doesn't
         else if (o.type === "npc") this.addNpc(o, p, J);
@@ -745,7 +746,10 @@ function worldScenes() {
       spr.setOrigin(.5, 1).setDepth(o.y).setImmovable(true);
       spr.body.setSize(10, 6).setOffset((spr.width - 10) / 2, spr.height - 6);
       // townsfolk drawn like the heroes speak with their own portrait and name
-      const own = p.drawn ? L => L.map(l => l[0] === "n" ? ["say", who, ...l.slice(1)] : l) : L => L;
+      // a map can name a townsperson itself ("speaker": [en, zh]: Red Chamber's toy hawker, drawn as a porter): his lines carry it
+      const named = p.speaker ? JSON.parse(p.speaker) : null;
+      const own = p.drawn ? L => L.map(l => { const x = l[0] === "n" ? ["say", who, ...l.slice(1)] : l;
+        return named && x[0] === "say" ? [x[0], x[1], x[2], x[3], x[4], named] : x; }) : L => L;
       const n = { id: o.name, spr, who, folk, sprite: p.sprite, say: own(J(p.say)), wander: p.wander, home: { x: o.x, y: o.y }, t: 0, dir: face, until: p.until,
         when: p.when || "", in: p.in ? JSON.parse(p.in) : null };   // only here once the story's condition holds (Guan Yu on his ridge)
       if (p.gives) Object.assign(n, { gives: p.gives, givesWhen: p.gives_when || "", give: own(J(p.give)), given: own(J(p.given)) });
@@ -947,7 +951,8 @@ function worldScenes() {
       this.grid = null; this.sgrid = null;   // what's in the way may have changed
       const st = this.mapState();
       for (const n of this.npcs) if (n.when || n.in) {
-        const on = this.cond(n.when) && (!n.in || !!(st && n.in.some(i => st.ids.includes(i))));
+        const on = this.cond(n.when) && (!n.in || !!(st && n.in.some(i => st.ids.includes(i))))
+          && !(this.w.novel && n.until && TK.cleared(n.until));   // gone once their beat is won (another novel's books for now; Places found it)
         n.spr.setVisible(on); n.spr.body.enable = on;
         if (n.mark) n.mark.setVisible(on && !TK.cleared(n.challenge));   // a challenger not here yet has no "!" either
       }
@@ -1159,6 +1164,34 @@ function worldScenes() {
       const q = this.nextMain(), c = q && ((this.w.nodes || []).find(n => n.key === q.node) || {}).cutaway;
       return q && this.available(q) && typeof c === "string" && /^told:/.test(c) && !this.cond(c) && this.npcs.some(n => n.gossip) ? c.slice(5) : null;
     }
+    // Watch the room before acting (a world's "watch": Red Chamber): while the open beat waits in this place, the goal
+    // box offers a look at the people here, one at a time, each giving the cue they have. A cue marked "wait" comes
+    // only from the second look on; a dazzled lead (Granny Liu) sees nothing on the first look but her dazzle.
+    watchCues() {
+      const q = this.nextMain(), c = q && this.w.watch && this.w.watch[q.node];
+      return c && this.available(q) && !this.gateFor(q) && this.placeIn(q.place, this.placeId) && q.place === this.placeId ? Object.assign({ node: q.node }, c) : null;
+    }
+    watchRoom() {
+      const c = this.watchCues();
+      if (!c || !this.canMove()) return;
+      this.watched = this.watched || {};
+      const n = this.watched[c.node] = (this.watched[c.node] || 0) + 1;
+      this.walk = null; this.player.setVelocity(0);
+      const looks = c.dazzled && n === 1 ? [{ line: c.dazzled }] : c.cues.filter(x => !x.wait || n > 1);
+      if (n === 1 && c.cues.some(x => x.wait) && !c.dazzled) looks.push({ line: c.more || ["n", "Nothing more, yet.", "暂时再看不出什么。", ""] });
+      const cam = this.cameras.main;
+      cam.stopFollow();
+      const next = i => {
+        if (i >= looks.length) { cam.pan(this.player.x, this.player.y, 250); this.time.delayedCall(260, () => cam.startFollow(this.player, true, .15, .15)); return; }
+        const L = looks[i], who = L.line[0] === "say" && L.line[1];
+        // the k-th cue of a who is given by the k-th of them standing here (two maids, each with her line), else the first
+        const k = looks.slice(0, i).filter(x => x.line[0] === "say" && x.line[1] === who).length, them = who ? this.npcs.filter(x => x.who === who && x.spr.visible) : [];
+        const npc = them[k] || them[0];
+        if (npc) { const v = this.view(npc.spr.x, npc.spr.y); cam.pan(v.x, v.y, 300); }
+        this.time.delayedCall(npc ? 320 : 0, () => this.ui.dialog([L.line], () => next(i + 1), "chat"));
+      };
+      next(0);
+    }
     spreadNews() { const t = this.newsTarget(); if (t && this.canMove() && typeof WorldFeats !== "undefined") { this.game.registry.set("autoGo", false); this.walk = null; WorldFeats.spreadAll(this, t); } }
     // "Take me there" (the goal box's button; apo110): walk to the goal, place after place, until it's reached.
     // Any tap on the map or a key takes back control.
@@ -1228,7 +1261,15 @@ function worldScenes() {
         for (const q of quests) { const e = this.exits.find(e => e.to === top(q.place)); if (e) { this.goalHops = 1; return { x: e.rect.centerX, y: e.rect.centerY }; } }
         return null;
       }
-      if (here) { const s = Object.values(this.spots).find(s => s.node === here.node); return s ? { x: s.x, y: s.y - 4 } : null; }
+      if (here) {
+        const s = Object.values(this.spots).find(s => s.node === here.node);
+        if (s && s.via) {   // a spot reached the long way round: its via points first, one at a time (counted from arriving here)
+          if (this.viaPlace !== this.placeId) { this.viaPlace = this.placeId; this.viaAt = {}; }
+          const k = this.viaAt[s.node] || 0;
+          if (k < s.via.length) return { x: s.via[k].x, y: s.via[k].y, via: s.node };
+        }
+        return s ? { x: s.x, y: s.y - 4 } : null;
+      }
       const goals = new Set(quests.map(x => x.place)), near = {};
       for (const p of this.region.places) for (const l of p.links || []) { (near[p.id] ||= new Set()).add(l); (near[l] ||= new Set()).add(p.id); }
       const prev = { [this.placeId]: null }, queue = [this.placeId];
@@ -1654,6 +1695,7 @@ function worldScenes() {
 
     // What a won story beat leaves behind: who joined, what was given, the next goal.
     async finishQuest(q, steps) {
+      if (this.w.tally && q.node === `${this.w.n}-${this.w.tally.at}` && typeof TKTally !== "undefined") await TKTally.show(this.w);   // the day's slips counted (Red Chamber d8)
       for (const s of steps) if (s[0] === "crowd") this.st.crowd = Math.max(0, typeof s[1] === "string" ? (this.st.crowd || 0) + +s[1] : +s[1] || 0);
       for (const s of steps) if (s[0] === "party") { this.st.party = s[1]; TK.setParty(this.w, s[1]); this.ui.lead(); }
       for (const s of steps) if (s[0] === "carry") this.st.carry = s[2] ? { who: s[1], whom: s[2] } : null;   // she stays on his back after the scene (the walk to x16)
@@ -2664,7 +2706,15 @@ function worldScenes() {
       }
     }
 
+    // the goal on a via point: reached (within about 24 px), it moves on to the next, then the spot
+    viaStep() {
+      const g = this.goalAt, P = this.player;
+      if (!g || !g.via || !P || Math.hypot(P.x - g.x, P.y - g.y) > 24) return;
+      this.viaAt[g.via] = (this.viaAt[g.via] || 0) + 1;
+      this.setGoal();
+    }
     update(time, dt) {
+      this.viaStep();
       this.watchRoute();
       if (this.carried && this.carried.active) this.carried.setPosition(this.player.x, this.player.y - 8);
       this.watchStep(dt);

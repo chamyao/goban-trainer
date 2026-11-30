@@ -751,3 +751,14 @@ if _MS2:
 for _w in WORLDS:
     if _w["n"] in (1, 2, 3):
         _w["hidden"] = True
+# ---- Dream of the Red Chamber, Book 1 (Deep as the Sea), world 31: its own area, redchamber/; test mode only for now ----
+import tk_story_zh as _tkzh  # noqa: E402   (it adds the book's Chinese and voices: redchamber/book1)
+_HLM1 = _sys.modules["redchamber_book1_story"]
+_HLM = _copy.deepcopy(_HLM1.WORLD_HLM1)
+_HLM.update(n=31, book=1, open=True, easy_grades=["14K", "14K+"])   # published (the user, 2026-10-11: "publish"); its own Library card, not the Three Kingdoms list. easy_grades, as every book: a rated pool, so its boards are dealt by the player's rating (adaptive) and not from fixed pools that ran out of 15K problems (one drew a 2K)
+# the new mechanics (tk-world.js watchRoom, tk.js TKTally), from the story's own data
+_HLM["watch"] = {k: dict(cues=[dict(line=["say", c["who"], c["say"]], **({"wait": True} if c.get("wait") else {})) for c in cs],
+                         **({"dazzled": list(_HLM1.DAZZLED[k])} if k in getattr(_HLM1, "DAZZLED", {}) else {}))
+                 for k, cs in _HLM1.ROOM_CUES.items()}
+_HLM["tally"] = _HLM1.TALLY
+WORLDS.append(_HLM)
