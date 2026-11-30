@@ -286,7 +286,7 @@ const TownPlay = {
     const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
     if (seat === 2) this.bubble = null;   // (the partner's line goes when it's their turn again)
-    this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
+    this.thinking = true; this.status = `${who.name} is thinking…`; this.emit(); let failed = false;
     const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 450 + Math.random() * 700 : 900 + Math.random() * 1300);   // (a 19x19 game is long: quicker seats)
     try {
       const { pol, grid, sz, me, own } = await townPolicy(g, who);
@@ -326,9 +326,9 @@ const TownPlay = {
       }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
     } catch (e) {
-      console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`;
+      console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`; failed = true;
     } finally {
-      this.thinking = false; this.emit();
+      this.thinking = false; this.idleAt = failed ? 0 : Date.now(); this.emit();
       if (this.game === g && g.phase === "play" && !g.myTurn && g.S.seq !== seq0) setTimeout(() => this.maybeAI(), 50);
     }
   },
@@ -369,7 +369,7 @@ const TownPlay = {
     } else if (played) {   // a loss played out: a little, for the effort
       st.coins += 2; O.coins = 2; O.line = `${pt.name}: "${pt.lose}"`; O.their = pair.lost;
     } else {   // resigned early (the Critic, round 1: twenty instant resigns took a partner to bond 5 in a minute)
-      O.early = true; O.line = `${pt.name}: "${pt.lose}"`;
+      O.early = true; O.resigned = !!(S.result && S.result.how === "resignation"); O.line = `${pt.name}: "${pt.lose}"`;   // (a game scored before then: lost, too short to count; Testing)
     }
     if (played) st.played = (st.played || 0) + 1;   // (a game played: a gift may be given again)
     st.streak = st.streak || {}; st.streak[pair.id] = won ? 0 : (st.streak[pair.id] || 0) + (played ? 1 : 0);   // (losses in a row to this pair)
@@ -386,7 +386,7 @@ const TownPlay = {
     O.stamp = won && pair.main && st.beat[pair.id] === 1;
     S.outcome = O;
     st.game = S; Town.save(st);
-    lines.push(won ? `You won! +${O.coins} coins.` : O.early ? "Resigned early: no coins or bond this time." : "You lost this one. +2 coins.", O.line);
+    lines.push(won ? `You won! +${O.coins} coins.` : O.early ? (O.resigned ? "Resigned early: no coins or bond this time." : "You lost. Too short to count: no coins or bond this time.") : "You lost this one. +2 coins.", O.line);
     this.status = lines.join(" ");
   },
   noLobby: true,   // (playGame: no "Back to lobby" here, "Back to town" instead)
@@ -407,10 +407,10 @@ const townBond = (pts, small) => { const v = Town.bondView(pts); return h("span"
 function townResult(g) {
   const O = g.S.outcome, pt = TOWN.partners[O.partner], sc = g.S.result && g.S.result.text;
   const rows = [
-    h("div", { class: "pt-res-head " + (O.won ? "won" : "lost") }, O.champion ? "🏆 Society Cup champions!" : O.won ? `You won${sc ? ` · ${sc}` : ""}` : O.early ? "Resigned" : `You lost${sc ? ` · ${sc}` : ""}`),
+    h("div", { class: "pt-res-head " + (O.won ? "won" : "lost") }, O.champion ? "🏆 Society Cup champions!" : O.won ? `You won${sc ? ` · ${sc}` : ""}` : O.early && O.resigned !== false ? "Resigned" : `You lost${sc ? ` · ${sc}` : ""}`),
     h("div", { class: "pt-res-line" }, [townFace(O.partner, "pt-face pt-face-big"), h("span", {}, O.line)]),
     O.their ? h("div", { class: "pt-res-their" }, /^[A-Z][\w. -]+: /.test(O.their) ? O.their : `"${O.their}"`) : "",
-    h("div", { class: "pt-res-row" }, [h("span", {}, O.early ? "No coins or bond for an early resign." : `🪙 +${O.coins}`), O.early ? "" : townBond(O.bond.to, true)]),
+    h("div", { class: "pt-res-row" }, [h("span", {}, O.early ? (O.resigned !== false ? "No coins or bond for an early resign." : "Too short to count: no coins or bond.") : `🪙 +${O.coins}`), O.early ? "" : townBond(O.bond.to, true)]),
     Town.level(O.bond.to) > Town.level(O.bond.from) ? h("div", { class: "pt-res-up" }, `${pt.name}: bond level ${Town.level(O.bond.to)}, ${TOWN.TIERS[Town.level(O.bond.to)]}! +1 rank and +1 hint. A new talk waits at the hall.`) : "",
     O.stamp ? h("div", { class: "pt-res-up" }, `Stamp collected! (${Town.stamps(Town.load() || {})}/4)`) : "",
     ...O.goals.map(x => h("div", { class: "pt-res-goal" }, `✓ ${x.text} · +${x.coins} coins`)),
@@ -453,7 +453,10 @@ function viewTownPlay() {
     const next = guided ? `Tap where ${g.S.pair.partner.name} should play.` : g.phase === "play" && !g.myTurn ? `${P.seatName(k)}'s move.` : "";   // (yours: the board says so)
     const SP = g.S.pair, pics = [null, SP.a.pic, SP.partnerId, SP.b.pic];
     const order = h("div", { class: "pt-order" }, [0, 1, 2, 3].map(i => h("span", { class: "pt-seat" + (g.phase === "play" && g.seat(g.S.moves.length) === i ? " now" : "") + (i % 2 ? " w" : " b") }, [townFace(pics[i]), P.seatName(i)])));
-    const retry = !P.thinking && g.phase === "play" && !g.myTurn ? h("button", { onclick: () => P.maybeAI() }, "Retry") : "";
+    // Retry: only once no seat has thought for a few seconds, or a move failed (Testing: it flickered between seats)
+    const stuck = !P.thinking && g.phase === "play" && !g.myTurn, idle = Date.now() - (P.idleAt || 0);
+    clearTimeout(P.retryT); if (stuck && idle < 3000) P.retryT = setTimeout(rerender, 3050 - idle);
+    const retry = stuck && idle >= 3000 ? h("button", { onclick: () => P.maybeAI() }, "Retry") : "";
     const name = g.S.pair.partner.name, left = P.hintsLeft(), live = g.phase === "play";
     const hints = live && (g.S.hints || 0) ? h("div", { class: "row pt-hints" }, [
       h("span", { class: "meta-sub" }, `Hints: ${left} of ${g.S.hints} (bond${g.S.toughHint ? ", +1 after two tough losses" : ""})`),

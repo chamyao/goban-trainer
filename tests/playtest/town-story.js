@@ -32,7 +32,10 @@ await p.goto(URL+'#/town/skate');await p.waitForTimeout(500);
 for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the place painted with its people: their hotspots, .pt-hot)
 check(await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').count()===2&&/Blue Hour duo/.test(await p.locator('.pt-talkbox').textContent()),'the skate park: the rival pair turns up and speaks first');
 const c0=(await T()).coins;await play('rival1',false,4);
-check((await T()).coins===c0&&/Resigned/.test(await p.locator('.pt-result').textContent()),'an early loss: no coins, the panel says so');
+check((await T()).coins===c0&&/You lost · W\+3\.5/.test(await p.locator('.pt-result').textContent())&&/Too short to count/.test(await p.locator('.pt-result').textContent())&&!/Resigned/.test(await p.locator('.pt-result').textContent()),'a short game scored: lost by the score, too short to count, no coins');
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));TownPlay.start('rival1');});await p.waitForTimeout(400);
+await p.evaluate(()=>TownPlay.change(S=>{for(let i=0;i<4;i++)S.moves.push([-1,-1]);S.phase='finished';S.result={winner:2,how:'resignation'};}));await p.waitForTimeout(300);
+check((await T()).coins===c0&&/Resigned/.test(await p.locator('.pt-result').textContent()),'an early resign: no coins, the panel says so');
 await play('rival1',true);
 check(/Mina: \.\.\.Dae-ho, they read each other/.test(await p.locator('.pt-result').textContent()),'beating the rivals: their line in the result');
 // bond scene at the hall
