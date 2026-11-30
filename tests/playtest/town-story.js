@@ -54,5 +54,9 @@ check(/Hana grips the trophy/.test(fin)&&/Society Cup champions/.test(fin)&&(awa
 await p.locator('button',{hasText:'Back to town'}).click();await p.waitForTimeout(500);
 check(/#\/town\/hall/.test(p.url())&&/Champions/.test(await p.locator('.pt-cup').textContent()),'back to the hall: the Cup shows you as champions');
 check(/🏆 Champion/.test(await p.locator('.pt-top').textContent()),'the top bar: champion');
+// a game started from the result panel shows on screen (Testing: it ran unseen behind the old result)
+await play('kids',false);
+await p.locator('.pt-result button',{hasText:'Play them again'}).click();await p.waitForTimeout(600);
+check(await p.locator('.pt-result').count()===0&&/Minho/.test(await p.locator('.pt-order').textContent())&&await p.evaluate(()=>TownPlay.game.S.phase==='play'),'"Play them again" from the result panel: the new game is on screen');
 check(!errs.length,'no page errors '+(errs.join('; ')||''));
 await b.close();process.exit(fails?1:0);})();
