@@ -60,8 +60,12 @@ const FightRead = (() => {
     const dragons = [...byRoot.values()], dragonOf = new Array(sz * sz).fill(-1);
     dragons.forEach((d, k) => d.stones.forEach(i => { dragonOf[i] = k; }));
     for (const d of dragons) {
-      const sg = sign(d.color), mine = new Set(d.stones), own = d.color === 1 ? ownW : ownB;   // (its opponent to move)
-      d.s = d.stones.reduce((a, i) => a + own[i] * sg, 0) / d.stones.length;
+      // both questions, as GNU Go asks them: with its opponent to move (sAtk: in trouble if attacked?) and with it to
+      // move (sDef: can it be saved?). Weak: in trouble if attacked; dead: lost even moving first. The ground around it
+      // (eye space, the way out) is read with it to move, so "shut in" means shut in even then
+      const sg = sign(d.color), mine = new Set(d.stones), atk = d.color === 1 ? ownW : ownB, own = d.color === 1 ? ownB : ownW;
+      const avg = o => d.stones.reduce((a, i) => a + o[i] * sg, 0) / d.stones.length;
+      d.s = avg(atk); d.sDef = avg(own);
       const libs = new Set(); for (const i of d.stones) for (const j of nb(i, sz)) if (!col[j]) libs.add(j);
       d.libs = libs.size;
       // eye space: owned points (empty, or the other side's stones it has killed), flooded from its liberties
@@ -83,14 +87,29 @@ const FightRead = (() => {
         }
       }
       d.out = open; d.friend = friend;
-      // safe with two of three (eyes, a base, a way out): eye space and an open way out, or a strong friend to lean on
-      d.status = d.s < -0.45 ? "dead" : d.s > 0.8 || friend || (d.eye >= 5 && open >= 12) ? "safe" : "weak";
-      d.enclosed = d.status === "weak" && d.out < 3 && !friend;
+      // safe with two of three (eyes, a base, a way out): eye space and an open way out, or a strong friend to lean on.
+      // Clearly weak, clearly safe, or unsure (between: the group keeps what it was, carry(), so a group on the line
+      // doesn't flip with every exchange)
+      const shut = d.out < 3 && !friend && d.eye < 5;
+      d.status = d.sDef < -0.45 ? "dead" : d.s < 0.55 || (shut && d.s < 0.8) ? "weak" : d.s > 0.85 || friend || (d.eye >= 5 && open >= 12 && d.s > 0.6) ? "safe" : "unsure";
+      d.shut = shut;
       d.libSet = libs;
       let cx = 0, cy = 0; for (const i of d.stones) { cx += i % sz; cy += Math.floor(i / sz); }
       d.at = [cx / d.stones.length, cy / d.stones.length];
     }
     return { sz, dragons, dragonOf, own };   // (own: the two readings averaged)
+  }
+  // the reading before, for each group: what it was (an unsure group stays as it was; a new one, safe), and shut in
+  const match = (a0, d1) => { let best = null, n = 0; for (const d0 of a0.dragons) { if (d0.color !== d1.color) continue; const set = new Set(d0.stones), k = d1.stones.filter(i => set.has(i)).length; if (k > n) { n = k; best = d0; } } return best; };
+  function carry(a0, a1) {
+    for (const d of a1.dragons) {
+      const d0 = a0 && match(a0, d);
+      d.prev = d0;
+      if (d.status === "unsure") d.status = d0 && d0.status === "weak" ? "weak" : "safe";
+      d.enclosed = d.status === "weak" && d.shut;
+      d.since = d.status === "weak" ? 0 : d0 ? (d0.since ?? 99) + 1 : 99;   // (readings since it was last weak)
+    }
+    return a1;
   }
 
   // where a group is, in words: "the top-left corner", "the right side", "the centre"
@@ -104,17 +123,18 @@ const FightRead = (() => {
   function events(a0, a1, moves) {
     const sz = a1.sz, out = [];
     const near = (d, m) => d.stones.some(i => Math.max(Math.abs(i % sz - m.c), Math.abs(Math.floor(i / sz) - m.r)) <= 3);
-    const match = d1 => { let best = null, n = 0; for (const d0 of a0.dragons) { if (d0.color !== d1.color) continue; const set = new Set(d0.stones), k = d1.stones.filter(i => set.has(i)).length; if (k > n) { n = k; best = d0; } } return best; };
     for (const d of a1.dragons) {
-      const d0 = match(d), us = d.color === BLACK, mover = moves.filter(m => m.c >= 0 && near(d, m)).pop();
+      const d0 = d.prev !== undefined ? d.prev : match(a0, d), us = d.color === BLACK, mover = moves.filter(m => m.c >= 0 && near(d, m)).pop();
       if (!mover) continue;
       const theirs = mover.color !== d.color, place = where(d, sz), big = d.stones.length >= 2;
       const ev = (type, extra) => out.push({ type, us, by: mover.seat, place, size: d.stones.length, key: `${type}:${d.stones[0]}`, ...extra });
       // a new weak group where the other side owned the ground: an invasion (theirs into ours: "invaded")
       if (!d0) { if (d.status === "weak" && !theirs && d.stones.every(i => a0.own[i] * (us ? 1 : -1) < -0.3)) ev(us ? "invade" : "invaded"); continue; }
       // (lives and deaths past a margin, so a group on the line doesn't flicker)
-      if (d0.status === "weak" && d.status === "dead" && d.s < -0.55 && big) { ev(us ? "lost" : "kill"); continue; }
-      if (d0.status === "weak" && d.status === "safe" && d.s - d0.s > 0.12 && big) { ev(us ? "safe" : "escaped"); continue; }
+      if (d0.status !== "dead" && d.status === "dead" && d.sDef < -0.55 && big) { ev(us ? "lost" : "kill"); continue; }
+      // out of trouble: said once it has stayed safe two readings running (a running group answers each attack and
+      // looks safe for a move: that's running, not escaping)
+      if (d.status === "safe" && d.since === 2 && big) { ev(us ? "safe" : "escaped"); continue; }
       if (d.status !== "weak") continue;
       if (d.enclosed && !d0.enclosed && big) { ev(us ? "enclosed" : "trapped"); continue; }
       const dOut = d.out - d0.out, dEye = d.eye - d0.eye, dS = d.s - d0.s;
@@ -144,7 +164,7 @@ const FightRead = (() => {
           visits: 1, ownershipMode: "root", topK: 1, analysisPvLen: 1, reuseTree: false }, { background: true });
         const b = await ask("black"), w = want && want.n > n ? null : await ask("white");   // (a newer position waiting: this one's done with)
         if (b && w && b.ownership && w.ownership && b.ownership.length >= sz * sz) {
-          const now = { ...read(grid, sz, b.ownership, w.ownership), n, moves: job.moves };
+          const now = carry(last, { ...read(grid, sz, b.ownership, w.ownership), n, moves: job.moves });
           if (last && last.n < n) { const ev = events(last, now, job.moves.slice(last.n)); now.events = ev; onEvents(ev, now); }
           last = now; T.last = now;
         }
@@ -160,5 +180,5 @@ const FightRead = (() => {
     return T;
   }
 
-  return { read, events, where, tracker };
+  return { read, carry, events, where, tracker };
 })();

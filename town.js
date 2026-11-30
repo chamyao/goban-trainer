@@ -246,7 +246,7 @@ const Town = {
 // picture's height; shown by height x this, standing on the bottom edge, so the children come out shorter
 const TOWN_HEAD = { daeho: 1.23, dex: 1.03, han: 1.03, ito: 0.97, jiwoo: 0.86, mina: 1.09, minho: 0.78, oh: 1.06, park: 1.15, rio: 1.03, hana: 0.9, kai: 1.15, yuna: 0.9 };
 const townHeadK = id => TOWN_HEAD[id] || 1;
-const TOWN_FIGHT_LIVE = false;   // the fight reader (fight.js) behind your partner's lines: off for everyone until checked
+const TOWN_FIGHT_LIVE = true;   // the fight reader (fight.js) behind your partner's lines (checked on a pro game: docs/fight-reader.md)
 const TOWN_LOOKS = { left: new Set(["kai", "yuna", "ito", "mina", "minho"]), right: new Set(["hana", "daeho", "dex", "han", "jiwoo", "rio"]) };
 const townPic = id => `assets/town/people/${id}.webp?v=1`, townFig = id => `assets/town/figures/${id}.webp?v=1`;
 const townFace = (id, cls = "pt-face") => id ? h("img", { class: cls, src: townPic(id), alt: "", loading: "lazy" }) : "";
