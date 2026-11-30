@@ -6,13 +6,14 @@
 // - the pause before each of the others' moves (as round 5 measured them: 1.0–1.8 s, 2.3–2.8 s after your partner);
 // - the bubble's place: clear of the board and of the Pass / Resign card;
 // - console errors.
-// PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13); MAXMOVES (default 300); FIGHT=0 to run
+// PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13); MAXMOVES (default 300); THINK (ms over each
+// of your moves, default 0); PAIR (default office:plaza); FIGHT=0 to run
 // without the debug view. Shots and the log: out/town-fight/.
 const { chromium, devices } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const path = require('path'), fs = require('fs');
 const BASE = (process.env.PLAYTEST_URL || 'http://localhost:8765') + '/index.html';
 const SIZES = (process.env.SIZES || process.env.PLAYTEST_SIZES || '1280x800,iPhone 13').split(',').map(s => s.trim());
-const MAX = +(process.env.MAXMOVES || 300);
+const MAX = +(process.env.MAXMOVES || 300), THINK = +(process.env.THINK || 0);   // THINK: ms you take over each move
 const OUT = path.join(__dirname, 'out/town-fight');
 let fails = 0;
 const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + w); };
@@ -34,8 +35,9 @@ async function run(b, size) {
   console.log(`--- ${size} (${await p.evaluate(() => innerWidth)}px)`);
   const hideAuth = () => p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
   await p.evaluate(([s, f]) => { localStorage.setItem('gt-town', JSON.stringify(s)); localStorage.setItem('gt-username', 'playtest-town'); if (f) localStorage.setItem('gt-fight', '1'); else localStorage.removeItem('gt-fight'); }, [save(), process.env.FIGHT !== '0']);
-  await p.goto(BASE + '#/town/plaza'); await p.reload(); await p.waitForTimeout(1000); await hideAuth();
-  await p.evaluate(() => TownPlay.start('office')); await p.waitForTimeout(1500); await hideAuth();
+  const [pairId, place] = (process.env.PAIR || 'office:plaza').split(':');
+  await p.goto(BASE + `#/town/${place}`); await p.reload(); await p.waitForTimeout(1000); await hideAuth();
+  await p.evaluate(id => TownPlay.start(id), pairId); await p.waitForTimeout(1500); await hideAuth();
   // the page's own log: each move's landing (time, seat), each new line, each new reading
   await p.evaluate(() => {
     window.__L = { moves: [], lines: [], reads: [] }; let n = -1, bub = null, fl = null;
@@ -51,10 +53,11 @@ async function run(b, size) {
   while (q.phase === 'play' && q.n < MAX && Date.now() - t0 < 16 * 60000) {
     if (q.offer) { await p.locator('.pt-say.pt-offer button', { hasText: 'Keep playing' }).click({ force: true }).catch(() => {}); }
     if (q.my) {
+      if (THINK) await p.waitForTimeout(THINK);   // (a person's think: the reader's time to catch up)
       await p.evaluate(async () => { const g = TownPlay.game; let mv = null;
         try { const { pol, sz } = await townPolicy(g, { pro: 'kato', kyu: 8 }); const idx = pol.map((v, i) => [v, i]).filter(([v, i]) => i < sz * sz && g.legal(i % sz, Math.floor(i / sz))).sort((a, b) => b[0] - a[0]); if (idx.length && idx[0][0] > 0.002) mv = [idx[0][1] % sz, Math.floor(idx[0][1] / sz)]; } catch (e) {}
         if (!mv) { for (let r = 0; r < 19 && !mv; r++) for (let c = 0; c < 19 && !mv; c++) if (g.legal(c, r)) mv = [c, r]; }
-        if (mv && g.S.moves.length < 230) TownPlay.move(mv[0], mv[1]); else TownPlay.move(-1, -1); });   // (late on: pass, so the game ends)
+        if (mv && g.S.moves.length < (g.S.size === 9 ? 60 : 230)) TownPlay.move(mv[0], mv[1]); else TownPlay.move(-1, -1); });   // (late on: pass, so the game ends)
       await p.waitForTimeout(150);
     } else await p.waitForTimeout(250);
     const nl = await p.evaluate(() => window.__L.lines.length);
