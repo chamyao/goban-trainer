@@ -1,4 +1,4 @@
-/* ================= Pair Town: a modern town where every battle is a game of pair go =================
+/* ================= Baduk Society: a modern town where every battle is a game of pair go =================
    The user: "I was more interested in the town/rpg aspect" (of the Wii Bakugan game: your own character, a park of
    people to challenge, earning, a shop, a notice board), "new town. the battle is a go game", "I think we can do pair
    go", "lets make it modern", painted scenes ("yeah lets try 2"). Original: no names, characters or art from any game.
@@ -6,7 +6,7 @@
    You and a partner against a pair of challengers. The order is Black 1 (you), White 1, Black 2 (your partner), White 2,
    and round again; partners don't talk, so you read each other's moves. Partners are what you collect: each has a
    strength and a style (one of the pro-style networks, aiplay.js) and a bond that grows as you win together.
-   Wins pay coins; the notice board sets goals. Plan: docs/pair-town-plan.md.
+   Wins pay coins; the notice board sets goals. Plan: docs/baduk-society-plan.md.
 
    Version 1: the park (a painted scene from Graphics when it's in, a drawn stand-in until then), three partners,
    four challenger pairs (9x9), coins, the notice board and a small gift shop. Kept in this browser (gt-town). */
@@ -196,7 +196,7 @@ const TownPlay = {
 // ---------------------------------------------------------------- the pages
 function viewTownPlay() {
   crumbs.textContent = ""; root.textContent = "";
-  crumbs.append(h("a", { href: "#/town" }, "Pair Town"), " / ", "Pair go");
+  crumbs.append(h("a", { href: "#/town" }, "Baduk Society"), " / ", "Pair go");
   const P = TownPlay, wrap = h("div", { class: "play pt-play" });
   root.append(wrap);
   P.listeners.clear();
@@ -222,14 +222,14 @@ function viewTownPlay() {
 
 function viewTown() {
   crumbs.textContent = ""; root.textContent = "";
-  crumbs.append(h("a", { href: "#/town" }, "Pair Town"));
+  crumbs.append(h("a", { href: "#/town" }, "Baduk Society"));
   const wrap = h("div", { class: "pt-town" }); root.append(wrap);
   let st = Town.load();
   if (!st) {   // your character: a name for now (looks come with the art)
     const name = h("input", { class: "rec-field", placeholder: "Your name", maxlength: 16, value: (typeof Sync !== "undefined" && Sync.username) || "" });
     wrap.append(h("div", { class: "sgf-loader pt-intro" }, [
-      h("div", { class: "cat-title" }, "Pair Town"),
-      h("p", {}, "A neighbourhood where everyone plays pair go: you and a partner against two challengers, taking turns. Partners can't talk, so read each other's moves."),
+      h("div", { class: "cat-title" }, "Baduk Society"),
+      h("p", {}, "Welcome to the Baduk Society: a neighbourhood where everyone plays pair go. You and a partner take on two challengers, taking turns. Partners can't talk, so read each other's moves."),
       h("p", {}, "Hana, who plays at the park every day, will be your first partner."),
       h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); viewTown(); } }, "Start")])]));
     return;

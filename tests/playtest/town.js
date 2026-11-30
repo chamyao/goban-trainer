@@ -1,4 +1,4 @@
-// Pair Town (town.js): your name, the park's four pairs, a pair game in the right order (you, their first, your
+// Baduk Society (town.js): your name, the park's four pairs, a pair game in the right order (you, their first, your
 // partner, their second), the three other seats played by the networks, and a win's coins, bond, notice board and recruit.
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});let fails=0;

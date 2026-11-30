@@ -1,4 +1,6 @@
-# Pair Town: plan
+# Baduk Society: plan
+
+(Named "Baduk Society" by the user; the code keeps the route `#/town`, the file `town.js` and the `pt-` classes.)
 
 The user liked the town and RPG side of the Wii Bakugan game: your own character, a park full of people to challenge,
 earning, a shop, a notice board and collecting a team. They asked for **a new town** where **the battle is a game of
@@ -34,7 +36,7 @@ names, characters or art from any other game.
 ## Version 1 (in now)
 
 - `town.js`: `#/town` (the park, partners, notice board, shop) and `#/town/play` (the pair game on the site's board).
-  There's a Pair Town card on the Library's Events shelf.
+  There's a Baduk Society card on the Library's Events shelf.
 - Four pairs: the Lee siblings (20k/19k), the skate crew (16k/15k), two from the office (13k/12k) and the go club
   seniors (10k/9k). Three partners: Hana 13k, Kai 11k and Yuna 9k.
 - Kept in this browser (`gt-town`). Syncing with the progress row comes later.

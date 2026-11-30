@@ -2470,9 +2470,9 @@ async function viewLibrary() {
       h("div", { class: "row" }, [h("span", { class: "badge dan" }, "pro"), h("span", { class: "cnt" }, "explorer")]),
     ]),
     // poker: postflop spots, answered by a game-theory solver (poker.js)
-    // Pair Town (town.js): a modern town where every battle is pair go
+    // Baduk Society (town.js): a modern town where every battle is pair go
     "~town": () => h("a", { class: "book book-town", href: "#/town" }, [
-      h("div", { class: "t" }, "Pair Town"), h("div", { class: "n" }, "a neighbourhood of pair go: you and a partner against two challengers; coins, partners to win over, a notice board"),
+      h("div", { class: "t" }, "Baduk Society"), h("div", { class: "n" }, "a neighbourhood of pair go: you and a partner against two challengers; coins, partners to win over, a notice board"),
       h("div", { class: "row" }, [h("span", { class: "badge" }, "new"), h("span", { class: "cnt" }, (() => { try { const t = JSON.parse(localStorage.getItem("gt-town")); return t ? `🪙 ${t.coins}` : "pair go"; } catch { return "pair go"; } })())]),
     ]),
     "~poker": () => h("a", { class: "book book-poker", href: "#/poker" }, [
@@ -5945,7 +5945,7 @@ async function route() {
   Review.els = null;
   Review.giveBack();   // (a game borrowed by another page)
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  Theme.apply(parts[0] === "tk" || (parts[0] === "town" && parts[1] === "play"));   // (a Pair Town match has its own painted scene, town.js)
+  Theme.apply(parts[0] === "tk" || (parts[0] === "town" && parts[1] === "play"));   // (a Baduk Society match has its own painted scene, town.js)
   document.body.classList.remove("pt-match");
   // a story's opening scroll left open when you leave the story (the Library tab, Back) stayed over the page and
   // took its clicks: it goes with the story
@@ -5964,7 +5964,7 @@ async function route() {
   else if (parts[0] === "review") viewReview();
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
-  else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Pair Town)
+  else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Baduk Society)
   else if (parts[0] === "town") viewTown();
   else if (parts[0] === "ai") viewAI();
   else if (parts[0] === "play") viewPlay(parts[1]);
