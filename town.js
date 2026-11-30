@@ -25,16 +25,16 @@ const TOWN = {
   pairs: [
     { id: "kids", main: true, spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
       hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned.",
-      after: "You're really good! Will you show us that move again sometime?" },
+      after: "You're really good! Will you show us that move again sometime?", lost: "Jiwoo: We won! Minho, we WON!" },
     { id: "rivals", main: true, spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
       hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and one of their crowd might want to team up with you.",
-      after: "Alright, alright. You two play like one person." },
+      after: "Alright, alright. You two play like one person.", lost: "Dex: Drinks are on you. Come back anytime." },
     { id: "office", main: true, spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
       hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain.",
-      after: "Back to the spreadsheets. Same table tomorrow?" },
+      after: "Back to the spreadsheets. Same table tomorrow?", lost: "Ms. Ito: A good lunch break. Same time tomorrow, if you like." },
     { id: "club", main: true, spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
       hi: "Young people! Show us what you've learned.", note: "Win, and the girl who sketches them from the bench might ask to join you.",
-      after: "Hmph. In my day... no. Well played. The club's door is open to you." },
+      after: "Hmph. In my day... no. Well played. The club's door is open to you.", lost: "Mr. Oh: Not bad, young ones. Come back when the stones feel lighter." },
   ],
   // the story's pairs (the Critic, round 1: "no arc and no ending"; the user: "just go for an entertaining game"):
   // the rival pair, the Blue Hour duo, met at the skate park and the go club and waiting in the Cup final, and the Cup's
@@ -193,7 +193,9 @@ const TownPlay = {
     st.game = S; Town.save(st);
     this.game = pairGame(S, { role: "host", color: BLACK, token: null });
     this.status = /^[A-Z][\w. -]+: /.test(pair.hi) ? pair.hi : `${pair.a.name}: "${pair.hi}"`;
-    location.hash = "#/town/play";
+    // already on the board (a game started from the result panel): no hashchange, so draw the new game here (Testing:
+    // "Play them again" ran the new game unseen behind the old result)
+    if (location.hash === "#/town/play") viewTownPlay(); else location.hash = "#/town/play";
   },
   resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); return true; },
   persist() { const st = Town.load(); if (st) { st.game = this.game.S; Town.save(st); } },
@@ -269,7 +271,9 @@ const TownPlay = {
     if (!g || g.phase !== "play" || g.myTurn || this.thinking) return;
     const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
-    this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
+    // (a partner's line stays up for a few seconds beside who's thinking: Testing found it overwritten at once)
+    const said = this.said && Date.now() < this.said.until ? `${this.said.text} · ` : "";
+    this.thinking = true; this.status = `${said}${who.name} is thinking…`; this.emit();
     const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
     try {
       const { pol, grid, sz, me } = await townPolicy(g);
@@ -297,7 +301,7 @@ const TownPlay = {
       this.status = pick ? "" : `${who.name} passes.`;
       // your partner says something now and then after their own move (their 2nd, 5th, 9th and 13th)
       const at = [1, 4, 8, 12].indexOf(Math.floor(k / 4));
-      if (pick && seat === 2 && at >= 0) { const L = TOWN.says[P.partnerId] || []; if (L.length) this.status = `${P.partner.name}: "${L[(at + (g.S.created || 0)) % L.length]}"`; }
+      if (pick && seat === 2 && at >= 0) { const L = TOWN.says[P.partnerId] || []; if (L.length) { this.status = `${P.partner.name}: "${L[(at + (g.S.created || 0)) % L.length]}"`; this.said = { text: this.status, until: Date.now() + 4000 }; } }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
     } catch (e) {
       console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`;
