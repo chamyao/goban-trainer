@@ -1645,13 +1645,13 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-foe.now { filter: none; transform: translateY(-6px); z-index: 1; }
 .pt-foe.now figcaption { background: #e8590c; color: #fff; }
 body.pt-match .play > aside, body.pt-match .play .board-card { position: relative; z-index: 1; }
-@media (max-width: 1279px) { :root { --pt-fh: clamp(150px, 24vh, 220px); } .pt-foe + .pt-foe { margin-left: -40px; } }   /* (the gap beside the board) */
+@media (max-width: 1279px) { :root { --pt-fh: clamp(140px, 22vh, 200px); } .pt-foes { right: -14px; } .pt-foe + .pt-foe { margin-left: -40px; } }   /* (the gap beside the board) */
 @media (max-width: 700px) { .pt-foes { display: none; } }   /* (phones: the board needs the width, as the partner) */
 
 /* Baduk Society match: the Pass / Resign card see-through, so the challengers behind it show (the user: "make the
    pass etc buttons translucent so the opponents show") */
 body.pt-match aside > .panel:has(> .rv-actions) { background: transparent; border-color: transparent; box-shadow: none; }
-body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button { background: rgba(255, 253, 247, .42); border-color: rgba(255, 255, 255, .55);
+body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button { background: rgba(255, 253, 247, .55); border-color: rgba(255, 255, 255, .55);
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); color: #1d1a16; text-shadow: 0 1px 1px rgba(255,255,255,.6); }
 body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button:hover { background: rgba(255, 253, 247, .7); }
 body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button:disabled { opacity: .55; }
