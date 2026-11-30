@@ -116,8 +116,22 @@ const TOWN = {
 
 const Town = {
   KEY: "gt-town",
-  load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || null; } catch { return null; } },
-  save(s) { try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch {} },
+  load() {
+    let s = null; try { s = JSON.parse(localStorage.getItem(this.KEY)) || null; } catch {}
+    // (a season from before the sync: into the synced progress once, stamped old, so a copy saved anywhere since wins)
+    if (s && !this.seeded) { this.seeded = 1; try { const p = loadProgress(); if (!p.town) { p.town = { s, at: 1 }; localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); if (typeof Sync !== "undefined") Sync.scheduleSave(); } } catch {} }
+    return s;
+  },
+  // kept in this browser (gt-town) and with the synced progress (progress.town, stamped: the copy saved last wins), so a
+  // game and the season follow you to another device (apo110: "pair games are these saved and syncd? it looks like my
+  // game got wiped")
+  save(s) {
+    try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch {}
+    try { const p = loadProgress(); p.town = { s, at: Date.now() }; localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); if (typeof Sync !== "undefined") Sync.scheduleSave(); } catch {}
+  },
+  merge(l, r) { return !r ? l : !l ? r : (r.at || 0) > (l.at || 0) ? r : l; },
+  // after a sync: the synced copy, when it's newer than this browser's, becomes this browser's
+  adopt(t) { if (t && t.s) try { localStorage.setItem(this.KEY, JSON.stringify(t.s)); } catch {} },
   fresh(name) { return { name, coins: 0, partner: "hana", partners: { hana: { bond: 0 } }, won: 0, beat: {}, wonWith: {}, goals: {}, game: null }; },
   // a partner's strength with you: one rank stronger per bond level (the user: "the bond should also increase strength,
   // lets say 1 rank per bond")
@@ -197,6 +211,12 @@ const TownPlay = {
   game: null, listeners: new Set(), thinking: false, status: "",
   emit() { for (const f of this.listeners) f(); },
   seatName(i) { const P = this.game.S.pair; return [this.game.S.names[BLACK], P.a.name, P.partner.name, P.b.name][i % 4]; },
+  // a new match from a place, asked first when a game is under way (it would replace it: apo110, "my game got wiped")
+  go(pairId) {
+    const st0 = Town.load(), on = st0 && st0.game && st0.game.phase !== "finished" && st0.game.pair;
+    if (on && !confirm(`Your game against ${on.a.name} & ${on.b.name} is still going (move ${st0.game.moves.length}). Start a new one instead?`)) { location.hash = "#/town/play"; return; }
+    this.start(pairId);
+  },
   start(pairId) {
     const st = Town.load(), pair = Town.now(Town.pair(pairId), st), pid = st.partner, pt = TOWN.partners[pid];
     const S = FriendPlay.fresh({ size: pair.size || 19, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
@@ -212,7 +232,7 @@ const TownPlay = {
     // their opening line: a talk card with their face (the Critic, round 4: the final opened on a grey status line)
     const hi = /^([A-Z][\w. -]+): "?(.*?)"?$/.exec(pair.hi) || [];
     this.opener = { pic: hi[1] === pair.b.name ? pair.b.pic : pair.a.pic, name: hi[1] || pair.a.name, text: hi[1] ? hi[2] : pair.hi };
-    this.status = ""; this.offer = false;
+    this.status = ""; this.offer = false; this.view = null;
     // already on the board (a game started from the result panel): no hashchange, so draw the new game here (Testing:
     // "Play them again" ran the new game unseen behind the old result)
     if (location.hash === "#/town/play") viewTownPlay(); else location.hash = "#/town/play";
@@ -266,7 +286,28 @@ const TownPlay = {
     this.status = on ? `You'll tap ${g.S.pair.partner.name}'s next move.` : "";
     this.emit(); if (!on) this.maybeAI();
   },
+  // the game's history (apo110: "should be able to view the move history in the game"): view = moves shown, null = live
+  view: null,
+  viewAt(g) {
+    const n = g.S.moves.length; if (this.view == null || this.view >= n) return null;
+    let grid = g.blank(), last = null;
+    for (let i = 0; i < this.view; i++) { const [c, r] = g.S.moves[i]; last = null; if (c < 0) continue; grid = applyMove(grid, c, r, g.colorOf(i)) || grid; last = [c, r]; }
+    return { grid, last };
+  },
+  step(d) {
+    const g = this.game, n = g.S.moves.length, v = this.view == null ? n : this.view;
+    const to = d === -Infinity ? 0 : d === Infinity ? n : Math.max(0, Math.min(n, v + d));
+    this.view = to >= n ? null : to; this.emit();
+  },
   overlay(goban, g) {
+    // the last round's stones numbered (four moves: yours, theirs, your partner's, theirs), so a move is easy to follow
+    const upto = this.view == null ? g.S.moves.length : this.view, { grid } = this.viewAt(g) || g.replay();
+    for (let i = Math.max(0, upto - 4); i < upto; i++) {
+      const [c, r] = g.S.moves[i]; if (c < 0 || grid[r][c] === EMPTY) continue;
+      goban.el("text", { x: goban.px(c), y: goban.py(r) + goban.cell * 0.15, "text-anchor": "middle", "font-size": goban.cell * (i + 1 >= 100 ? 0.36 : 0.44), "font-weight": 700,
+        fill: grid[r][c] === BLACK ? "#fff" : "#111", "pointer-events": "none", class: "pt-num" }).textContent = String(i + 1);
+    }
+    if (this.view != null) return;
     const h0 = g.S.hint; if (!h0 || h0.at !== g.S.moves.length || g.phase !== "play") return;
     const sz = g.S.size, c = h0.idx % sz, r = Math.floor(h0.idx / sz);
     goban.el("circle", { cx: goban.px(c), cy: goban.py(r), r: goban.cell * 0.38, fill: "#2f9e44", "fill-opacity": 0.45, stroke: "#2f9e44", "stroke-width": 2.5, "pointer-events": "none", class: "pt-hint" });
@@ -293,7 +334,7 @@ const TownPlay = {
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
     if (seat === 2) this.bubble = null;   // (the partner's line goes when it's their turn again)
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit(); let failed = false;
-    const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 450 + Math.random() * 700 : 900 + Math.random() * 1300);   // (a 19x19 game is long: quicker seats)
+    const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 1000 + Math.random() * 800 : 1200 + Math.random() * 1200) + (seat === 3 ? 1000 : 0);   // (seat 3 answers your partner: a second more to take their move in; apo110, "time to take in my partners move")   // (a 19x19 game is long: quicker seats)
     try {
       const { pol, grid, sz, me, own, value } = await townPolicy(g, who);
       // a hopeless game (the Critic, round 4: a 20k loss dragged on 154 moves to W+88.5): once the opponents' own reading
@@ -450,6 +491,8 @@ function viewTownPlay() {
   const P = TownPlay, wrap = h("div", { class: "play pt-play" });
   root.append(wrap);
   P.listeners.clear();
+  const sg = (Town.load() || {}).game;   // (a newer copy from another device, after a sync: that one)
+  if (sg && P.game && (sg.created !== P.game.S.created || (sg.seq || 0) > (P.game.S.seq || 0))) P.game = null;
   if (!P.game && !P.resume()) { location.hash = "#/town"; return; }
   window.scrollTo(0, 0);   // (the Critic, round 1: on a phone the game opened scrolled past the board)
   // each match has its own painted place behind the board, apart from the site's theme (the user: "fresh backgrounds
@@ -482,7 +525,14 @@ function viewTownPlay() {
     const offer = P.offer && g.phase === "play" ? h("div", { class: "pt-say pt-offer" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), "\"They've got this one. Call it, and we'll go again?\""]),
       h("div", { class: "controls" }, [h("button", { class: "primary", onclick: () => { P.offer = false; P.resign(); } }, "Call it"), h("button", { onclick: () => { P.offer = false; P.emit(); } }, "Keep playing")])]) : "";
     const bub = P.bubble && g.phase === "play" ? h("div", { class: "pt-bubble" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), P.bubble.text])]) : "";
-    g.extra = () => h("div", {}, [order, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
+    // the history: step through the moves while the game goes on (the board shows that position, play waits for "Live")
+    const n = g.S.moves.length, v = P.view == null ? n : P.view, who = i => P.seatName(g.seat(i - 1));
+    const hist = n ? h("div", { class: "pt-hist" }, [
+      ...[["⏮", -Infinity, "First move"], ["◀", -1, "Back a move"], ["▶", 1, "Forward a move"], ["⏭", Infinity, "Live"]].map(([t, d, label]) =>
+        (b => (b.disabled = d < 0 ? v === 0 : P.view == null, b))(h("button", { type: "button", title: label, "aria-label": label, onclick: () => P.step(d) }, t))),
+      h("span", { class: "meta-sub" }, P.view == null ? `Move ${n}${n ? ` · ${who(n)}` : ""}` : `Viewing move ${v} of ${n}${v ? ` · ${who(v)}` : ""}`),
+      P.view != null ? h("button", { type: "button", class: "pt-live", onclick: () => P.step(Infinity) }, "Back to live") : ""]) : "";
+    g.extra = () => h("div", {}, [order, hist, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();
@@ -610,7 +660,7 @@ function townPlace(wrap, st, pl) {
     box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(p.a.pic, "pt-portrait"), townFace(p.b.pic, "pt-portrait")]), h("b", {}, p.name),
       h("p", {}, say(p, beat && p.after ? p.after : p.hi)),
       h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.ladder ? `They've been practising since you beat them: ${p.ladder} rank${p.ladder > 1 ? "s" : ""} stronger. ` : ""}${p.note || ""} A win pays ${p.coins} coins${p.main && !beat ? " and their stamp" : ""}. ${(p.size || 19) === 9 ? "A quick 9×9 game, to start." : "A full 19×19 game."}`),
-      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
+      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.go(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
   };
   scene.dataset.place = pl.id;   // (its light: a tint for the people in it, style.css)
   if (here.length > 1) scene.classList.add("pt-two");   // (two pairs: smaller on phones, style.css)
@@ -674,7 +724,7 @@ function townPlace(wrap, st, pl) {
       cup.champion ? h("p", { class: "pt-champ" }, `🏆 Champions${cup.champion > 1 ? ` ×${cup.champion}` : ""}! You can defend the Cup any time.`) : "",
       n < 4 ? h("p", {}, `Collect the four stamps to enter: ${n}/4.`) : h("div", {}, [
         h("p", {}, `Next: the ${R[nextR]}, ${cupP.a.name} & ${cupP.b.name} (${AIRank.text(cupP.a.kyu)} & ${AIRank.text(cupP.b.kyu)}). Three wins in a row take the Cup; a loss ends the run.`),
-        h("button", { class: "primary", onclick: () => TownPlay.start(cupP.id) }, `Play the ${R[nextR]} with ${pt.name}`)])]);
+        h("button", { class: "primary", onclick: () => TownPlay.go(cupP.id) }, `Play the ${R[nextR]} with ${pt.name}`)])]);
     box.append(cupPanel, h("div", { class: "pt-panels pt-panels-2" }, [board, partners]));
   }
 }

@@ -182,6 +182,7 @@ const Sync = {
       if (bookId === "ev") { local.ev = Events.merge(local.ev, remote.ev); continue; }   // (events.js)
       if (bookId === "av") { local.av = Avatars.merge(local.av, remote.av); continue; }   // the avatars collected (avatars.js)   // the event ledger (events.js)
       if (bookId === "aig") { local.aig = AIPlay.merge(local.aig, remote.aig); continue; }   // the games against the avatars (aiplay.js)
+      if (bookId === "town") { const w = Town.merge(local.town, remote.town); if (w !== local.town) { local.town = w; Town.adopt(w); } continue; }   // Baduk Society (town.js): the copy saved last
       if (bookId === "aiRank") { local.aiRank = AIRank.merge(local.aiRank, remote.aiRank); continue; }   // the promotion ladder (aiplay.js)
       const b = local[bookId] || (local[bookId] = {});
       for (const pid in remote[bookId]) if (b[pid] !== 1) b[pid] = remote[bookId][pid];
@@ -5000,7 +5001,8 @@ function playGame(g, P = OGSPlay) {
   const sz = g.size || 19;
   const svg = document.createElementNS(SVGNS, "svg");
   const boardCard = h("div", { class: "board-card" }, [svg]);
-  const { grid, last } = g.replay();
+  const view = g.phase === "play" && P.viewAt ? P.viewAt(g) : null;   // (an earlier move, browsing the game: Baduk Society's history)
+  const { grid, last } = view || g.replay();
   const removed = g.removed;
   const scoring = g.phase === "stone removal";
 
@@ -5009,7 +5011,7 @@ function playGame(g, P = OGSPlay) {
       if (grid[r][c] === EMPTY || grid[r][c] === WALL) return;
       const pts = [...groupAndLiberties(grid, c, r).stones].map(k => [(k - k % N) / N, k % N]);
       P.setRemoved(pts, !removed.has(r * N + c));
-    } else if (g.myTurn && grid[r][c] === EMPTY && applyMove(grid, c, r, g.myColor)) {
+    } else if (!view && g.myTurn && grid[r][c] === EMPTY && applyMove(grid, c, r, g.myColor)) {
       // (on a phone with tiny points the board itself asks for a second tap: Goban.tap; a confirm here as well made
       // it four taps a move)
       g.pending = null; g.error = "";
@@ -5017,10 +5019,10 @@ function playGame(g, P = OGSPlay) {
     }
   });
   goban.hoverColor = g.myColor || BLACK;
-  goban.render(grid, last, g.myTurn || scoring);
+  goban.render(grid, last, (g.myTurn && !view) || scoring);
   if (P.overlay) P.overlay(goban, g);   // (games against an avatar: where it would have played your move, AIPlay)
   if (typeof Avatars !== "undefined") Avatars.onGame(g);   // the avatar's word as a game begins and ends
-  if (g.pending && g.myTurn)
+  if (g.pending && g.myTurn && !view)
     goban.el("circle", { cx: goban.px(g.pending[0]), cy: goban.py(g.pending[1]), r: goban.cell * .47, opacity: .55,
                          fill: g.myColor === BLACK ? "url(#bs)" : "url(#ws)", "pointer-events": "none" });
   for (const k of removed) { // dead stones: fade and cross out

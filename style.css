@@ -1621,3 +1621,10 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-offer { flex-wrap: wrap; background: #fff4e6; }
 .pt-offer > span { flex: 1; min-width: 0; }
 .pt-offer .controls { flex-basis: 100%; margin-top: 6px; }
+
+/* Baduk Society: the game's history, step by step (apo110) */
+.pt-hist { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.pt-hist button { font: inherit; font-size: 14px; min-width: 36px; padding: 5px 8px; border-radius: 8px; border: 1px solid #ddd6c6; background: #faf8f2; color: var(--ink); cursor: pointer; }
+.pt-hist button:disabled { opacity: .4; cursor: default; }
+.pt-hist .pt-live { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pt-hist .meta-sub { margin: 0 4px; }
