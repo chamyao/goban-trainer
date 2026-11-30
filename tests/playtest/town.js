@@ -44,6 +44,7 @@ check(after.coins===before.coins-5&&after.partners.kai.bond===before.partners.ka
 // hints (one per bond level): ask your partner (a green mark), or guide their next move (you tap it)
 await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.partner='hana';s.partners.hana.bond=5;s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));});
 await p.evaluate(()=>TownPlay.start('office'));await p.waitForTimeout(600);
+check(await p.evaluate(()=>TownPlay.game.S.pair.partner.kyu)===11,'bond level 2: Hana plays at 11k (13k, 2 ranks for bond)');
 check(await p.evaluate(()=>TownPlay.game.S.hints)===2&&/Hints: 2 of 2/.test(await p.locator('.pt-hints').textContent()),'bond level 2: two hints this game');
 await p.locator('.pt-hints button',{hasText:'Ask Hana'}).click();
 for(let i=0;i<40;i++){await p.waitForTimeout(250);if(await p.locator('circle.pt-hint').count())break;}

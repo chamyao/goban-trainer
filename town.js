@@ -54,6 +54,9 @@ const Town = {
   load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || null; } catch { return null; } },
   save(s) { try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch {} },
   fresh(name) { return { name, coins: 0, partner: "hana", partners: { hana: { bond: 0 } }, won: 0, beat: {}, wonWith: {}, goals: {}, game: null }; },
+  // a partner's strength with you: one rank stronger per bond level (the user: "the bond should also increase strength,
+  // lets say 1 rank per bond")
+  kyuWith(id, st) { return TOWN.partners[id].kyu - this.level(((st.partners || {})[id] || {}).bond || 0); },
   level(pts) { let l = 0; TOWN.BOND.forEach((n, i) => { if (pts >= n) l = i; }); return l; },
   // goals newly met pay out once
   claim(s) {
@@ -95,7 +98,7 @@ const TownPlay = {
     const st = Town.load(), pair = TOWN.pairs.find(p => p.id === pairId), pid = st.partner, pt = TOWN.partners[pid];
     const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
-    S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: pt.kyu, pro: pt.pro }, a: pair.a, b: pair.b };
+    S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b };
     // hints (the user: "for each bond level, you can give or recieve an additional hint per game"): one per bond level,
     // either asked of your partner (where they'd play your move) or given to them (you tap their next move)
     S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
@@ -303,7 +306,7 @@ function viewTown() {
     wrap.append(h("div", { class: "pt-going" }, [h("span", {}, "A game is under way. "), h("a", { href: "#/town/play" }, "Back to the board →")]));
   }
   const pt = TOWN.partners[st.partner];
-  wrap.append(h("div", { class: "pt-top" }, [h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
+  wrap.append(h("div", { class: "pt-top" }, [h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
   // the park: the painted scene (Graphics), a drawn stand-in until it's in; the challengers stand in it
   const scene = h("div", { class: "pt-scene" }, [h("div", { class: "pt-place" }, "The park")]);
   const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = "assets/town/park.webp?v=1";
@@ -323,7 +326,7 @@ function viewTown() {
   const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {
     const mine = st.partners[id];
     return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
-      h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(p.kyu)} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
+      h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
       h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
       mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown(); } }, "Team up") : ""]);
   })]);
