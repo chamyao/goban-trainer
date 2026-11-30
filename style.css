@@ -730,7 +730,7 @@ html.tk-fullwin-on, html.tk-fullwin-on body { overflow: hidden; overscroll-behav
 /* a narrow game window: the objective goes under the buttons rather than behind them */
 /* counsel still to act on, under the goal (tk-world.js activeHint) */
 .town-goal-hint { display: block; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(199, 154, 74, .45); font-style: italic; opacity: .82; font-size: .9em; }
-@media (max-width: 560px) { .tk-map.tk-town .town-goal { top: 46px; right: 10px; max-width: none; } }
+@media (max-width: 560px) { .tk-map.tk-town .town-goal { top: 58px; right: 10px; max-width: none; } }   /* (clear of the top row: Move, Exit full, Menu end at 52 px on a phone: Testing) */
 /* the travellers' go table (tk-table.js) */
 .tk-table-panel { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 16; width: min(92%, 460px); padding: 8px 12px;
   color: #f4ead2; background: rgba(40, 24, 16, .9); border: 2px solid #c79a4a; border-radius: 8px; font-family: Georgia, "Songti SC", serif; line-height: 1.4; }
@@ -1493,3 +1493,9 @@ body.pt-match .byo-voice { display: none; }
 .pt-res-champ { padding: 8px 10px; border-radius: 8px; background: linear-gradient(90deg, #fff4d1, #ffe8a3); color: #5a4100; }
 .pt-cup { margin-bottom: 10px; border: 2px solid #d4a63a; }
 .pt-pair.rival .pt-tag { border-color: #3b5bdb; }
+
+/* the story page's header in the site themes (Testing: Misaeng in Seasonal/Tavern): the book tabs keep their own chip
+   colours over a theme's link colour, and the book line and native title read on a dark wall */
+body .tk-worlds a.tk-world:not(.on) { color: #5c5546; }
+body.theme-tavern .tk-head .sub { color: #e8cf9a; }
+body.theme-tavern .tk-head h2 .zh, body[class*="season-"] .tk-head h2 .zh { color: #ffa08c; }

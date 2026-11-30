@@ -1654,11 +1654,12 @@ function tkLevelBuild(host, worldN, key, { w, node, src, p, book }, { back, agai
   const boardCard = h("div", { class: "board-card" });
   boardCard.append(svg);
   const status = h("div", { id: "status" });
-  const turnBadge = h("span", { class: "badge turn" }, "黑先 Black to play");
+  const en = w.lang === "en", L = (zh, e) => en ? e : `${zh} ${e}`;   // an English-only book (Misaeng): no Chinese on its level page (Testing)
+  const turnBadge = h("span", { class: "badge turn" }, L("黑先", "Black to play"));
   const btnExplore = h("button", {}, "Explore");
   const treeBox = h("div", { class: "movetree", style: "height:auto; max-height:320px" });
   const note = h("div", { class: "source-note", style: "display:none" });
-  const treePanel = h("div", { class: "panel", style: "display:none" }, [h("h2", {}, "解答 Solution tree"), treeBox]);
+  const treePanel = h("div", { class: "panel", style: "display:none" }, [h("h2", {}, L("解答", "Solution tree")), treeBox]);
   const verdict = h("div", { class: "tk-verdict" });
   const bossPanel = node.boss ? h("div", { class: "panel tk-boss" }, [
     TKArt.get(node.boss.who, "bust"),
@@ -1671,23 +1672,23 @@ function tkLevelBuild(host, worldN, key, { w, node, src, p, book }, { back, agai
   const aside = h("aside", {}, [
     ...(bossPanel ? [bossPanel] : []),
     h("div", { class: "panel" }, [
-      h("h2", {}, `第${worldN}卷 ${w.zh} · Book ${worldN} · ${w.name}`),
-      h("div", { class: "meta-title" }, [`${node.place_zh || node.place} · ${TK_ROLE_ZH[node.role] || ""}`,
+      h("h2", {}, en ? `Book ${w.book || worldN} · ${w.name}` : `第${worldN}卷 ${w.zh} · Book ${worldN} · ${w.name}`),
+      h("div", { class: "meta-title" }, en ? `${node.place} · ${TK.roleLabel(node)}` : [`${node.place_zh || node.place} · ${TK_ROLE_ZH[node.role] || ""}`,
         h("span", { class: "tk-en" }, ` ${node.place} · ${TK.roleLabel(node)}`)]),
       h("div", { class: "meta-sub" }, [node.role === "boss" ? "" : `${w.lang === "en" ? "from" : "出自 from"} ${src.title} · `,   // English-only: no Chinese to strip
         h("a", { href: p.url || `https://www.101weiqi.com/q/${p.id}/`, target: "_blank" }, w.lang === "en" ? "source" : "来源 source")]),
-      h("div", { class: "badges" }, [...(p.lv || node.grade ? [h("span", { class: "badge" }, p.lv || node.grade)] : []), ...(p.qt ? [h("span", { class: "badge" }, p.qt)] : []), turnBadge]),
+      h("div", { class: "badges" }, [...(p.lv || node.grade ? [h("span", { class: "badge" }, p.lv || node.grade)] : []), ...(p.qt && !en ? [h("span", { class: "badge" }, p.qt)] : []), turnBadge]),
       stakes || "",
     ]),
-    h("div", { class: "panel" }, [h("h2", {}, "状态 Status"), status, note, verdict]),
+    h("div", { class: "panel" }, [h("h2", {}, L("状态", "Status")), status, note, verdict]),
     treePanel,
     h("div", { class: "panel" }, [
-      h("h2", {}, "操作 Controls"),
+      h("h2", {}, L("操作", "Controls")),
       h("div", { class: "controls" }, [
-        h("button", { onclick: () => trainer.undo() }, "悔棋 Undo"),
-        h("button", { onclick: () => trainer.hint() }, "提示 Hint"),
-        h("button", { onclick: () => trainer.reset() }, "重来 Reset"),
-        h("button", { class: "wide", onclick: back }, "← 返回 Back"),
+        h("button", { onclick: () => trainer.undo() }, L("悔棋", "Undo")),
+        h("button", { onclick: () => trainer.hint() }, L("提示", "Hint")),
+        h("button", { onclick: () => trainer.reset() }, L("重来", "Reset")),
+        h("button", { class: "wide", onclick: back }, `← ${L("返回", "Back")}`),
       ]),
     ]),
   ]);
@@ -1697,7 +1698,7 @@ function tkLevelBuild(host, worldN, key, { w, node, src, p, book }, { back, agai
   host.classList.add("tk-enter");
   setTimeout(() => host.classList.remove("tk-enter"), 500);
   if (TK.restLeft(key) > 0) tkRestLock(boardCard, key);
-  trainer = new Trainer(book, 0, { svg, boardCard, status, turnBadge, btnExplore, treePanel, treeBox, note, noEngine: true });
+  trainer = new Trainer(book, 0, { svg, boardCard, status, turnBadge, btnExplore, treePanel, treeBox, note, noEngine: true, enOnly: en });
   btnExplore.addEventListener("click", () => trainer.toggleExplore());
   window.__trainer = trainer;
   const t = trainer;
