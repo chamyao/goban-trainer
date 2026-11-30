@@ -24,13 +24,17 @@ const TOWN = {
   // challenger pairs in the park, weakest first; coins for a win (a loss pays 2)
   pairs: [
     { id: "kids", spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
-      hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned." },
+      hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned.",
+      after: "You're really good! Will you show us that move again sometime?" },
     { id: "rivals", spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
-      hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and Kai wants to team up with you." },
+      hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and one of their crowd might want to team up with you.",
+      after: "Alright, alright. You two play like one person." },
     { id: "office", spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
-      hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain." },
+      hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain.",
+      after: "Back to the spreadsheets. Same table tomorrow?" },
     { id: "club", spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
-      hi: "Young people! Show us what you've learned.", note: "Win, and Yuna, who sketches them, asks to join you." },
+      hi: "Young people! Show us what you've learned.", note: "Win, and the girl who sketches them from the bench might ask to join you.",
+      after: "Hmph. In my day... no. Well played. The club's door is open to you." },
   ],
   // the notice board
   goals: [
@@ -43,10 +47,11 @@ const TOWN = {
   // the gift shop: a gift raises a partner's bond
   gifts: [
     { id: "juice", name: "Juice from the machine", coins: 5, bond: 1 },
-    { id: "snack", name: "Convenience-store snack", coins: 12, bond: 2 },
-    { id: "book", name: "A go book", coins: 30, bond: 4 },
+    { id: "snack", name: "Convenience-store snack", coins: 12, bond: 3 },
+    { id: "book", name: "A go book", coins: 30, bond: 8 },
   ],
   BOND: [0, 2, 5, 9, 14, 20],   // bond points for each level
+  PLAYED: 20,   // moves for a game to count as played (a loss pays, a gift may follow)
 };
 
 const Town = {
@@ -244,16 +249,20 @@ const TownPlay = {
       st.partners[pid].bond = (st.partners[pid].bond || 0) + 2;
       lines.push(`You won! +${pair.coins} coins.`, `${pt.name}: "${pt.win}"`);
       for (const [id, p] of Object.entries(TOWN.partners)) if (p.recruit === pair.id && !st.partners[id]) { st.partners[id] = { bond: 0 }; lines.push(`${p.name} wants to team up with you! (Partners)`); }
-    } else {
+    } else if (S.moves.length >= TOWN.PLAYED) {   // a loss played out: a little, for the effort
       st.coins += 2; st.partners[pid].bond = (st.partners[pid].bond || 0) + 1;
       lines.push("You lost this one. +2 coins.", `${pt.name}: "${pt.lose}"`);
+    } else {   // resigned early (the Critic, round 1: twenty instant resigns took a partner to bond 5 in a minute)
+      lines.push("Resigned early: no coins or bond this time.", `${pt.name}: "${pt.lose}"`);
     }
+    if (won || S.moves.length >= TOWN.PLAYED) st.played = (st.played || 0) + 1;   // (a game played: a gift may be given again)
     const lv1 = Town.level(st.partners[pid].bond);
     if (lv1 > lv0) lines.push(`Bond with ${pt.name}: level ${lv1}!`);
     for (const g of Town.claim(st)) lines.push(`Notice board: "${g.text}" done, +${g.coins} coins.`);
     st.game = S; Town.save(st);
     this.status = lines.join(" ");
   },
+  noLobby: true,   // (playGame: no "Back to lobby" here, "Back to town" instead)
   review(g, err) { FriendPlay.review(g, err); },
   finishedButtons() { return [h("button", { class: "primary", onclick: () => { const st = Town.load(); const pid = st && st.game && st.game.pair && st.game.pair.id, pl = TOWN_PLACES.find(x => x.pair === pid); if (st) { st.game = null; Town.save(st); } location.hash = pl ? `#/town/${pl.id}` : "#/town"; } }, "Back to town")]; },
 };
@@ -266,6 +275,7 @@ function viewTownPlay() {
   root.append(wrap);
   P.listeners.clear();
   if (!P.game && !P.resume()) { location.hash = "#/town"; return; }
+  window.scrollTo(0, 0);   // (the Critic, round 1: on a phone the game opened scrolled past the board)
   // each match has its own painted place behind the board, apart from the site's theme (the user: "fresh backgrounds
   // for each of the matches separate from the site theme"): assets/town/match/<pair>.webp, the park until it's painted
   document.body.classList.add("pt-match"); document.body.classList.toggle("pt-bright", P.game.S.pair.id === "office");   // (the office plaza is bright in the middle)
@@ -374,7 +384,7 @@ function townPlace(wrap, st, pl) {
     const beat = (st.beat || {})[pair.id];
     const talk = () => {
       box.textContent = "";
-      box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(pair.a.pic, "pt-portrait"), townFace(pair.b.pic, "pt-portrait")]), h("b", {}, pair.name), h("p", {}, `"${pair.hi}"`), h("p", { class: "meta-sub" }, `${pair.a.name} (${AIRank.text(pair.a.kyu)}) and ${pair.b.name} (${AIRank.text(pair.b.kyu)}). ${pair.note} A win pays ${pair.coins} coins.`),
+      box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(pair.a.pic, "pt-portrait"), townFace(pair.b.pic, "pt-portrait")]), h("b", {}, pair.name), h("p", {}, `"${beat && pair.after ? pair.after : pair.hi}"`), h("p", { class: "meta-sub" }, `${pair.a.name} (${AIRank.text(pair.a.kyu)}) and ${pair.b.name} (${AIRank.text(pair.b.kyu)}). ${pair.note} A win pays ${pair.coins} coins.`),
         h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(pair.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
     };
     // the two of them, standing in their place: one pair a scene, room to breathe
@@ -384,11 +394,14 @@ function townPlace(wrap, st, pl) {
     talk();
   }
   if (pl.id === "shop") {
+    // one gift per partner per game played (the Critic, round 1: gifts had no cap and no choice)
+    const meP = st.partners[st.partner] || {}, giftOk = meP.giftAt == null || meP.giftAt < (st.played || 0);
     box.append(h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
-      (b => (b.disabled = st.coins < gf.coins, b))(h("button", { class: "pt-gift", onclick: () => {
-        const s2 = Town.load(); if (s2.coins < gf.coins) return;
-        s2.coins -= gf.coins; s2.partners[s2.partner].bond = (s2.partners[s2.partner].bond || 0) + gf.bond; Town.claim(s2); Town.save(s2); viewTown("shop");
-      } }, `${gf.name} · ${gf.coins} 🪙`)))]));
+      (b => (b.disabled = st.coins < gf.coins || !giftOk, b))(h("button", { class: "pt-gift", onclick: () => {
+        const s2 = Town.load(), me = s2.partners[s2.partner]; if (s2.coins < gf.coins || (me.giftAt != null && me.giftAt >= (s2.played || 0))) return;
+        s2.coins -= gf.coins; me.bond = (me.bond || 0) + gf.bond; me.giftAt = s2.played || 0; Town.claim(s2); Town.save(s2); viewTown("shop");
+      } }, `${gf.name} · +${gf.bond} bond · ${gf.coins} 🪙`))),
+      giftOk ? "" : h("div", { class: "meta-sub" }, `${pt.name} has had a gift. Play a game together first.`)]));
   }
   if (pl.id === "hall") {
     const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {

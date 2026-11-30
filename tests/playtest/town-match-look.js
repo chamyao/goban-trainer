@@ -70,10 +70,14 @@ async function run(b, size) {
       foes, board: r(svg), ctrls, moves: k, seat: g ? g.seat(k) : -1, phase: g ? g.phase : '', sx: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   let L = await look();
+  // phones (≤700 px): the fixed portrait stays out of a match (Primary, after the Critic's round 1: it sat over the board; the seat chips carry her face)
+  if (W <= 700) check(!L.shown || !L.fx || !L.nameVis, 'phone: no fixed partner portrait over the board (her face is in the seat chips)');
+  else {
   check(L.fx && /assets\/town\/people\/hana\.webp/.test(L.src) && L.leadOk, `the corner holds Hana's portrait, not the picked avatar (src "${L.src}")`);
   check(!/portraits/.test(L.src), 'the picked site avatar is not shown in the match');
   const tagIn = L.tagR && L.tagR.x >= 0 && L.tagR.r <= W + 1 && L.tagR.y >= 0 && L.tagR.b <= H + 1;
-  check(L.nameVis && L.name === 'Hana' && tagIn, `the corner names her: "${L.name}" ${L.nameVis ? 'on screen' : 'not shown'}${L.tagR ? ` at ${Math.round(L.tagR.x)},${Math.round(L.tagR.y)} ${Math.round(L.tagR.w)}x${Math.round(L.tagR.h)}` : ''}`);
+    check(L.nameVis && L.name === 'Hana' && tagIn, `the corner names her: "${L.name}" ${L.nameVis ? 'on screen' : 'not shown'}${L.tagR ? ` at ${Math.round(L.tagR.x)},${Math.round(L.tagR.y)} ${Math.round(L.tagR.w)}x${Math.round(L.tagR.h)}` : ''}`);
+  }
   // the tag covers no more of the board than the portrait does: any part of it over the board lies on the portrait
   const ov = (a, c) => a && c ? { x: Math.max(a.x, c.x), y: Math.max(a.y, c.y), r: Math.min(a.r, c.r), b: Math.min(a.b, c.b) } : null, ar = q => q ? Math.max(0, q.r - q.x) * Math.max(0, q.b - q.y) : 0;
   const tb = ov(L.tagR, L.board), extra = ar(tb) - ar(ov(tb, L.leadR));
