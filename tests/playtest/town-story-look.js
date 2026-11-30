@@ -152,7 +152,7 @@ async function run(b, size) {
   await backToTown();
   const riv = await p.evaluate(P => ({ pairs: [...document.querySelectorAll(P)].map(e => e.getAttribute('aria-label') + (e.classList.contains('rival') || e.classList.contains('new') ? ' (rival)' : '') + ': ' + ((e.querySelector('.pt-tag small, .pt-hot-tag small') || {}).textContent || '')), talk: (document.querySelector('.pt-talk') || {}).innerText || '' }), PEOPLE);
   const R1 = await p.evaluate(() => { const r = Town.pair('rival1'); return `${AIRank.text(r.a.kyu)} & ${AIRank.text(r.b.kyu)}`; });
-  check(riv.pairs.some(x => x.startsWith(`The Blue Hour duo (rival): ${R1} · new!`)) && /Dae-ho: So you're the new pair/.test(riv.talk), `the rival pair at the skate park, speaking first (${riv.pairs.join('; ')}; "${riv.talk.slice(0, 80)}")`);
+  check(riv.pairs.some(x => x.startsWith(`The Blue Hour duo (rival): ${R1} · optional · new!`)) && /Dae-ho: So you're the new pair/.test(riv.talk), `the rival pair at the skate park, speaking first (${riv.pairs.join('; ')}; "${riv.talk.slice(0, 80)}")`);
   // the two pairs side by side in the scene: their figures and tags clear of each other
   // what shows of them: the people (their pictures' painted pixels are what the eye sees; their boxes) and the name tags
   const two = await p.evaluate(P => { const pairs = [...document.querySelectorAll(P)].filter(e => e.querySelector('small')), sc = document.querySelector('.pt-scene').getBoundingClientRect();
@@ -177,7 +177,7 @@ async function run(b, size) {
   await backToTown();
   const riv2 = await p.evaluate(P => [...document.querySelectorAll(P)].map(e => e.getAttribute('aria-label') + ': ' + ((e.querySelector('.pt-tag small, .pt-hot-tag small') || {}).textContent || '')), PEOPLE);
   const R2 = await p.evaluate(() => { const r = Town.pair('rival2'); return `${AIRank.text(r.a.kyu)} & ${AIRank.text(r.b.kyu)}`; });
-  check(riv2.some(x => x.startsWith(`The Blue Hour duo, again: ${R2} · new!`)), `the rivals again at the go club (${riv2.join('; ')})`);
+  check(riv2.some(x => x.startsWith(`The Blue Hour duo, again: ${R2} · optional · new!`)), `the rivals again at the go club (${riv2.join('; ')})`);
   const top4 = await p.evaluate(() => [...document.querySelectorAll('.pt-top .pt-stamps i')].map(i => i.className).join(','));
   note(`the stamps in the top bar: ${top4}`);
   // 7. the Society Cup: a loss ends the run, then three wins to champion
@@ -227,16 +227,16 @@ async function live(b) {
   await p.evaluate(() => TownPlay.start('kids')); await p.waitForTimeout(1500);
   const seen = [], statuses = new Set();
   for (let i = 0; i < 400; i++) {
-    const q = await p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn, phase: g.phase, status: (document.querySelector('.pt-status') || {}).textContent || '' }; });
+    const q = await p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn, phase: g.phase, status: ((document.querySelector('.pt-bubble') || {}).textContent || '') + ((document.querySelector('.pt-status') || {}).textContent || '') }; });   // (her line is in its own bubble since Primary's round-3 work)
     statuses.add(`${q.n}: ${q.status}`);
-    if (/Hana: "/.test(q.status) && !seen.some(x => x.status === q.status && x.n === q.n)) seen.push(q);
+    if (/Hana: /.test(q.status) && !seen.some(x => x.status === q.status && x.n === q.n)) seen.push(q);
     if (q.phase !== 'play' || q.n >= 10) break;
     if (q.my) await p.evaluate(() => { const g = TownPlay.game; for (const [x, y] of [[4, 4], [2, 6], [6, 2], [2, 2], [6, 6], [4, 2], [2, 4], [6, 4], [4, 6]]) if (g.legal(x, y)) return TownPlay.move(x, y); });
     await p.waitForTimeout(150);
   }
   check(seen.length >= 1, `Hana speaks after her 2nd move (${seen.map(x => `at move ${x.n}: ${x.status}`).join('; ') || 'nothing; statuses seen: ' + [...statuses].join(' | ')})`);
   // which line on which of her moves: her 2nd, 5th, 9th and 13th (the code's [1, 4, 8, 12]), index floor(k/4) % lines
-  const order = await p.evaluate(() => [0, 1, 2, 3].map(at => TOWN.says.hana[(at + (TownPlay.game.S.created || 0)) % TOWN.says.hana.length]));
+  const order = await p.evaluate(() => { const L = TOWN.says.hana.calm; return [0, 1, 2, 3].map(at => L[(at + (TownPlay.game.S.created || 0)) % L.length]); });   // (calm lines after quiet moves; fighting ones after contact)
   check(new Set(order).size === order.length, `her four lines in a game are four different lines (her 2nd, 5th, 9th, 13th moves: ${order.map(x => `"${x}"`).join(', ')})`);
   // "Ask": on the same position, Hana's hint and Kai's; both among the network's best few
   const hints = {};

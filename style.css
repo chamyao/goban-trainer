@@ -1591,3 +1591,21 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-map .pt-sign.locked .pt-pin-tag b, .pt-map .pt-sign.locked .pt-pin-tag small { color: #ece6de; }
 .pt-map .pt-sign.locked { opacity: 1; }
 .pt-map .pt-fog { -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); }
+
+/* Baduk Society, after the Critic's round 3: waist-up people at the scene's foot, names above their heads, the pair
+   you're not talking to dimmed, kids smaller; the partner's line in a bubble; phones get a taller scene */
+.pt-vn .pt-figs { height: calc(var(--k, 1) * 64cqh); }
+.pt-vn .pt-figs img { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.pt-vn .pt-tag { position: absolute; left: 50%; top: -8px; bottom: auto; transform: translate(-50%, -100%); }
+.pt-vn { transition: opacity .2s, filter .2s; }
+.pt-vn.dim { filter: grayscale(.4) brightness(.6); }
+.pt-vn.dim:hover { filter: grayscale(.15) brightness(.85); }
+.pt-bubble { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 7px 11px; border-radius: 14px 14px 14px 4px; background: #fffdf2; color: #222;
+  border: 2px solid #e8590c; box-shadow: 0 2px 6px rgba(0,0,0,.15); font-size: 14px; }
+.pt-bubble .pt-face { width: 30px; height: 30px; margin: 0; }
+@media (max-width: 700px) {
+  .pt-scene.pt-scene-one { aspect-ratio: 4 / 3; }
+  .pt-vn .pt-figs { height: calc(var(--k, 1) * 60cqh); }
+  .pt-talkbox .pt-talkfaces { display: none; }
+  .pt-vn .pt-tag { font-size: 10px; padding: 1px 6px; }
+}
