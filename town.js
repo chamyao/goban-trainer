@@ -25,16 +25,16 @@ const TOWN = {
   pairs: [
     { id: "kids", main: true, spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
       hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned.",
-      after: "You're really good! Will you show us that move again sometime?" },
+      after: "You're really good! Will you show us that move again sometime?", lost: "Jiwoo: We won! Minho, we WON!" },
     { id: "rivals", main: true, spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
       hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and one of their crowd might want to team up with you.",
-      after: "Alright, alright. You two play like one person." },
+      after: "Alright, alright. You two play like one person.", lost: "Dex: Drinks are on you. Come back anytime." },
     { id: "office", main: true, spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
       hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain.",
-      after: "Back to the spreadsheets. Same table tomorrow?" },
+      after: "Back to the spreadsheets. Same table tomorrow?", lost: "Ms. Ito: A good lunch break. Same time tomorrow, if you like." },
     { id: "club", main: true, spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
       hi: "Young people! Show us what you've learned.", note: "Win, and the girl who sketches them from the bench might ask to join you.",
-      after: "Hmph. In my day... no. Well played. The club's door is open to you." },
+      after: "Hmph. In my day... no. Well played. The club's door is open to you.", lost: "Mr. Oh: Not bad, young ones. Come back when the stones feel lighter." },
   ],
   // the story's pairs (the Critic, round 1: "no arc and no ending"; the user: "just go for an entertaining game"):
   // the rival pair, the Blue Hour duo, met at the skate park and the go club and waiting in the Cup final, and the Cup's
@@ -56,7 +56,7 @@ const TOWN = {
     { id: "cup2", cup: 2, bg: "match/cup", name: "Cup semi-final: the go club seniors", coins: 40,
       a: { name: "Mr. Oh", pic: "oh", kyu: 8, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 7, pro: "otake" },
       hi: "Mrs. Han: The Cup brings out the best in old bones. Don't go easy on us.", after: "Mr. Oh: Go on, then. The final's waiting.", lost: "Mrs. Han: Not this year, young ones." },
-    { id: "cup3", cup: 3, rival: true, bg: "match/cup", name: "Cup final: the Blue Hour duo", coins: 100,
+    { id: "cup3", cup: 3, rival: true, bg: "scene/cup-final", bg2: "match/cup", name: "Cup final: the Blue Hour duo", coins: 100,
       a: { name: "Dae-ho", pic: "daeho", kyu: 6, pro: "kato" }, b: { name: "Mina", pic: "mina", kyu: 5, pro: "goseigen" },
       hi: "Dae-ho: Told you it'd be us. Mina, let's finish it.", after: "Mina: ...Well played. Next season we'll be waiting.", lost: "Dae-ho: Ha! The Cup's ours. Come back next season." },
   ],
@@ -186,14 +186,16 @@ const TownPlay = {
     const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
     S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b,
-      bg: pair.bg || `match/${pair.id}`, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
+      bg: pair.bg || `match/${pair.id}`, bg2: pair.bg2, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
     // hints (the user: "for each bond level, you can give or recieve an additional hint per game"): one per bond level,
     // either asked of your partner (where they'd play your move) or given to them (you tap their next move)
     S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
     st.game = S; Town.save(st);
     this.game = pairGame(S, { role: "host", color: BLACK, token: null });
     this.status = /^[A-Z][\w. -]+: /.test(pair.hi) ? pair.hi : `${pair.a.name}: "${pair.hi}"`;
-    location.hash = "#/town/play";
+    // already on the board (a game started from the result panel): no hashchange, so draw the new game here (Testing:
+    // "Play them again" ran the new game unseen behind the old result)
+    if (location.hash === "#/town/play") viewTownPlay(); else location.hash = "#/town/play";
   },
   resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); return true; },
   persist() { const st = Town.load(); if (st) { st.game = this.game.S; Town.save(st); } },
@@ -269,7 +271,9 @@ const TownPlay = {
     if (!g || g.phase !== "play" || g.myTurn || this.thinking) return;
     const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
-    this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
+    // (a partner's line stays up for a few seconds beside who's thinking: Testing found it overwritten at once)
+    const said = this.said && Date.now() < this.said.until ? `${this.said.text} · ` : "";
+    this.thinking = true; this.status = `${said}${who.name} is thinking…`; this.emit();
     const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
     try {
       const { pol, grid, sz, me } = await townPolicy(g);
@@ -297,7 +301,7 @@ const TownPlay = {
       this.status = pick ? "" : `${who.name} passes.`;
       // your partner says something now and then after their own move (their 2nd, 5th, 9th and 13th)
       const at = [1, 4, 8, 12].indexOf(Math.floor(k / 4));
-      if (pick && seat === 2 && at >= 0) { const L = TOWN.says[P.partnerId] || []; if (L.length) this.status = `${P.partner.name}: "${L[(at + (g.S.created || 0)) % L.length]}"`; }
+      if (pick && seat === 2 && at >= 0) { const L = TOWN.says[P.partnerId] || []; if (L.length) { this.status = `${P.partner.name}: "${L[(at + (g.S.created || 0)) % L.length]}"`; this.said = { text: this.status, until: Date.now() + 4000 }; } }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
     } catch (e) {
       console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`;
@@ -417,7 +421,8 @@ function viewTownPlay() {
   document.body.classList.add("pt-match"); document.body.classList.toggle("pt-bright", P.game.S.pair.id === "office");   // (the office plaza is bright in the middle)
   const bg = `assets/town/${P.game.S.pair.bg || "match/" + P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
   document.body.style.setProperty("--pt-bg", `url(${fall})`);
-  const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${bg})`); }; im.src = bg;
+  const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${im.src})`); };
+  im.onerror = () => { const b2 = P.game.S.pair.bg2; if (b2 && !im.dataset.two) { im.dataset.two = 1; im.src = `assets/town/${b2}.webp?v=1`; } }; im.src = bg;
   const rerender = () => {
     if (!wrap.isConnected) { P.listeners.delete(rerender); return; }
     const g = P.game; wrap.textContent = "";
@@ -519,6 +524,13 @@ function viewTown(placeId) {
   wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."), list);
 }
 
+// the painted-in scenes' regions (assets/town/scene/hotspots.json), and whether a scene's painting is there
+let townSpots = null;
+function townScene(key) {
+  townSpots = townSpots || fetch("assets/town/scene/hotspots.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return townSpots.then(all => all[key] ? new Promise(ok => { const im = new Image(); im.onload = () => ok(all[key]); im.onerror = () => ok(null); im.src = `assets/town/scene/${key}.webp?v=1`; }) : null);
+}
+
 // a place: its painted scene, and who's there
 function townPlace(wrap, st, pl) {
   const pt = TOWN.partners[st.partner];
@@ -550,6 +562,24 @@ function townPlace(wrap, st, pl) {
       h("div", { class: "pt-tag" }, [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`)])]));
   });
   if (here.length) talk(here.find(p => p.rival && !(st.beat || {})[p.id]) || here[0]);   // (someone new speaks first)
+  // the scene with its people painted in (the user: "feel free to paint the characters in the scene as well ... we are
+  // optimizing the product"): assets/town/scene/<key>.webp and its people's regions (hotspots.json); tapping someone
+  // painted there opens their talk. Until a place's painting is in, the waist-up stand-ins above remain.
+  const key = { park: "park-kids", plaza: "plaza-office", skate: here.some(p => p.id === "rival1") ? "skate-both" : "skate-crew",
+    club: here.some(p => p.id === "rival2") ? "club-both" : "club-seniors", hall: `hall-${st.partner}` }[pl.id];
+  if (key) townScene(key).then(spots => {
+    if (!spots || !scene.isConnected) return;
+    scene.style.backgroundImage = `url(assets/town/scene/${key}.webp?v=1)`; scene.classList.add("painted", "pt-painted-people");
+    scene.querySelectorAll(".pt-vn").forEach(e => e.remove());
+    for (const [id, r] of Object.entries(spots)) {
+      const p = here.find(x => x.id === id), partner = TOWN.partners[id];
+      if (!p && !partner) continue;
+      const label = p ? p.name : partner.name, beat = p && (st.beat || {})[p.id];
+      scene.append(h("button", { class: "pt-hot" + (p && p.rival && !beat ? " new" : ""), style: `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`, "aria-label": label,
+        onclick: () => { if (p) return talk(p); const b = [...box.querySelectorAll(".pt-partner button")].find(x => x.textContent.startsWith(`Talk with ${partner.name}`)); if (b) b.click(); else { const tb = h("div", { class: "sgf-loader pt-talkbox" }, [h("b", {}, partner.name), h("p", {}, `"${partner.hi}"`)]); box.prepend(tb); tb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } } },
+        [h("span", { class: "pt-hot-tag" }, [h("b", {}, label), p ? h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`) : ""])]));
+    }
+  });
   if (pl.id === "shop") {
     // one gift per partner per game played (the Critic, round 1: gifts had no cap and no choice)
     const meP = st.partners[st.partner] || {}, giftOk = meP.giftAt == null || meP.giftAt < (st.played || 0);

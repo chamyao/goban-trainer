@@ -1,0 +1,71 @@
+--- 1280x800 (1280px)
+ok   the arrival: laid out (330–950 of 1280px)
+ok   the arrival: Hana sees the bowls, the Cup, the stamps ("BADUK SOCIETY You've just moved into the flat by the river bridge. The movers are still carrying boxes when a girl with a go board under her…")
+ok   the top bar: four empty stamps (, , , )
+ok   the top bar: the bond, "Bond 0 · Acquaintance0/2"
+ok   the top bar: laid out (152–1128 of 1280px)
+ok   an early resign: "Resigned", no pay ("Resigned Hana: "I'll think about that game tonight." No coins or bond for an early resign.")
+ok   an early resign pays nothing (coins 0, bond 0)
+FAIL "Play them again" (after an early resign): the screen shows the new game (still the last game's result, "Resigned"; PAIR GO · TESTER & HANA VS MINHO & JIWOO; the game: play, 0 moves)
+ok   "Play them again": a new game with them
+ok   a played-out loss: "You lost · W+10.5", +2 coins, "Play them again" (true)
+ok   the partner's line ("Hana: "I'll think about that game tonight."")
+NOTE a loss to a town pair: no opponents' line on the panel (the plan's "the opponents' line"; town pairs have no "lost" line, only the story and Cup pairs do)
+ok   the loss panel: laid out (815–1139 of 1280px)
+ok   a played-out loss pays 2 coins, no bond (round 2) (coins 2, bond 0)
+FAIL "Play them again" (after a loss): the screen shows the new game (still the last game's result, "You lost · W+10.5"; PAIR GO · TESTER & HANA VS MINHO & JIWOO; the game: play, 0 moves)
+ok   a win: "You won · B+5.5", +10 coins
+ok   the win's panel: the stamp, the goal, the next place ("You won · B+5.5 Hana: "We read each other well today!" "You're really good! Will you show us that move again sometime?" 🪙 +10 Bond 0 · Acquaintance 1/2 Stamp collected! (1/4) ✓ Win your first pair game · +10 coins Skate park is open on the map → Next: Win the")
+ok   the first win: the bond bar reads "Bond 0 · Acquaintance1/2", filled 50% (the save: 1 points, "Bond 0 · Acquaintance1/2")
+ok   the first win: no new tier (level 0), no tier line
+ok   the win panel: laid out (815–1139 of 1280px)
+ok   "Back to town": the park
+ok   the rematch ladder: "The Lee siblings19k & 18k · stamp ✓"; "They've been practising since you beat them: 1 rank stronger. Brother and sister."
+ok   the rematch talk box: laid out (152–1128 of 1280px)
+ok   the town's "Next" path: "Next: Win the stamp from the skate crew at the skate park →" → #/town/skate
+ok   the shop's gifts (Juice from the machine · +1 bond · 5 🪙, Convenience-store snack · +2 bond · 12 🪙, A go book · +3 bond · 25 🪙 (no))
+ok   a gift: bond 1 → 2; then the shelf waits for a game ("Hana has had a gift. Play a game together first.")
+ok   the shop: laid out (152–1128 of 1280px)
+ok   the hall offers "Talk with Hana ★"
+ok   the bond scene: "Hana · Teammate "You moved in by the bridge, right? I've lived here forever. The park table's mine after four o'clock. W"
+ok   the bond scene: laid out (330–950 of 1280px)
+ok   told once: no star after
+ok   the partners' bond bars (Hana: Bond 1 · Teammate2/5; ???: —; ???: —)
+ok   the Cup panel (locked): laid out (152–1128 of 1280px)
+ok   the Cup, locked: "THE SOCIETY CUP Collect the four stamps to enter: 1/4."
+ok   the skate crew: the bond bar reads "Bond 1 · Teammate3/5", filled 33% (the save: 3 points, "Bond 1 · Teammate3/5")
+ok   the skate crew: no new tier (level 1), no tier line
+ok   the skate crew beaten: stamp 2, Kai ("You won · B+5.5 Hana: "We read each other well today!" "Alright, alright. You two play like one person." 🪙 +15 Bond 1 · Teammate 3/5 Stamp collected! (2/4) Kai wants to team up with you! Meet at the ")
+ok   the rival pair at the skate park, speaking first (The skate crew: 15k & 14k · stamp ✓; The Blue Hour duo (rival): 14k & 13k · new!; "The Blue Hour duo
+
+Dae-ho: So you're the new pair everyone's talking about? We'r")
+ok   two pairs in the skate park's scene: their name tags clear of each other and inside it (tags 0 px²)
+ok   the rival talk box: laid out (152–1128 of 1280px)
+ok   the rival pair beaten: their line, +25, no stamp ("You won · B+5.5 Hana: "We read each other well today!" Mina: ...Dae-ho, they read each other. Don't laugh it off. 🪙 +25 Bond 1 · Teammate 4/5 ✓ Beat three diff")
+ok   the rival win panel: laid out (815–1139 of 1280px)
+ok   the office pair beaten: stamp 3
+ok   the seniors beaten: stamp 4, Yuna, the Cup open ("You won · B+5.5 Hana: "We read each other well today!" "Hmph. In my day... no. Well played. The club's door is open to you." 🪙 +30 Bond 2 · Friend 6/9 Stamp collected! (4/4) ✓ Collect all four stamps (beat every pair in town) · +40 coins Yuna wants to team up")
+ok   the fourth stamp panel: laid out (815–1139 of 1280px)
+ok   the rivals again at the go club (The go club seniors: 9k & 8k · stamp ✓; The Blue Hour duo, again: 9k & 8k · new!)
+NOTE the stamps in the top bar: on,on,on,on
+ok   the Cup open: "THE SOCIETY CUP Next: the quarter-final, Dex & Rio (11k & 10k). Three wins in a row take the Cup; a loss ends the run. Play the quarter-fina"
+ok   the Cup panel: laid out (152–1128 of 1280px)
+ok   a Cup loss: the round waits, "Try this round again" (1) ("You lost · W+10.5 Hana: "I'll think about that game tonight." Dex: Next season, then. 🪙 +2 Bond 2 · Friend 6/9 Not this time. The quarter-final waits for you at the hall: try it again whenever you're ready. Next: Hana h")
+ok   the Cup loss panel: laid out (815–1139 of 1280px)
+ok   "Back to town" after a Cup game: the hall
+ok   after the loss, the quarter-final waits at the hall
+ok   the Cup: "Play the quarter-final with Hana"
+ok   the quarter-final won: "On to the semi-final!" ("You won · B+5.5 Hana: "We read each other well today!" Rio: Win the whole thing, alright? Make it worth it. 🪙 +30 Bond ")
+ok   the Cup: "Play the semi-final now"
+FAIL "Play the semi-final now": the screen shows the new game (still the last game's result, "You won · B+5.5"; PAIR GO · TESTER & HANA VS DEX & RIO; the game: play, 0 moves)
+ok   the semi-final won: "On to the final!" ("You won · B+5.5 Hana: "We read each other well today!" Mr. Oh: Go on, then. The final's waiting. 🪙 +40 Bond 2 · Friend ")
+ok   the Cup: "Play the final now"
+FAIL "Play the final now": the screen shows the new game (still the last game's result, "You won · B+5.5"; PAIR GO · TESTER & HANA VS MR. OH & MRS. HAN; the game: play, 0 moves)
+ok   the final won: "Society Cup champions" ("🏆 Society Cup champions! Hana: "We read each other well today!" Mina: ...Well played. Next season we'll be waiting. 🪙 +100 Bond 3 · Trusted 9/14 Hana: bond level 3, Trusted! +1 rank and +1 hint. A new talk waits at the hall. ✓ Win the Society Cup · +100 coins ✓ Reach bond 3 with a partner · +20 coins The whole hall stands. Hana grips the trophy with both hands and laughs. "I didn't freeze. Not o")
+ok   the final: champions, 100 coins, the goal, the ending line (Hana's)
+ok   the champions panel: laid out (815–1139 of 1280px)
+ok   after the Cup: champion in the top bar, the Cup to defend ("THE SOCIETY CUP 🏆 Champions! You can defend the Cup any time. Next: the quarter-final, Dex & Rio (11k & 10k). Three wins in a row take the ")
+ok   the top bar, champion: laid out (152–1128 of 1280px)
+NOTE the save at the end: 489 coins, beat {"kids":1,"rivals":1,"rival1":1,"office":1,"club":1,"cup1":1,"cup2":1,"cup3":1}, cup {"round":0,"champion":1}, partners hana 9, kai 0, yuna 0
+ok   no page errors (0)
+town-story-look: 4 failed
