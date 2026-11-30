@@ -2,10 +2,10 @@
 anime painting style, in a modern everyday city. Original: nothing from Bakugan or any other game.
 
     python3 tools/gen_town.py [SCENE ...]     # -> assets/town/<scene>.webp (1920x1080) + raw/<scene>.webp, ~$0.09 each (2K)
-    python3 tools/gen_town.py people [ID ...] # waist-up portraits, in the avatar portraits' style (ms_ahn as the style
-                                              # reference) -> assets/town/people/<id>.webp, cut out, ~$0.05 each
+    python3 tools/gen_town.py people [ID ...] # waist-up portraits, painted from each description alone (no reference
+                                              # image) -> assets/town/people/<id>.webp, cut out, ~$0.05 each
     python3 tools/gen_town.py fix ID "instruction"  # an edit of a portrait (raw/<id>.webp; the old one kept as
-                                              # raw/<id>.orig.webp), with Hana's portrait as the style reference
+                                              # raw/<id>.orig.webp), painted from the instruction alone
     python3 tools/gen_town.py figures [ID ...] # full-body standing figures, edits of each portrait (same person)
                                               # -> assets/town/figures/<id>.webp, cut out, 400 px tall, ~$0.05 each
 
@@ -44,6 +44,11 @@ SCENES = {
                   "and a small game clock, warm pendant lamps, a polished wooden floor, shelves of go books and a "
                   "large window at the back. The middle of the picture is calm and softly lit, a little darker, with "
                   "no strong detail in the centre. No people at all, empty room. " + "{LOOK}",
+    "match/cup": "Inside a small neighbourhood community hall set up for a go tournament final: a single wooden go "
+                 "table with a board and two stone bowls on a low stage under warm spotlights, colourful pennant "
+                 "bunting strung across the ceiling, a small gold trophy on a side table, rows of empty folding chairs "
+                 "facing the stage. The middle of the picture is calm and softly lit, with no strong detail in the "
+                 "centre. No people at all, no readable text or banners with writing. " + "{LOOK}",
     "map": "A painted illustrated map of a small modern neighbourhood seen from slightly above at an angle, like a "
            "cosy game world map: a winding river runs through it with two small bridges, and roads link six places: "
            "a riverside park with trees and a little playground at the left middle; a small concrete skate park near "
@@ -72,9 +77,12 @@ SCENES = {
 for k in SCENES:
     SCENES[k] = SCENES[k].replace("{LOOK}", LOOK)
 
-PLOOK = ("Waist-up portrait, facing slightly to one side, looking at the viewer, in exactly the same soft anime painting "
-         "style, line work, colouring and lighting as the reference image, but a completely different, original "
-         "person in a modern everyday outfit. Plain flat pure white background, nothing else. No text, no logos.")
+PLOOK = ("Waist-up portrait, facing slightly to one side, looking at the viewer. Polished modern anime illustration "
+         "for a visual novel: clean confident line work, soft cel shading with gentle gradients, warm natural light, "
+         "expressive anime eyes, an original character with their own distinct face shape, features and proportions. "
+         "Plain flat pure white background, nothing else. No text, no logos.")
+# Painted from words alone: a reference portrait lends its face (Ms. Ito got Young-yi's, Mina got Hana's; the user:
+# "lets get some diversity"), so each person's description carries their own distinct look instead
 PEOPLE = {   # id: who (Pair Town's partners and challengers, docs/pair-town-plan.md)
     "hana": "Hana, a calm, steady high-school girl of about sixteen: neat straight black hair in a tidy low ponytail, "
             "a navy school blazer with a small red ribbon, a white collar, a gentle composed smile.",
@@ -99,8 +107,15 @@ PEOPLE = {   # id: who (Pair Town's partners and challengers, docs/pair-town-pla
           "a checked shirt, a wise patient smile.",
     "han": "Mrs. Han, a lively Korean retiree of about sixty-eight: short permed grey hair, a plum floral blouse with a "
            "lilac cardigan, a gold brooch, a sharp amused smile.",
+    "daeho": "Dae-ho, a cocky rival of about eighteen: a tall lanky build, warm tan skin, a sharp angular jaw, hooded "
+             "eyes, ash-grey dyed hair in a messy textured undercut, a crooked cocky grin, a navy bomber jacket over a "
+             "plain white tee, a thin silver chain, one white earbud in one ear, hands in his jacket pockets.",
+    "mina": "Mina, a cool, unsmiling rival of about seventeen: a long oval face, pale cool-toned skin, heavy straight "
+            "dark brows, sharp upturned cat-like eyes with a small beauty mark under one eye, a sleek glossy black bob "
+            "cut asymmetrically longer on one side with no bangs, a cool unimpressed expression, a long grey cardigan "
+            "over a black turtleneck, small silver hoop earrings, arms crossed.",
 }
-FIGURES = ["minho", "jiwoo", "dex", "rio", "park", "ito", "oh", "han"]
+FIGURES = ["minho", "jiwoo", "dex", "rio", "park", "ito", "oh", "han", "daeho", "mina"]
 
 
 def _seedream(prompt, aspect, images=(), size="1K"):
@@ -136,10 +151,9 @@ def _cut(raw):
 
 
 def people(ids):
-    ref = _on_white(ROOT / "assets/tk/portraits/ms_ahn.webp")
     (OUT / "people/raw").mkdir(parents=True, exist_ok=True)
     for i in ids or PEOPLE:
-        raw = _seedream(f"{PEOPLE[i]} {PLOOK}", "3:4", [ref])
+        raw = _seedream(f"{PEOPLE[i]} {PLOOK}", "3:4")
         raw.save(OUT / "people/raw" / f"{i}.webp", quality=95)
         cut = _cut(raw)
         if cut.height > 720:
@@ -153,11 +167,9 @@ def fix(i, instruction):
     orig = rawp.with_name(f"{i}.orig.webp")
     if not orig.exists():
         orig.write_bytes(rawp.read_bytes())
-    ref = Image.open(OUT / "people/raw" / "hana.webp")
-    raw = _seedream("Edit the first image. " + instruction + " Draw it in exactly the same stylized anime painting style "
-                    "as the second image: clean line work, simple soft cel shading, large expressive anime eyes, "
-                    "smooth simplified skin, not realistic. Keep the waist-up framing, pose and outfit. Plain flat "
-                    "pure white background, nothing else.", "3:4", [Image.open(rawp), ref])
+    raw = _seedream("Edit this image. " + instruction + " Keep it a polished modern anime illustration: clean line "
+                    "work, soft cel shading, expressive anime eyes, not realistic. Keep the waist-up framing, pose and "
+                    "outfit. Plain flat pure white background, nothing else.", "3:4", [Image.open(rawp)])
     raw.save(rawp, quality=95)
     cut = _cut(raw)
     if cut.height > 720:
