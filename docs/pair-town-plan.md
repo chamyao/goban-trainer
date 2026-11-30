@@ -1,0 +1,59 @@
+# Pair Town: plan
+
+The user liked the town and RPG side of the Wii Bakugan game: your own character, a park full of people to challenge,
+earning, a shop, a notice board and collecting a team. They asked for **a new town** where **the battle is a game of
+go**, played as **pair go**, in a **modern** setting, with **painted scenes** ("yeah lets try 2"). It's original: no
+names, characters or art from any other game.
+
+## The game
+
+- **Pair go:** you and a partner (Black) against two challengers (White). The order is you, their first, your partner,
+  their second, then round again. Partners don't talk, so you read each other's moves. Two passes in a row end it. The
+  score network marks the dead stones; you accept, then it's area scoring (komi 7.5).
+- **The other three seats:** each plays one of the pro-style networks (`aiplay.js` OwnPlay, AI_TIERS: the 7k or the 10k
+  version of Kato, Sakata, Otake, Kitani, Cho Chikun, Takemiya or Go Seigen). Weaker characters draw a smaller random
+  share of the legal points and play the network's favourite of those, as the avatars do. The share is still a guess;
+  tune it from play.
+- **Board:** 9x9 to start; 13x13 and 19x19 later, as the town opens up.
+
+## The loop
+
+- **Your character:** a name for now. Looks (hair, outfit) come with the art.
+- **The town:** painted places you tap between. Version 1 has the park. Later: the corner shop, the go club, a street,
+  the school roof, the tournament hall.
+- **Challenger pairs:** people standing in the scene. Tap one to talk, then play. Pairs can be replayed. Each has two
+  people with their own strength and style; some pairs fit well together and some clash.
+- **Partners are the collection:** Hana to start; Kai (beat the skate crew), Yuna (beat the go club seniors), more
+  later. Each has a strength, a style and a **bond** (2 per win together, 1 per loss, more from gifts). Bond levels will
+  unlock lines, an outfit and later a small edge.
+- **Coins:** a win pays the pair's coins and a loss pays 2. They're spent at the corner shop on gifts (bond); outfits
+  and cosmetics come later.
+- **Notice board:** goals that pay coins (first win, three pairs beaten, every pair, bond 3, three partners). Later
+  goals open new places and tougher pairs.
+
+## Version 1 (in now)
+
+- `town.js`: `#/town` (the park, partners, notice board, shop) and `#/town/play` (the pair game on the site's board).
+  There's a Pair Town card on the Library's Events shelf.
+- Four pairs: the Lee siblings (20k/19k), the skate crew (16k/15k), two from the office (13k/12k) and the go club
+  seniors (10k/9k). Three partners: Hana 13k, Kai 11k and Yuna 9k.
+- Kept in this browser (`gt-town`). Syncing with the progress row comes later.
+- CSS classes are `pt-*`, because the Three Kingdoms world already uses `town-*`.
+- Test: `tests/playtest/town.js`.
+
+## Art (Graphics)
+
+The painted style is the avatar portraits' style, in a modern everyday setting.
+
+1. **The park:** `assets/town/park.webp`, 16:9 (about 1920×1080), a city park in late afternoon: a go table under a
+   tree, benches, a fountain, a vending machine, the corner shop's front at one side, and open space in the
+   middle-left and middle-right where people will stand. No people painted in.
+2. **Portraits** (waist-up, cut out on transparency): the partners Hana, Kai and Yuna, and the eight challengers.
+3. **Standing figures** of the challengers, small and full-body, to place in the scene.
+4. Later: your character's looks, the other places, partner outfits.
+
+## Next
+
+- The art in place: the park painting, figures in the scene, portraits in the talk box and next to the board.
+- More places and pairs, bond rewards, outfits in the shop, 13x13.
+- Syncing (`progress.town`) once the shape settles.

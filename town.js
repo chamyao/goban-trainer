@@ -1,0 +1,267 @@
+/* ================= Pair Town: a modern town where every battle is a game of pair go =================
+   The user: "I was more interested in the town/rpg aspect" (of the Wii Bakugan game: your own character, a park of
+   people to challenge, earning, a shop, a notice board), "new town. the battle is a go game", "I think we can do pair
+   go", "lets make it modern", painted scenes ("yeah lets try 2"). Original: no names, characters or art from any game.
+
+   You and a partner against a pair of challengers. The order is Black 1 (you), White 1, Black 2 (your partner), White 2,
+   and round again; partners don't talk, so you read each other's moves. Partners are what you collect: each has a
+   strength and a style (one of the pro-style networks, aiplay.js) and a bond that grows as you win together.
+   Wins pay coins; the notice board sets goals. Plan: docs/pair-town-plan.md.
+
+   Version 1: the park (a painted scene from Graphics when it's in, a drawn stand-in until then), three partners,
+   four challenger pairs (9x9), coins, the notice board and a small gift shop. Kept in this browser (gt-town). */
+
+const TOWN = {
+  // partners: kyu (0 = 1d), the pro network whose style they play (AI_PRO's names), how they speak
+  partners: {
+    hana: { name: "Hana", kyu: 13, pro: "otake", style: "steady, takes territory", about: "Plays at the park every day after school. Steady; hates a ragged shape.", start: true,
+            hi: "Let's play our own game. I'll keep things steady.", win: "We read each other well today!", lose: "I'll think about that game tonight." },
+    kai: { name: "Kai", kyu: 11, pro: "kato", style: "fighter", about: "Skateboards to the park. Starts a fight wherever he can.", recruit: "rivals",
+           hi: "Don't hold back. If they come at us, we cut.", win: "That's what I'm talking about!", lose: "Next time I'm cutting earlier." },
+    yuna: { name: "Yuna", kyu: 9, pro: "takemiya", style: "plays toward the centre", about: "Sketches the players from the bench. Builds big frameworks.", recruit: "club",
+            hi: "Give me the centre and I'll make it bloom.", win: "Like painting with stones.", lose: "Too wide this time. I'll narrow it." },
+  },
+  // challenger pairs in the park, weakest first; coins for a win (a loss pays 2)
+  pairs: [
+    { id: "kids", name: "The Lee siblings", a: { name: "Minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
+      hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned." },
+    { id: "rivals", name: "The skate crew", a: { name: "Dex", kyu: 16, pro: "kato" }, b: { name: "Rio", kyu: 15, pro: "chochikun" }, coins: 15,
+      hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and Kai wants to team up with you." },
+    { id: "office", name: "Two from the office", a: { name: "Mr. Park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", kyu: 12, pro: "goseigen" }, coins: 20,
+      hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain." },
+    { id: "club", name: "The go club seniors", a: { name: "Mr. Oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", kyu: 9, pro: "otake" }, coins: 30,
+      hi: "Young people! Show us what you've learned.", note: "Win, and Yuna, who sketches them, asks to join you." },
+  ],
+  // the notice board
+  goals: [
+    { id: "first", text: "Win your first pair game", coins: 10, done: s => s.won >= 1 },
+    { id: "three", text: "Beat three different pairs", coins: 20, done: s => Object.keys(s.beat || {}).length >= 3 },
+    { id: "all", text: "Beat every pair in the park", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
+    { id: "bond", text: "Reach bond 3 with a partner", coins: 20, done: s => Object.values(s.partners || {}).some(p => (p.bond || 0) >= 3) },
+    { id: "trio", text: "Win with three different partners", coins: 30, done: s => Object.keys(s.wonWith || {}).length >= 3 },
+  ],
+  // the gift shop: a gift raises a partner's bond
+  gifts: [
+    { id: "juice", name: "Juice from the machine", coins: 5, bond: 1 },
+    { id: "snack", name: "Convenience-store snack", coins: 12, bond: 2 },
+    { id: "book", name: "A go book", coins: 30, bond: 4 },
+  ],
+  BOND: [0, 2, 5, 9, 14, 20],   // bond points for each level
+};
+
+const Town = {
+  KEY: "gt-town",
+  load() { try { return JSON.parse(localStorage.getItem(this.KEY)) || null; } catch { return null; } },
+  save(s) { try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch {} },
+  fresh(name) { return { name, coins: 0, partner: "hana", partners: { hana: { bond: 0 } }, won: 0, beat: {}, wonWith: {}, goals: {}, game: null }; },
+  level(pts) { let l = 0; TOWN.BOND.forEach((n, i) => { if (pts >= n) l = i; }); return l; },
+  // goals newly met pay out once
+  claim(s) {
+    const got = [];
+    for (const g of TOWN.goals) if (!s.goals[g.id] && g.done(s)) { s.goals[g.id] = 1; s.coins += g.coins; got.push(g); }
+    return got;
+  },
+};
+
+// ---------------------------------------------------------------- the pair game
+let PairGameClass = null;
+const pairGame = (S, me) => new (PairGameClass || (PairGameClass = class extends FriendGame {
+  seat(i) { return i % 4; }   // 0 you (Black), 1 their first (White), 2 your partner (Black), 3 their second (White)
+  get myTurn() { return this.phase === "play" && this.seat(this.S.moves.length) === 0; }
+  get title() { const P = this.S.pair; return `Pair go · ${this.S.names[BLACK]} & ${P.partner.name} vs ${P.a.name} & ${P.b.name}`; }
+  player(color) { const P = this.S.pair; return { username: color === BLACK ? `${this.S.names[BLACK]} & ${P.partner.name}` : `${P.a.name} & ${P.b.name}` }; }
+}))(S, me);
+
+const TownPlay = {
+  game: null, listeners: new Set(), thinking: false, status: "",
+  emit() { for (const f of this.listeners) f(); },
+  seatName(i) { const P = this.game.S.pair; return [this.game.S.names[BLACK], P.a.name, P.partner.name, P.b.name][i % 4]; },
+  start(pairId) {
+    const st = Town.load(), pair = TOWN.pairs.find(p => p.id === pairId), pid = st.partner, pt = TOWN.partners[pid];
+    const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
+    S.phase = "play";
+    S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: pt.kyu, pro: pt.pro }, a: pair.a, b: pair.b };
+    st.game = S; Town.save(st);
+    this.game = pairGame(S, { role: "host", color: BLACK, token: null });
+    this.status = `${pair.a.name}: "${pair.hi}"`;
+    location.hash = "#/town/play";
+  },
+  resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); return true; },
+  persist() { const st = Town.load(); if (st) { st.game = this.game.S; Town.save(st); } },
+  change(fn) {
+    const S = this.game.S, was = S.phase;
+    fn(S); S.seq++;
+    if (was !== "finished" && S.phase === "finished") this.settle();
+    this.persist(); this.emit();
+  },
+  play(c, r) {
+    this.change(S => {
+      S.moves.push([c, r]);
+      const n = S.moves.length;
+      if (n >= 2 && S.moves[n - 1][0] < 0 && S.moves[n - 2][0] < 0) { S.phase = "stone removal"; S.removed = []; S.accepted = {}; }
+    });
+    if (this.game.S.phase === "stone removal") this.markDead();
+  },
+  move(c, r) {
+    const g = this.game;
+    if (this.thinking || !g.myTurn || !g.legal(c, r)) { g.error = c >= 0 && g.myTurn && !this.thinking ? "Not there (a ko must wait a move)." : ""; return this.emit(); }
+    g.error = ""; this.status = "";
+    this.play(c, r);
+    this.maybeAI();
+  },
+  // the other three seats: the seat's pro-style network (aiplay.js OwnPlay), its version and a share of the legal
+  // points drawn at random by the seat's strength (as the avatars), then the network's favourite of those
+  async maybeAI() {
+    const g = this.game;
+    if (!g || g.phase !== "play" || g.myTurn || this.thinking) return;
+    const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
+    this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
+    const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
+    try {
+      const grid = g.replay().grid, sz = g.S.size, me = g.toMove();
+      const tier = who.kyu <= 8 ? "7k" : "10k", base = tier === "7k" ? 7 : 11;
+      const a = await OwnPlay.analyze(g, grid, me, AI_TIERS[tier].url(who.pro));
+      if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+      const pol = a.policy || [], legal = [];
+      for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0 && g.legal(i % sz, Math.floor(i / sz))) legal.push(i);
+      const passP = pol[sz * sz] ?? 0, topP = legal.reduce((m, i) => Math.max(m, pol[i]), 0);
+      let pick = null;
+      if (legal.length && passP < topP) {
+        const share = Math.max(0.2, Math.min(1, 1 - 0.07 * (who.kyu - base)));   // weaker than its network: a smaller share
+        const n = Math.max(1, Math.round(share * legal.length));
+        for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (legal.length - i)); [legal[i], legal[j]] = [legal[j], legal[i]]; }
+        const best = legal.slice(0, n).sort((p, q) => pol[q] - pol[p])[0];
+        pick = { x: best % sz, y: Math.floor(best / sz) };
+        const lastPass = k && g.S.moves[k - 1][0] < 0;
+        if (lastPass && pol[best] < 0.02 && passP > pol[best]) pick = null;
+      }
+      const wait = think - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+      this.status = pick ? "" : `${who.name} passes.`;
+      this.play(pick ? pick.x : -1, pick ? pick.y : -1);
+    } catch (e) {
+      console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`;
+    } finally {
+      this.thinking = false; this.emit();
+      if (this.game === g && g.phase === "play" && !g.myTurn && g.S.seq !== seq0) setTimeout(() => this.maybeAI(), 50);
+    }
+  },
+  async markDead() {
+    const g = this.game, seq = g.S.seq;
+    this.status = "Marking dead stones…"; this.emit();
+    try {
+      const grid = g.replay().grid, sz = g.S.size;
+      const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz));
+      const a = await ScoreEngine.analyze({ board, currentPlayer: g.toMove() === BLACK ? "black" : "white", moveHistory: [], komi: g.S.komi,
+        rules: "chinese", visits: 16, maxTimeMs: 8000, ownershipMode: "root", topK: 1, analysisPvLen: 1, reuseTree: false });
+      if (this.game !== g || g.S.phase !== "stone removal" || g.S.seq !== seq) return;
+      const dead = ScoreEngine.dead(grid, a.ownership || []);
+      this.status = dead.length ? "Dead stones marked: tap a group to change, then accept." : "No dead stones: accept the score, or tap to mark.";
+      this.change(S => { S.removed = dead; });
+    } catch (e) { console.error("[town] marking", e); if (this.game === g) { this.status = "Mark the dead stones, then accept."; this.emit(); } }
+  },
+  setRemoved(points, removed) {
+    this.change(S => { const set = new Set(S.removed); for (const [c, r] of points) removed ? set.add(r * N + c) : set.delete(r * N + c); S.removed = [...set].sort((a, b) => a - b); });
+  },
+  acceptScore() { const sc = this.game.score(); this.change(S => { S.phase = "finished"; S.result = { winner: sc.winner, how: "score", text: sc.text }; }); },
+  resumePlay() { this.change(S => { S.phase = "play"; S.removed = []; S.accepted = {}; }); this.maybeAI(); },
+  resign() { this.change(S => { S.phase = "finished"; S.result = { winner: WHITE, how: "resignation" }; }); },
+  // the end: coins, bond, the pair beaten, a partner who wants to join, the board's goals
+  settle() {
+    const S = this.game.S, st = Town.load(); if (!st || S.settled) return;
+    S.settled = 1;
+    const pair = TOWN.pairs.find(p => p.id === S.pair.id), pid = S.pair.partnerId, pt = TOWN.partners[pid];
+    const won = S.result && S.result.winner === BLACK, lines = [];
+    st.partners[pid] = st.partners[pid] || { bond: 0 };
+    const lv0 = Town.level(st.partners[pid].bond || 0);
+    if (won) {
+      st.coins += pair.coins; st.won = (st.won || 0) + 1; st.beat[pair.id] = (st.beat[pair.id] || 0) + 1; st.wonWith[pid] = 1;
+      st.partners[pid].bond = (st.partners[pid].bond || 0) + 2;
+      lines.push(`You won! +${pair.coins} coins.`, `${pt.name}: "${pt.win}"`);
+      for (const [id, p] of Object.entries(TOWN.partners)) if (p.recruit === pair.id && !st.partners[id]) { st.partners[id] = { bond: 0 }; lines.push(`${p.name} wants to team up with you! (Partners)`); }
+    } else {
+      st.coins += 2; st.partners[pid].bond = (st.partners[pid].bond || 0) + 1;
+      lines.push("You lost this one. +2 coins.", `${pt.name}: "${pt.lose}"`);
+    }
+    const lv1 = Town.level(st.partners[pid].bond);
+    if (lv1 > lv0) lines.push(`Bond with ${pt.name}: level ${lv1}!`);
+    for (const g of Town.claim(st)) lines.push(`Notice board: "${g.text}" done, +${g.coins} coins.`);
+    st.game = S; Town.save(st);
+    this.status = lines.join(" ");
+  },
+  review(g, err) { FriendPlay.review(g, err); },
+  finishedButtons() { return [h("button", { class: "primary", onclick: () => { const st = Town.load(); if (st) { st.game = null; Town.save(st); } location.hash = "#/town"; } }, "Back to the park")]; },
+};
+
+// ---------------------------------------------------------------- the pages
+function viewTownPlay() {
+  crumbs.textContent = ""; root.textContent = "";
+  crumbs.append(h("a", { href: "#/town" }, "Pair Town"), " / ", "Pair go");
+  const P = TownPlay, wrap = h("div", { class: "play pt-play" });
+  root.append(wrap);
+  P.listeners.clear();
+  if (!P.game && !P.resume()) { location.hash = "#/town"; return; }
+  const rerender = () => {
+    if (!wrap.isConnected) { P.listeners.delete(rerender); return; }
+    const g = P.game; wrap.textContent = "";
+    const next = g.phase === "play" && !g.myTurn ? `${P.seatName(g.S.moves.length)}'s move.` : "";   // (yours: the board says so)
+    const order = h("div", { class: "pt-order" }, [0, 1, 2, 3].map(i => h("span", { class: "pt-seat" + (g.phase === "play" && g.seat(g.S.moves.length) === i ? " now" : "") + (i % 2 ? " w" : " b") }, P.seatName(i))));
+    const retry = !P.thinking && g.phase === "play" && !g.myTurn ? h("button", { onclick: () => P.maybeAI() }, "Retry") : "";
+    g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, P.status || next), retry]);
+    wrap.append(...playGame(g, P));
+  };
+  P.listeners.add(rerender); rerender();
+  P.maybeAI();
+}
+
+function viewTown() {
+  crumbs.textContent = ""; root.textContent = "";
+  crumbs.append(h("a", { href: "#/town" }, "Pair Town"));
+  const wrap = h("div", { class: "pt-town" }); root.append(wrap);
+  let st = Town.load();
+  if (!st) {   // your character: a name for now (looks come with the art)
+    const name = h("input", { class: "rec-field", placeholder: "Your name", maxlength: 16, value: (typeof Sync !== "undefined" && Sync.username) || "" });
+    wrap.append(h("div", { class: "sgf-loader pt-intro" }, [
+      h("div", { class: "cat-title" }, "Pair Town"),
+      h("p", {}, "A neighbourhood where everyone plays pair go: you and a partner against two challengers, taking turns. Partners can't talk, so read each other's moves."),
+      h("p", {}, "Hana, who plays at the park every day, will be your first partner."),
+      h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); viewTown(); } }, "Start")])]));
+    return;
+  }
+  if (st.game && st.game.phase !== "finished") {
+    wrap.append(h("div", { class: "pt-going" }, [h("span", {}, "A game is under way. "), h("a", { href: "#/town/play" }, "Back to the board →")]));
+  }
+  const pt = TOWN.partners[st.partner];
+  wrap.append(h("div", { class: "pt-top" }, [h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
+  // the park: the painted scene (Graphics), a drawn stand-in until it's in; the challengers stand in it
+  const scene = h("div", { class: "pt-scene" }, [h("div", { class: "pt-place" }, "The park")]);
+  const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = "assets/town/park.webp?v=1";
+  TOWN.pairs.forEach((p, i) => {
+    const beat = (st.beat || {})[p.id];
+    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: `left:${10 + i * 22}%;top:${38 + (i % 2) * 22}%`, onclick: () => talk(p) },
+      [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? " · beaten" : ""}`)]));
+  });
+  const box = h("div", { class: "pt-talk" });
+  function talk(p) {
+    box.textContent = "";
+    box.append(h("div", { class: "sgf-loader" }, [h("b", {}, p.name), h("p", {}, `"${p.hi}"`), h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.note} A win pays ${p.coins} coins.`),
+      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // partners, the notice board, the shop
+  const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {
+    const mine = st.partners[id];
+    return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
+      h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(p.kyu)} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
+      h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
+      mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown(); } }, "Team up") : ""]);
+  })]);
+  const board = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Notice board"), ...TOWN.goals.map(g =>
+    h("div", { class: "pt-goal" + (st.goals[g.id] ? " done" : "") }, `${st.goals[g.id] ? "✓" : "○"} ${g.text} · ${g.coins} coins`))]);
+  const shop = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
+    (b => (b.disabled = st.coins < gf.coins, b))(h("button", { class: "pt-gift", onclick: () => {
+      const s2 = Town.load(); if (s2.coins < gf.coins) return;
+      s2.coins -= gf.coins; s2.partners[s2.partner].bond = (s2.partners[s2.partner].bond || 0) + gf.bond; Town.claim(s2); Town.save(s2); viewTown();
+    } }, `${gf.name} · ${gf.coins} 🪙`)))]);
+  wrap.append(scene, box, h("div", { class: "pt-panels" }, [partners, board, shop]));
+}

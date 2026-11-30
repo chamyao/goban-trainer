@@ -2470,6 +2470,11 @@ async function viewLibrary() {
       h("div", { class: "row" }, [h("span", { class: "badge dan" }, "pro"), h("span", { class: "cnt" }, "explorer")]),
     ]),
     // poker: postflop spots, answered by a game-theory solver (poker.js)
+    // Pair Town (town.js): a modern town where every battle is pair go
+    "~town": () => h("a", { class: "book book-town", href: "#/town" }, [
+      h("div", { class: "t" }, "Pair Town"), h("div", { class: "n" }, "a neighbourhood of pair go: you and a partner against two challengers; coins, partners to win over, a notice board"),
+      h("div", { class: "row" }, [h("span", { class: "badge" }, "new"), h("span", { class: "cnt" }, (() => { try { const t = JSON.parse(localStorage.getItem("gt-town")); return t ? `🪙 ${t.coins}` : "pair go"; } catch { return "pair go"; } })())]),
+    ]),
     "~poker": () => h("a", { class: "book book-poker", href: "#/poker" }, [
       h("div", { class: "t" }, "Poker · postflop"), h("div", { class: "n" }, "heads-up 100bb hands played from the flop to the river, each decision against a solver; rated like the Stream"),
       h("div", { class: "row" }, [h("span", { class: "badge" }, "solver"), h("span", { class: "cnt" }, prog.pokerElo ? `rating ${prog.pokerElo.r}` : "rated")]),
@@ -2520,7 +2525,7 @@ async function viewLibrary() {
   const shelf = (title, els) => { if (!els.length) return; root.append(h("div", { class: "cat-title" }, title)); root.append(h("div", { class: "book-list" }, els)); };
   // the starred, first: the shelves' cards in their own order, then the problem books
   shelf("Favorites", [...Object.keys(card).filter(id => favs.has(id)).map(show), ...index.filter(b => favs.has(b.id)).map(bookCard)]);
-  shelf("Events", [show("~events"), show("~avatars")]);
+  shelf("Events", [show("~events"), show("~avatars"), show("~town")]);
   shelf("Stories", stories.map(([href]) => show(`~story:${href}`)));
   for (const [cat, title] of Object.entries(cats))
     shelf(title, [...(cat === "tsumego" ? [show("~stream"), show("~turning"), show("~keymoves")] : []), ...index.filter(b => b.category === cat).map(bookCard)]);
@@ -5958,6 +5963,8 @@ async function route() {
   else if (parts[0] === "review") viewReview();
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
+  else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Pair Town)
+  else if (parts[0] === "town") viewTown();
   else if (parts[0] === "ai") viewAI();
   else if (parts[0] === "play") viewPlay(parts[1]);
   else if (parts[0] === "friend" && parts[1]) viewFriend(parts[1]);

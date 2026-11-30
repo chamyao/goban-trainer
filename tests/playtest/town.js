@@ -1,0 +1,44 @@
+// Pair Town (town.js): your name, the park's four pairs, a pair game in the right order (you, their first, your
+// partner, their second), the three other seats played by the networks, and a win's coins, bond, notice board and recruit.
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});let fails=0;
+const check=(ok,what)=>{if(!ok)fails++;console.log((ok?'ok   ':'FAIL ')+what);};
+p.on('pageerror',e=>console.log('ERR',e.message));
+const URL=(process.env.PLAYTEST_URL||'http://localhost:8765')+'/index.html';
+await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
+check(await p.locator('.pt-intro').count()===1,'first visit: your name');
+await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
+check(await p.locator('.pt-pair').count()===4,'the park: four pairs');
+check(/Hana/.test(await p.locator('.pt-top').textContent()),'Hana is your first partner');
+await p.locator('.pt-pair').first().click();await p.waitForTimeout(300);
+await p.locator('.pt-talk button.primary').click();await p.waitForTimeout(800);
+check(/#\/town\/play/.test(p.url()),'the game opens');
+const seats=await p.locator('.pt-seat').allTextContents();
+check(seats.join(',')==='Cham,Minho,Hana,Jiwoo','the order: you, their first, your partner, their second ('+seats.join(',')+')');
+await p.evaluate(()=>TownPlay.move(4,4));
+// the three others play, each in turn, with the real networks
+let n=0;for(let i=0;i<80;i++){await p.waitForTimeout(250);const q=await p.evaluate(()=>[TownPlay.game.S.moves.length,TownPlay.game.myTurn]);n=q[0];if(n>=4&&q[1])break;}
+check(n===4,'after your move the other three play ('+n+' moves) and it is your turn again');
+const cols=await p.evaluate(()=>TownPlay.game.S.moves.map((m,i)=>TownPlay.game.colorOf(i)));
+check(cols.join('')==='1212','colors alternate Black, White, Black, White ('+cols.join('')+')');
+check(await p.evaluate(()=>!TownPlay.game.legal(4,4)),'your stone is on the board');
+// a win (the end set by hand): coins, bond, the board's goal, and the skate crew's game is next
+await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,how:'score',text:'B+5.5'};}));await p.waitForTimeout(300);
+const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
+check(st.coins===20&&st.beat.kids===1&&st.partners.hana.bond===2&&st.goals.first===1,'a win: +10 coins, +10 for the first goal, bond 2 ('+st.coins+' coins)');
+check(/You won/.test(await p.locator('.pt-status').textContent()),'the result says so: '+(await p.locator('.pt-status').textContent()).slice(0,80));
+await p.locator('button',{hasText:'Back to the park'}).click();await p.waitForTimeout(500);
+check(await p.locator('.pt-pair.beat').count()===1,'the park shows the pair as beaten');
+// beat the skate crew: Kai wants to join
+await p.evaluate(()=>{TownPlay.start('rivals');});await p.waitForTimeout(500);
+await p.evaluate(()=>TownPlay.change(S=>{S.phase='finished';S.result={winner:1,how:'resignation'};}));await p.waitForTimeout(300);
+check(/Kai wants to team up/.test(await p.locator('.pt-status').textContent()),'beating the skate crew recruits Kai');
+await p.goto(URL+'#/town');await p.waitForTimeout(500);
+await p.locator('.pt-partner',{hasText:'Kai'}).locator('button').click();await p.waitForTimeout(300);
+check(/Partner: Kai/.test(await p.locator('.pt-top').textContent()),'team up with Kai');
+// the shop: a gift raises the bond
+const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
+await p.locator('.pt-gift').first().click();await p.waitForTimeout(300);
+const after=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
+check(after.coins===before.coins-5&&after.partners.kai.bond===before.partners.kai.bond+1,'a gift: -5 coins, +1 bond');
+await b.close();process.exit(fails?1:0);})();
