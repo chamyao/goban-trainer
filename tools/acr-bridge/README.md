@@ -1,7 +1,8 @@
 # ACR bridge
 
-Your own view of your ACR table on the site (`#/acr`), played from there. ACR support, asked in live chat, said personal
-clients are allowed (bots are not) and that Screen Shield may be disabled.
+Your own view of your ACR or Ignition table on the site (`#/acr`), played from there. ACR support, asked in live chat, said personal
+clients are allowed (bots are not) and that Screen Shield may be disabled. Ignition's support said yes to the same
+question.
 
 It is a remote view of one window: it streams the table window you pick and sends back the clicks and keys you make on
 the site. It never reads cards, never decides and never acts on its own. There's no assistance of any kind on that page.
@@ -9,14 +10,15 @@ the site. It never reads cards, never decides and never acts on its own. There's
 ## On the Mac where ACR runs
 
 ```sh
-pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa
+pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
 python3 tools/acr-bridge/bridge.py
 ```
 
 1. It prints a token, which is kept in `~/.acr-bridge-token`. Paste it into the site's ACR page (Poker → "Your ACR table →").
 2. macOS asks once for **Screen Recording** (to see the window) and **Accessibility** (to click in it) for your terminal
    app. Allow both in System Settings → Privacy & Security, then restart the bridge.
-3. In ACR, turn **Screen Shield** off, or the picture is black.
+3. In ACR, turn **Screen Shield** off, or the picture is black. Ignition plays in the browser: drag its table tab
+   into a **window of its own** and pick that window. Each room keeps its own button spots.
 4. Use Chrome or Firefox. If the browser asks to reach devices on your local network, allow it. Safari may refuse to
    connect to a local server from an https page.
 
@@ -24,7 +26,7 @@ The first time, press each big button (Fold, Check/Call, Bet/Raise, Bet box), th
 After that, the buttons and the keys f / c / r / b click those spots. You can also click anywhere on the picture to
 click there, and type a bet amount on it (Enter confirms).
 
-A click brings the ACR app forward for an instant, then gives focus back to your browser. The table window must not
+A click raises that exact table window (even when the site is open in the same browser) and brings its app forward for an instant, then gives focus back to your browser. The table window must not
 be minimized. It can sit behind the browser or on another screen.
 
 ## Safety

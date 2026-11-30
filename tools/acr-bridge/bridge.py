@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""ACR bridge: your own view of your ACR table on the site, played from there.
+"""ACR bridge: your own view of your ACR (or Ignition) table on the site, played from there.
 
 The user: "I just want to be able to play on my own UI on the site"; ACR support, asked in live chat, said personal
-clients are allowed (bots are not) and that Screen Shield may be disabled. So this is a remote view of ONE window,
+clients are allowed (bots are not) and that Screen Shield may be disabled; Ignition's support said yes to the same
+question. Ignition plays in the browser on a Mac: give its table a window of its own and pick that window. So this is a remote view of ONE window,
 nothing more: it streams the ACR table window you pick to the site's #/acr page and sends back the clicks and keys
 YOU make there. It never reads the cards, never decides, never acts on its own, and carries no assistance of any kind.
 
 Runs on the Mac where ACR runs:
-    pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa
+    pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices
     python3 tools/acr-bridge/bridge.py            # prints a token: paste it into the site's ACR page once
 macOS asks once for Screen Recording (to see the window) and Accessibility (to click in it) for your terminal app.
 In ACR, turn Screen Shield off (allowed by ACR support), or the window comes out black.
@@ -22,6 +23,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 PORT = 8899
+
+
+def room_of(owner, title):
+    """which poker room a window belongs to (the site keeps each room's buttons apart), or None"""
+    o, t = owner.lower(), title.lower()
+    if any(k in o for k in ("acr", "americas", "winning poker")): return "ACR"
+    if "ignition" in o or "ignition" in t or "bovada" in t: return "Ignition"
+    return None
 
 
 # ---------------------------------------------------------------- the Mac: Quartz windows, capture, clicks, keys
@@ -41,8 +50,9 @@ class MacBackend:
                 continue
             out.append({"id": int(w["kCGWindowNumber"]), "owner": owner, "title": title, "pid": int(w.get("kCGWindowOwnerPID", 0)),
                         "w": int(b["Width"]), "h": int(b["Height"]),
-                        "acr": any(k in owner.lower() for k in ("acr", "americas", "winning poker"))})
-        out.sort(key=lambda x: (not x["acr"], x["owner"], x["title"]))
+                        "x": int(b["X"]), "y": int(b["Y"]), "room": room_of(owner, title)})
+            out[-1]["acr"] = out[-1]["room"] is not None   # (older pages read this)
+        out.sort(key=lambda x: (x["room"] is None, x["owner"], x["title"]))
         return out
 
     def info(self, wid):
@@ -72,15 +82,43 @@ class MacBackend:
         finally:
             os.unlink(path)
 
-    def _front(self, pid):
-        """bring the table's app forward for the click; returns the app that was in front, to give focus back"""
+    def _raise(self, pid, i):
+        """raise the exact window (an app like Chrome has several, and the site's own window may be one of them): the
+        app's Accessibility window at the same place and size, told to come to the top"""
+        try:
+            import ApplicationServices as AS
+        except ImportError:
+            return False
+        try:
+            app = AS.AXUIElementCreateApplication(pid)
+            err, wins = AS.AXUIElementCopyAttributeValue(app, AS.kAXWindowsAttribute, None)
+            for w in (wins or []) if not err else []:
+                e1, pos = AS.AXUIElementCopyAttributeValue(w, AS.kAXPositionAttribute, None)
+                e2, size = AS.AXUIElementCopyAttributeValue(w, AS.kAXSizeAttribute, None)
+                if e1 or e2: continue
+                _, p = AS.AXValueGetValue(pos, AS.kAXValueCGPointType, None)
+                _, z = AS.AXValueGetValue(size, AS.kAXValueCGSizeType, None)
+                if abs(p.x - i["x"]) < 3 and abs(p.y - i["y"]) < 3 and abs(z.width - i["w"]) < 3 and abs(z.height - i["h"]) < 3:
+                    AS.AXUIElementPerformAction(w, AS.kAXRaiseAction)
+                    AS.AXUIElementSetAttributeValue(w, AS.kAXMainAttribute, True)
+                    return True
+        except Exception:
+            pass
+        return False
+
+    def _front(self, pid, i=None):
+        """bring the table's window forward for the click; returns the app that was in front, to give focus back"""
         A = self.A
         ws = A.NSWorkspace.sharedWorkspace()
         was = ws.frontmostApplication()
         app = A.NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
+        raised = self._raise(pid, i) if i else False
         if app is not None and (was is None or was.processIdentifier() != pid):
             app.activateWithOptions_(A.NSApplicationActivateIgnoringOtherApps)
             time.sleep(0.12)
+        elif raised:
+            time.sleep(0.08)
+        if i and not raised: self._raise(pid, i)   # (once more, after the app came forward)
         return was
 
     def _back(self, was, pid):
@@ -95,7 +133,7 @@ class MacBackend:
             if not i:
                 raise LookupError("that window is gone")
             x, y = i["x"] + max(0.0, min(1.0, fx)) * i["w"], i["y"] + max(0.0, min(1.0, fy)) * i["h"]
-            was = self._front(i["pid"])
+            was = self._front(i["pid"], i)
             for kind in (Q.kCGEventMouseMoved, Q.kCGEventLeftMouseDown, Q.kCGEventLeftMouseUp):
                 e = Q.CGEventCreateMouseEvent(None, kind, (x, y), Q.kCGMouseButtonLeft)
                 Q.CGEventPost(Q.kCGHIDEventTap, e)
@@ -111,7 +149,7 @@ class MacBackend:
             i = self.info(wid)
             if not i:
                 raise LookupError("that window is gone")
-            was = self._front(i["pid"])
+            was = self._front(i["pid"], i)
             if key:
                 code = self.KEYS.get(key)
                 if code is None:
@@ -138,11 +176,12 @@ class FakeBackend:
         self.log, self.n = [], 0
 
     def windows(self):
-        return [{"id": 4242, "owner": "ACR Poker", "title": "Test table - $0.01/$0.02", "pid": 1, "w": 800, "h": 560, "acr": True},
-                {"id": 7, "owner": "Finder", "title": "Downloads", "pid": 2, "w": 700, "h": 400, "acr": False}]
+        return [{"id": 4242, "owner": "ACR Poker", "title": "Test table - $0.01/$0.02", "pid": 1, "w": 800, "h": 560, "room": "ACR", "acr": True},
+                {"id": 5151, "owner": "Google Chrome", "title": "Ignition Poker - Hold'em $0.02/$0.05", "pid": 3, "w": 900, "h": 640, "room": "Ignition", "acr": True},
+                {"id": 7, "owner": "Finder", "title": "Downloads", "pid": 2, "w": 700, "h": 400, "room": None, "acr": False}]
 
     def frame(self, wid, quality):
-        if wid != 4242:
+        if wid not in (4242, 5151):
             raise LookupError("that window is gone")
         self.n += 1
         g = 90 + (self.n * 7) % 60   # the felt shifts a little each frame, so a test can see it's live
@@ -153,11 +192,11 @@ class FakeBackend:
         return png(320, 160, px), "image/png"
 
     def click(self, wid, fx, fy):
-        if wid != 4242: raise LookupError("that window is gone")
+        if wid not in (4242, 5151): raise LookupError("that window is gone")
         self.log.append({"click": [round(fx, 3), round(fy, 3)], "wid": wid})
 
     def key(self, wid, text=None, key=None):
-        if wid != 4242: raise LookupError("that window is gone")
+        if wid not in (4242, 5151): raise LookupError("that window is gone")
         self.log.append({"key": key, "text": text, "wid": wid})
 
 
@@ -237,7 +276,7 @@ def main():
     else:
         if sys.platform != "darwin": sys.exit("The bridge runs on the Mac where ACR runs (or use --fake to test).")
         try: backend = MacBackend()
-        except ImportError: sys.exit("Needs pyobjc: pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa")
+        except ImportError: sys.exit("Needs pyobjc: pip3 install pyobjc-framework-Quartz pyobjc-framework-Cocoa pyobjc-framework-ApplicationServices")
     srv = serve(backend, token, a.port)
     print(f"ACR bridge on http://127.0.0.1:{a.port}{'  (fake: a test picture)' if a.fake else ''}")
     print(f"Token (paste it into the site's ACR page once): {token}")

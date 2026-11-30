@@ -52,7 +52,7 @@ const Poker = (() => {
   async function view(id) {
     crumbs.innerHTML = "";
     crumbs.append(h("a", { href: "#/" }, "Library"), " / ", h("a", { href: "#/poker" }, "Poker"),
-      h("a", { class: "acr-link", href: "#/acr", title: "Your own ACR table, played from the site" }, " · Your ACR table →"));
+      h("a", { class: "acr-link", href: "#/acr", title: "Your own ACR or Ignition table, played from the site" }, " · Your ACR / Ignition table →"));
     root.innerHTML = `<div class="loading">Loading…</div>`;
     const nav = routeSeq;
     try { await load(); } catch (e) { root.innerHTML = `<div class="loading">Couldn't load the hands.</div>`; return; }
