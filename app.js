@@ -5946,7 +5946,7 @@ async function route() {
   Review.giveBack();   // (a game borrowed by another page)
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   Theme.apply(parts[0] === "tk" || (parts[0] === "town" && parts[1] === "play"));   // (a Baduk Society match has its own painted scene, town.js)
-  document.body.classList.remove("pt-match");
+  document.body.classList.remove("pt-match", "pt-bright");
   // a story's opening scroll left open when you leave the story (the Library tab, Back) stayed over the page and
   // took its clicks: it goes with the story
   if (parts[0] !== "tk") for (const w of document.querySelectorAll("body > .tk-scroll-wrap")) w.remove();

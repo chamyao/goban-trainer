@@ -1403,3 +1403,28 @@ body.pt-match { background: #1c2333 var(--pt-bg, none) center / cover no-repeat 
 body.pt-match .pt-play { padding-top: 8px; }
 body.pt-match .pt-play > * { backdrop-filter: blur(1px); }
 .pt-hints { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+
+/* Baduk Society art: figures on the plaza, portraits */
+.pt-town .pt-pair { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none !important; border: none !important; box-shadow: none !important; padding: 0; max-width: none; cursor: pointer; }
+.pt-figs { display: flex; align-items: flex-end; height: calc(var(--k, 1) * 46cqh); }
+.pt-scene { container-type: size; }
+.pt-figs img { height: 100%; width: auto; filter: drop-shadow(0 6px 4px rgba(0,0,0,.35)); transition: transform .15s ease; }
+.pt-figs img + img { margin-left: -12%; }
+.pt-pair:hover .pt-figs img, .pt-pair:focus-visible .pt-figs img { transform: translateY(-4px); }
+.pt-tag { display: flex; flex-direction: column; align-items: center; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.92); color: #222;
+  border: 2px solid #e8590c; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.pt-tag small { color: #555; }
+.pt-pair.beat .pt-tag { border-color: #2f9e44; }
+.pt-talkbox { position: relative; }
+.pt-talkfaces { display: flex; gap: 6px; float: right; margin: -4px 0 4px 10px; }
+.pt-portrait { height: 120px; width: auto; border-radius: 10px; background: rgba(0,0,0,.05); }
+.pt-face { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; vertical-align: middle; margin-right: 4px; background: #ddd; }
+.pt-face-big { width: 44px; height: 44px; float: left; margin: 2px 10px 4px 0; }
+.pt-face-unknown { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #777; }
+.pt-partner::after { content: ""; display: block; clear: both; }
+.pt-seat { display: inline-flex; align-items: center; }
+/* the match scene: a light shade so the board and panels read over a bright painting */
+body.pt-match { background: linear-gradient(rgba(10,14,24,.28), rgba(10,14,24,.28)) center / cover no-repeat fixed, var(--pt-bg, none) center / cover no-repeat fixed #1c2333; }
+body.pt-match.pt-bright { background: linear-gradient(rgba(10,14,24,.42), rgba(10,14,24,.42)) center / cover no-repeat fixed, var(--pt-bg, none) center / cover no-repeat fixed #1c2333; }
+@media (max-width: 700px) { .pt-tag { font-size: 10px; } .pt-portrait { height: 84px; } }

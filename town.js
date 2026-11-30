@@ -23,13 +23,13 @@ const TOWN = {
   },
   // challenger pairs in the park, weakest first; coins for a win (a loss pays 2)
   pairs: [
-    { id: "kids", name: "The Lee siblings", a: { name: "Minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
+    { id: "kids", spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
       hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned." },
-    { id: "rivals", name: "The skate crew", a: { name: "Dex", kyu: 16, pro: "kato" }, b: { name: "Rio", kyu: 15, pro: "chochikun" }, coins: 15,
+    { id: "rivals", spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
       hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and Kai wants to team up with you." },
-    { id: "office", name: "Two from the office", a: { name: "Mr. Park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", kyu: 12, pro: "goseigen" }, coins: 20,
+    { id: "office", spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
       hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain." },
-    { id: "club", name: "The go club seniors", a: { name: "Mr. Oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", kyu: 9, pro: "otake" }, coins: 30,
+    { id: "club", spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
       hi: "Young people! Show us what you've learned.", note: "Win, and Yuna, who sketches them, asks to join you." },
   ],
   // the notice board
@@ -65,6 +65,10 @@ const Town = {
     return got;
   },
 };
+
+// the art (Graphics, assets/town/): waist-up portraits (people/<id>), full-body figures for the scene (figures/<id>)
+const townPic = id => `assets/town/people/${id}.webp?v=1`, townFig = id => `assets/town/figures/${id}.webp?v=1`;
+const townFace = (id, cls = "pt-face") => id ? h("img", { class: cls, src: townPic(id), alt: "", loading: "lazy" }) : "";
 
 // ---------------------------------------------------------------- the pair game
 let PairGameClass = null;
@@ -264,7 +268,7 @@ function viewTownPlay() {
   if (!P.game && !P.resume()) { location.hash = "#/town"; return; }
   // each match has its own painted place behind the board, apart from the site's theme (the user: "fresh backgrounds
   // for each of the matches separate from the site theme"): assets/town/match/<pair>.webp, the park until it's painted
-  document.body.classList.add("pt-match");
+  document.body.classList.add("pt-match"); document.body.classList.toggle("pt-bright", P.game.S.pair.id === "office");   // (the office plaza is bright in the middle)
   const bg = `assets/town/match/${P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
   document.body.style.setProperty("--pt-bg", `url(${fall})`);
   const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${bg})`); }; im.src = bg;
@@ -273,7 +277,8 @@ function viewTownPlay() {
     const g = P.game; wrap.textContent = "";
     const k = g.S.moves.length, guided = g.phase === "play" && g.seat(k) === 2 && g.S.guiding;
     const next = guided ? `Tap where ${g.S.pair.partner.name} should play.` : g.phase === "play" && !g.myTurn ? `${P.seatName(k)}'s move.` : "";   // (yours: the board says so)
-    const order = h("div", { class: "pt-order" }, [0, 1, 2, 3].map(i => h("span", { class: "pt-seat" + (g.phase === "play" && g.seat(g.S.moves.length) === i ? " now" : "") + (i % 2 ? " w" : " b") }, P.seatName(i))));
+    const SP = g.S.pair, pics = [null, SP.a.pic, SP.partnerId, SP.b.pic];
+    const order = h("div", { class: "pt-order" }, [0, 1, 2, 3].map(i => h("span", { class: "pt-seat" + (g.phase === "play" && g.seat(g.S.moves.length) === i ? " now" : "") + (i % 2 ? " w" : " b") }, [townFace(pics[i]), P.seatName(i)])));
     const retry = !P.thinking && g.phase === "play" && !g.myTurn ? h("button", { onclick: () => P.maybeAI() }, "Retry") : "";
     const name = g.S.pair.partner.name, left = P.hintsLeft(), live = g.phase === "play";
     const hints = live && (g.S.hints || 0) ? h("div", { class: "row pt-hints" }, [
@@ -312,13 +317,16 @@ function viewTown() {
   const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = "assets/town/park.webp?v=1";
   TOWN.pairs.forEach((p, i) => {
     const beat = (st.beat || {})[p.id];
-    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: `left:${10 + i * 22}%;top:${38 + (i % 2) * 22}%`, onclick: () => talk(p) },
-      [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? " · beaten" : ""}`)]));
+    // the two of them standing on the plaza (figures at the same height in the files: the kids scaled down), their tag below
+    const [x, y, k] = p.spot || [10 + i * 22, 8, 1];
+    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: `left:${x}%;bottom:${y}%;--k:${k}`, onclick: () => talk(p), "aria-label": p.name }, [
+      h("div", { class: "pt-figs" }, [h("img", { src: townFig(p.a.pic), alt: p.a.name }), h("img", { src: townFig(p.b.pic), alt: p.b.name })]),
+      h("div", { class: "pt-tag" }, [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? " · beaten" : ""}`)])]));
   });
   const box = h("div", { class: "pt-talk" });
   function talk(p) {
     box.textContent = "";
-    box.append(h("div", { class: "sgf-loader" }, [h("b", {}, p.name), h("p", {}, `"${p.hi}"`), h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.note} A win pays ${p.coins} coins.`),
+    box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(p.a.pic, "pt-portrait"), townFace(p.b.pic, "pt-portrait")]), h("b", {}, p.name), h("p", {}, `"${p.hi}"`), h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.note} A win pays ${p.coins} coins.`),
       h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -326,6 +334,7 @@ function viewTown() {
   const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {
     const mine = st.partners[id];
     return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
+      mine ? townFace(id, "pt-face pt-face-big") : h("span", { class: "pt-face pt-face-big pt-face-unknown" }, "?"),
       h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
       h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
       mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown(); } }, "Team up") : ""]);
