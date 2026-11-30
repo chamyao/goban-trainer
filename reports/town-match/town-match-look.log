@@ -1,3 +1,22 @@
+--- 1024x768 (1024x768)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territory · bond 3Plays at the p")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10k (bond 3)")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 10,737 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
+NOTE the partner's portrait overlaps the board by 2179 px²
+ok   no sideways scroll
+ok   tucked away, the name tag goes with the portrait (tucked true, tag hidden)
+ok   brought back, so is the name (tag shown)
+NOTE narrow: the partner's portrait covers the board by up to 2179 px² (scroll 0); its tuck button by 900 px²
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
 --- 1280x800 (1280x800)
 ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
 ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territory · bond 3Plays at the p")
@@ -5,26 +24,13 @@ ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: H
 ok   a match opens (#/town/play)
 ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
 ok   the picked site avatar is not shown in the match
-FAIL the corner names her: "Hana" is in the corner's speech box, which is hidden, so the name isn't on screen
+ok   the corner names her: "Hana" on screen at 18,769 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
 ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
 ok   no sideways scroll
 ok   the partner says nothing during the game (no lines)
 NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
-ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no opponents
-ok   no page errors (0)
---- 1440x900 (1440x900)
-ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
-ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territory · bond 3Plays at the p")
-ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10k (bond 3)")
-ok   a match opens (#/town/play)
-ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
-ok   the picked site avatar is not shown in the match
-FAIL the corner names her: "Hana" is in the corner's speech box, which is hidden, so the name isn't on screen
-ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
-ok   no sideways scroll
-ok   the partner says nothing during the game (no lines)
-NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
-ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no opponents
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
 ok   no page errors (0)
 --- 1920x1080 (1920x1080)
 ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
@@ -33,28 +39,13 @@ ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: H
 ok   a match opens (#/town/play)
 ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
 ok   the picked site avatar is not shown in the match
-FAIL the corner names her: "Hana" is in the corner's speech box, which is hidden, so the name isn't on screen
+ok   the corner names her: "Hana" on screen at 324,1049 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
 ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
 ok   no sideways scroll
 ok   the partner says nothing during the game (no lines)
 NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
-ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no opponents
-ok   no page errors (0)
---- 1024x768 (1024x768)
-ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
-ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territory · bond 3Plays at the p")
-ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10k (bond 3)")
-ok   a match opens (#/town/play)
-ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
-ok   the picked site avatar is not shown in the match
-FAIL the corner names her: "Hana" is in the corner's speech box, which is hidden, so the name isn't on screen
-ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
-NOTE the partner's portrait overlaps the board by 2179 px²
-ok   no sideways scroll
-NOTE narrow: the partner's portrait covers the board by up to 2179 px² (scroll 0); its tuck button by 900 px²
-ok   the partner says nothing during the game (no lines)
-NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
-ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no opponents
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
 ok   no page errors (0)
 --- iPhone 13 (390x664)
 ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territory · bond 0Plays at the park")
@@ -63,12 +54,15 @@ ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: H
 ok   a match opens (#/town/play)
 ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
 ok   the picked site avatar is not shown in the match
-FAIL the corner names her: "Hana" is in the corner's speech box, which is hidden, so the name isn't on screen
+ok   the corner names her: "Hana" on screen at 10,633 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
 ok   no opponents' figures on the match screen (taken out at the user's word, main cae7741f)
 ok   no sideways scroll
+ok   tucked away, the name tag goes with the portrait (tucked true, tag hidden)
+ok   brought back, so is the name (tag shown)
 NOTE narrow: the partner's portrait covers the board by up to 14591 px² (scroll 0); its tuck button by 900 px²
 ok   the partner says nothing during the game (no lines)
-NOTE for comparison, on Stream the picked avatar covers the board by 13691 px²
-ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no opponents
+NOTE for comparison, on Stream the picked avatar covers the board by 4302 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
 ok   no page errors (0)
-town-match-look: 5 failed
+town-match-look: all ok

@@ -58,7 +58,7 @@ async function run(b, size) {
     const r = e => { if (!e) return null; const R = e.getBoundingClientRect(); return R.width && R.height ? { x: R.left, y: R.top, w: R.width, h: R.height, r: R.right, b: R.bottom } : null; };
     const vis = e => { if (!e || e.hidden) return false; const R = e.getBoundingClientRect(), cs = getComputedStyle(e); return R.width > 0 && R.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0; };
     const fx = document.querySelector('.avatar-fixed'), lead = fx && fx.querySelector('.avatar-lead'), dlg = fx && fx.querySelector('.avatar-dlg');
-    const nameEl = fx && fx.querySelector('.avatar-name');
+    const nameEl = fx && fx.querySelector('.avatar-tag');   // (the partner's name under the portrait, bdb6f1a2: the speech box stays shut)
     const foes = [...document.querySelectorAll('.pt-foes .pt-foe')].map(f => { const im = f.querySelector('img'), cap = f.querySelector('figcaption'), cs = getComputedStyle(f), ci = getComputedStyle(im), cc = cap && getComputedStyle(cap);
       return { name: cap ? cap.textContent : '', now: f.classList.contains('now'), lift: cs.transform, filt: cs.filter, capBg: cc && cc.backgroundColor, img: r(im), cap: r(cap), round: ci.borderRadius, src: im.getAttribute('src'), loaded: im.complete && im.naturalWidth > 0 }; });
     const g = typeof TownPlay !== 'undefined' && TownPlay.game, k = g ? g.S.moves.length : -1;   // (TownPlay is a top-level const: not on window)
@@ -66,14 +66,18 @@ async function run(b, size) {
     const svg = document.querySelector('#root .board-card svg') || document.querySelector('#root svg');
     const ctrls = [...document.querySelectorAll('#root aside button, #root aside a, #root aside input, #root aside select, #root .pt-hints button, #root button')].filter(vis).map(e => ({ t: (e.textContent || e.value || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30), ...r(e) }));
     return { hash: location.hash, fx: !!fx && vis(fx), src: lead ? lead.getAttribute('src') || '' : '', leadR: r(lead), leadOk: !!lead && lead.complete && lead.naturalWidth > 0,
-      name: nameEl ? nameEl.textContent : '', nameVis: vis(nameEl) && vis(dlg), dlgVis: vis(dlg), said: dlg ? (dlg.querySelector('.avatar-say') || {}).textContent || '' : '',
+      name: nameEl ? nameEl.textContent : '', nameVis: vis(nameEl), tagR: r(nameEl), tucked: !!fx && fx.classList.contains('tucked'), dlgVis: vis(dlg), said: dlg ? (dlg.querySelector('.avatar-say') || {}).textContent || '' : '',
       foes, board: r(svg), ctrls, moves: k, seat: g ? g.seat(k) : -1, phase: g ? g.phase : '', sx: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   let L = await look();
   check(L.fx && /assets\/town\/people\/hana\.webp/.test(L.src) && L.leadOk, `the corner holds Hana's portrait, not the picked avatar (src "${L.src}")`);
   check(!/portraits/.test(L.src), 'the picked site avatar is not shown in the match');
-  if (L.nameVis && /Hana/.test(L.name)) check(true, `the corner names her ("${L.name}")`);
-  else check(false, `the corner names her: "${L.name}" is in the corner's speech box, which is ${L.dlgVis ? 'shown' : 'hidden'}, so the name ${L.nameVis ? 'shows' : "isn't on screen"}`);
+  const tagIn = L.tagR && L.tagR.x >= 0 && L.tagR.r <= W + 1 && L.tagR.y >= 0 && L.tagR.b <= H + 1;
+  check(L.nameVis && L.name === 'Hana' && tagIn, `the corner names her: "${L.name}" ${L.nameVis ? 'on screen' : 'not shown'}${L.tagR ? ` at ${Math.round(L.tagR.x)},${Math.round(L.tagR.y)} ${Math.round(L.tagR.w)}x${Math.round(L.tagR.h)}` : ''}`);
+  // the tag covers no more of the board than the portrait does: any part of it over the board lies on the portrait
+  const ov = (a, c) => a && c ? { x: Math.max(a.x, c.x), y: Math.max(a.y, c.y), r: Math.min(a.r, c.r), b: Math.min(a.b, c.b) } : null, ar = q => q ? Math.max(0, q.r - q.x) * Math.max(0, q.b - q.y) : 0;
+  const tb = ov(L.tagR, L.board), extra = ar(tb) - ar(ov(tb, L.leadR));
+  check(!extra, `the name tag covers no more of the board than the portrait (tag over the board ${Math.round(ar(tb))} px², ${Math.round(extra)} px² of it off the portrait)`);
   if (!FOES) check(!L.foes.length, `no opponents' figures on the match screen (taken out at the user's word, main cae7741f)${L.foes.length ? ': ' + L.foes.length + ' found' : ''}`);
   // 3. the opponents: two, named for the pair, full figures wide, round faces narrow
   fcheck(L.foes.length === 2 && L.foes[0].name === 'Minho' && L.foes[1].name === 'Jiwoo' && L.foes.every(f => f.loaded), `the two opponents stand on the right, named (${L.foes.map(f => f.name + (f.loaded ? '' : ' (no picture)')).join(', ')})`);
@@ -94,6 +98,14 @@ async function run(b, size) {
   const partnerOnBoard = over(L.leadR, L.board);
   if (partnerOnBoard) note(`the partner's portrait overlaps the board by ${Math.round(partnerOnBoard)} px²`);
   check(!L.sx, 'no sideways scroll');
+  if (await p.locator('.avatar-fixed .avatar-tuck').isVisible().catch(() => false)) {
+    await p.locator('.avatar-fixed .avatar-tuck').click(); await p.waitForTimeout(400);
+    const T = await look();
+    check(T.tucked && !T.nameVis, `tucked away, the name tag goes with the portrait (tucked ${T.tucked}, tag ${T.nameVis ? 'shown' : 'hidden'})`);
+    await p.locator('.avatar-fixed .avatar-lead').click(); await p.waitForTimeout(400);   // (tucked, a tap on the small portrait brings it back)
+    const U = await look();
+    check(!U.tucked && U.nameVis, `brought back, so is the name (tag ${U.nameVis ? 'shown' : 'hidden'})`);
+  }
   await p.screenshot({ path: path.join(__dirname, `out/town-match-${tag}.png`) });
   // narrow: the page scrolls under the fixed figures; what they (and the partner's corner) cover from top to bottom, and
   // whether a tap there still reaches the control underneath (the figures let taps through)
@@ -152,11 +164,11 @@ async function run(b, size) {
   // 6. off the match: another board page, and the picked avatar is back
   await p.goto(BASE + '#/stream'); await p.waitForTimeout(2500);
   const S = await p.evaluate(() => { const fx = document.querySelector('.avatar-fixed'), lead = fx && fx.querySelector('.avatar-lead');
-    return { shown: !!fx && !fx.hidden && fx.getBoundingClientRect().height > 0, src: lead ? lead.getAttribute('src') || '' : '', name: fx ? (fx.querySelector('.avatar-name') || {}).textContent || '' : '', foes: document.querySelectorAll('.pt-foes').length,
+    return { shown: !!fx && !fx.hidden && fx.getBoundingClientRect().height > 0, src: lead ? lead.getAttribute('src') || '' : '', name: fx ? (fx.querySelector('.avatar-name') || {}).textContent || '' : '', tag: !!(fx && fx.querySelector('.avatar-tag')), foes: document.querySelectorAll('.pt-foes').length,
       over: (() => { const s = document.querySelector('#root .board-card svg'); if (!lead || !s) return null; const a = lead.getBoundingClientRect(), c = s.getBoundingClientRect();
         return Math.round(Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left)) * Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top))); })() }; });
   if (S.over != null) note(`for comparison, on Stream the picked avatar covers the board by ${S.over} px²`);
-  check(S.shown && /assets\/tk\/portraits\//.test(S.src) && !/town\/people/.test(S.src) && S.foes === 0, `another board page (Stream): the picked avatar is back (src "${S.src}", "${S.name}"), no opponents`);
+  check(S.shown && /assets\/tk\/portraits\//.test(S.src) && !/town\/people/.test(S.src) && S.foes === 0 && !S.tag, `another board page (Stream): the picked avatar is back (src "${S.src}", "${S.name}"), no partner's tag, no opponents`);
   await p.screenshot({ path: path.join(__dirname, `out/town-match-${tag}-stream.png`) });
   check(!errs.length, `no page errors (${errs.length})`);
   await ctx.close();
