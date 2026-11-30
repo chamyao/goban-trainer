@@ -1,0 +1,142 @@
+// Baduk Society's town map as a player sees it, on a wide screen and phones: #/town is a map of six places, the skate
+// park, office plaza and go club locked ("Beat …") on a fresh save; the pins don't overlap and their tags stay readable
+// (on screen, inside the map, not cut off, 10 px or more); Riverside park is one scene with only the Lee siblings, big,
+// the talk box below it, "Play them with Hana" starting a match; a win's "Back to town" returns to the park, and the
+// skate park is open on the map; the Corner shop sells gifts; the Society hall has the notice board and the partners.
+// Whether the map, the shop and the hall are painted (Graphics' art) or drawn is logged.
+// PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13, Galaxy S8). Screenshots:
+// out/town-map-<size>-<where>.png.
+const { chromium, devices } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const path = require('path'), fs = require('fs');
+const BASE = (process.env.PLAYTEST_URL || 'http://localhost:8765') + '/index.html';
+const SIZES = (process.env.PLAYTEST_SIZES || '1280x800,iPhone 13,Galaxy S8').split(',').map(s => s.trim());
+let fails = 0;
+const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + w); };
+const note = w => console.log('NOTE ' + w);
+
+async function run(b, size) {
+  const m = size.match(/^(\d+)x(\d+)$/), opts = m ? { viewport: { width: +m[1], height: +m[2] } } : { ...devices[size] }, touch = !!opts.hasTouch;
+  const ctx = await b.newContext(opts), p = await ctx.newPage(), tag = size.replace(/\s+/g, '').toLowerCase();
+  const errs = [];
+  p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
+  await p.route('**/script.google.com/**', r => r.fulfill({ status: 404, body: '' }));   // no progress sync with a real account
+  await p.route('**/api.github.com/**', r => r.fulfill({ status: 404, body: '' }));
+  const tap = async loc => { if (touch) await loc.tap(); else await loc.click(); };
+  // a fresh save (once more if the page reloads itself on a cold load)
+  for (let t = 0; ; t++) try { await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^gt-town/.test(k)) localStorage.removeItem(k); });
+    await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500); break; } catch (e) { if (t > 1) throw e; await p.waitForTimeout(1500); }
+  await p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
+  await p.locator('.pt-intro input').fill('Tester'); await p.locator('.pt-intro input').press('Enter').catch(() => {});
+  if (await p.locator('.pt-intro').count()) await p.locator('.pt-intro button.primary').click({ force: true });   // (the name screen's Start; see the report on narrow phones)
+  await p.waitForTimeout(800);
+  const W = await p.evaluate(() => innerWidth), H = await p.evaluate(() => innerHeight);
+  console.log(`--- ${size} (${W}x${H})`);
+  // 1. the map: six pins, three locked; pins clear of each other, tags readable
+  const map = () => p.evaluate(() => {
+    const r = e => { const R = e.getBoundingClientRect(); return { x: R.left, y: R.top + scrollY, r: R.right, b: R.bottom + scrollY, w: R.width, h: R.height }; };
+    const M = document.querySelector('.pt-map');
+    return { painted: !!M && M.classList.contains('painted'), bg: M ? getComputedStyle(M).backgroundImage.slice(0, 60) : '', map: M && r(M),
+      pins: [...document.querySelectorAll('.pt-pin')].map(e => { const t = e.querySelector('.pt-pin-tag'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-pin-icon');
+        const clip = x => x && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1);
+        const ts = t.getBoundingClientRect(), mid = document.elementFromPoint(ts.left + ts.width / 2, ts.top + ts.height / 2);
+        return { name: bb.textContent, sub: sm ? sm.textContent : '', locked: e.classList.contains('locked'), beat: e.classList.contains('beat'), icon: ic.textContent, href: e.getAttribute('href') || '',
+          box: r(e), tag: r(t), icon_: r(ic), fb: parseFloat(getComputedStyle(bb).fontSize), fs: sm ? parseFloat(getComputedStyle(sm).fontSize) : 0, subShown: !!sm && getComputedStyle(sm).display !== 'none' && sm.getBoundingClientRect().height > 0, clip: clip(t) || clip(bb) || clip(sm),
+          ontop: !!mid && (t === mid || t.contains(mid) || e.contains(mid)) }; }) }; });
+  let M = await map();
+  check(M.pins.length === 6, `the map: six places (${M.pins.map(x => x.name).join(', ')})`);
+  const locked = M.pins.filter(x => x.locked);
+  check(locked.map(x => x.name).join(',') === 'Skate park,Office plaza,Go club' && locked.every(x => x.icon === '🔒' && /^Beat /.test(x.sub)),
+    `a fresh save: three places locked, each saying what opens it (${locked.map(x => `${x.name}: ${x.icon} "${x.sub}"`).join('; ')})`);
+  const unseen = locked.filter(x => !x.subShown);
+  check(!unseen.length, `on screen, a locked place says what opens it (${unseen.length ? unseen.map(x => `${x.name}: "${x.sub}" hidden`).join('; ') : locked.map(x => `"${x.sub}"`).join(', ')})`);
+  if (M.pins.some(x => !x.subShown)) note(`the tags' second line is hidden at this width: ${M.pins.filter(x => !x.subShown).map(x => `${x.name} ("${x.sub}")`).join(', ')}`);
+  note(`the map is ${M.painted ? 'painted (' + M.bg + ')' : 'drawn (the SVG; no map.webp yet)'}`);
+  const over = (a, c) => Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y));
+  const parts = M.pins.map(x => [x.tag, x.icon_]);
+  const clash = [];
+  for (let i = 0; i < M.pins.length; i++) for (let j = i + 1; j < M.pins.length; j++) {
+    const a = parts[i].reduce((s, A) => s + parts[j].reduce((t, B) => t + over(A, B), 0), 0);
+    if (a > 0) clash.push(`${M.pins[i].name} / ${M.pins[j].name} ${Math.round(a)} px²`); }
+  check(!clash.length, `the pins don't overlap (${clash.length ? clash.join('; ') : 'all clear'})`);
+  const out = M.pins.filter(x => x.tag.x < M.map.x - 1 || x.tag.r > M.map.r + 1 || x.tag.y < M.map.y - 1 || x.tag.b > M.map.b + 1 || x.tag.x < 0 || x.tag.r > W + 1);
+  check(!out.length, `every tag inside the map and the screen (${out.length ? out.map(x => `${x.name} at ${Math.round(x.tag.x)}–${Math.round(x.tag.r)}, map ${Math.round(M.map.x)}–${Math.round(M.map.r)}`).join('; ') : 'all in'})`);
+  const small = M.pins.filter(x => x.fb < 10 || (x.subShown && x.fs < 9.5));
+  check(!small.length, `tags readable: names ${Math.min(...M.pins.map(x => x.fb))}–${Math.max(...M.pins.map(x => x.fb))} px, lines under ${M.pins.some(x => x.subShown) ? Math.min(...M.pins.filter(x => x.subShown).map(x => x.fs)) + ' px' : 'hidden'}${small.length ? ' (too small: ' + small.map(x => x.name).join(', ') + ')' : ''}`);
+  const cut = M.pins.filter(x => x.clip);
+  check(!cut.length, `no tag cut off (${cut.length ? cut.map(x => `${x.name} "${x.sub}"`).join(', ') : 'none'})`);
+  const hidden = M.pins.filter(x => !x.ontop);
+  check(!hidden.length, `nothing over a tag (${hidden.length ? hidden.map(x => x.name).join(', ') : 'all on top'})`);
+  await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-map.png`), fullPage: true });
+  // 2. Riverside park: one scene, only the Lee siblings, big; the talk box below; "Play them with Hana"
+  await tap(p.locator('.pt-pin', { hasText: 'Riverside park' })); await p.waitForTimeout(1200);
+  const park = await p.evaluate(() => {
+    const r = e => { if (!e) return null; const R = e.getBoundingClientRect(); return { x: R.left, y: R.top + scrollY, r: R.right, b: R.bottom + scrollY, w: R.width, h: R.height }; };
+    const sc = document.querySelector('.pt-scene'), pairs = [...document.querySelectorAll('.pt-scene .pt-pair')], figs = pairs[0] ? [...pairs[0].querySelectorAll('.pt-figs img')] : [];
+    const tb = document.querySelector('.pt-talk .pt-talkbox'), btn = tb && tb.querySelector('button.primary');
+    return { hash: location.hash, scenes: document.querySelectorAll('.pt-scene').length, pairs: pairs.map(e => e.getAttribute('aria-label')), figs: figs.map(i => ({ alt: i.alt, ok: i.complete && i.naturalWidth > 0, ...r(i) })),
+      scene: r(sc), painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '', talk: r(tb), btn: btn ? btn.textContent : '' }; });
+  check(park.hash === '#/town/park' && park.scenes === 1 && park.pairs.length === 1 && park.pairs[0] === 'The Lee siblings', `Riverside park: one scene, only the Lee siblings (${park.hash}; ${park.pairs.join(', ')})`);
+  const fh = park.figs.length ? Math.max(...park.figs.map(f => f.h)) : 0;
+  check(park.figs.length === 2 && park.figs.every(f => f.ok) && park.scene && fh >= 0.45 * park.scene.h, `the two stand big in it (${park.figs.map(f => f.alt + ' ' + Math.round(f.w) + 'x' + Math.round(f.h)).join(', ')} in a ${park.scene ? Math.round(park.scene.w) + 'x' + Math.round(park.scene.h) : '?'} scene: ${park.scene ? Math.round(fh / park.scene.h * 100) : 0}% of its height)`);
+  const inScene = park.figs.every(f => f.y >= park.scene.y - 1 && f.b <= park.scene.b + 1 && f.x >= park.scene.x - 1 && f.r <= park.scene.r + 1);
+  check(inScene, 'the figures stay inside the scene');
+  check(park.talk && park.talk.y >= park.scene.b - 1, `the talk box is below the scene (scene ends ${park.scene ? Math.round(park.scene.b) : '?'}, box starts ${park.talk ? Math.round(park.talk.y) : 'none'})`);
+  check(park.btn === 'Play them with Hana', `its button: "${park.btn}"`);
+  note(`the park scene is ${park.painted ? 'painted (' + park.bg + ')' : 'drawn'}`);
+  await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-park.png`), fullPage: true });
+  // 3. the match; a win (its end set by hand, as tests/playtest/town.js does); "Back to town" returns to the park
+  await tap(p.locator('.pt-talk button.primary')); await p.waitForTimeout(1500);
+  check(/#\/town\/play/.test(p.url()), 'the button starts the match (#/town/play)');
+  await p.evaluate(() => TownPlay.change(S => { S.phase = 'finished'; S.result = { winner: 1, how: 'score', text: 'B+5.5' }; })); await p.waitForTimeout(500);
+  const back = p.locator('button', { hasText: 'Back to town' });
+  check(await back.count() === 1, '"Back to town" after the win');
+  await tap(back); await p.waitForTimeout(1200);
+  const after = await p.evaluate(() => ({ hash: location.hash, beat: !!document.querySelector('.pt-scene .pt-pair.beat'), tag: (document.querySelector('.pt-scene .pt-tag') || {}).textContent || '' }));
+  check(after.hash === '#/town/park' && after.beat, `"Back to town" returns to Riverside park, the pair beaten (${after.hash}; "${after.tag}")`);
+  await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
+  M = await map();
+  const sk = M.pins.find(x => x.name === 'Skate park'), pk = M.pins.find(x => x.name === 'Riverside park');
+  check(sk && !sk.locked && sk.href === '#/town/skate' && /skate crew/i.test(sk.sub), `the skate park is open on the map (${sk && sk.icon} "${sk && sk.sub}")`);
+  check(pk && pk.beat && /beaten/.test(pk.sub), `the park's pin says beaten ("${pk && pk.sub}")`);
+  check(M.pins.filter(x => x.locked).length === 2, `two places still locked (${M.pins.filter(x => x.locked).map(x => x.name).join(', ')})`);
+  // 4. the Corner shop: gifts, one bought
+  await tap(p.locator('.pt-pin', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
+  const shop = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'); return { hash: location.hash, gifts: [...document.querySelectorAll('.pt-gift')].map(b => ({ t: b.textContent, off: b.disabled })), coins: JSON.parse(localStorage.getItem('gt-town')).coins, bond: JSON.parse(localStorage.getItem('gt-town')).partners.hana.bond, painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
+  check(shop.hash === '#/town/shop' && shop.gifts.length > 0, `the Corner shop sells gifts (${shop.gifts.map(g => g.t + (g.off ? ' (too dear)' : '')).join(', ')})`);
+  note(`the shop scene is ${shop.painted ? 'painted (' + shop.bg + ')' : 'drawn'}`);
+  await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-shop.png`), fullPage: true });
+  await p.evaluate(() => { window.__goals0 = { ...JSON.parse(localStorage.getItem('gt-town')).goals }; });
+  const can = shop.gifts.findIndex(g => !g.off);
+  if (can >= 0) { await tap(p.locator('.pt-gift').nth(can)); await p.waitForTimeout(800);
+    const s2 = await p.evaluate(g0 => { const s = JSON.parse(localStorage.getItem('gt-town')), gf = TOWN.gifts[g0];
+      const paid = TOWN.goals.filter(g => s.goals[g.id] && !(window.__goals0 || {})[g.id]).map(g => [g.text, g.coins]);
+      return { coins: s.coins, bond: s.partners.hana.bond, level: Town.level(s.partners.hana.bond), cost: gf.coins, paid }; }, can);
+    const want = shop.coins - s2.cost + s2.paid.reduce((t, g) => t + g[1], 0);
+    check(s2.coins === want && s2.bond > shop.bond, `a gift bought: coins ${shop.coins} − ${s2.cost}${s2.paid.map(g => ` + ${g[1]} ("${g[0]}")`).join('')} = ${s2.coins}; bond points ${shop.bond} → ${s2.bond} (level ${s2.level})`);
+    const bg = s2.paid.find(g => /bond 3/.test(g[0]));
+    if (bg) check(s2.level >= 3, `the goal "${bg[0]}" pays at bond level 3, as the game counts bond everywhere else (it paid at ${s2.bond} bond points: bond level ${s2.level})`); }
+  else check(false, `a gift can be bought with ${shop.coins} coins`);
+  // 5. the Society hall: the notice board and the partners
+  await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
+  await tap(p.locator('.pt-pin', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
+  const hall = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'), panels = [...document.querySelectorAll('.pt-panel .cat-title')].map(e => e.textContent);
+    return { hash: location.hash, panels, goals: [...document.querySelectorAll('.pt-goal')].map(e => e.textContent), partners: [...document.querySelectorAll('.pt-partner')].map(e => (e.querySelector('b') || {}).textContent + (e.classList.contains('on') ? ' (yours)' : '') + (e.querySelector('button') ? ' [Team up]' : '')),
+      hana: (([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).querySelector || (() => null)).call([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)), 'small')?.textContent || '',
+      painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
+  check(hall.hash === '#/town/hall' && hall.panels.includes('Notice board') && hall.panels.includes('Partners') && hall.goals.length && hall.partners.length,
+    `the Society hall: the notice board (${hall.goals.length} goals, ${hall.goals.filter(g => g.startsWith('✓')).length} done) and the partners (${hall.partners.join(', ')})`);
+  const bgoal = hall.goals.find(g => /bond 3/.test(g)) || '';
+  if (/^✓/.test(bgoal)) note(`the hall: "${bgoal}" ticked while Hana's line reads "${hall.hana.trim()}"`);
+  note(`the hall scene is ${hall.painted ? 'painted (' + hall.bg + ')' : 'drawn'}`);
+  await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-hall.png`), fullPage: true });
+  check(!errs.length, `no page errors (${errs.length})`);
+  await ctx.close();
+}
+(async () => {
+  fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
+  const b = await chromium.launch();
+  for (const s of SIZES) await run(b, s);
+  await b.close();
+  console.log(fails ? `town-map-look: ${fails} failed` : 'town-map-look: all ok');
+})();
