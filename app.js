@@ -5946,7 +5946,7 @@ async function route() {
   if (parts[0] !== "tk") for (const w of document.querySelectorAll("body > .tk-scroll-wrap")) w.remove();
   clearInterval(playTicker);
   const tab = ["review", "play", "feedback"].includes(parts[0]) ? parts[0] : parts[0] === "friend" || parts[0] === "ai" ? "play" : "library";   // (the Stream is a card in the Library)
-  if (window.Wukong && Wukong.suspend) Wukong.suspend(parts[0] === "tk" && !parts[2]);  // the map has its own party
+  if (window.Wukong && Wukong.suspend) Wukong.suspend((parts[0] === "tk" && !parts[2]) || parts[0] === "acr");  // the map has its own party; the ACR table must not be covered
   for (const a of document.querySelectorAll("#tabs a"))
     a.classList.toggle("active", a.dataset.tab === tab);
   if (parts[0] === "stream") await viewStream();
@@ -5958,6 +5958,7 @@ async function route() {
   else if (parts[0] === "review") viewReview();
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
+  else if (parts[0] === "acr") await ACRTable.view();   // (acr.js: your ACR table, played from here)
   else if (parts[0] === "ai") viewAI();
   else if (parts[0] === "play") viewPlay(parts[1]);
   else if (parts[0] === "friend" && parts[1]) viewFriend(parts[1]);
