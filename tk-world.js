@@ -1081,6 +1081,7 @@ function worldScenes() {
       this.goal(`On to ${this.placeName(q.place)}, by way of ${ways.join(" or ")}.`, `前往${this.placeZh(q.place)}，可经${waysZh.join("或")}。`);
     }
     goal(en, zh) {
+      if (this.w && this.w.lang === "en") zh = "";   // an English-only book (Misaeng): no Chinese goal, or its stripped leftovers ("2→ 2") take the main line (Testing)
       this.goalText = [en, zh];
       const h = this.activeHint();
       this.ui.goal(en, zh, h && [h.hint, h.hint_zh || ""]);
