@@ -1609,3 +1609,8 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
   .pt-talkbox .pt-talkfaces { display: none; }
   .pt-vn .pt-tag { font-size: 10px; padding: 1px 6px; }
 }
+
+@media (max-width: 700px) {   /* two pairs in one scene on a phone: smaller, so neither is cropped and they don't overlap (Testing) */
+  .pt-scene.pt-two .pt-vn .pt-figs { height: calc(var(--k, 1) * 44cqh); }
+  .pt-scene.pt-two .pt-vn .pt-figs img + img { margin-left: -22%; }
+}

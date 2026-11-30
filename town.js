@@ -584,6 +584,7 @@ function townPlace(wrap, st, pl) {
       h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
   };
   scene.dataset.place = pl.id;   // (its light: a tint for the people in it, style.css)
+  if (here.length > 1) scene.classList.add("pt-two");   // (two pairs: smaller on phones, style.css)
   // the people here, waist-up at the scene's foot (the user: "scrap the paint ins it looks uncanny go back to the wais
   // up"): kids a little smaller, the pair you're not talking to dimmed, the name above their heads (the Critic, round 3)
   const figs = {};
