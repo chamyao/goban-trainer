@@ -30,6 +30,20 @@ click there, and type a bet amount on it (Enter confirms).
 A click raises that exact table window (even when the site is open in the same browser) and brings its app forward for an instant, then gives focus back to your browser. The table window must not
 be minimized. It can sit behind the browser or on another screen.
 
+## Start it by itself
+
+So you don't have to run it each time:
+
+```sh
+sh tools/acr-bridge/autostart.sh          # once: starts it now, and at every login, and restarts it if it stops
+sh tools/acr-bridge/autostart.sh status   # running? last log lines (~/Library/Logs/acr-bridge.log)
+sh tools/acr-bridge/autostart.sh off      # undo
+```
+
+Running in the background, it asks macOS for permission as **Python**, not Terminal. Turn on Python (or python3) in
+Screen & System Audio Recording and in Accessibility, then run `sh tools/acr-bridge/autostart.sh off` and
+`sh tools/acr-bridge/autostart.sh` to restart it. After a Homebrew Python upgrade you may need to allow it again.
+
 ## Safety
 
 - Listens on 127.0.0.1 only. Every request but `/ping` needs the token, so other pages and machines can't see your
