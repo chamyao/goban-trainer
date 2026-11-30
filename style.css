@@ -1545,3 +1545,42 @@ body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }
 .pt-hot-tag small { color: #555; }
 .pt-painted-people .pt-hot .pt-hot-tag { top: auto; bottom: 8px; transform: translate(-50%, 0); }   /* (inside the person's region: at the scene's foot it was cut off) */
 @media (prefers-reduced-motion: reduce) { .pt-hot.new { animation: none; } }
+
+/* the map without emoji: painted-style signs, the buildings to tap, locked places in fog; the stamp card */
+.pt-map .pt-sign { position: absolute; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 4px 11px 5px; border-radius: 6px; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(180deg, #8a5a33, #6b4222); color: #fbefd8; border: 2px solid #4a2c14; box-shadow: 0 3px 7px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18); }
+.pt-map .pt-sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 4px; height: 12px; margin-left: -2px; background: #4a2c14; }
+.pt-map .pt-sign b { font: 700 13px/1.15 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #fff6e4; }
+.pt-map .pt-sign small { font-size: 10.5px; color: #f1dcb8; }
+.pt-map a.pt-sign:hover, .pt-map a.pt-sign:focus-visible { filter: brightness(1.12); transform: translate(-50%, -54%); outline: none; }
+.pt-map .pt-sign.beat { border-color: #2f6b34; }
+.pt-map .pt-sign.locked { background: linear-gradient(180deg, #7b746c, #5d5750); color: #e8e2da; }
+.pt-sign .pt-lock { position: absolute; right: -14px; top: -14px; width: 30px; height: 30px; }
+.pt-lock-txt { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.pt-sign-new { position: absolute; right: -10px; top: -10px; font: 700 10px/1 system-ui, sans-serif; font-style: normal; padding: 3px 5px; border-radius: 8px; background: #d9480f; color: #fff; transform: rotate(8deg); }
+.pt-map .pt-mhot { position: absolute; z-index: 2; border-radius: 18px; }
+.pt-map .pt-mhot:hover, .pt-map .pt-mhot:focus-visible { background: radial-gradient(ellipse at center, rgba(255,236,190,.35), rgba(255,236,190,0) 70%); outline: none; }
+.pt-map .pt-fog { position: absolute; z-index: 1; border-radius: 22px; backdrop-filter: grayscale(.9) brightness(.82) blur(1px); -webkit-backdrop-filter: grayscale(.9) brightness(.82) blur(1px);
+  background: rgba(220,225,232,.18); pointer-events: none; }
+.pt-map .pt-pin { display: none; }
+.pt-stamps { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 10px; background: rgba(255,248,235,.92); font-size: 0; }
+.pt-stamp { width: 28px; height: 28px; object-fit: contain; transform: rotate(-6deg); }
+.pt-stamp-ink { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #c92a2a; color: #c92a2a;
+  font: 700 13px/1 Georgia, serif; font-style: normal; transform: rotate(-8deg); opacity: .9; }
+.pt-stamp-empty { display: inline-block; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed rgba(120,100,80,.55); }
+body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
+.pt-place-row .pt-thumb { width: 64px; height: 36px; object-fit: cover; border-radius: 6px; flex: none; }
+.pt-place-row.locked .pt-thumb { filter: grayscale(1) brightness(.85); }
+.pt-place-row .pt-lock { width: 22px; height: 22px; margin-left: auto; }
+.pt-place-row { position: relative; }
+@media (max-width: 700px) {   /* phones: the signs carry just the name (the list below gives the rest) */
+  .pt-map .pt-sign { padding: 2px 6px 3px; border-width: 1.5px; }
+  .pt-map .pt-sign b { font-size: 10px; }
+  .pt-map .pt-sign small, .pt-map .pt-sign .pt-lock-txt { display: none; }
+  .pt-map .pt-sign::after { height: 6px; }
+  .pt-sign .pt-lock { width: 18px; height: 18px; right: -9px; top: -9px; }
+  .pt-sign-new { font-size: 8px; right: -8px; top: -8px; padding: 2px 4px; }
+}
+
+.pt-town .pt-hot .pt-hot-tag.pt-tag { position: absolute; }   /* (shares .pt-tag's look; stays where .pt-hot-tag puts it) */

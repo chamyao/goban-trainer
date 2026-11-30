@@ -37,8 +37,8 @@ async function run(b, size) {
   console.log(`--- ${size} (${W}x${H})`);
   // 1. the Partners list and the top line: the plain rank at bond 0, the rank with the bond once it's up
   const partner = () => p.evaluate(() => ({ list: ([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).textContent || '', top: (document.querySelector('.pt-top') || {}).textContent || '' }));
-  for (let i = 0; i < 20 && !(await p.locator('.pt-pin').count()); i++) await p.waitForTimeout(250);   // the town map
-  await p.locator('.pt-pin', { hasText: 'Society hall' }).click(); await p.waitForTimeout(1000);   // the hall: the Partners list
+  for (let i = 0; i < 20 && !(await p.locator('.pt-sign').count()); i++) await p.waitForTimeout(250);   // the town map
+  await p.locator('.pt-sign', { hasText: 'Society hall' }).click(); await p.waitForTimeout(1000);   // the hall: the Partners list
   const b0 = await partner();
   check(/Hana\s*13k · /.test(b0.list) && !/\+ bond/.test(b0.list), `bond 0: the Partners list gives Hana's own rank ("${b0.list.replace(/\s+/g, ' ').slice(0, 60)}")`);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('gt-town')); s.partners.hana.bond = 9; localStorage.setItem('gt-town', JSON.stringify(s)); });   // 9 points: bond level 3
@@ -49,7 +49,7 @@ async function run(b, size) {
   check(/Partner: Hana, 10k\s*Bond 3 · Trusted/.test(b3.top), `bond 3: the top line gives the rank with the bond ("${b3.top.replace(/\s+/g, ' ').trim()}")`);
   // 2. a match, started as a player starts one: the first pair in the park, then their greeting's button
   await p.goto(BASE + '#/town'); await p.waitForTimeout(1000);
-  await p.locator('.pt-pin', { hasText: 'Riverside park' }).click(); await p.waitForTimeout(600);   // the town map: the park
+  await p.locator('.pt-sign', { hasText: 'Riverside park' }).click(); await p.waitForTimeout(600);   // the town map: the park
   await p.locator('.pt-pair').first().click(); await p.waitForTimeout(400);
   await p.locator('.pt-talk button.primary').click(); await p.waitForTimeout(1500);
   check(/#\/town\/play/.test(p.url()), 'a match opens (#/town/play)');

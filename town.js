@@ -485,7 +485,12 @@ function viewTown(placeId) {
   }
   const pt = TOWN.partners[st.partner];
   // the top bar: you, coins, the four stamps toward the Cup, your partner and your bond
-  const stamps = h("span", { class: "pt-stamps", title: "One stamp for each place's pair: all four open the Society Cup" }, TOWN.pairs.map(p => h("i", { class: (st.beat || {})[p.id] ? "on" : "" }, (TOWN_PLACES.find(pl => pl.pair === p.id) || {}).icon || "●")));
+  // the stamp card: a hand-pressed ink stamp for each place's pair beaten, a dashed empty slot for the rest
+  const stamps = h("span", { class: "pt-stamps", title: "One stamp for each place's pair: all four open the Society Cup" }, TOWN.pairs.map(p => {
+    const pl = TOWN_PLACES.find(x => x.pair === p.id) || {}, on = (st.beat || {})[p.id];
+    return on ? (im => (im.onerror = () => { im.replaceWith(h("i", { class: "pt-stamp-ink" }, (pl.name || "?")[0])); }, im))(h("img", { class: "pt-stamp", src: `assets/town/stamps/${pl.id}.webp?v=1`, alt: `${pl.name} stamp`, title: `${pl.name}: stamp` }))
+      : h("i", { class: "pt-stamp-empty", title: `${pl.name}: no stamp yet` });
+  }));
   wrap.append(h("div", { class: "pt-top" }, [townFace(st.partner), h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), stamps,
     st.cup && st.cup.champion ? h("span", { class: "pt-champ" }, "🏆 Champion") : "",
     h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))}`), townBond((st.partners[st.partner] || {}).bond || 0)]));
@@ -503,23 +508,38 @@ function viewTown(placeId) {
       <path d="M18 58 L24 24 L56 16 L86 34"/><path d="M18 58 L50 44 L76 62 L44 82 L18 58"/><path d="M56 16 L50 44 L86 34"/></g>
     <g fill="#c9d6ae"><rect x="8" y="8" width="14" height="12" rx="2"/><rect x="60" y="6" width="14" height="10" rx="2"/><rect x="88" y="40" width="10" height="14" rx="2"/><rect x="36" y="56" width="10" height="10" rx="2"/></g>
   </svg>`;
+  // no emoji (the user: "not a fan of the emoji icons on the map"; the Critic: they render differently on every device
+  // and fight the painting): a painted sign beside each place, the building itself to tap (its region from Graphics,
+  // hotspots.json "map"), locked places under a light fog with a padlock on their sign
+  const subOf = (pl, open, pair, beat, need) => !open ? `Beat ${need ? need.name : "the last pair"} to open` : pair ? `${pair.name}${beat ? " · stamp ✓" : ""}${Town.met(pl, st).some(x => !(st.beat || {})[x.id]) ? " · someone new!" : ""}` : pl.id === "shop" ? "Gifts" : Town.stamps(st) >= 4 ? "The Society Cup is open!" : "Notice board · partners · the Cup";
+  const lockImg = () => (im => (im.onerror = () => { im.replaceWith(h("span", { class: "pt-lock-txt" }, "locked")); }, im))(h("img", { class: "pt-lock", src: "assets/town/stamps/lock.webp?v=1", alt: "locked" }));
   TOWN_PLACES.forEach(pl => {
     const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
-    const need = !open && TOWN.pairs.find(p => p.id === pl.after);
-    map.append(h(open ? "a" : "div", { class: "pt-pin" + (open ? "" : " locked") + (beat ? " beat" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
-      h("span", { class: "pt-pin-icon" }, open ? pl.icon : "🔒"),
-      h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, !open ? `Beat ${need ? need.name : "the last pair"}` : pair ? `${pair.name}${beat ? " · stamp ✓" : ""}${Town.met(pl, st).some(x => !(st.beat || {})[x.id]) ? " · someone new!" : ""}` : pl.id === "shop" ? "Gifts" : Town.stamps(st) >= 4 ? "🏆 The Society Cup is open!" : "Notice board · partners · the Cup")])]));
+    const need = !open && TOWN.pairs.find(p => p.id === pl.after), fresh = open && pair && Town.met(pl, st).some(x => !(st.beat || {})[x.id]);
+    pl._sign = h(open ? "a" : "div", { class: "pt-sign" + (open ? "" : " locked") + (beat ? " beat" : "") + (fresh || (open && pair && !beat) ? " new" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
+      h("b", {}, pl.name), h("small", {}, subOf(pl, open, pair, beat, need)), open ? "" : lockImg(), fresh ? h("i", { class: "pt-sign-new" }, "new!") : ""]);
+    map.append(pl._sign);
   });
-  // the painted map (Graphics: assets/town/map.webp, the places where TOWN_PLACES puts them), over the drawn one once it loads
+  townSpots = townSpots || fetch("assets/town/scene/hotspots.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  townSpots.then(all => {
+    const M = all.map; if (!M || !map.isConnected) return;
+    for (const pl of TOWN_PLACES) {
+      const r = M[pl.id]; if (!r) continue;
+      const open = townOpen(pl, st);
+      map.insertBefore(h(open ? "a" : "div", { class: open ? "pt-mhot" : "pt-fog", style: `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`, "aria-label": pl.name, ...(open ? { href: `#/town/${pl.id}` } : {}) }), map.firstChild.nextSibling);
+      pl._sign.style.left = `${r[0] + r[2] / 2}%`; pl._sign.style.top = `${r[1] + r[3] * 0.82}%`;   // (the sign at the place's foot)
+    }
+  });
+  // the painted map (Graphics: assets/town/map.webp), over the drawn one once it loads
   const mimg = new Image(); mimg.onload = () => { map.style.backgroundImage = `url(${mimg.src})`; map.classList.add("painted"); }; mimg.src = "assets/town/map.webp?v=1";
-  // phones: the pins alone on the map, the places listed under it with what each holds or what opens it (Testing: on a
-  // phone the tags crowded each other and the "Beat …" line was hidden)
+  // phones: the places listed under the map, each with a little painting of the place
+  const THUMB = { park: "scene/park-kids", skate: "scene/skate-crew", plaza: "scene/plaza-office", club: "scene/club-seniors", shop: "shop", hall: "hall" };
   const list = h("div", { class: "pt-place-list" }, TOWN_PLACES.map(pl => {
     const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
     const need = !open && TOWN.pairs.find(p => p.id === pl.after);
-    const sub = !open ? `Beat ${need ? need.name : "the last pair"} to open` : pair ? `${pair.name}${beat ? " · stamp ✓" : ""}${Town.met(pl, st).some(x => !(st.beat || {})[x.id]) ? " · someone new!" : ""}` : pl.id === "shop" ? "Gifts" : Town.stamps(st) >= 4 ? "🏆 The Society Cup is open!" : "Notice board · partners · the Cup";
+    const th = (im => (im.onerror = () => { im.style.visibility = "hidden"; }, im))(h("img", { class: "pt-thumb", src: `assets/town/${THUMB[pl.id]}.webp?v=1`, alt: "", loading: "lazy" }));
     return h(open ? "a" : "div", { class: "pt-place-row" + (open ? "" : " locked") + (beat ? " beat" : ""), ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
-      h("span", { class: "pt-place-ic" }, open ? pl.icon : "🔒"), h("span", {}, [h("b", {}, pl.name), h("small", {}, sub)])]);
+      th, h("span", {}, [h("b", {}, pl.name), h("small", {}, subOf(pl, open, pair, beat, need))]), open ? "" : lockImg()]);
   }));
   wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."), list);
 }
@@ -534,7 +554,7 @@ function townScene(key) {
 // a place: its painted scene, and who's there
 function townPlace(wrap, st, pl) {
   const pt = TOWN.partners[st.partner];
-  const scene = h("div", { class: "pt-scene pt-scene-one" }, [h("div", { class: "pt-place" }, `${pl.icon} ${pl.name}`)]);
+  const scene = h("div", { class: "pt-scene pt-scene-one" }, [h("div", { class: "pt-place" }, pl.name)]);
   // the painted scene (Graphics), the first of its art that loads (the shop and the hall: theirs once painted)
   const paint = (list) => { if (!list.length) return; const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.onerror = () => paint(list.slice(1)); img.src = `assets/town/${list[0]}.webp?v=1`; };
   paint(pl.art || []);
@@ -575,9 +595,9 @@ function townPlace(wrap, st, pl) {
       const p = here.find(x => x.id === id), partner = TOWN.partners[id];
       if (!p && !partner) continue;
       const label = p ? p.name : partner.name, beat = p && (st.beat || {})[p.id];
-      scene.append(h("button", { class: "pt-hot" + (p && p.rival && !beat ? " new" : ""), style: `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`, "aria-label": label,
+      scene.append(h("button", { class: "pt-hot" + (p && p.rival ? " rival" : "") + (p && p.rival && !beat ? " new" : "") + (beat ? " beat" : ""), style: `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`, "aria-label": label,
         onclick: () => { if (p) return talk(p); const b = [...box.querySelectorAll(".pt-partner button")].find(x => x.textContent.startsWith(`Talk with ${partner.name}`)); if (b) b.click(); else { const tb = h("div", { class: "sgf-loader pt-talkbox" }, [h("b", {}, partner.name), h("p", {}, `"${partner.hi}"`)]); box.prepend(tb); tb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } } },
-        [h("span", { class: "pt-hot-tag" }, [h("b", {}, label), p ? h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`) : ""])]));
+        [h("span", { class: "pt-hot-tag pt-tag" }, [h("b", {}, label), p ? h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`) : ""])]));
     }
   });
   if (pl.id === "shop") {

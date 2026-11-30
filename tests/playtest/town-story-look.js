@@ -66,8 +66,8 @@ async function run(b, size) {
     if (d.result) await shot(`stale-${what.replace(/[^a-z]+/gi, '-').toLowerCase()}`);
     check(!d.result && d.phase === 'play' && d.moves === 0, `${what}: the screen shows the new game (${d.result ? `still the last game's result, "${d.head}"` : 'no result panel'}; ${d.vs}; the game: ${d.phase}, ${d.moves} moves)`); };
   const goPlace = async name => { await p.goto(BASE + '#/town'); await p.waitForTimeout(900); const row = p.locator('.pt-place-row', { hasText: name }).filter({ visible: true });
-    await tap((await row.count()) ? row.first() : p.locator('.pt-pin', { hasText: name })); await p.waitForTimeout(1000); };
-  const playPair = async (name) => { const pr = p.locator('.pt-scene .pt-pair', { hasText: name }); await tap(pr.first()); await p.waitForTimeout(400); await tap(p.locator('.pt-talk button.primary')); await p.waitForTimeout(1200); };
+    await tap((await row.count()) ? row.first() : p.locator('.pt-sign', { hasText: name })); await p.waitForTimeout(1000); };
+  const playPair = async (name) => { const pr = p.locator('.pt-scene :is(.pt-pair, .pt-hot)', { hasText: name }); await tap(pr.first()); await p.waitForTimeout(400); await tap(p.locator('.pt-talk button.primary')); await p.waitForTimeout(1200); };
   const backToTown = async () => { await tap(p.locator('button', { hasText: 'Back to town' })); await p.waitForTimeout(1000); };
 
   // 1. the arrival
@@ -110,7 +110,7 @@ async function run(b, size) {
   await backToTown();
   check(await p.evaluate(() => location.hash) === '#/town/park', '"Back to town": the park');
   // 3. the rematch ladder: a rank stronger, more coins
-  const lad = await p.evaluate(() => ({ tag: (document.querySelector('.pt-scene .pt-pair .pt-tag') || {}).textContent || '', talk: (document.querySelector('.pt-talk') || {}).innerText || '' }));
+  const lad = await p.evaluate(() => ({ tag: (document.querySelector('.pt-scene :is(.pt-pair, .pt-hot) .pt-tag') || {}).textContent || '', talk: (document.querySelector('.pt-talk') || {}).innerText || '' }));
   check(/19k & 18k · stamp ✓/.test(lad.tag) && /1 rank stronger/.test(lad.talk) && /15 coins/.test(lad.talk), `the rematch ladder: "${lad.tag}"; "${(lad.talk.match(/They've been[^.]*\.[^.]*\./) || [lad.talk.slice(0, 120)])[0]}"`);
   await laid('.pt-talk', 'the rematch talk box');
   // the "Next" path on the town's pages
@@ -146,12 +146,12 @@ async function run(b, size) {
   await bondChecks('the skate crew');
   check(R && /Stamp collected! \(2\/4\)/.test(R.text) && /Kai wants to team up/.test(R.text), `the skate crew beaten: stamp 2, Kai ("${R && R.text.replace(/\s+/g, ' ').slice(0, 200)}")`);
   await backToTown();
-  const riv = await p.evaluate(() => ({ pairs: [...document.querySelectorAll('.pt-scene .pt-pair')].map(e => e.getAttribute('aria-label') + (e.classList.contains('rival') ? ' (rival)' : '') + ': ' + ((e.querySelector('.pt-tag small') || {}).textContent || '')), talk: (document.querySelector('.pt-talk') || {}).innerText || '' }));
+  const riv = await p.evaluate(() => ({ pairs: [...document.querySelectorAll('.pt-scene :is(.pt-pair, .pt-hot)')].map(e => e.getAttribute('aria-label') + (e.classList.contains('rival') ? ' (rival)' : '') + ': ' + ((e.querySelector('.pt-tag small') || {}).textContent || '')), talk: (document.querySelector('.pt-talk') || {}).innerText || '' }));
   const R1 = await p.evaluate(() => { const r = Town.pair('rival1'); return `${AIRank.text(r.a.kyu)} & ${AIRank.text(r.b.kyu)}`; });
   check(riv.pairs.some(x => x.startsWith(`The Blue Hour duo (rival): ${R1} · new!`)) && /Dae-ho: So you're the new pair/.test(riv.talk), `the rival pair at the skate park, speaking first (${riv.pairs.join('; ')}; "${riv.talk.slice(0, 80)}")`);
   // the two pairs side by side in the scene: their figures and tags clear of each other
   // what shows of them: the people (their pictures' painted pixels are what the eye sees; their boxes) and the name tags
-  const two = await p.evaluate(() => { const pairs = [...document.querySelectorAll('.pt-scene .pt-pair')], sc = document.querySelector('.pt-scene').getBoundingClientRect();
+  const two = await p.evaluate(() => { const pairs = [...document.querySelectorAll('.pt-scene :is(.pt-pair, .pt-hot)')], sc = document.querySelector('.pt-scene').getBoundingClientRect();
     const ov = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
     const imgs = pairs.map(e => [...e.querySelectorAll('img')].filter(i => i.style.display !== 'none').map(i => i.getBoundingClientRect())), tags = pairs.map(e => (e.querySelector('.pt-tag') || e).getBoundingClientRect());
     let people = 0; if (pairs.length === 2) for (const a of imgs[0]) for (const b of imgs[1]) people += ov(a, b);
@@ -171,7 +171,7 @@ async function run(b, size) {
   check(R && /Stamp collected! \(4\/4\)/.test(R.text) && /Yuna wants to team up/.test(R.text) && /The Society Cup is open at the hall/.test(R.text), `the seniors beaten: stamp 4, Yuna, the Cup open ("${R && R.text.replace(/\s+/g, ' ').slice(0, 260)}")`);
   await laid('.pt-result', 'the fourth stamp panel'); await shot('6-cup-open');
   await backToTown();
-  const riv2 = await p.evaluate(() => [...document.querySelectorAll('.pt-scene .pt-pair')].map(e => e.getAttribute('aria-label') + ': ' + ((e.querySelector('.pt-tag small') || {}).textContent || '')));
+  const riv2 = await p.evaluate(() => [...document.querySelectorAll('.pt-scene :is(.pt-pair, .pt-hot)')].map(e => e.getAttribute('aria-label') + ': ' + ((e.querySelector('.pt-tag small') || {}).textContent || '')));
   const R2 = await p.evaluate(() => { const r = Town.pair('rival2'); return `${AIRank.text(r.a.kyu)} & ${AIRank.text(r.b.kyu)}`; });
   check(riv2.some(x => x.startsWith(`The Blue Hour duo, again: ${R2} · new!`)), `the rivals again at the go club (${riv2.join('; ')})`);
   const top4 = await p.evaluate(() => [...document.querySelectorAll('.pt-top .pt-stamps i')].map(i => i.className).join(','));

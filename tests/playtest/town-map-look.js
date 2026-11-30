@@ -41,13 +41,13 @@ async function run(b, size) {
     const clip = x => !!x && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1);
     const M = document.querySelector('.pt-map'), Lst = document.querySelector('.pt-place-list');
     return { painted: !!M && M.classList.contains('painted'), bg: M ? getComputedStyle(M).backgroundImage.slice(0, 60) : '', map: M && r(M),
-      pins: [...document.querySelectorAll('.pt-pin')].map(e => { const t = e.querySelector('.pt-pin-tag'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-pin-icon');
+      pins: [...document.querySelectorAll('.pt-sign')].map(e => { const t = e.querySelector('.pt-sign'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-sign b');
         const ts = t.getBoundingClientRect(), mid = shown(t) && document.elementFromPoint(ts.left + ts.width / 2, ts.top + ts.height / 2);
         return { name: bb.textContent, sub: sm ? sm.textContent : '', locked: e.classList.contains('locked'), beat: e.classList.contains('beat'), icon: ic.textContent, href: e.getAttribute('href') || '',
           tagShown: shown(t), subShown: shown(sm), tag: r(t), icon_: r(ic), fb: parseFloat(getComputedStyle(bb).fontSize), fs: sm ? parseFloat(getComputedStyle(sm).fontSize) : 0,
           clip: shown(t) && (clip(t) || clip(bb) || clip(sm)), ontop: !shown(t) || (!!mid && (t === mid || t.contains(mid) || e.contains(mid))) }; }),
       list: shown(Lst) ? [...Lst.querySelectorAll('.pt-place-row')].map(e => { const bb = e.querySelector('b'), sm = e.querySelector('small'), R = r(e);
-        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-place-ic') || {}).textContent, link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
+        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-thumb') || {}).textContent, link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
           fb: parseFloat(getComputedStyle(bb).fontSize), fs: parseFloat(getComputedStyle(sm).fontSize), clip: clip(e) || clip(bb) || clip(sm), in: R.x >= 0 && R.r <= innerWidth + 1, box: R }; }) : null }; });
   let M = await map();
   const narrow = !M.pins.some(x => x.tagShown);
@@ -90,7 +90,7 @@ async function run(b, size) {
   await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-map.png`), fullPage: true });
   // 2. Riverside park: one scene, only the Lee siblings, big; the talk box below; "Play them with Hana" (narrow: by its
   // row in the list, a link)
-  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside park' }) : p.locator('.pt-pin', { hasText: 'Riverside park' })); await p.waitForTimeout(1200);
+  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside park' }) : p.locator('.pt-sign', { hasText: 'Riverside park' })); await p.waitForTimeout(1200);
   const park = await p.evaluate(() => {
     const r = e => { if (!e) return null; const R = e.getBoundingClientRect(); return { x: R.left, y: R.top + scrollY, r: R.right, b: R.bottom + scrollY, w: R.width, h: R.height }; };
     const sc = document.querySelector('.pt-scene'), pairs = [...document.querySelectorAll('.pt-scene .pt-pair')], figs = pairs[0] ? [...pairs[0].querySelectorAll('.pt-figs img')] : [];
@@ -127,7 +127,7 @@ async function run(b, size) {
     check(await p.evaluate(() => location.hash === '#/town/skate' && /skate crew/i.test((document.querySelector('.pt-scene .pt-pair') || {}).getAttribute?.('aria-label') || '')), 'narrow: the Skate park row opens the skate park, the skate crew there');
     await tap(p.locator('.pt-back')); await p.waitForTimeout(1000); }
   // 4. the Corner shop: gifts, one bought
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner shop' }) : p.locator('.pt-pin', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner shop' }) : p.locator('.pt-sign', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
   const shop = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'); return { hash: location.hash, gifts: [...document.querySelectorAll('.pt-gift')].map(b => ({ t: b.textContent, off: b.disabled })), coins: JSON.parse(localStorage.getItem('gt-town')).coins, bond: JSON.parse(localStorage.getItem('gt-town')).partners.hana.bond, painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
   check(shop.hash === '#/town/shop' && shop.gifts.length > 0, `the Corner shop sells gifts (${shop.gifts.map(g => g.t + (g.off ? ' (too dear)' : '')).join(', ')})`);
   note(`the shop scene is ${shop.painted ? 'painted (' + shop.bg + ')' : 'drawn'}`);
@@ -146,7 +146,7 @@ async function run(b, size) {
   else check(false, `a gift can be bought with ${shop.coins} coins`);
   // 5. the Society hall: the notice board and the partners
   await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society hall' }) : p.locator('.pt-pin', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society hall' }) : p.locator('.pt-sign', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
   const hall = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'), panels = [...document.querySelectorAll('.pt-panel .cat-title')].map(e => e.textContent);
     return { hash: location.hash, panels, goals: [...document.querySelectorAll('.pt-goal')].map(e => e.textContent), partners: [...document.querySelectorAll('.pt-partner')].map(e => (e.querySelector('b') || {}).textContent + (e.classList.contains('on') ? ' (yours)' : '') + (e.querySelector('button') ? ' [Team up]' : '')),
       hana: (([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).querySelector || (() => null)).call([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)), 'small')?.textContent || '',
