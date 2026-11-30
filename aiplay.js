@@ -464,7 +464,14 @@ const AIPlay = {
   },
   // take back your last move, and the avatar's reply after it (apo110: "i lost a promotion match due to misclick ...
   // add an undo button"); while it thinks, its move is dropped (maybeAI checks seq)
-  overlay(goban, g) { AICoach.overlay(goban, g); },
+  overlay(goban, g) { if (this.dotOn) AICoach.overlay(goban, g); },
+  // the orange dot, on or off (apo110: "can you make the orange indicator toggleable"): on by default, the choice kept
+  // on this device; off hides only the dot (the avatar still says when you played its move)
+  get dotOn() { try { return localStorage.getItem("gt-ai-dot") !== "0"; } catch { return true; } },
+  dotToggle() {
+    try { this.dotOn ? localStorage.setItem("gt-ai-dot", "0") : localStorage.removeItem("gt-ai-dot"); } catch {}
+    this.emit();
+  },
   // the score, on demand and kept on (apo110: "add a win percentage check button", "make it so its score and make it a
   // toggle", "I want it to stay on if I chose to turn it on"): the score network's read of the position on the board
   // after every move while on (the choice kept on this device); games against an avatar only, not a person's game
