@@ -288,11 +288,6 @@ function viewTownPlay() {
         : (b => (b.disabled = !left, b))(h("button", { onclick: () => P.guide(true) }, `Guide ${name}'s next move`))]) : "";
     g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
-    // the two opponents, standing on the right (the user: "the corner avatar is partner and the opponents should be
-    // represented on the right"); your partner takes the avatar's corner on the left (avatars.js townShown)
-    const now = g.phase === "play" ? g.seat(k) : -1;
-    wrap.append(h("div", { class: "pt-foes", "aria-hidden": "true" }, [[1, SP.a], [3, SP.b]].map(([i, who]) =>
-      h("figure", { class: "pt-foe" + (now === i ? " now" : "") }, [h("img", { src: townFig(who.pic), alt: "" }), h("figcaption", {}, who.name)]))));
   };
   P.listeners.add(rerender); rerender();
   P.maybeAI();
@@ -303,12 +298,12 @@ function viewTownPlay() {
 // the town (#/town) and a scene for each place (#/town/<place>), one pair of challengers in each, a place opening when
 // the one before it is won
 const TOWN_PLACES = [
-  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [18, 58], art: ["match/kids"], blurb: "Benches under the trees. The Lee siblings practise here after school." },
-  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [56, 16], art: ["match/rivals"], after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
-  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [76, 62], art: ["match/office"], after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
-  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [86, 34], art: ["match/club"], after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
-  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], art: ["shop"], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
-  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: ["hall", "park"], blurb: "The notice board, and where partners meet." },
+  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [25, 56], art: ["match/kids"], blurb: "Benches under the trees. The Lee siblings practise here after school." },
+  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [52, 24], art: ["match/rivals"], after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
+  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [82, 68], art: ["match/office"], after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
+  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [74, 33], art: ["match/club"], after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
+  { id: "shop", name: "Corner shop", icon: "🏪", at: [11, 18], art: ["shop"], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
+  { id: "hall", name: "Society hall", icon: "📌", at: [46, 72], art: ["hall", "park"], blurb: "The notice board, and where partners meet." },
 ];
 const townOpen = (pl, st) => !pl.after || !!(st.beat || {})[pl.after] || !!(st.beat || {})[pl.pair];   // (or already beaten there)
 
