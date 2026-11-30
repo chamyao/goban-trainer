@@ -478,6 +478,19 @@ const TownPlay = {
         g.S.sure = value > 0.8 ? (g.S.sure || 0) + 1 : 0;
         if (g.S.sure >= 4 && k >= 90) { g.S.offered = 1; this.offer = true; }
       }
+      // the challengers resign a lost game (the user: "can you implement resignation by the bots"): their own network
+      // sure it's lost (under 5%) four of their turns running, from move 100
+      if (sz === 19 && (seat === 1 || seat === 3) && typeof value === "number") {
+        g.S.down = value < -0.9 ? (g.S.down || 0) + 1 : 0;
+        if (g.S.down >= 4 && k >= 100) {
+          const wait = think - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+          if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+          const P2 = g.S.pair;
+          this.change(S => { S.phase = "finished"; S.result = { winner: BLACK, how: "resignation", text: "B+R" }; });
+          this.status = `${P2.a.name} and ${P2.b.name} resign. ` + (this.status || "");
+          return;
+        }
+      }
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
       const legal = [];
       for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0 && g.legal(i % sz, Math.floor(i / sz))) legal.push(i);

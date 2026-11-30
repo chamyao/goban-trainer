@@ -545,6 +545,18 @@ const AIPlay = {
       const a = own ? await OwnPlay.analyze(g, grid, me, pro ? aiProUrl(foe.who, g.S.tier) : undefined) : await Engine.analyze({ board, currentPlayer: me === BLACK ? "black" : "white", moveHistory: hist, komi: g.S.komi, rules: "chinese",
         visits: 1, topK: 1, ownershipMode: "none", analysisPvLen: 1, reuseTree: false });
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;   // (taken back meanwhile: Undo)
+      // resigning a lost game (the user: "can you implement resignation by the bots"): its own network sure it's lost
+      // (under 5% to win) four of its turns running, late enough in the game; it counts as your win, as any
+      if (own && typeof a.value === "number") {
+        g.S.down = a.value < -0.9 ? (g.S.down || 0) + 1 : 0;
+        if (g.S.down >= 4 && g.S.moves.length >= (sz === 19 ? 100 : 40)) {
+          const wait = think - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+          if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+          this.change(S => { S.phase = "finished"; S.result = { winner: g.myColor, how: "resignation", text: `${g.myColor === BLACK ? "B" : "W"}+R` }; });
+          this.status = `${foe ? foe.name : "Our AI"} resigns. ` + (this.status || "");
+          return;
+        }
+      }
       const pol = a.policy || [];   // sz*sz points (row by row from the top) then pass; -1 where illegal
       const lastPass = g.S.moves.length && g.S.moves[g.S.moves.length - 1][0] < 0;
       const legal = [];
