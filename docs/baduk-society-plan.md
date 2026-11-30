@@ -98,3 +98,12 @@ The painted style is the avatar portraits' style, in a modern everyday setting.
 - **Hana's arc** pays off in the ending whoever your partner is: with her, "I didn't freeze. Not once."; without her,
   she's cheering in the front row and promises next season.
 - Fixed: the partner chatter repeated line 0. Buttons in town have their own style.
+
+## 19x19, the main game (the user: "we should progress up to 19x19 as the main game anyway, 9x9 should just be an intro")
+
+- The park's siblings are a quick 9x9 to start; every other pair, the rivals and the Cup play 19x19.
+- On 19x19 the seats play with the character's own pro-style network (aiplay.js OwnPlay: the 7k version for 8k and
+  stronger, else the 10k), weakened by a share of the legal points as the avatars' versions are, so each character's
+  style is the network's own. The partner's hints use their network too. 9x9 keeps the score network with the lean.
+- A 19x19 game counts as played after 60 moves; the seats think a little quicker there.
+- No 13x13, and no 9x9 network training (the user: "13x13 would need further training", "its not worth").
