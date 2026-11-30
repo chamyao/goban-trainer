@@ -1629,3 +1629,21 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-hist .pt-live { background: var(--ink); border-color: var(--ink); color: #fff; }
 .pt-hist .meta-sub { margin: 0 4px; }
 @media (max-width: 560px) { .pt-hist button { min-width: 44px; min-height: 44px; padding: 9px 10px; } }
+
+/* Baduk Society match: the two challengers on the right of the board, your partner's size (avatars.js: the partner on
+   the left), behind the side panel where they meet it, turned toward the board (.pt-mirror) */
+.pt-mirror { scale: -1 1; }
+.pt-foes { position: fixed; right: max(0px, calc((100vw - 1340px) / 2)); bottom: 0; z-index: 0; pointer-events: none; display: flex; align-items: flex-end; }
+.pt-foe { margin: 0; display: flex; flex-direction: column; align-items: center; filter: brightness(.8) saturate(.9); transition: filter .25s ease, transform .25s ease; }
+.pt-foe + .pt-foe { margin-left: -48px; }
+/* (sized by height x each portrait's --k, so the heads match: town.js TOWN_HEAD; your partner the same, .pt-lead) */
+:root { --pt-fh: clamp(220px, 40vh, 380px); }
+.pt-foe img { display: block; height: calc(var(--pt-fh) * var(--k, 1)); width: auto; max-width: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+.avatar-lead.pt-lead { height: calc(var(--pt-fh) * var(--k, 1)); width: auto; max-width: none; max-height: none; object-fit: contain; }
+.pt-foe figcaption { position: absolute; bottom: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(16,12,20,.82); color: #ffd98a; font: 700 12px/1.5 system-ui, sans-serif; }
+.pt-foe { position: relative; }
+.pt-foe.now { filter: none; transform: translateY(-6px); z-index: 1; }
+.pt-foe.now figcaption { background: #e8590c; color: #fff; }
+body.pt-match .play > aside, body.pt-match .play .board-card { position: relative; z-index: 1; }
+@media (max-width: 1279px) { :root { --pt-fh: clamp(150px, 24vh, 220px); } .pt-foe + .pt-foe { margin-left: -40px; } }   /* (the gap beside the board) */
+@media (max-width: 700px) { .pt-foes { display: none; } }   /* (phones: the board needs the width, as the partner) */

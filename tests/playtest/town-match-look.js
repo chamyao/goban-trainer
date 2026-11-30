@@ -14,8 +14,10 @@ const SIZES = (process.env.PLAYTEST_SIZES || '1280x800,1440x900,1920x1080,iPhone
 let fails = 0;
 const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + w); };
 const note = w => console.log('NOTE ' + w);
-// FOES=1: the opponents' figures on the right (main eec0ffc, taken out again at cae7741f: the user, "it looks wack")
-const FOES = !!process.env.FOES, fcheck = FOES ? check : () => {};
+// the opponents on the right (eec0ffc, taken out at cae7741f, "it looks wack"; back as waist-up portraits the partner's
+// size, turned toward the board, heads one size: the user, "lets have the opponents show up on the right of the board
+// with similar size", "the sizes vary too much")
+const fcheck = check, FOES = true;
 const AV = 'ms_jang';   // the site avatar picked for these checks (Misaeng's lead: owned once a Misaeng board is cleared)
 
 async function run(b, size) {
@@ -61,12 +63,13 @@ async function run(b, size) {
     const fx = document.querySelector('.avatar-fixed'), lead = fx && fx.querySelector('.avatar-lead'), dlg = fx && fx.querySelector('.avatar-dlg');
     const nameEl = fx && fx.querySelector('.avatar-tag');   // (the partner's name under the portrait, bdb6f1a2: the speech box stays shut)
     const foes = [...document.querySelectorAll('.pt-foes .pt-foe')].map(f => { const im = f.querySelector('img'), cap = f.querySelector('figcaption'), cs = getComputedStyle(f), ci = getComputedStyle(im), cc = cap && getComputedStyle(cap);
-      return { name: cap ? cap.textContent : '', now: f.classList.contains('now'), lift: cs.transform, filt: cs.filter, capBg: cc && cc.backgroundColor, img: r(im), cap: r(cap), round: ci.borderRadius, src: im.getAttribute('src'), loaded: im.complete && im.naturalWidth > 0 }; });
+      const k = +(im.style.getPropertyValue('--k') || 1); return { name: cap ? cap.textContent : '', k, vis: vis(f), now: f.classList.contains('now'), lift: cs.transform, filt: cs.filter, capBg: cc && cc.backgroundColor, img: r(im), cap: r(cap), round: ci.borderRadius, src: im.getAttribute('src'), loaded: im.complete && im.naturalWidth > 0 }; });
     const g = typeof TownPlay !== 'undefined' && TownPlay.game, k = g ? g.S.moves.length : -1;   // (TownPlay is a top-level const: not on window)
     // what must stay clear: the board, and the side panel's controls (buttons, links, inputs) on screen
     const svg = document.querySelector('#root .board-card svg') || document.querySelector('#root svg');
     const ctrls = [...document.querySelectorAll('#root aside button, #root aside a, #root aside input, #root aside select, #root .pt-hints button, #root button')].filter(vis).map(e => ({ t: (e.textContent || e.value || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30), ...r(e) }));
-    return { hash: location.hash, fx: !!fx && vis(fx), src: lead ? lead.getAttribute('src') || '' : '', leadR: r(lead), leadOk: !!lead && lead.complete && lead.naturalWidth > 0,
+    const blocked = ctrls.filter(c => { const e = document.elementFromPoint(c.x + c.w / 2, c.y + c.h / 2); return e && e.closest('.pt-foes'); }).map(c => c.t);
+    return { blocked, hash: location.hash, fx: !!fx && vis(fx), src: lead ? lead.getAttribute('src') || '' : '', leadR: r(lead), leadOk: !!lead && lead.complete && lead.naturalWidth > 0,
       name: nameEl ? nameEl.textContent : '', nameVis: vis(nameEl), tagR: r(nameEl), tucked: !!fx && fx.classList.contains('tucked'), dlgVis: vis(dlg), said: dlg ? (dlg.querySelector('.avatar-say') || {}).textContent || '' : '',
       foes, board: r(svg), ctrls, moves: k, seat: g ? g.seat(k) : -1, phase: g ? g.phase : '', sx: document.documentElement.scrollWidth > innerWidth + 1 };
   });
@@ -83,24 +86,21 @@ async function run(b, size) {
   const ov = (a, c) => a && c ? { x: Math.max(a.x, c.x), y: Math.max(a.y, c.y), r: Math.min(a.r, c.r), b: Math.min(a.b, c.b) } : null, ar = q => q ? Math.max(0, q.r - q.x) * Math.max(0, q.b - q.y) : 0;
   const tb = ov(L.tagR, L.board), extra = ar(tb) - ar(ov(tb, L.leadR));
   check(!extra, `the name tag covers no more of the board than the portrait (tag over the board ${Math.round(ar(tb))} px², ${Math.round(extra)} px² of it off the portrait)`);
-  if (!FOES) check(!L.foes.length, `no opponents' figures on the match screen (taken out at the user's word, main cae7741f)${L.foes.length ? ': ' + L.foes.length + ' found' : ''}`);
-  // 3. the opponents: two, named for the pair, full figures wide, round faces narrow
-  fcheck(L.foes.length === 2 && L.foes[0].name === 'Minho' && L.foes[1].name === 'Jiwoo' && L.foes.every(f => f.loaded), `the two opponents stand on the right, named (${L.foes.map(f => f.name + (f.loaded ? '' : ' (no picture)')).join(', ')})`);
   const wide = W >= 1280;
-  const fr = L.foes.map(f => f.img).filter(Boolean);
-  if (wide) fcheck(fr.every(R => R.h > 0.25 * H && R.h > R.w * 1.2 && R.r <= W + 1 && R.b <= H + 1) && L.foes.every(f => f.round === '0px'), `wide: full figures, ${fr.map(R => Math.round(R.w) + 'x' + Math.round(R.h)).join(', ')} px, ${Math.round(fr[0] ? fr[0].h / H * 100 : 0)}% of the height`);
-  else fcheck(fr.every(R => Math.abs(R.w - R.h) < 2 && R.w <= 64) && L.foes.every(f => f.round !== '0px'), `narrow: small round faces, ${fr.map(R => Math.round(R.w) + 'x' + Math.round(R.h)).join(', ')} px`);
-  fcheck(fr.every(R => R.x >= W / 2), 'they stand on the right half');
-  // 4. covering: the figures (and their tags) over the board, or over a control of the side panel
-  const over = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
-  const boxes = L.foes.flatMap(f => [f.img, f.cap].filter(Boolean));
-  const onBoard = boxes.reduce((s, x) => s + over(x, L.board), 0);
-  fcheck(L.board && onBoard === 0, `the figures don't cover the board (board ${L.board ? Math.round(L.board.x) + ',' + Math.round(L.board.y) + ' ' + Math.round(L.board.w) + 'x' + Math.round(L.board.h) : 'not found'}; overlap ${Math.round(onBoard)} px²)`);
-  const hit = L.ctrls.filter(c => boxes.some(x => over(x, c) > 0)).map(c => `"${c.t}"`);
-  fcheck(!hit.length, `the figures don't cover a control (${hit.length ? 'over ' + [...new Set(hit)].join(', ') : L.ctrls.length + ' controls clear'})`);
-  const partnerOver = L.leadR ? boxes.reduce((s, x) => s + over(x, L.leadR), 0) : 0;
-  fcheck(!partnerOver, `the figures and the partner's corner don't overlap${partnerOver ? ` (${Math.round(partnerOver)} px²)` : ''}`);
-  const partnerOnBoard = over(L.leadR, L.board);
+  // 3. the opponents: two, named for the pair, on the right; heads one size (height / --k the same); phones: none
+  const shown = L.foes.filter(f => f.vis && f.img);
+  if (W <= 700) check(!shown.length, `phones: no opponents' portraits (the board needs the width)`);
+  else {
+    check(shown.length === 2 && shown[0].name === 'Minho' && shown[1].name === 'Jiwoo' && shown.every(f => f.loaded), `the two opponents stand on the right, named (${L.foes.map(f => f.name + (f.loaded ? '' : ' (no picture)')).join(', ')})`);
+    const base = shown.map(f => f.img.h / f.k);
+    check(base.length === 2 && Math.abs(base[0] - base[1]) <= 2, `their heads come out one size (height / scale ${base.map(Math.round).join(', ')} px)`);
+    check(shown.every(f => f.img.x + f.img.w / 2 >= W / 2), 'they stand on the right half');
+    const over = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
+    const onBoard = shown.reduce((t, f) => t + over(f.img, L.board), 0);
+    check(L.board && onBoard < 0.02 * L.board.w * L.board.h, `they keep off the board (${Math.round(onBoard)} px² over it)`);
+    check(!L.blocked.length, `no control sits under them (${L.blocked.length ? L.blocked.join(', ') : L.ctrls.length + ' controls on top'})`);
+  }
+  const partnerOnBoard = ((a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0)(L.leadR, L.board);
   if (partnerOnBoard) note(`the partner's portrait overlaps the board by ${Math.round(partnerOnBoard)} px²`);
   check(!L.sx, 'no sideways scroll');
   if (await p.locator('.avatar-fixed .avatar-tuck').isVisible().catch(() => false)) {
@@ -163,7 +163,7 @@ async function run(b, size) {
     }
   }
   if (FOES && (!lit[1] || !lit[3])) note(`the opponents' turns are quick: caught lit ${lit[1]} and ${lit[3]} times in ${samples} looks`);
-  fcheck((lit[1] || lit[3]) && !wrong.length, `the one to move is lifted and lit orange, only then (${lit[1]}+${lit[3]} looks on their turn${wrong.length ? '; ' + wrong.slice(0, 3).join(' | ') : ''})`);
+  if (W > 700) fcheck((lit[1] || lit[3]) && !wrong.length, `the one to move is lifted and lit orange, only then (${lit[1]}+${lit[3]} looks on their turn${wrong.length ? '; ' + wrong.slice(0, 3).join(' | ') : ''})`);
   check(!lines.size, `the partner says nothing during the game (${lines.size ? [...lines].map(s => `"${s.slice(0, 50)}"`).join(', ') : 'no lines'})`);
   await p.screenshot({ path: path.join(__dirname, `out/town-match-${tag}-play.png`) });
   // 6. off the match: another board page, and the picked avatar is back

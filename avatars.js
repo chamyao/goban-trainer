@@ -208,7 +208,7 @@ const Avatars = (() => {
     if (fixed) fixed.remove();
     const lead = h("img", { class: "avatar-lead", alt: "" });
     const town = who.startsWith("town:") ? who.slice(5) : "";
-    if (town) lead.src = `assets/town/people/${town}.webp?v=1`;   // (town.js townPic: the partner's waist-up portrait)
+    if (town) { lead.src = `assets/town/people/${town}.webp?v=1`; if (typeof TOWN_LOOKS !== "undefined" && TOWN_LOOKS.left.has(town)) lead.classList.add("pt-mirror"); if (typeof townHeadK === "function") { lead.classList.add("pt-lead"); lead.style.setProperty("--k", townHeadK(town)); } }   // (town.js townPic: the partner's waist-up portrait, turned toward the board)
     else loadPortraits().then(m => { const f = face(who, m); if (f) lead.src = f; });
     lead.addEventListener("click", () => { if (tucked()) return tuck(false); if (!foeShown()) say(moment("tap")); });   // (tappable where it stands clear of the board: a wide screen; tucked, anywhere)
     const tuckBtn = h("button", { class: "avatar-tuck", type: "button", title: "Tuck the avatar away", "aria-label": "Tuck the avatar away", onclick: () => tuck(!tucked()) }, "▾");

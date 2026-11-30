@@ -91,6 +91,71 @@ const TOWN = {
     yuna: { calm: ["Look how wide our centre is getting.", "Leave the corners. The middle's ours.", "That shape could become something.", "Trust the framework."],
             fight: ["If they come in, we close the door.", "Let them fight inside our picture.", "Mm. A little brushwork right here."] },
   },
+  // what a partner says about the fight on the board (fight.js FightRead: the weak groups, and what each move did to
+  // them; the user: "for the purpose of guiding the character dialogue"). {where}: "the right side", "the top-left corner"…
+  // _me: your partner's own move; _you: yours; _them: the challengers'
+  fight: {
+    hana: {
+      attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just make it run toward our wall."],
+      attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs."],
+      threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in. One of us should help it."],
+      run_me: ["I'm taking our group at {where} out toward open space.", "Out we go. A group in the open can't be killed easily."],
+      run_you: ["Good, run. Head for the open side.", "Yes, out to the centre. Then we can breathe."],
+      run_them: ["Their group at {where} is running. Chase it, but take something on the way.", "Let them run. Every move they spend running is one we get to build."],
+      settle_me: ["I'll make a home at {where}. Two eyes and we stop worrying.", "Quiet move. Our group at {where} needs a base, not a fight."],
+      settle_you: ["Nice, that gives {where} room for eyes.", "Good. That group can settle now."],
+      settle_them: ["They're making a base at {where}. Fine, we'll take the outside."],
+      safe: ["Our group at {where} is alive now. Phew.", "{where} is settled. Let's look for the next fight."],
+      escaped: ["Their group at {where} got away. That's okay, we took plenty while it ran.", "{where} is safe for them now. Turn to the big points."],
+      enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly."],
+      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "{where} is sealed. Don't let it make two eyes."],
+      lost: ["We lost the group at {where}. Sorry, I didn't freeze… I just misread.", "{where} is gone. Let's make them pay for it elsewhere."],
+      kill: ["Their group at {where} is dead! Don't add a move there.", "That's {where} captured, more or less. Keep calm and play big."],
+      race: ["It's a race at {where}: their group or ours. Count liberties first.", "Neither group can live at {where}. Fill their liberties from outside."],
+      invade: ["We're inside their area at {where}. Light, light. Don't get heavy.", "An invasion at {where}. If it gets hard, we give up a stone."],
+      invaded: ["They jumped into our area at {where}. Don't panic. Keep it small and homeless.", "An invader at {where}. We attack it, but we don't need to kill it."],
+    },
+    kai: {
+      attack_me: ["Their {where} group has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?"],
+      attack_you: ["Yes! Chase it! Don't let it breathe.", "Ha, {where} is in trouble. Keep swinging."],
+      threat: ["They're coming for {where}. Let them try.", "Okay, {where} is under fire. I'll throw a punch back somewhere."],
+      run_me: ["Getting {where} out. Then it's our turn to hit.", "Jumping out. Can't catch me in the open."],
+      run_you: ["Run and look for a counterpunch.", "Good, out of the box. Now we bite back."],
+      run_them: ["{where} is running scared. Don't stop now!", "They're fleeing. Hit something on the way past."],
+      settle_me: ["Fine, eyes at {where}. Boring but safe.", "I'll give {where} a home so I can fight elsewhere."],
+      settle_you: ["Okay, {where} can live. Now let's go hunting."],
+      settle_them: ["They're hiding at {where}. Cowards. Take the outside."],
+      safe: ["{where} lives. Now I'm free to cause trouble.", "Alive. Good. Where's the next fight?"],
+      escaped: ["Argh, {where} got away. Next time.", "They slipped out at {where}. Whatever, we got paid."],
+      enclosed: ["{where} is boxed in. Make eyes or start biting.", "We're trapped at {where}. Find something to capture."],
+      trapped: ["{where} is in the cage! Don't open the door.", "They can't get out at {where}. Squeeze it."],
+      lost: ["Ugh, {where} died. My fault. I'll get it back.", "We lost {where}. Fine. Now I'm angry."],
+      kill: ["{where} is dead! Ha!", "Got it! That group at {where} is ours."],
+      race: ["Race at {where}! Count fast, play faster.", "It's them or us at {where}. Take their liberties!"],
+      invade: ["We're in their house at {where}. Let's wreck it.", "Invasion! Live small or take something big."],
+      invaded: ["Someone's in our yard at {where}. Kick them out.", "They dared to come in at {where}. Let's teach them."],
+    },
+    yuna: {
+      attack_me: ["Their {where} group has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it."],
+      attack_you: ["Lovely, keep enclosing {where} and our centre grows.", "Push it toward our side of the picture."],
+      threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes."],
+      run_me: ["Bringing {where} out to the open canvas.", "A jump into the centre. Room to breathe."],
+      run_you: ["Yes, toward the middle. That's where we're strong.", "Good, link it toward our framework."],
+      run_them: ["{where} is running through our picture. Every chase move adds colour.", "Let it run. We build walls while we chase."],
+      settle_me: ["A small home at {where}. Not pretty, but alive.", "Eyes at {where}, then back to the big picture."],
+      settle_you: ["That gives {where} a base. Nice."],
+      settle_them: ["They're settling small at {where}. We take the outside."],
+      safe: ["{where} is safe now. Back to painting the centre.", "Alive. Good, I was getting nervous."],
+      escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Look how much wall we built though."],
+      enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now."],
+      trapped: ["Their {where} group is inside our picture now. Don't let it make eyes.", "The door at {where} is closed."],
+      lost: ["We lost {where}. Let's use the wall around it, at least.", "{where} is gone. Let's build something bigger elsewhere."],
+      kill: ["{where} is ours! What a shape.", "Their group at {where} won't live. Don't play there again."],
+      race: ["A race at {where}. Count liberties, both sides.", "Neither group lives at {where}. Squeeze from the outside."],
+      invade: ["We're inside their framework at {where}. Light strokes.", "An invasion at {where}. Stay light, we can give up a stone."],
+      invaded: ["They came into our picture at {where}. Let's frame it in.", "An invader at {where}. Attack it from a distance."],
+    },
+  },
   // the notice board
   goals: [
     { id: "first", text: "Win your first pair game", coins: 10, done: s => s.won >= 1 },
@@ -173,6 +238,16 @@ const Town = {
 };
 
 // the art (Graphics, assets/town/): waist-up portraits (people/<id>), full-body figures for the scene (figures/<id>)
+// which way each portrait looks (assets/town/people): the ones looking left and the ones looking right; the rest face
+// front. A figure beside the board turns toward it (the user: "if they profile to one side that they face the
+// board"): your partner on the left looks right, the opponents on the right look left; the others are mirrored
+// each portrait's scale, so the heads come out one size (the user: "the sizes vary too much"): the portraits are framed
+// differently (Minho's head is half his picture, Dae-ho's under a third), measured as the head's share of the
+// picture's height; shown by height x this, standing on the bottom edge, so the children come out shorter
+const TOWN_HEAD = { daeho: 1.23, dex: 1.03, han: 1.03, ito: 0.97, jiwoo: 0.86, mina: 1.09, minho: 0.78, oh: 1.06, park: 1.15, rio: 1.03, hana: 0.9, kai: 1.15, yuna: 0.9 };
+const townHeadK = id => TOWN_HEAD[id] || 1;
+const TOWN_FIGHT_LIVE = false;   // the fight reader (fight.js) behind your partner's lines: off for everyone until checked
+const TOWN_LOOKS = { left: new Set(["kai", "yuna", "ito", "mina", "minho"]), right: new Set(["hana", "daeho", "dex", "han", "jiwoo", "rio"]) };
 const townPic = id => `assets/town/people/${id}.webp?v=1`, townFig = id => `assets/town/figures/${id}.webp?v=1`;
 const townFace = (id, cls = "pt-face") => id ? h("img", { class: cls, src: townPic(id), alt: "", loading: "lazy" }) : "";
 
@@ -228,7 +303,7 @@ const TownPlay = {
     S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
     if (((st.streak || {})[pair.id] || 0) >= 2) { S.hints += 1; S.toughHint = 1; }   // (two losses in a row to them: one more, from your partner's sympathy)
     st.game = S; Town.save(st);
-    this.game = pairGame(S, { role: "host", color: BLACK, token: null });
+    this.game = pairGame(S, { role: "host", color: BLACK, token: null }); this.watch();
     // their opening line: a talk card with their face (the Critic, round 4: the final opened on a grey status line)
     const hi = /^([A-Z][\w. -]+): "?(.*?)"?$/.exec(pair.hi) || [];
     this.opener = { pic: hi[1] === pair.b.name ? pair.b.pic : pair.a.pic, name: hi[1] || pair.a.name, text: hi[1] ? hi[2] : pair.hi };
@@ -237,7 +312,44 @@ const TownPlay = {
     // "Play them again" ran the new game unseen behind the old result)
     if (location.hash === "#/town/play") viewTownPlay(); else location.hash = "#/town/play";
   },
-  resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); return true; },
+  resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); this.watch(); return true; },
+  // the fight on the board, read in the background after every move (fight.js), for your partner's lines
+  watch() {
+    if (!TOWN_FIGHT_LIVE && !this.fightDebug()) { this.reader = null; return; }   // (until it's checked on real games: only with gt-fight on)
+    const g = this.game; this.reader = FightRead.tracker((ev, now) => this.onFight(g, ev, now)); this.look();
+  },
+  look() {
+    const g = this.game; if (!g || !this.reader || g.phase !== "play" || typeof FightRead === "undefined") return;
+    this.reader.see({ grid: g.replay().grid, sz: g.S.size, toMove: g.toMove(), komi: g.S.komi, n: g.S.moves.length,
+      moves: g.S.moves.map(([c, r], i) => ({ c, r, color: g.colorOf(i), seat: g.seat(i) })) });
+  },
+  // the most important thing that happened, said by your partner: not in the first moves of the game (lone stones
+  // aren't groups yet), not about a reading fallen behind, not the same thing twice; a line a round at most, unless a
+  // group lives, dies or is shut in
+  fightDebug() { try { return localStorage.getItem("gt-fight") === "1"; } catch { return false; } },
+  onFight(g, ev, now) {
+    if (this.game !== g) return;
+    if (this.fightDebug()) { this.fightLog = `Read at move ${now.n}: ` + (ev.map(e => `${e.type} (${e.us ? "ours" : "theirs"}, ${e.place})`).join(" · ") || "nothing new"); this.emit(); }
+    if (g.phase !== "play" || !ev.length) return;
+    const S = g.S, n = S.moves.length, pid = S.pair.partnerId, L = (TOWN.fight || {})[pid]; if (!L) return;
+    const RANK = { lost: 9, kill: 9, race: 8, enclosed: 7, trapped: 7 };
+    S.said = S.said || {};
+    const e = ev.find(x => {
+      const big = RANK[x.type] >= 7;
+      if (now.n < (S.size === 19 ? 16 : 6) && !RANK[x.type]) return false;
+      if (n - now.n > 4 && !big) return false;
+      if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
+      if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < 10) return false;
+      return big || S.saidAt == null || n - S.saidAt >= 4;
+    });
+    if (!e) return;
+    const who = e.by === 2 ? "_me" : e.by === 0 ? "_you" : "_them";
+    const lines = L[e.type + who] || L[e.type] || (e.type === "run" || e.type === "settle" ? L[e.type + "_you"] : null);
+    if (!lines || !lines.length) return;
+    const text = lines[(n + (S.created || 0)) % lines.length].replace(/\{where\}/g, e.place);
+    S.said[e.key] = n; S.said[e.type + e.place] = n; S.saidAt = n;
+    this.bubble = { text: text.charAt(0).toUpperCase() + text.slice(1), k: n, fight: e.type }; this.emit();
+  },
   persist() { const st = Town.load(); if (st) { st.game = this.game.S; Town.save(st); } },
   change(fn) {
     const S = this.game.S, was = S.phase;
@@ -251,7 +363,7 @@ const TownPlay = {
       const n = S.moves.length;
       if (n >= 2 && S.moves[n - 1][0] < 0 && S.moves[n - 2][0] < 0) { S.phase = "stone removal"; S.removed = []; S.accepted = {}; }
     });
-    if (this.game.S.phase === "stone removal") this.markDead();
+    if (this.game.S.phase === "stone removal") this.markDead(); else this.look();
   },
   hintsLeft() { const S = this.game.S; return Math.max(0, (S.hints || 0) - (S.hintsUsed || 0)); },
   // receive: your partner's network, at its full strength, on your move; a green mark where they'd play it
@@ -307,6 +419,18 @@ const TownPlay = {
       goban.el("text", { x: goban.px(c), y: goban.py(r) + goban.cell * 0.15, "text-anchor": "middle", "font-size": goban.cell * (i + 1 >= 100 ? 0.36 : 0.44), "font-weight": 700,
         fill: grid[r][c] === BLACK ? "#fff" : "#111", "pointer-events": "none", class: "pt-num" }).textContent = String(i + 1);
     }
+    // the fight reader's view, for checking it (localStorage gt-fight = "1"): the weak groups ringed (yellow; red when
+    // shut in), the dead ones crossed, the last things it saw under the board
+    const fr = this.reader && this.reader.last;
+    if (fr && this.view == null && this.fightDebug())
+      for (const d of fr.dragons) {
+        if (d.status === "safe") continue;
+        for (const i of d.stones) {
+          const x = goban.px(i % fr.sz), y = goban.py(Math.floor(i / fr.sz)), rr = goban.cell * 0.5;
+          if (d.status === "dead") goban.el("path", { d: `M${x - rr * .5} ${y - rr * .5}L${x + rr * .5} ${y + rr * .5}M${x + rr * .5} ${y - rr * .5}L${x - rr * .5} ${y + rr * .5}`, stroke: "#868e96", "stroke-width": 3, "pointer-events": "none" });
+          else goban.el("circle", { cx: x, cy: y, r: rr, fill: "none", stroke: d.enclosed ? "#e03131" : "#f59f00", "stroke-width": 3, "pointer-events": "none", class: "pt-weak" });
+        }
+      }
     if (this.view != null) return;
     const h0 = g.S.hint; if (!h0 || h0.at !== g.S.moves.length || g.phase !== "play") return;
     const sz = g.S.size, c = h0.idx % sz, r = Math.floor(h0.idx / sz);
@@ -332,7 +456,7 @@ const TownPlay = {
     if (!g || g.phase !== "play" || g.myTurn || this.thinking) return;
     const k = g.S.moves.length, seat = g.seat(k), P = g.S.pair, who = [null, P.a, P.partner, P.b][seat];
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
-    if (seat === 2) this.bubble = null;   // (the partner's line goes when it's their turn again)
+    if (this.bubble && k >= this.bubble.k + 4) this.bubble = null;   // (a line stays a round)
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit(); let failed = false;
     const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 1000 + Math.random() * 800 : 1200 + Math.random() * 1200) + (seat === 3 ? 1000 : 0);   // (seat 3 answers your partner: a second more to take their move in; apo110, "time to take in my partners move")   // (a 19x19 game is long: quicker seats)
     try {
@@ -372,7 +496,7 @@ const TownPlay = {
       // your partner speaks now and then after their own move, in a bubble, until their next turn: a fighting line only if
       // the move touched one of their stones
       const at = [1, 4, 8, 12, 20, 30, 42, 56].indexOf(Math.floor(k / 4));
-      if (pick && seat === 2 && at >= 0) {
+      if (pick && seat === 2 && at >= 0 && !(g.S.saidAt != null && k - g.S.saidAt < 8)) {   // (small talk, when the fight has been quiet)
         const touch = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const x = pick.x + dx, y = pick.y + dy; return x >= 0 && y >= 0 && x < sz && y < sz && grid[y][x] === WHITE; });
         const L = (TOWN.says[P.partnerId] || {})[touch ? "fight" : "calm"] || [];
         if (L.length) this.bubble = { text: L[(at + (g.S.created || 0)) % L.length], k: k };
@@ -524,7 +648,7 @@ function viewTownPlay() {
     const open = P.opener && g.phase === "play" && k < 4 ? h("div", { class: "pt-say pt-opener" }, [townFace(P.opener.pic), h("span", {}, [h("b", {}, `${P.opener.name}: `), `"${P.opener.text}"`])]) : "";
     const offer = P.offer && g.phase === "play" ? h("div", { class: "pt-say pt-offer" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), "\"They've got this one. Call it, and we'll go again?\""]),
       h("div", { class: "controls" }, [h("button", { class: "primary", onclick: () => { P.offer = false; P.resign(); } }, "Call it"), h("button", { onclick: () => { P.offer = false; P.emit(); } }, "Keep playing")])]) : "";
-    const bub = P.bubble && g.phase === "play" ? h("div", { class: "pt-bubble" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), P.bubble.text])]) : "";
+    const bub = P.bubble && g.phase === "play" && g.S.moves.length < P.bubble.k + 5 ? h("div", { class: "pt-bubble" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), P.bubble.text])]) : "";
     // the history: step through the moves while the game goes on (the board shows that position, play waits for "Live")
     const n = g.S.moves.length, v = P.view == null ? n : P.view, who = i => P.seatName(g.seat(i - 1));
     const hist = n ? h("div", { class: "pt-hist" }, [
@@ -532,7 +656,13 @@ function viewTownPlay() {
         (b => (b.disabled = d < 0 ? v === 0 : P.view == null, b))(h("button", { type: "button", title: label, "aria-label": label, onclick: () => P.step(d) }, t))),
       h("span", { class: "meta-sub" }, P.view == null ? `Move ${n}${n ? ` · ${who(n)}` : ""}` : `Viewing move ${v} of ${n}${v ? ` · ${who(v)}` : ""}`),
       P.view != null ? h("button", { type: "button", class: "pt-live", onclick: () => P.step(Infinity) }, "Back to live") : ""]) : "";
-    g.extra = () => h("div", {}, [order, hist, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, P.view != null ? "Viewing an earlier move. Tap Back to live to play." : guided ? next : P.status || next), hints, retry]);
+    const flog = P.fightLog && P.fightDebug() ? h("div", { class: "meta-sub pt-fightlog" }, P.fightLog) : "";
+    // the two challengers, on the right of the board, the partner's size, turned toward the board; the one to move lit
+    // (the user: "lets have the opponents show up on the right of the board with similar size")
+    const now = g.phase === "play" ? g.seat(k) : -1;
+    wrap.append(h("div", { class: "pt-foes", "aria-hidden": "true" }, [[1, SP.a], [3, SP.b]].map(([i, who]) =>
+      h("figure", { class: "pt-foe" + (now === i ? " now" : "") }, [h("img", { src: townPic(who.pic), alt: "", class: TOWN_LOOKS.right.has(who.pic) ? "pt-mirror" : "", style: `--k:${townHeadK(who.pic)}` }), h("figcaption", {}, who.name)]))));
+    g.extra = () => h("div", {}, [order, hist, open, offer, bub, flog, result || h("div", { class: "meta-sub pt-status" }, P.view != null ? "Viewing an earlier move. Tap Back to live to play." : guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();
