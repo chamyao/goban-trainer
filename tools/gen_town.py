@@ -6,6 +6,8 @@ anime painting style, in a modern everyday city. Original: nothing from Bakugan 
                                               # image) -> assets/town/people/<id>.webp, cut out, ~$0.05 each
     python3 tools/gen_town.py fix ID "instruction"  # an edit of a portrait (raw/<id>.webp; the old one kept as
                                               # raw/<id>.orig.webp), painted from the instruction alone
+    python3 tools/gen_town.py scene [KEY ...]  # a place repainted with its people in it (their portraits as face
+                                              # references) -> assets/town/scene/<key>.webp, ~$0.09 each (2K)
     python3 tools/gen_town.py figures [ID ...] # full-body standing figures, edits of each portrait (same person)
                                               # -> assets/town/figures/<id>.webp, cut out, 400 px tall, ~$0.05 each
 
@@ -178,6 +180,66 @@ def fix(i, instruction):
     print(f"  people/{i}: fixed {cut.size}")
 
 
+# the places with their people painted in (town.js taps them by assets/town/scene/hotspots.json): key: (the place's
+# painting, the people in it in order, what to paint)
+PEOPLED = {
+    "park-kids": ("raw/park", ["minho", "jiwoo"],
+                  "Minho and his little sister Jiwoo crouch and lean over the round stone go table under the big tree on "
+                  "the left, mid-game, Minho frowning in thought with a stone in his fingers, Jiwoo grinning."),
+    "skate-crew": ("raw/match/rivals", ["dex", "rio"],
+                   "Dex and Rio sit on the edge of the curved ramp at the left, a go board on an upturned wooden crate "
+                   "between them, mid-game, relaxed, their skateboards resting beside them."),
+    "skate-both": ("raw/match/rivals", ["dex", "rio", "daeho", "mina"],
+                   "Dex and Rio sit on the edge of the curved ramp at the left, a go board on an upturned wooden crate "
+                   "between them, mid-game. Further right, Dae-ho and Mina lean on the metal grind rail, watching: "
+                   "Dae-ho grinning with hands in his pockets, Mina with her arms crossed."),
+    "plaza-office": ("raw/match/office", ["park", "ito"],
+                     "Mr. Park and Ms. Ito sit at the small cafe table at the left, a go board between their coffee "
+                     "cups, mid-game on their lunch break, Mr. Park thinking, Ms. Ito confident."),
+    "club-seniors": ("raw/match/club", ["oh", "han"],
+                     "Mr. Oh and Mrs. Han sit facing each other at the nearest go table in the lower right, mid-game, "
+                     "Mrs. Han placing a stone with a sharp smile, Mr. Oh calm and patient."),
+    "club-both": ("raw/match/club", ["oh", "han", "daeho", "mina"],
+                  "Mr. Oh and Mrs. Han sit facing each other at the nearest go table in the lower right, mid-game. In "
+                  "the back by the window, Dae-ho and Mina stand watching, Dae-ho grinning, Mina arms crossed."),
+    "hall-hana": ("raw/hall", ["hana"], "Hana sits at the go table by the window on the right, turned toward the "
+                  "viewer with a calm warm smile, a hand resting by the board."),
+    "hall-kai": ("raw/hall", ["kai"], "Kai sits at the go table by the window on the right, turned toward the viewer "
+                 "with a big grin, leaning forward on one elbow, his skateboard propped against the table."),
+    "hall-yuna": ("raw/hall", ["yuna"], "Yuna sits at the go table by the window on the right, turned toward the viewer "
+                  "with a gentle thoughtful smile, her sketchbook open beside the board."),
+    "cup-final": ("raw/match/cup", ["daeho", "mina"],
+                  "The rows of folding chairs are now filled with an audience of townspeople seen from behind, the "
+                  "backs of their heads, soft and simple. On the stage at the go table, Dae-ho and Mina sit on the "
+                  "far side facing the viewer, waiting for their opponents, and the two chairs on the near side of "
+                  "the table are empty."),
+}
+
+
+def scene(keys):
+    (OUT / "scene").mkdir(parents=True, exist_ok=True); (OUT / "raw/scene").mkdir(parents=True, exist_ok=True)
+    for k in keys or PEOPLED:
+        base, who, what = PEOPLED[k]
+        bp = OUT / f"{base}.webp"
+        bp = bp if bp.exists() else OUT / f"{base}.png"
+        imgs = [Image.open(bp).convert("RGB")] + [_on_white(OUT / "people" / f"{i}.webp") for i in who]
+        refs = " ".join(f"Image {n + 2} shows {PEOPLE[i].split(':')[0]}." for n, i in enumerate(who))
+        raw = _seedream("Edit the first image: keep the place exactly as it is, the same layout, camera, composition, "
+                        f"colours and light. Paint people into it: {what} {refs} Each person looks exactly like their "
+                        "reference portrait, the same face, hair and outfit, but painted fully into the scene in its "
+                        "own soft painterly background style and its lighting, at a natural size with natural shadows, "
+                        "no outlines, no cut-out look, no white edges. No other people than those described. No "
+                        "readable text.", "16:9", imgs, size="2K")
+        raw.save(OUT / "raw/scene" / f"{k}.webp", quality=95)
+        im = raw.resize((1920, 1080), Image.LANCZOS)
+        for q in (82, 75, 68, 60):
+            buf = io.BytesIO(); im.save(buf, "WEBP", quality=q, method=6)
+            if buf.tell() < 450_000:
+                break
+        (OUT / "scene" / f"{k}.webp").write_bytes(buf.getvalue())
+        print(f"  scene/{k}: {buf.tell() // 1024} KB")
+
+
 def figures(ids):
     (OUT / "figures/raw").mkdir(parents=True, exist_ok=True)
     for i in ids or FIGURES:
@@ -216,6 +278,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["people"]:
         people(a[1:])
+    elif a[:1] == ["scene"]:
+        scene(a[1:])
     elif a[:1] == ["fix"]:
         fix(a[1], a[2])
     elif a[:1] == ["figures"]:

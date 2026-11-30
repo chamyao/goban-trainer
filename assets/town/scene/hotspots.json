@@ -1,0 +1,12 @@
+{
+ "park-kids": {"kids": [13, 37, 70, 63]},
+ "skate-crew": {"rivals": [21, 17, 53, 76]},
+ "skate-both": {"rivals": [3, 33, 46, 67], "rival1": [57, 22, 39, 78]},
+ "plaza-office": {"office": [16, 21, 75, 79]},
+ "club-seniors": {"club": [57, 41, 42, 59]},
+ "club-both": {"club": [5, 28, 90, 72], "rival2": [32, 16, 34, 54]},
+ "hall-hana": {"hana": [64, 9, 25, 91]},
+ "hall-kai": {"kai": [56, 17, 29, 83]},
+ "hall-yuna": {"yuna": [64, 7, 25, 93]},
+ "cup-final": {"cup3": [52, 32, 18, 26]}
+}
