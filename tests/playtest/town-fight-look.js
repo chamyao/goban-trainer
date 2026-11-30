@@ -1,0 +1,99 @@
+// Baduk Society, the fight reader on (main 6d575d88: fight.js v2, town.js v36), live: a whole 19x19 match at Office Plaza,
+// your moves the style network's best (kato's), the others as they play; with gt-fight = 1 (the rings, crosses and the
+// "Read at move N" line) so what the partner says can be set against what the reader saw. Logged:
+// - every line your partner says (the bubble), its fight event, the move, and the reader's weak groups at that moment
+//   (colour, status, shut in or not, size, where); a shot of the first lines; repeated lines counted;
+// - the pause before each of the others' moves (as round 5 measured them: 1.0–1.8 s, 2.3–2.8 s after your partner);
+// - the bubble's place: clear of the board and of the Pass / Resign card;
+// - console errors.
+// PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13); MAXMOVES (default 300); FIGHT=0 to run
+// without the debug view. Shots and the log: out/town-fight/.
+const { chromium, devices } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const path = require('path'), fs = require('fs');
+const BASE = (process.env.PLAYTEST_URL || 'http://localhost:8765') + '/index.html';
+const SIZES = (process.env.SIZES || process.env.PLAYTEST_SIZES || '1280x800,iPhone 13').split(',').map(s => s.trim());
+const MAX = +(process.env.MAXMOVES || 300);
+const OUT = path.join(__dirname, 'out/town-fight');
+let fails = 0;
+const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + w); };
+const note = w => console.log('NOTE ' + w);
+const GOALS = { first: 1, three: 1, all: 1, rival: 1, bond: 1, trio: 1, champ: 1 };
+const save = () => ({ name: 'Tester', coins: 300, partner: 'hana', partners: { hana: { bond: 2, seen: 9 } }, won: 3, beat: { kids: 1, rivals: 1 }, wonWith: { hana: 1 }, goals: GOALS, game: null, played: 3 });
+const stat = a => a.length ? `${(Math.min(...a) / 1000).toFixed(2)}–${(Math.max(...a) / 1000).toFixed(2)} s, median ${(a.slice().sort((x, y) => x - y)[a.length >> 1] / 1000).toFixed(2)} s (${a.length})` : 'none';
+
+async function run(b, size) {
+  const m = size.match(/^(\d+)x(\d+)$/), opts = m ? { viewport: { width: +m[1], height: +m[2] } } : { ...devices[size] };
+  const ctx = await b.newContext({ ...opts, serviceWorkers: 'block' }), p = await ctx.newPage(), tag = size.replace(/\s+/g, '').toLowerCase();
+  p.setDefaultTimeout(15000);
+  const ev0 = p.evaluate.bind(p); p.evaluate = async (...x) => { for (let t = 0; ; t++) try { return await ev0(...x); } catch (e) { if (t < 4 && /context was destroyed|navigation/i.test(e.message)) { await p.waitForTimeout(800); continue; } throw e; } };
+  const errs = [];
+  p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
+  p.on('console', c => { if (c.type() === 'error' && !/Failed to load resource|favicon|script\.google|^\[sync\]/i.test(c.text())) { errs.push(c.text()); console.log('CONSOLE', c.text().slice(0, 200)); } });
+  await p.route('**/script.google.com/**', r => r.fulfill({ status: 404, body: '' }));
+  for (let t = 0; ; t++) try { await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500); break; } catch (e) { if (t > 1) throw e; await p.waitForTimeout(1500); }
+  console.log(`--- ${size} (${await p.evaluate(() => innerWidth)}px)`);
+  const hideAuth = () => p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
+  await p.evaluate(([s, f]) => { localStorage.setItem('gt-town', JSON.stringify(s)); localStorage.setItem('gt-username', 'playtest-town'); if (f) localStorage.setItem('gt-fight', '1'); else localStorage.removeItem('gt-fight'); }, [save(), process.env.FIGHT !== '0']);
+  await p.goto(BASE + '#/town/plaza'); await p.reload(); await p.waitForTimeout(1000); await hideAuth();
+  await p.evaluate(() => TownPlay.start('office')); await p.waitForTimeout(1500); await hideAuth();
+  // the page's own log: each move's landing (time, seat), each new line, each new reading
+  await p.evaluate(() => {
+    window.__L = { moves: [], lines: [], reads: [] }; let n = -1, bub = null, fl = null;
+    const R = e => { if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; };
+    const weak = () => { const fr = TownPlay.reader && TownPlay.reader.last; if (!fr) return null; return { n: fr.n, groups: fr.dragons.filter(d => d.status !== 'safe').map(d => ({ color: d.color === BLACK ? 'B' : 'W', status: d.status, enclosed: !!d.enclosed, size: d.stones.length, where: FightRead.where(d, fr.sz) })) }; };
+    window.__LI = setInterval(() => { const g = TownPlay.game; if (!g) return;
+      const k = g.S.moves.length; if (k !== n) { window.__L.moves.push([k, performance.now(), k ? g.seat(k - 1) % 4 : -1, g.S.moves[k - 1] || null]); n = k; }
+      const B = TownPlay.bubble; if (B && B !== bub) { const el = document.querySelector('.pt-bubble'); window.__L.lines.push({ n: k, k: B.k, text: B.text, fight: B.fight || null, weak: weak(), box: R(el), board: R(document.querySelector('#root .board-card svg')), card: R(document.querySelector('#root .rv-actions')), vw: innerWidth }); } bub = B;
+      const F = TownPlay.fightLog; if (F && F !== fl) window.__L.reads.push({ n: k, at: performance.now(), log: F }); fl = F;
+    }, 40); });
+  const S = () => p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn && !TownPlay.thinking, phase: g.phase, offer: !!document.querySelector('.pt-say.pt-offer') }; });
+  const t0 = Date.now(); let shots = 0, seenLines = 0, q = await S();
+  while (q.phase === 'play' && q.n < MAX && Date.now() - t0 < 16 * 60000) {
+    if (q.offer) { await p.locator('.pt-say.pt-offer button', { hasText: 'Keep playing' }).click({ force: true }).catch(() => {}); }
+    if (q.my) {
+      await p.evaluate(async () => { const g = TownPlay.game; let mv = null;
+        try { const { pol, sz } = await townPolicy(g, { pro: 'kato', kyu: 8 }); const idx = pol.map((v, i) => [v, i]).filter(([v, i]) => i < sz * sz && g.legal(i % sz, Math.floor(i / sz))).sort((a, b) => b[0] - a[0]); if (idx.length && idx[0][0] > 0.002) mv = [idx[0][1] % sz, Math.floor(idx[0][1] / sz)]; } catch (e) {}
+        if (!mv) { for (let r = 0; r < 19 && !mv; r++) for (let c = 0; c < 19 && !mv; c++) if (g.legal(c, r)) mv = [c, r]; }
+        if (mv && g.S.moves.length < 230) TownPlay.move(mv[0], mv[1]); else TownPlay.move(-1, -1); });   // (late on: pass, so the game ends)
+      await p.waitForTimeout(150);
+    } else await p.waitForTimeout(250);
+    const nl = await p.evaluate(() => window.__L.lines.length);
+    if (nl > seenLines) { seenLines = nl; if (shots < 8) { await p.screenshot({ path: path.join(OUT, `${tag}-line${++shots}.png`) }); } }
+    const q2 = await S(); if (q2.n === q.n && !q2.my && q2.phase === 'play' && Date.now() - t0 > 15 * 60000) break; q = q2;
+  }
+  const L = await p.evaluate(() => { clearInterval(window.__LI); return window.__L; });
+  fs.writeFileSync(path.join(OUT, `${tag}-log.json`), JSON.stringify(L, null, 1));
+  note(`the game: ${q.n} moves, phase ${q.phase}, ${((Date.now() - t0) / 60000).toFixed(1)} min; ${L.reads.length} readings, ${L.lines.length} lines`);
+  // the pauses
+  const gaps = { 1: [], 2: [], 3: [] };
+  for (let i = 1; i < L.moves.length; i++) if (L.moves[i][0] === L.moves[i - 1][0] + 1 && gaps[L.moves[i][2]]) gaps[L.moves[i][2]].push(Math.round(L.moves[i][1] - L.moves[i - 1][1]));
+  console.log(`     pauses: after you ${stat(gaps[1])}; your partner ${stat(gaps[2])}; after your partner ${stat(gaps[3])}`);
+  const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1] || 0, slow = [...gaps[1], ...gaps[2], ...gaps[3]].filter(x => x > 4000);
+  check(med(gaps[1]) <= 2000 && med(gaps[2]) <= 2000 && med(gaps[3]) <= 3100, `the pauses as round 5's (medians ${[1, 2, 3].map(s => (med(gaps[s]) / 1000).toFixed(2)).join(' / ')} s against about 1.4 / 1.5 / 2.6)`);
+  note(`${slow.length} pauses over 4 s${slow.length ? ` (longest ${(Math.max(...slow) / 1000).toFixed(1)} s)` : ''}`);
+  // the readings keep up?
+  const lag = L.reads.map(r => { const m2 = /Read at move (\d+)/.exec(r.log); return m2 ? r.n - +m2[1] : null; }).filter(x => x != null);
+  if (lag.length) note(`the reader's lag behind the game: median ${med(lag)} moves, worst ${Math.max(...lag)}`);
+  // the lines
+  const counts = {}; for (const l of L.lines) counts[l.text] = (counts[l.text] || 0) + 1;
+  const rep = Object.entries(counts).filter(([, c]) => c > 1);
+  for (const l of L.lines) console.log(`     move ${l.n}${l.fight ? ` [${l.fight}]` : ' [talk]'}: "${l.text}"  ·  reader at ${l.weak ? l.weak.n : '–'}: ${l.weak ? l.weak.groups.map(g => `${g.color}${g.size} ${g.status}${g.enclosed ? ' shut-in' : ''} @${g.where}`).join('; ') || 'no weak groups' : 'no reading'}`);
+  note(`${L.lines.length} lines, ${L.lines.filter(l => l.fight).length} from the fight; repeated: ${rep.length ? rep.map(([t, c]) => `"${t}" ×${c}`).join(', ') : 'none'}`);
+  const gapsL = L.lines.map((l, i) => i ? l.n - L.lines[i - 1].n : null).filter(x => x != null);
+  check(gapsL.every(x => x >= 2), `at most a line a round (the closest two ${gapsL.length ? Math.min(...gapsL) : '–'} moves apart)`);
+  const ovl = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
+  const cov = L.lines.filter(l => ovl(l.box, l.board) > 0 || ovl(l.box, l.card) > 0);
+  check(!cov.length, `the bubble clear of the board and of the Pass / Resign card (${cov.length ? cov.map(l => `move ${l.n}: ${Math.round(ovl(l.box, l.board))} / ${Math.round(ovl(l.box, l.card))} px²`).join(', ') : 'every line'})`);
+  check(!errs.length, `no console or page errors (${errs.length}${errs.length ? ': ' + errs[0].slice(0, 160) : ''})`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-end.png`) });
+  await ctx.close();
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch();
+  for (const s of SIZES) try { await run(b, s); } catch (e) { fails++; console.log('FAIL ' + s + ': ' + e.message.split('\n')[0]); }
+  await b.close();
+  console.log(fails ? `town-fight-look: ${fails} failed` : 'town-fight-look: all ok');
+  process.exit(fails ? 1 : 0);
+})();

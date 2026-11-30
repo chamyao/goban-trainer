@@ -13,13 +13,17 @@ const live = !!process.env.PLAYTEST_LIVE;
 // tk-harness: the game honours a saved tk-test only under the harness (a player's is cleared; theirs lasts a tab)
 const on = () => { try { localStorage.setItem('tk-harness', '1'); if (localStorage.getItem('tk-test') == null) localStorage.setItem('tk-test', '1'); } catch (e) {} };
 const noSW = (o = {}) => ({ serviceWorkers: 'block', ...o });
+// PLAYTEST_CPU=4: every page's CPU slowed that many times (Chromium's DevTools throttling), for the flaky-on-a-slow-phone runs
+const cpu = +process.env.PLAYTEST_CPU || 0;
+const throttle = async (c, page) => { if (!cpu || !c.newCDPSession) return; try { const s = await c.newCDPSession(page); await s.send('Emulation.setCPUThrottlingRate', { rate: cpu }); } catch (e) {} };
+const slow = c => { if (!cpu) return c; const np = c.newPage.bind(c); c.newPage = async (...a) => { const p = await np(...a); await throttle(c, p); return p; }; return c; };
 for (const type of [pw.chromium, pw.firefox, pw.webkit].filter(Boolean)) {
   const launch = type.launch.bind(type);
   type.launch = async (...a) => {
     const b = await launch(...a);
     const newContext = b.newContext.bind(b), newPage = b.newPage.bind(b);
-    b.newContext = async (o, ...r) => { const c = await newContext(noSW(o), ...r); if (!live) await c.addInitScript(on); return c; };
-    b.newPage = async (o, ...r) => { const p = await newPage(noSW(o), ...r); if (!live) await p.addInitScript(on); return p; };
+    b.newContext = async (o, ...r) => { const c = slow(await newContext(noSW(o), ...r)); if (!live) await c.addInitScript(on); return c; };
+    b.newPage = async (o, ...r) => { const p = await newPage(noSW(o), ...r); if (!live) await p.addInitScript(on); await throttle(p.context(), p); return p; };
     return b;
   };
 }
