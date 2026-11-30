@@ -23,24 +23,76 @@ const TOWN = {
   },
   // challenger pairs in the park, weakest first; coins for a win (a loss pays 2)
   pairs: [
-    { id: "kids", spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
+    { id: "kids", main: true, spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
       hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned.",
       after: "You're really good! Will you show us that move again sometime?" },
-    { id: "rivals", spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
+    { id: "rivals", main: true, spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 16, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 15, pro: "chochikun" }, coins: 15,
       hi: "Board's free? Let's go. Loser buys drinks.", note: "Win, and one of their crowd might want to team up with you.",
       after: "Alright, alright. You two play like one person." },
-    { id: "office", spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
+    { id: "office", main: true, spot: [61, 4, 1], name: "Two from the office", a: { name: "Mr. Park", pic: "park", kyu: 13, pro: "chochikun" }, b: { name: "Ms. Ito", pic: "ito", kyu: 12, pro: "goseigen" }, coins: 20,
       hi: "Our lunch break is short. Shall we?", note: "Play every lunch hour, at the table by the fountain.",
       after: "Back to the spreadsheets. Same table tomorrow?" },
-    { id: "club", spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
+    { id: "club", main: true, spot: [80, 8, 1], name: "The go club seniors", a: { name: "Mr. Oh", pic: "oh", kyu: 10, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 9, pro: "otake" }, coins: 30,
       hi: "Young people! Show us what you've learned.", note: "Win, and the girl who sketches them from the bench might ask to join you.",
       after: "Hmph. In my day... no. Well played. The club's door is open to you." },
   ],
+  // the story's pairs (the Critic, round 1: "no arc and no ending"; the user: "just go for an entertaining game"):
+  // the rival pair, the Blue Hour duo, met at the skate park and the go club and waiting in the Cup final, and the Cup's
+  // earlier rounds (pairs from town, at their Cup strength). place: where they're met; need: what opens them
+  story: [
+    { id: "rival1", rival: true, place: "skate", need: "rivals", bg: "match/rivals", name: "The Blue Hour duo", coins: 25,
+      a: { name: "Dae-ho", pic: "daeho", kyu: 14, pro: "kato" }, b: { name: "Mina", pic: "mina", kyu: 13, pro: "goseigen" },
+      hi: "Dae-ho: So you're the new pair everyone's talking about? We're entering the Cup too. Let's see if you're worth remembering.",
+      note: "Two from across the river, here for the Society Cup. They play like they've rehearsed every move.",
+      after: "Mina: ...Dae-ho, they read each other. Don't laugh it off.", lost: "Dae-ho: Come back when you've got more stamps." },
+    { id: "rival2", rival: true, place: "club", need: "club", bg: "match/club", name: "The Blue Hour duo, again", coins: 35,
+      a: { name: "Dae-ho", pic: "daeho", kyu: 11, pro: "kato" }, b: { name: "Mina", pic: "mina", kyu: 10, pro: "goseigen" },
+      hi: "Mina: We heard you beat the seniors. So did we. The Cup's in a week.",
+      note: "They've been practising. You can tell from how quiet Dae-ho is.",
+      after: "Dae-ho: Fine. FINE. See you in the final. And only the final.", lost: "Mina: The final will be the same. Practise." },
+    { id: "cup1", cup: 1, bg: "match/cup", name: "Cup quarter-final: the skate crew", coins: 30,
+      a: { name: "Dex", pic: "dex", kyu: 12, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 11, pro: "chochikun" },
+      hi: "Dex: Cup rules. No drinks bet this time. Let's go.", after: "Rio: Win the whole thing, alright? Make it worth it.", lost: "Dex: Next season, then." },
+    { id: "cup2", cup: 2, bg: "match/cup", name: "Cup semi-final: the go club seniors", coins: 40,
+      a: { name: "Mr. Oh", pic: "oh", kyu: 9, pro: "sakata" }, b: { name: "Mrs. Han", pic: "han", kyu: 8, pro: "otake" },
+      hi: "Mrs. Han: The Cup brings out the best in old bones. Don't go easy on us.", after: "Mr. Oh: Go on, then. The final's waiting.", lost: "Mrs. Han: Not this year, young ones." },
+    { id: "cup3", cup: 3, rival: true, bg: "match/cup", name: "Cup final: the Blue Hour duo", coins: 100,
+      a: { name: "Dae-ho", pic: "daeho", kyu: 8, pro: "kato" }, b: { name: "Mina", pic: "mina", kyu: 7, pro: "goseigen" },
+      hi: "Dae-ho: Told you it'd be us. Mina, let's finish it.", after: "Mina: ...Well played. Next season we'll be waiting.", lost: "Dae-ho: Ha! The Cup's ours. Come back next season." },
+  ],
+  // bond levels by name, and a short scene for each, told at the hall (the Critic, round 1: "bond is a number, not a
+  // relationship"; Persona's ranks, Fire Emblem's supports)
+  TIERS: ["Acquaintance", "Teammate", "Friend", "Trusted", "Close", "Kindred"],
+  scenes: {
+    hana: ["", "You moved in by the bridge, right? I've lived here forever. The park table's mine after four o'clock. Well, ours now.",
+      "My grandfather taught me on a board with a cracked corner. I still keep it. Steady hands, he said. Don't chase.",
+      "Can I tell you something? I froze at last year's Cup, first round. I played safe until there was nothing left to be safe about.",
+      "I've been watching how you play. You take risks I'd never take. ...I think I like that. Maybe I'll take one too.",
+      "Whatever happens at the Cup, this was the best season I've had at that table. Partner."],
+    kai: ["", "You don't flinch when they push. Respect. Most people fold the first time Dex leans on them.",
+      "I learned go from a phone app at three in the morning. Nobody taught me to be patient, so I never was.",
+      "Mrs. Han told me my fights are all heart, no lungs. ...Okay, she's kind of right.",
+      "Today I didn't cut when I wanted to. We won anyway. Weird feeling. Good feeling.",
+      "Cup final, you and me? Calm first. Then we cut their board in half."],
+    yuna: ["", "I sketch the hands, mostly. Faces lie, but the way someone puts a stone down doesn't.",
+      "I almost went to art school instead. I still think a board is a canvas with rules.",
+      "Can I draw you? You hold the stone like it's going to bite. ...It's endearing.",
+      "My frameworks used to collapse because I wanted all of it. With you I can leave a corner and not mind.",
+      "I painted us at the Cup table. I left the board empty. We'll fill it in."],
+  },
+  // what partners say during a game, now and then after their own move (the Critic: "partners don't act like partners")
+  says: {
+    hana: ["Steady. One move at a time.", "I'll shore up our corner.", "That group of ours is fine. Don't worry.", "Nice. I saw what you were doing."],
+    kai: ["Cut! Right there!", "They're thin on the side. I'm going in.", "Ha! Let's see them answer that.", "Don't let them breathe."],
+    yuna: ["Look how wide our centre is getting.", "Leave the corners. The middle's ours.", "That shape could become something.", "Trust the framework."],
+  },
   // the notice board
   goals: [
     { id: "first", text: "Win your first pair game", coins: 10, done: s => s.won >= 1 },
     { id: "three", text: "Beat three different pairs", coins: 20, done: s => Object.keys(s.beat || {}).length >= 3 },
-    { id: "all", text: "Beat every pair in town", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
+    { id: "all", text: "Collect all four stamps (beat every pair in town)", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
+    { id: "rival", text: "Beat the Blue Hour duo", coins: 30, done: s => !!((s.beat || {}).rival1 || (s.beat || {}).rival2) },
+    { id: "champ", text: "Win the Society Cup", coins: 100, done: s => !!(s.cup && s.cup.champion) },
     { id: "bond", text: "Reach bond 3 with a partner", coins: 20, done: s => Object.values(s.partners || {}).some(p => Town.level(p.bond || 0) >= 3) },   // (bond level, as shown: not raw points)
     { id: "trio", text: "Win with three different partners", coins: 30, done: s => Object.keys(s.wonWith || {}).length >= 3 },
   ],
@@ -63,6 +115,20 @@ const Town = {
   // lets say 1 rank per bond")
   kyuWith(id, st) { return TOWN.partners[id].kyu - this.level(((st.partners || {})[id] || {}).bond || 0); },
   level(pts) { let l = 0; TOWN.BOND.forEach((n, i) => { if (pts >= n) l = i; }); return l; },
+  // any pair by id (town pairs, rival meetings, Cup rounds)
+  pair(id) { return TOWN.pairs.find(p => p.id === id) || TOWN.story.find(p => p.id === id); },
+  // a town pair as it plays now: beaten pairs come back a rank stronger each time, for more coins (a rematch ladder; the
+  // Critic: "two pairs per place, or a rematch ladder ... so the 20k and the 10k both have a middle game")
+  now(p, st) {
+    if (!p.main) return p;
+    const n = Math.min(5, ((st.beat || {})[p.id] || 0));
+    return n ? { ...p, a: { ...p.a, kyu: p.a.kyu - n }, b: { ...p.b, kyu: p.b.kyu - n }, coins: p.coins + 5 * n, ladder: n } : p;
+  },
+  stamps(st) { return TOWN.pairs.filter(p => (st.beat || {})[p.id]).length; },
+  // the bond as shown: its level, name, and the points toward the next
+  bondView(pts) { const l = this.level(pts), next = TOWN.BOND[l + 1]; return { l, name: TOWN.TIERS[l], at: pts, next, frac: next == null ? 1 : (pts - TOWN.BOND[l]) / (next - TOWN.BOND[l]) }; },
+  // story pairs met at a place, once their need is beaten
+  met(pl, st) { return TOWN.story.filter(p => p.place === pl.id && (st.beat || {})[p.need]); },
   // goals newly met pay out once
   claim(s) {
     const got = [];
@@ -104,16 +170,17 @@ const TownPlay = {
   emit() { for (const f of this.listeners) f(); },
   seatName(i) { const P = this.game.S.pair; return [this.game.S.names[BLACK], P.a.name, P.partner.name, P.b.name][i % 4]; },
   start(pairId) {
-    const st = Town.load(), pair = TOWN.pairs.find(p => p.id === pairId), pid = st.partner, pt = TOWN.partners[pid];
+    const st = Town.load(), pair = Town.now(Town.pair(pairId), st), pid = st.partner, pt = TOWN.partners[pid];
     const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
-    S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b };
+    S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b,
+      bg: pair.bg || `match/${pair.id}`, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
     // hints (the user: "for each bond level, you can give or recieve an additional hint per game"): one per bond level,
     // either asked of your partner (where they'd play your move) or given to them (you tap their next move)
     S.hints = Town.level((st.partners[pid] || {}).bond || 0); S.hintsUsed = 0;
     st.game = S; Town.save(st);
     this.game = pairGame(S, { role: "host", color: BLACK, token: null });
-    this.status = `${pair.a.name}: "${pair.hi}"`;
+    this.status = /^[A-Z][\w. -]+: /.test(pair.hi) ? pair.hi : `${pair.a.name}: "${pair.hi}"`;
     location.hash = "#/town/play";
   },
   resume() { const st = Town.load(); if (!st || !st.game) return false; this.game = pairGame(st.game, { role: "host", color: BLACK, token: null }); return true; },
@@ -143,6 +210,14 @@ const TownPlay = {
       if (this.game !== g || g.S.seq !== seq0) return;
       let best = -1, top = -1;
       for (let i = 0; i < sz * sz; i++) if (pol[i] > top && g.legal(i % sz, Math.floor(i / sz))) { top = pol[i]; best = i; }
+      // in their own style (the Critic: a 13k partner suggesting pro moves breaks the fiction): among the network's best
+      // few (half the best's policy or more, up to 3), the one their style likes
+      if (best >= 0) {
+        const grid = g.replay().grid, st = TOWN_STYLE[P.partner.pro] || "calm";
+        const few = []; for (let i = 0; i < sz * sz; i++) if (pol[i] >= top * 0.5 && g.legal(i % sz, Math.floor(i / sz))) few.push(i);
+        few.sort((p, q) => pol[q] - pol[p]);
+        let bf = -1e9; few.slice(0, 3).forEach((i, r) => { const f = aiFit(st, grid, BLACK, sz, i % sz, Math.floor(i / sz), r); if (f > bf) { bf = f; best = i; } });
+      }
       if (best < 0) { this.status = `${P.partner.name} has no idea either.`; return; }
       this.change(S => { S.hintsUsed = (S.hintsUsed || 0) + 1; S.hint = { idx: best, at: S.moves.length }; });
       this.status = `${P.partner.name} would play at the green mark.`;
@@ -208,6 +283,8 @@ const TownPlay = {
       const wait = think - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
       this.status = pick ? "" : `${who.name} passes.`;
+      // your partner says something now and then after their own move (their 2nd, 5th, 9th and 13th)
+      if (pick && seat === 2 && [1, 4, 8, 12].includes(Math.floor(k / 4))) { const L = TOWN.says[P.partnerId] || []; if (L.length) this.status = `${P.partner.name}: "${L[Math.floor(k / 4) % L.length]}"`; }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
     } catch (e) {
       console.error("[town]", e); this.status = `${who.name} couldn't move: ${e.message || e} (tap Retry)`;
@@ -240,34 +317,74 @@ const TownPlay = {
   settle() {
     const S = this.game.S, st = Town.load(); if (!st || S.settled) return;
     S.settled = 1;
-    const pair = TOWN.pairs.find(p => p.id === S.pair.id), pid = S.pair.partnerId, pt = TOWN.partners[pid];
-    const won = S.result && S.result.winner === BLACK, lines = [];
+    const pair = Town.pair(S.pair.id), pid = S.pair.partnerId, pt = TOWN.partners[pid], coinsWin = S.pair.coins || pair.coins;
+    const won = S.result && S.result.winner === BLACK, played = won || S.moves.length >= TOWN.PLAYED, lines = [];
+    const openBefore = TOWN_PLACES.filter(pl => townOpen(pl, st)).map(pl => pl.id), cupOpenBefore = Town.stamps(st) >= 4;
     st.partners[pid] = st.partners[pid] || { bond: 0 };
-    const lv0 = Town.level(st.partners[pid].bond || 0);
+    const b0 = st.partners[pid].bond || 0, O = { won, coins: 0, partner: pid, goals: [], opened: [] };
     if (won) {
-      st.coins += pair.coins; st.won = (st.won || 0) + 1; st.beat[pair.id] = (st.beat[pair.id] || 0) + 1; st.wonWith[pid] = 1;
-      st.partners[pid].bond = (st.partners[pid].bond || 0) + 2;
-      lines.push(`You won! +${pair.coins} coins.`, `${pt.name}: "${pt.win}"`);
-      for (const [id, p] of Object.entries(TOWN.partners)) if (p.recruit === pair.id && !st.partners[id]) { st.partners[id] = { bond: 0 }; lines.push(`${p.name} wants to team up with you! (Partners)`); }
-    } else if (S.moves.length >= TOWN.PLAYED) {   // a loss played out: a little, for the effort
-      st.coins += 2; st.partners[pid].bond = (st.partners[pid].bond || 0) + 1;
-      lines.push("You lost this one. +2 coins.", `${pt.name}: "${pt.lose}"`);
+      st.coins += coinsWin; O.coins = coinsWin; st.won = (st.won || 0) + 1; st.beat[pair.id] = (st.beat[pair.id] || 0) + 1; st.wonWith[pid] = 1;
+      st.partners[pid].bond = b0 + 2;
+      O.line = `${pt.name}: "${pt.win}"`; O.their = pair.after;
+      for (const [id, p] of Object.entries(TOWN.partners)) if (p.recruit === pair.id && !st.partners[id]) { st.partners[id] = { bond: 0 }; O.recruit = id; }
+    } else if (played) {   // a loss played out: a little, for the effort
+      st.coins += 2; O.coins = 2; st.partners[pid].bond = b0 + 1; O.line = `${pt.name}: "${pt.lose}"`; O.their = pair.lost;
     } else {   // resigned early (the Critic, round 1: twenty instant resigns took a partner to bond 5 in a minute)
-      lines.push("Resigned early: no coins or bond this time.", `${pt.name}: "${pt.lose}"`);
+      O.early = true; O.line = `${pt.name}: "${pt.lose}"`;
     }
-    if (won || S.moves.length >= TOWN.PLAYED) st.played = (st.played || 0) + 1;   // (a game played: a gift may be given again)
-    const lv1 = Town.level(st.partners[pid].bond);
-    if (lv1 > lv0) lines.push(`Bond with ${pt.name}: level ${lv1}!`);
-    for (const g of Town.claim(st)) lines.push(`Notice board: "${g.text}" done, +${g.coins} coins.`);
+    if (played) st.played = (st.played || 0) + 1;   // (a game played: a gift may be given again)
+    // the Cup: a win goes on to the next round, the final makes you champion; a loss ends this run
+    if (pair.cup) {
+      st.cup = st.cup || { round: 0 };
+      if (won) { st.cup.round = pair.cup; if (pair.cup === 3) { st.cup.champion = (st.cup.champion || 0) + 1; st.cup.round = 0; O.champion = true; } else O.cupNext = pair.cup + 1; }
+      else { st.cup.round = 0; O.cupOut = pair.cup; }
+    }
+    O.bond = { from: b0, to: st.partners[pid].bond };
+    O.goals = Town.claim(st).map(g => ({ text: g.text, coins: g.coins }));
+    O.opened = TOWN_PLACES.filter(pl => townOpen(pl, st) && !openBefore.includes(pl.id)).map(pl => pl.name);
+    O.cupOpen = !cupOpenBefore && Town.stamps(st) >= 4;
+    O.stamp = won && pair.main && st.beat[pair.id] === 1;
+    S.outcome = O;
     st.game = S; Town.save(st);
+    lines.push(won ? `You won! +${O.coins} coins.` : O.early ? "Resigned early: no coins or bond this time." : "You lost this one. +2 coins.", O.line);
     this.status = lines.join(" ");
   },
   noLobby: true,   // (playGame: no "Back to lobby" here, "Back to town" instead)
   review(g, err) { FriendPlay.review(g, err); },
-  finishedButtons() { return [h("button", { class: "primary", onclick: () => { const st = Town.load(); const pid = st && st.game && st.game.pair && st.game.pair.id, pl = TOWN_PLACES.find(x => x.pair === pid); if (st) { st.game = null; Town.save(st); } location.hash = pl ? `#/town/${pl.id}` : "#/town"; } }, "Back to town")]; },
+  finishedButtons() { return [h("button", { class: "primary", onclick: () => {   // back to where the game was played (the hall for the Cup)
+    const st = Town.load(), id = st && st.game && st.game.pair && st.game.pair.id, pr = id && Town.pair(id);
+    const pl = pr && (TOWN_PLACES.find(x => x.pair === id) || TOWN_PLACES.find(x => x.id === (pr.cup ? "hall" : pr.place)));
+    if (st) { st.game = null; Town.save(st); } location.hash = pl ? `#/town/${pl.id}` : "#/town";
+  } }, "Back to town")]; },
 };
 
 // ---------------------------------------------------------------- the pages
+// a bond bar: level name and the points toward the next
+const townBond = (pts, small) => { const v = Town.bondView(pts); return h("span", { class: "pt-bond" + (small ? " small" : "") }, [
+  h("span", { class: "pt-bond-name" }, `Bond ${v.l} · ${v.name}`), h("span", { class: "pt-bond-bar" }, [h("i", { style: `width:${Math.round(v.frac * 100)}%` })]),
+  h("small", {}, v.next == null ? "max" : `${v.at}/${v.next}`)]); };
+// the result of a game, as a panel (the Critic, round 1: "the result is one run-on grey sentence")
+function townResult(g) {
+  const O = g.S.outcome, pt = TOWN.partners[O.partner], sc = g.S.result && g.S.result.text;
+  const rows = [
+    h("div", { class: "pt-res-head " + (O.won ? "won" : "lost") }, O.champion ? "🏆 Society Cup champions!" : O.won ? `You won${sc ? ` · ${sc}` : ""}` : O.early ? "Resigned" : `You lost${sc ? ` · ${sc}` : ""}`),
+    h("div", { class: "pt-res-line" }, [townFace(O.partner, "pt-face pt-face-big"), h("span", {}, O.line)]),
+    O.their ? h("div", { class: "pt-res-their" }, /^[A-Z][\w. -]+: /.test(O.their) ? O.their : `"${O.their}"`) : "",
+    h("div", { class: "pt-res-row" }, [h("span", {}, O.early ? "No coins or bond for an early resign." : `🪙 +${O.coins}`), O.early ? "" : townBond(O.bond.to, true)]),
+    Town.level(O.bond.to) > Town.level(O.bond.from) ? h("div", { class: "pt-res-up" }, `${pt.name}: bond level ${Town.level(O.bond.to)}, ${TOWN.TIERS[Town.level(O.bond.to)]}! +1 rank and +1 hint. A new talk waits at the hall.`) : "",
+    O.stamp ? h("div", { class: "pt-res-up" }, `Stamp collected! (${Town.stamps(Town.load() || {})}/4)`) : "",
+    ...O.goals.map(x => h("div", { class: "pt-res-goal" }, `✓ ${x.text} · +${x.coins} coins`)),
+    O.recruit ? h("div", { class: "pt-res-up" }, `${TOWN.partners[O.recruit].name} wants to team up with you! Meet at the hall.`) : "",
+    ...O.opened.map(n => h("div", { class: "pt-res-up" }, `${n} is open on the map →`)),
+    O.cupOpen ? h("div", { class: "pt-res-up" }, "All four stamps! The Society Cup is open at the hall.") : "",
+    O.cupNext ? h("div", { class: "pt-res-up" }, `On to the ${O.cupNext === 2 ? "semi-final" : "final"}!`) : "",
+    O.cupOut ? h("div", { class: "pt-res-goal" }, "Out of the Cup this time. Enter again at the hall whenever you're ready.") : "",
+    O.champion ? h("div", { class: "pt-res-champ" }, "The whole hall stands to applaud. Mina nods once; Dae-ho pretends not to. The town's pairs will be back next season, stronger, and so will you.") : "",
+  ];
+  const again = !O.won && g.S.pair && !g.S.pair.cup ? h("button", { onclick: () => { const st = Town.load(); if (st) { st.game = null; Town.save(st); } TownPlay.start(g.S.pair.id); } }, "Play them again") : "";
+  return h("div", { class: "pt-result" }, [...rows, again]);
+}
+
 function viewTownPlay() {
   crumbs.textContent = ""; root.textContent = "";
   crumbs.append(h("a", { href: "#/town" }, "Baduk Society"), " / ", "Pair go");
@@ -279,7 +396,7 @@ function viewTownPlay() {
   // each match has its own painted place behind the board, apart from the site's theme (the user: "fresh backgrounds
   // for each of the matches separate from the site theme"): assets/town/match/<pair>.webp, the park until it's painted
   document.body.classList.add("pt-match"); document.body.classList.toggle("pt-bright", P.game.S.pair.id === "office");   // (the office plaza is bright in the middle)
-  const bg = `assets/town/match/${P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
+  const bg = `assets/town/${P.game.S.pair.bg || "match/" + P.game.S.pair.id}.webp?v=1`, fall = "assets/town/park.webp?v=1";
   document.body.style.setProperty("--pt-bg", `url(${fall})`);
   const im = new Image(); im.onload = () => { if (document.body.classList.contains("pt-match")) document.body.style.setProperty("--pt-bg", `url(${bg})`); }; im.src = bg;
   const rerender = () => {
@@ -296,7 +413,8 @@ function viewTownPlay() {
       (b => (b.disabled = !(g.myTurn && !g.S.guiding && left && !P.thinking), b))(h("button", { onclick: () => P.askHint() }, `Ask ${name}`)),
       g.S.guiding ? h("button", { onclick: () => P.guide(false) }, "Cancel guiding")
         : (b => (b.disabled = !left, b))(h("button", { onclick: () => P.guide(true) }, `Guide ${name}'s next move`))]) : "";
-    g.extra = () => h("div", {}, [order, h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
+    const result = g.phase === "finished" && g.S.outcome ? townResult(g) : "";
+    g.extra = () => h("div", {}, [order, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();
@@ -326,8 +444,9 @@ function viewTown(placeId) {
     const name = h("input", { class: "rec-field", placeholder: "Your name", maxlength: 16, value: (typeof Sync !== "undefined" && Sync.username) || "" });
     wrap.append(h("div", { class: "sgf-loader pt-intro" }, [
       h("div", { class: "cat-title" }, "Baduk Society"),
-      h("p", {}, "Welcome to the Baduk Society: a neighbourhood where everyone plays pair go. You and a partner take on two challengers, taking turns. Partners can't talk, so read each other's moves."),
-      h("p", {}, "Hana, who plays at the park every day, will be your first partner."),
+      h("p", {}, "You've just moved into the flat by the river bridge. The movers are still carrying boxes when a girl with a go board under her arm stops at your door."),
+      h("p", {}, [h("b", {}, "Hana: "), "\"You play? I saw the bowls in that box. Everyone here plays pair go. At the end of the season the Society holds its Cup, and I need a partner. Win a stamp from the pair at each place in town, and they'll let us enter.\""]),
+      h("p", { class: "meta-sub" }, "Pair go: you and a partner against two challengers, taking turns. Partners can't talk, so read each other's moves. Collect four stamps, then win the Society Cup at the hall."),
       h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); location.hash = "#/town"; viewTown(); } }, "Start")])]));
     return;
   }
@@ -335,7 +454,11 @@ function viewTown(placeId) {
     wrap.append(h("div", { class: "pt-going" }, [h("span", {}, "A game is under way. "), h("a", { href: "#/town/play" }, "Back to the board →")]));
   }
   const pt = TOWN.partners[st.partner];
-  wrap.append(h("div", { class: "pt-top" }, [townFace(st.partner), h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
+  // the top bar: you, coins, the four stamps toward the Cup, your partner and your bond
+  const stamps = h("span", { class: "pt-stamps", title: "One stamp for each place's pair: all four open the Society Cup" }, TOWN.pairs.map(p => h("i", { class: (st.beat || {})[p.id] ? "on" : "" }, (TOWN_PLACES.find(pl => pl.pair === p.id) || {}).icon || "●")));
+  wrap.append(h("div", { class: "pt-top" }, [townFace(st.partner), h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), stamps,
+    st.cup && st.cup.champion ? h("span", { class: "pt-champ" }, "🏆 Champion") : "",
+    h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))}`), townBond((st.partners[st.partner] || {}).bond || 0)]));
   const place = TOWN_PLACES.find(p => p.id === placeId);
   if (place && townOpen(place, st)) { crumbs.append(" / ", place.name); return townPlace(wrap, st, place); }
   // the map: the river, the roads, a pin for each place (locked ones say what opens them)
@@ -353,7 +476,7 @@ function viewTown(placeId) {
     const need = !open && TOWN.pairs.find(p => p.id === pl.after);
     map.append(h(open ? "a" : "div", { class: "pt-pin" + (open ? "" : " locked") + (beat ? " beat" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
       h("span", { class: "pt-pin-icon" }, open ? pl.icon : "🔒"),
-      h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, !open ? `Beat ${need ? need.name : "the last pair"}` : pair ? `${pair.name}${beat ? " · beaten" : ""}` : pl.id === "shop" ? "Gifts" : "Notice board · partners")])]));
+      h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, !open ? `Beat ${need ? need.name : "the last pair"}` : pair ? `${pair.name}${beat ? " · stamp ✓" : ""}${Town.met(pl, st).some(x => !(st.beat || {})[x.id]) ? " · someone new!" : ""}` : pl.id === "shop" ? "Gifts" : Town.stamps(st) >= 4 ? "🏆 The Society Cup is open!" : "Notice board · partners · the Cup")])]));
   });
   // the painted map (Graphics: assets/town/map.webp, the places where TOWN_PLACES puts them), over the drawn one once it loads
   const mimg = new Image(); mimg.onload = () => { map.style.backgroundImage = `url(${mimg.src})`; map.classList.add("painted"); }; mimg.src = "assets/town/map.webp?v=1";
@@ -362,7 +485,7 @@ function viewTown(placeId) {
   const list = h("div", { class: "pt-place-list" }, TOWN_PLACES.map(pl => {
     const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
     const need = !open && TOWN.pairs.find(p => p.id === pl.after);
-    const sub = !open ? `Beat ${need ? need.name : "the last pair"} to open` : pair ? `${pair.name}${beat ? " · beaten" : ""}` : pl.id === "shop" ? "Gifts" : "Notice board · partners";
+    const sub = !open ? `Beat ${need ? need.name : "the last pair"} to open` : pair ? `${pair.name}${beat ? " · stamp ✓" : ""}${Town.met(pl, st).some(x => !(st.beat || {})[x.id]) ? " · someone new!" : ""}` : pl.id === "shop" ? "Gifts" : Town.stamps(st) >= 4 ? "🏆 The Society Cup is open!" : "Notice board · partners · the Cup";
     return h(open ? "a" : "div", { class: "pt-place-row" + (open ? "" : " locked") + (beat ? " beat" : ""), ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
       h("span", { class: "pt-place-ic" }, open ? pl.icon : "🔒"), h("span", {}, [h("b", {}, pl.name), h("small", {}, sub)])]);
   }));
@@ -380,19 +503,25 @@ function townPlace(wrap, st, pl) {
   const box = h("div", { class: "pt-talk" });
   wrap.append(back, scene, h("div", { class: "meta-sub" }, pl.blurb), box);
   const pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair);
-  if (pair) {
-    const beat = (st.beat || {})[pair.id];
-    const talk = () => {
-      box.textContent = "";
-      box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(pair.a.pic, "pt-portrait"), townFace(pair.b.pic, "pt-portrait")]), h("b", {}, pair.name), h("p", {}, `"${beat && pair.after ? pair.after : pair.hi}"`), h("p", { class: "meta-sub" }, `${pair.a.name} (${AIRank.text(pair.a.kyu)}) and ${pair.b.name} (${AIRank.text(pair.b.kyu)}). ${pair.note} A win pays ${pair.coins} coins.`),
-        h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(pair.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
-    };
-    // the two of them, standing in their place: one pair a scene, room to breathe
-    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: "left:62%;bottom:4%;--k:1.25", onclick: talk, "aria-label": pair.name }, [
-      h("div", { class: "pt-figs" }, [h("img", { src: townFig(pair.a.pic), alt: pair.a.name }), h("img", { src: townFig(pair.b.pic), alt: pair.b.name })]),
-      h("div", { class: "pt-tag" }, [h("b", {}, pair.name), h("small", {}, `${AIRank.text(pair.a.kyu)} & ${AIRank.text(pair.b.kyu)}${beat ? " · beaten" : ""}`)])]));
-    talk();
-  }
+  // who's here: the place's pair (as strong as they've become) and anyone the story brings (the rival pair)
+  const here = [pair, ...Town.met(pl, st)].filter(Boolean).map(p => Town.now(p, st));
+  const say = (p, line) => /^[A-Z][\w. -]+: /.test(line) ? line : `${p.a.name}: "${line}"`;
+  const talk = p => {
+    const beat = (st.beat || {})[p.id];
+    box.textContent = "";
+    box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(p.a.pic, "pt-portrait"), townFace(p.b.pic, "pt-portrait")]), h("b", {}, p.name),
+      h("p", {}, say(p, beat && p.after ? p.after : p.hi)),
+      h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.ladder ? `They've been practising since you beat them: ${p.ladder} rank${p.ladder > 1 ? "s" : ""} stronger. ` : ""}${p.note || ""} A win pays ${p.coins} coins${p.main && !beat ? " and their stamp" : ""}.`),
+      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
+  };
+  here.forEach((p, i) => {
+    const beat = (st.beat || {})[p.id], x = here.length > 1 ? [34, 74][i] : 62;
+    const fig = id => (im => (im.onerror = () => { im.style.display = "none"; }, im))(h("img", { src: townFig(id), alt: "" }));
+    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : "") + (p.rival ? " rival" : ""), style: `left:${x}%;bottom:4%;--k:${here.length > 1 ? 1.05 : 1.25}`, onclick: () => talk(p), "aria-label": p.name }, [
+      h("div", { class: "pt-figs" }, [fig(p.a.pic), fig(p.b.pic)]),
+      h("div", { class: "pt-tag" }, [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? (p.main ? " · stamp ✓" : " · beaten") : p.rival ? " · new!" : ""}`)])]));
+  });
+  if (here.length) talk(here.find(p => p.rival && !(st.beat || {})[p.id]) || here[0]);   // (someone new speaks first)
   if (pl.id === "shop") {
     // one gift per partner per game played (the Critic, round 1: gifts had no cap and no choice)
     const meP = st.partners[st.partner] || {}, giftOk = meP.giftAt == null || meP.giftAt < (st.played || 0);
@@ -408,12 +537,29 @@ function townPlace(wrap, st, pl) {
       const mine = st.partners[id];
       return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
         mine ? townFace(id, "pt-face pt-face-big") : h("span", { class: "pt-face pt-face-big pt-face-unknown" }, "?"),
-        h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
+        h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style}` : " not met yet"),
+        mine ? h("div", {}, townBond(mine.bond || 0, true)) : "",
         h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
+        mine && Town.level(mine.bond || 0) > (mine.seen || 0) ? h("button", { class: "primary", onclick: () => {   // the next bond scene, told here
+          const s2 = Town.load(), m2 = s2.partners[id], lv = (m2.seen || 0) + 1; m2.seen = lv; Town.save(s2);
+          scene.querySelectorAll(".pt-pair").forEach(e => e.remove());
+          box.textContent = "";
+          box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(id, "pt-portrait")]), h("b", {}, `${p.name} · ${TOWN.TIERS[lv]}`),
+            h("p", {}, `"${(TOWN.scenes[id] || [])[lv] || ""}"`), h("div", { class: "row" }, [h("button", { onclick: () => viewTown("hall") }, "Back")])]));
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } }, `Talk with ${p.name} ★`) : "",
         mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown("hall"); } }, "Team up") : ""]);
     })]);
     const board = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Notice board"), ...TOWN.goals.map(g =>
       h("div", { class: "pt-goal" + (st.goals[g.id] ? " done" : "") }, `${st.goals[g.id] ? "✓" : "○"} ${g.text} · ${g.coins} coins`))]);
-    box.append(h("div", { class: "pt-panels pt-panels-2" }, [board, partners]));
+    // the Society Cup: open with all four stamps; three games in a row, a loss ends the run
+    const n = Town.stamps(st), cup = st.cup || { round: 0 }, nextR = (cup.round || 0) + 1, R = ["", "quarter-final", "semi-final", "final"];
+    const cupP = Town.pair("cup" + nextR);
+    const cupPanel = h("div", { class: "pt-panel pt-cup" }, [h("div", { class: "cat-title" }, "The Society Cup"),
+      cup.champion ? h("p", { class: "pt-champ" }, `🏆 Champions${cup.champion > 1 ? ` ×${cup.champion}` : ""}! You can defend the Cup any time.`) : "",
+      n < 4 ? h("p", {}, `Collect the four stamps to enter: ${n}/4.`) : h("div", {}, [
+        h("p", {}, `Next: the ${R[nextR]}, ${cupP.a.name} & ${cupP.b.name} (${AIRank.text(cupP.a.kyu)} & ${AIRank.text(cupP.b.kyu)}). Three wins in a row take the Cup; a loss ends the run.`),
+        h("button", { class: "primary", onclick: () => TownPlay.start(cupP.id) }, `Play the ${R[nextR]} with ${pt.name}`)])]);
+    box.append(cupPanel, h("div", { class: "pt-panels pt-panels-2" }, [board, partners]));
   }
 }

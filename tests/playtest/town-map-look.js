@@ -64,7 +64,7 @@ async function run(b, size) {
     const lk = (M.list || []).filter(x => x.locked);
     check(lk.length === 3 && lk.every(x => !x.link && x.icon === '🔒' && /^Beat .+ to open$/.test(x.sub)), `narrow: each locked place says what opens it (${lk.map(x => `${x.name}: "${x.sub}"`).join('; ')})`);
     const op = (M.list || []).filter(x => !x.locked);
-    check(op.every(x => x.link && /^#\/town\/\w+$/.test(x.href)) && op.map(x => x.sub).join('|') === 'The Lee siblings|Gifts|Notice board · partners', `narrow: open places are links, with what they hold (${op.map(x => `${x.name} → ${x.href}: "${x.sub}"`).join('; ')})`);
+    check(op.every(x => x.link && /^#\/town\/\w+$/.test(x.href)) && op.map(x => x.sub).join('|') === 'The Lee siblings|Gifts|Notice board · partners · the Cup', `narrow: open places are links, with what they hold (${op.map(x => `${x.name} → ${x.href}: "${x.sub}"`).join('; ')})`);
     const bad = (M.list || []).filter(x => x.fb < 12 || x.fs < 11 || x.clip || !x.in);
     check(M.list && !bad.length, `narrow: the list reads (names ${M.list ? Math.min(...M.list.map(x => x.fb)) : '?'} px, lines ${M.list ? Math.min(...M.list.map(x => x.fs)) : '?'} px, nothing cut off or off screen${bad.length ? '; not: ' + bad.map(x => x.name).join(', ') : ''})`);
   }
@@ -119,10 +119,10 @@ async function run(b, size) {
   M = await map();
   const sk = M.pins.find(x => x.name === 'Skate park'), pk = M.pins.find(x => x.name === 'Riverside park');
   check(sk && !sk.locked && sk.href === '#/town/skate' && /skate crew/i.test(sk.sub), `the skate park is open on the map (${sk && sk.icon} "${sk && sk.sub}")`);
-  check(pk && pk.beat && /beaten/.test(pk.sub), `the park's pin says beaten ("${pk && pk.sub}")`);
+  check(pk && pk.beat && /stamp ✓/.test(pk.sub), `the park's pin shows its stamp ("${pk && pk.sub}")`);
   check(M.pins.filter(x => x.locked).length === 2, `two places still locked (${M.pins.filter(x => x.locked).map(x => x.name).join(', ')})`);
   if (M.list) { const sr = M.list.find(x => x.name === 'Skate park'), pr = M.list.find(x => x.name === 'Riverside park');
-    check(sr && sr.link && sr.href === '#/town/skate' && sr.sub === 'The skate crew' && pr && pr.sub === 'The Lee siblings · beaten', `narrow: the list follows (Skate park → ${sr && sr.href}: "${sr && sr.sub}"; Riverside park: "${pr && pr.sub}")`);
+    check(sr && sr.link && sr.href === '#/town/skate' && sr.sub === 'The skate crew' && pr && pr.sub === 'The Lee siblings · stamp ✓', `narrow: the list follows (Skate park → ${sr && sr.href}: "${sr && sr.sub}"; Riverside park: "${pr && pr.sub}")`);
     await tap(p.locator('.pt-place-row', { hasText: 'Skate park' })); await p.waitForTimeout(1000);
     check(await p.evaluate(() => location.hash === '#/town/skate' && /skate crew/i.test((document.querySelector('.pt-scene .pt-pair') || {}).getAttribute?.('aria-label') || '')), 'narrow: the Skate park row opens the skate park, the skate crew there');
     await tap(p.locator('.pt-back')); await p.waitForTimeout(1000); }

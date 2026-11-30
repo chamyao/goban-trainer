@@ -45,8 +45,8 @@ async function run(b, size) {
   await p.reload(); await p.waitForTimeout(1200);
   await p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
   const b3 = await partner();
-  check(/Hana\s*10k \(13k \+ bond\) · .* · bond 3/.test(b3.list), `bond 3: the Partners list reads "10k (13k + bond)" ("${b3.list.replace(/\s+/g, ' ').slice(0, 70)}")`);
-  check(/Partner: Hana, 10k \(bond 3\)/.test(b3.top), `bond 3: the top line gives the rank with the bond ("${b3.top.replace(/\s+/g, ' ').trim()}")`);
+  check(/Hana\s*10k \(13k \+ bond\) · .*Bond 3 · Trusted/.test(b3.list), `bond 3: the Partners list reads "10k (13k + bond)" ("${b3.list.replace(/\s+/g, ' ').slice(0, 70)}")`);
+  check(/Partner: Hana, 10k\s*Bond 3 · Trusted/.test(b3.top), `bond 3: the top line gives the rank with the bond ("${b3.top.replace(/\s+/g, ' ').trim()}")`);
   // 2. a match, started as a player starts one: the first pair in the park, then their greeting's button
   await p.goto(BASE + '#/town'); await p.waitForTimeout(1000);
   await p.locator('.pt-pin', { hasText: 'Riverside park' }).click(); await p.waitForTimeout(600);   // the town map: the park
