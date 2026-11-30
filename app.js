@@ -1348,7 +1348,7 @@ class Trainer {
     this.els.btnExplore.textContent = this.explore ? "Resume" : "Explore";
     this.els.turnBadge.textContent = this.explore
       ? (this.exploreTurn === BLACK ? "Explore · Black" : "Explore · White")
-      : this.done ? "—" : this.engineBusy ? "White thinking…" : this.els.noEngine ? "黑先 Black to play" : "Black to play";
+      : this.done ? "—" : this.engineBusy ? "White thinking…" : this.els.noEngine && !this.els.enOnly ? "黑先 Black to play" : "Black to play";
     if (this.ai) this.renderAI();
     this.renderNote();
     this.renderSolutionTree();
