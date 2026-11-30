@@ -1363,20 +1363,3 @@ body.has-avatar main { padding-bottom: calc(32vh + 12px); }
 .xq-dotside { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
 .xq-dotside.xq-r { background: #b3141b; } .xq-dotside.xq-b { background: #1b1b1b; }
 
-/* ACR table (acr.js): your own view of your ACR table, played from here */
-.acr-wrap { max-width: 1100px; margin: 0 auto; padding: 8px 12px; }
-.acr-head { margin: 4px 0 8px; }
-.acr-view { display: block; width: 100%; height: auto; min-height: 200px; background: #111; border-radius: 8px; cursor: pointer; outline: none; box-shadow: 0 2px 12px rgba(0,0,0,.35); }
-.acr-view:focus { box-shadow: 0 0 0 3px var(--accent, #e8590c), 0 2px 12px rgba(0,0,0,.35); }
-.acr-view.aiming { cursor: crosshair; box-shadow: 0 0 0 3px #e8590c; }
-.acr-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-.acr-btn { font-size: 17px; padding: 12px 6px; }
-.acr-btn:not(.set) { opacity: .6; border-style: dashed; }
-.acr-hint { color: #e8590c; min-height: 1.2em; }
-.acr-wins { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
-.acr-win { text-align: left; }
-.acr-win.acr-is { border-color: #e8590c; }
-.acr-setup code { font-size: 12px; word-break: break-all; }
-.acr-link { margin-left: 4px; }
-@media (max-width: 600px) { .acr-bar { grid-template-columns: repeat(2, 1fr); } }
-.acr-room { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; margin-right: 6px; border-radius: 4px; background: #e8590c; color: #fff; vertical-align: middle; }
