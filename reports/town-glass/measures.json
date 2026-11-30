@@ -1,0 +1,392 @@
+[
+ {
+  "size": "1024x768",
+  "id": "kids",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-kids-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1024x768",
+  "id": "kids",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-kids-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1024x768",
+  "id": "office",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-office-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1024x768",
+  "id": "office",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-office-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1024x768",
+  "id": "club",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-club-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1024x768",
+  "id": "club",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1024x768-club-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "kids",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-kids-pass.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "kids",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-kids-resign.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "office",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-office-pass.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "office",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-office-resign.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "club",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-club-pass.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1280x800",
+  "id": "club",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1280x800-club-resign.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "kids",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-kids-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "kids",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-kids-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "office",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-office-pass.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "office",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-office-resign.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "club",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-club-pass.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1440x900",
+  "id": "club",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1440x900-club-resign.png",
+  "behindFoe": true,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "kids",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-kids-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "kids",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-kids-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "office",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-office-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "office",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-office-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "club",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-club-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "1920x1080",
+  "id": "club",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "1920x1080-club-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 158,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "kids",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-kids-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "kids",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-kids-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "office",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-office-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "office",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-office-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "club",
+  "text": "Pass",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-club-pass.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ },
+ {
+  "size": "iPhone 13",
+  "id": "club",
+  "text": "Resign",
+  "color": "rgb(29, 26, 22)",
+  "font": "14px 600",
+  "file": "iphone13-club-resign.png",
+  "behindFoe": false,
+  "box": {
+   "w": 157,
+   "h": 41
+  }
+ }
+]

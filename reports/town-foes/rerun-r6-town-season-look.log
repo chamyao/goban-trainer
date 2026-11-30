@@ -1,0 +1,17 @@
+--- 1280x800 (1280px; body no season class)
+ok   #/town: no mascot (hidden)
+ok   #/town/park: no mascot (hidden)
+ok   #/town/play: no mascot (hidden)
+NOTE no seasonal picture on the body (none): the site's season is off
+ok   #/stream: the mascot is still about (shown)
+ok   #/: the mascot is still about (shown)
+ok   no page errors (0)
+--- iPhone 13 (390px; body no season class)
+ok   #/town: no mascot (hidden)
+ok   #/town/park: no mascot (hidden)
+ok   #/town/play: no mascot (hidden)
+NOTE no seasonal picture on the body (none): the site's season is off
+ok   #/stream: the mascot is still about (shown)
+ok   #/: the mascot is still about (shown)
+ok   no page errors (0)
+town-season-look: all ok
