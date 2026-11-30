@@ -1,0 +1,1019 @@
+{
+ "moves": [
+  [
+   0,
+   3086.7000000001863,
+   -1,
+   null
+  ],
+  [
+   1,
+   7405.899999999441,
+   0,
+   [
+    0,
+    0
+   ]
+  ],
+  [
+   2,
+   10045.899999999441,
+   1,
+   [
+    5,
+    4
+   ]
+  ],
+  [
+   3,
+   12566,
+   2,
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   4,
+   15689.099999999627,
+   3,
+   [
+    5,
+    6
+   ]
+  ],
+  [
+   5,
+   20691.200000000186,
+   0,
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   6,
+   23165.89999999944,
+   1,
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   7,
+   25686,
+   2,
+   [
+    6,
+    2
+   ]
+  ],
+  [
+   8,
+   28485.89999999944,
+   3,
+   [
+    7,
+    3
+   ]
+  ],
+  [
+   9,
+   33610.299999999814,
+   0,
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   10,
+   36258.5,
+   1,
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   11,
+   38928.700000000186,
+   2,
+   [
+    6,
+    3
+   ]
+  ],
+  [
+   12,
+   41766,
+   3,
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   13,
+   46806,
+   0,
+   [
+    3,
+    0
+   ]
+  ],
+  [
+   14,
+   49525.89999999944,
+   1,
+   [
+    6,
+    4
+   ]
+  ],
+  [
+   15,
+   52086,
+   2,
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   16,
+   54967.39999999944,
+   3,
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   17,
+   59685.89999999944,
+   0,
+   [
+    4,
+    0
+   ]
+  ],
+  [
+   18,
+   62367.299999999814,
+   1,
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   19,
+   65007.89999999944,
+   2,
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   20,
+   68366.70000000019,
+   3,
+   [
+    7,
+    2
+   ]
+  ],
+  [
+   21,
+   72693.09999999963,
+   0,
+   [
+    5,
+    0
+   ]
+  ],
+  [
+   22,
+   75128.89999999944,
+   1,
+   [
+    6,
+    1
+   ]
+  ],
+  [
+   23,
+   77570.89999999944,
+   2,
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   24,
+   80686,
+   3,
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   25,
+   84885.89999999944,
+   0,
+   [
+    6,
+    0
+   ]
+  ],
+  [
+   26,
+   87366,
+   1,
+   [
+    8,
+    1
+   ]
+  ],
+  [
+   27,
+   89765.89999999944,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   28,
+   92325.89999999944,
+   3,
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   29,
+   97006.89999999944,
+   0,
+   [
+    7,
+    0
+   ]
+  ],
+  [
+   30,
+   99526,
+   1,
+   [
+    7,
+    1
+   ]
+  ],
+  [
+   31,
+   102007.29999999981,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   32,
+   105085.89999999944,
+   3,
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   33,
+   109453.70000000019,
+   0,
+   [
+    8,
+    0
+   ]
+  ],
+  [
+   34,
+   111891.79999999981,
+   1,
+   [
+    1,
+    5
+   ]
+  ],
+  [
+   35,
+   114406,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   36,
+   117045.89999999944,
+   3,
+   [
+    2,
+    6
+   ]
+  ],
+  [
+   37,
+   122166,
+   0,
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   38,
+   124574,
+   1,
+   [
+    5,
+    1
+   ]
+  ],
+  [
+   39,
+   127125.89999999944,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   40,
+   129655.20000000019,
+   3,
+   [
+    5,
+    7
+   ]
+  ],
+  [
+   41,
+   134525.89999999944,
+   0,
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   42,
+   137058.59999999963,
+   1,
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   43,
+   139485.89999999944,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   44,
+   142888.09999999963,
+   3,
+   [
+    3,
+    3
+   ]
+  ],
+  [
+   45,
+   147257.5,
+   0,
+   [
+    0,
+    2
+   ]
+  ],
+  [
+   46,
+   149685.89999999944,
+   1,
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   47,
+   152125.89999999944,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   48,
+   155206,
+   3,
+   [
+    0,
+    3
+   ]
+  ],
+  [
+   49,
+   159485.89999999944,
+   0,
+   [
+    0,
+    0
+   ]
+  ],
+  [
+   50,
+   161891.7000000002,
+   1,
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   51,
+   164289.2000000002,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   52,
+   167208.59999999963,
+   3,
+   [
+    4,
+    4
+   ]
+  ],
+  [
+   53,
+   171925.89999999944,
+   0,
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   54,
+   174341.2000000002,
+   1,
+   [
+    4,
+    7
+   ]
+  ],
+  [
+   55,
+   176689.09999999963,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   56,
+   180006,
+   3,
+   [
+    1,
+    6
+   ]
+  ],
+  [
+   57,
+   184445.89999999944,
+   0,
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   58,
+   186846.7000000002,
+   1,
+   [
+    7,
+    4
+   ]
+  ],
+  [
+   59,
+   189406,
+   2,
+   [
+    -1,
+    -1
+   ]
+  ],
+  [
+   60,
+   192485.89999999944,
+   3,
+   [
+    6,
+    6
+   ]
+  ]
+ ],
+ "lines": [
+  {
+   "n": 7,
+   "k": 6,
+   "text": "Steady. One move at a time.",
+   "fight": null,
+   "weak": {
+    "n": 5,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 797,
+    "r": 356,
+    "b": 845
+   },
+   "board": {
+    "x": 22,
+    "y": 218.75,
+    "r": 368,
+    "b": 564.75
+   },
+   "card": {
+    "x": 34,
+    "y": 1027.59375,
+    "r": 356,
+    "b": 1068.59375
+   },
+   "vw": 390
+  },
+  {
+   "n": 8,
+   "k": 8,
+   "text": "They're after our group at the top-left corner. It still needs eyes.",
+   "fight": "threat",
+   "weak": {
+    "n": 8,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 822.296875,
+    "r": 356,
+    "b": 882.296875
+   },
+   "board": {
+    "x": 22,
+    "y": 220.546875,
+    "r": 368,
+    "b": 566.546875
+   },
+   "card": {
+    "x": 34,
+    "y": 1045.390625,
+    "r": 356,
+    "b": 1086.390625
+   },
+   "vw": 390
+  },
+  {
+   "n": 12,
+   "k": 12,
+   "text": "Our group at the top-left corner can't get out. We need two eyes right here.",
+   "fight": "enclosed",
+   "weak": {
+    "n": 12,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 822.296875,
+    "r": 356,
+    "b": 903.296875
+   },
+   "board": {
+    "x": 22,
+    "y": 220.546875,
+    "r": 368,
+    "b": 566.546875
+   },
+   "card": {
+    "x": 34,
+    "y": 1085.890625,
+    "r": 356,
+    "b": 1126.890625
+   },
+   "vw": 390
+  },
+  {
+   "n": 16,
+   "k": 16,
+   "text": "They're after our group at the top-right corner. It still needs eyes.",
+   "fight": "threat",
+   "weak": {
+    "n": 16,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 4,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 822.296875,
+    "r": 356,
+    "b": 882.296875
+   },
+   "board": {
+    "x": 22,
+    "y": 220.546875,
+    "r": 368,
+    "b": 566.546875
+   },
+   "card": {
+    "x": 34,
+    "y": 1045.390625,
+    "r": 356,
+    "b": 1086.390625
+   },
+   "vw": 390
+  },
+  {
+   "n": 26,
+   "k": 26,
+   "text": "Our group at the top-right corner can't get out. We need two eyes right here.",
+   "fight": "enclosed",
+   "weak": {
+    "n": 25,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 797,
+    "r": 356,
+    "b": 878
+   },
+   "board": {
+    "x": 22,
+    "y": 218.75,
+    "r": 368,
+    "b": 564.75
+   },
+   "card": {
+    "x": 34,
+    "y": 1080.09375,
+    "r": 356,
+    "b": 1121.09375
+   },
+   "vw": 390
+  },
+  {
+   "n": 28,
+   "k": 28,
+   "text": "We lost the group at the top side. Sorry, I didn't freeze… I just misread.",
+   "fight": "lost",
+   "weak": {
+    "n": 28,
+    "groups": [
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     }
+    ]
+   },
+   "box": {
+    "x": 34,
+    "y": 822.296875,
+    "r": 356,
+    "b": 882.296875
+   },
+   "board": {
+    "x": 22,
+    "y": 220.546875,
+    "r": 368,
+    "b": 566.546875
+   },
+   "card": {
+    "x": 34,
+    "y": 1064.890625,
+    "r": 356,
+    "b": 1105.890625
+   },
+   "vw": 390
+  }
+ ],
+ "reads": [
+  {
+   "n": 2,
+   "at": 11326,
+   "log": "Read at move 1: nothing new"
+  },
+  {
+   "n": 4,
+   "at": 19288.599999999627,
+   "log": "Read at move 4: nothing new"
+  },
+  {
+   "n": 6,
+   "at": 24407,
+   "log": "Read at move 5: run (ours, the top-left corner)"
+  },
+  {
+   "n": 8,
+   "at": 32291,
+   "log": "Read at move 8: threat (ours, the top-left corner)"
+  },
+  {
+   "n": 10,
+   "at": 37527.200000000186,
+   "log": "Read at move 9: run (ours, the top-left corner)"
+  },
+  {
+   "n": 12,
+   "at": 45486,
+   "log": "Read at move 12: enclosed (ours, the top-left corner)"
+  },
+  {
+   "n": 14,
+   "at": 50806,
+   "log": "Read at move 13: run (ours, the top-left corner) · run (ours, the top-right corner)"
+  },
+  {
+   "n": 16,
+   "at": 58372,
+   "log": "Read at move 16: threat (ours, the top-right corner)"
+  },
+  {
+   "n": 18,
+   "at": 63687.09999999963,
+   "log": "Read at move 17: run (ours, the top-left corner) · run (ours, the top-right corner)"
+  },
+  {
+   "n": 20,
+   "at": 71206,
+   "log": "Read at move 20: threat (ours, the top-left corner) · threat (ours, the top-right corner)"
+  },
+  {
+   "n": 22,
+   "at": 76325.89999999944,
+   "log": "Read at move 21: nothing new"
+  },
+  {
+   "n": 24,
+   "at": 83607.79999999981,
+   "log": "Read at move 24: enclosed (ours, the top-left corner)"
+  },
+  {
+   "n": 26,
+   "at": 88526,
+   "log": "Read at move 25: enclosed (ours, the top-right corner) · run (ours, the top side)"
+  },
+  {
+   "n": 28,
+   "at": 95766.09999999963,
+   "log": "Read at move 28: lost (ours, the top side) · lost (ours, the top-right corner)"
+  },
+  {
+   "n": 30,
+   "at": 100768.79999999981,
+   "log": "Read at move 29: nothing new"
+  },
+  {
+   "n": 32,
+   "at": 108006,
+   "log": "Read at move 32: nothing new"
+  },
+  {
+   "n": 34,
+   "at": 113165.79999999981,
+   "log": "Read at move 33: nothing new"
+  },
+  {
+   "n": 36,
+   "at": 120768.09999999963,
+   "log": "Read at move 36: nothing new"
+  },
+  {
+   "n": 38,
+   "at": 125886,
+   "log": "Read at move 37: nothing new"
+  },
+  {
+   "n": 40,
+   "at": 133286,
+   "log": "Read at move 40: nothing new"
+  },
+  {
+   "n": 42,
+   "at": 138286,
+   "log": "Read at move 41: nothing new"
+  },
+  {
+   "n": 44,
+   "at": 145686.09999999963,
+   "log": "Read at move 44: nothing new"
+  },
+  {
+   "n": 46,
+   "at": 150925.89999999944,
+   "log": "Read at move 45: nothing new"
+  },
+  {
+   "n": 48,
+   "at": 157926,
+   "log": "Read at move 48: nothing new"
+  },
+  {
+   "n": 50,
+   "at": 163086,
+   "log": "Read at move 49: nothing new"
+  },
+  {
+   "n": 52,
+   "at": 170726.09999999963,
+   "log": "Read at move 52: nothing new"
+  },
+  {
+   "n": 54,
+   "at": 175526.09999999963,
+   "log": "Read at move 53: nothing new"
+  },
+  {
+   "n": 56,
+   "at": 182926,
+   "log": "Read at move 56: nothing new"
+  },
+  {
+   "n": 58,
+   "at": 188085.89999999944,
+   "log": "Read at move 57: nothing new"
+  }
+ ]
+}
