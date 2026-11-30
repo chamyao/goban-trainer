@@ -23,7 +23,7 @@ const TOWN = {
   },
   // challenger pairs in the park, weakest first; coins for a win (a loss pays 2)
   pairs: [
-    { id: "kids", main: true, spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
+    { id: "kids", main: true, size: 9, spot: [24, 6, 0.72], name: "The Lee siblings", a: { name: "Minho", pic: "minho", kyu: 20, pro: "kitani" }, b: { name: "Jiwoo", pic: "jiwoo", kyu: 19, pro: "sakata" }, coins: 10,
       hi: "Two of us, two of you! We've been practising!", note: "Brother and sister. Just learned.",
       after: "You're really good! Will you show us that move again sometime?", lost: "Jiwoo: We won! Minho, we WON!" },
     { id: "rivals", main: true, spot: [43, 12, 0.95], name: "The skate crew", a: { name: "Dex", pic: "dex", kyu: 17, pro: "kato" }, b: { name: "Rio", pic: "rio", kyu: 16, pro: "chochikun" }, coins: 15,
@@ -172,8 +172,15 @@ const pairGame = (S, me) => new (PairGameClass || (PairGameClass = class extends
 // on every board size). The user: "for 9x9 the ai play was insanely bad": the pro-style networks (aiplay.js OwnPlay)
 // are 19x19 only, their policy layer wired to the 361 points, so on 9x9 they read a scrambled board; and Lionffen
 // (Engine) gives 9x9 corners a tenth of its policy. sz*sz points then pass; -1 illegal
-async function townPolicy(g) {
+async function townPolicy(g, who) {
   const grid = g.replay().grid, sz = g.S.size, me = g.toMove();
+  // 19x19, the main game (the user: "we should progress up to 19x19 as the main game anyway, 9x9 should just be an
+  // intro"): the character's own pro-style network (aiplay.js OwnPlay, the 7k or 10k version), so they play in its style
+  if (sz === 19 && who && who.pro) {
+    const tier = who.kyu <= 8 ? "7k" : "10k";
+    const a = await OwnPlay.analyze(g, grid, me, AI_TIERS[tier].url(who.pro));
+    return { pol: a.policy || [], grid, sz, me, own: tier === "7k" ? 7 : 11 };
+  }
   const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz)), hist = [];
   g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
   const a = await ScoreEngine.analyze({ board, currentPlayer: me === BLACK ? "black" : "white", moveHistory: hist, komi: g.S.komi, rules: "chinese",
@@ -189,7 +196,7 @@ const TownPlay = {
   seatName(i) { const P = this.game.S.pair; return [this.game.S.names[BLACK], P.a.name, P.partner.name, P.b.name][i % 4]; },
   start(pairId) {
     const st = Town.load(), pair = Town.now(Town.pair(pairId), st), pid = st.partner, pt = TOWN.partners[pid];
-    const S = FriendPlay.fresh({ size: 9, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
+    const S = FriendPlay.fresh({ size: pair.size || 19, T: null, hostColor: BLACK, names: { [BLACK]: st.name || "You" }, listed: false });
     S.phase = "play";
     S.pair = { id: pair.id, partnerId: pid, partner: { name: pt.name, kyu: Town.kyuWith(pid, st), pro: pt.pro }, a: pair.a, b: pair.b,
       bg: pair.bg || `match/${pair.id}`, bg2: pair.bg2, coins: pair.coins, cup: pair.cup || 0, rival: !!pair.rival };
@@ -227,13 +234,13 @@ const TownPlay = {
     const P = g.S.pair, seq0 = g.S.seq;
     this.thinking = true; this.status = `${P.partner.name} is thinking about your move…`; this.emit();
     try {
-      const { pol, sz } = await townPolicy(g);
+      const { pol, sz, own } = await townPolicy(g, P.partner);
       if (this.game !== g || g.S.seq !== seq0) return;
       let best = -1, top = -1;
       for (let i = 0; i < sz * sz; i++) if (pol[i] > top && g.legal(i % sz, Math.floor(i / sz))) { top = pol[i]; best = i; }
       // in their own style (the Critic: a 13k partner suggesting pro moves breaks the fiction): among the network's best
       // few (half the best's policy or more, up to 3), the one their style likes
-      if (best >= 0) {
+      if (best >= 0 && !own) {   // (19x19: their own network's choice is already their style)
         const grid = g.replay().grid, st = TOWN_STYLE[P.partner.pro] || "calm";
         const few = []; for (let i = 0; i < sz * sz; i++) if (pol[i] >= top * 0.5 && g.legal(i % sz, Math.floor(i / sz))) few.push(i);
         few.sort((p, q) => pol[q] - pol[p]);
@@ -280,9 +287,9 @@ const TownPlay = {
     if (seat === 2 && g.S.guiding) { this.status = `Tap where ${P.partner.name} should play.`; this.emit(); return; }   // (guided: waits for your tap)
     if (seat === 2) this.bubble = null;   // (the partner's line goes when it's their turn again)
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
-    const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
+    const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 450 + Math.random() * 700 : 900 + Math.random() * 1300);   // (a 19x19 game is long: quicker seats)
     try {
-      const { pol, grid, sz, me } = await townPolicy(g);
+      const { pol, grid, sz, me, own } = await townPolicy(g, who);
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
       const legal = [];
       for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0 && g.legal(i % sz, Math.floor(i / sz))) legal.push(i);
@@ -292,12 +299,15 @@ const TownPlay = {
         // the strength: a share of the legal points drawn at random, the network's favourite of them (aiplay.js aiShare,
         // calibrated on 19x19: to tune for 9x9); then the style's lean among the best few drawn (half the best's policy
         // or more, up to 4), as the avatars played before their own networks
-        const n = Math.max(1, Math.min(legal.length, Math.round(aiShare(who.kyu) * legal.length)));
+        // (19x19, a character's own network: its strength is its version's, about 7k or 11k; weaker characters draw a
+        // smaller share, as the avatars' versions do, and the style is the network's own, no lean needed)
+        const share = own ? Math.max(0.2, Math.min(1, 1 - 0.07 * (who.kyu - own))) : aiShare(who.kyu);
+        const n = Math.max(1, Math.min(legal.length, Math.round(share * legal.length)));
         for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (legal.length - i)); [legal[i], legal[j]] = [legal[j], legal[i]]; }
         const drawn = legal.slice(0, n).sort((p, q) => pol[q] - pol[p]);
         let best = drawn[0], topF = -1e9;
         const st = TOWN_STYLE[who.pro] || "calm";
-        drawn.slice(0, 4).filter(i => pol[i] >= pol[drawn[0]] * 0.5).forEach((i, r) => { const f = aiFit(st, grid, me, sz, i % sz, Math.floor(i / sz), r) + Math.random() * 0.4; if (f > topF) { topF = f; best = i; } });
+        if (!own) drawn.slice(0, 4).filter(i => pol[i] >= pol[drawn[0]] * 0.5).forEach((i, r) => { const f = aiFit(st, grid, me, sz, i % sz, Math.floor(i / sz), r) + Math.random() * 0.4; if (f > topF) { topF = f; best = i; } });
         pick = { x: best % sz, y: Math.floor(best / sz) };
         const lastPass = k && g.S.moves[k - 1][0] < 0;
         if (lastPass && pol[best] < 0.02 && passP > pol[best]) pick = null;
@@ -308,7 +318,7 @@ const TownPlay = {
       // your partner says something now and then after their own move (their 2nd, 5th, 9th and 13th)
       // your partner speaks now and then after their own move, in a bubble, until their next turn: a fighting line only if
       // the move touched one of their stones
-      const at = [1, 4, 8, 12].indexOf(Math.floor(k / 4));
+      const at = [1, 4, 8, 12, 20, 30, 42, 56].indexOf(Math.floor(k / 4));
       if (pick && seat === 2 && at >= 0) {
         const touch = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const x = pick.x + dx, y = pick.y + dy; return x >= 0 && y >= 0 && x < sz && y < sz && grid[y][x] === WHITE; });
         const L = (TOWN.says[P.partnerId] || {})[touch ? "fight" : "calm"] || [];
@@ -347,7 +357,7 @@ const TownPlay = {
     const S = this.game.S, st = Town.load(); if (!st || S.settled) return;
     S.settled = 1;
     const pair = Town.pair(S.pair.id), pid = S.pair.partnerId, pt = TOWN.partners[pid], coinsWin = S.pair.coins || pair.coins;
-    const won = S.result && S.result.winner === BLACK, played = won || S.moves.length >= TOWN.PLAYED, lines = [];
+    const won = S.result && S.result.winner === BLACK, played = won || S.moves.length >= (S.size === 19 ? 60 : TOWN.PLAYED), lines = [];
     const openBefore = TOWN_PLACES.filter(pl => townOpen(pl, st)).map(pl => pl.id), cupOpenBefore = Town.stamps(st) >= 4;
     st.partners[pid] = st.partners[pid] || { bond: 0 };
     const b0 = st.partners[pid].bond || 0, O = { won, coins: 0, partner: pid, goals: [], opened: [] };
@@ -490,7 +500,7 @@ function viewTown(placeId) {
       h("div", { class: "cat-title" }, "Baduk Society"),
       h("p", {}, "You've just moved into the flat by the river bridge. The movers are still carrying boxes when a girl with a go board under her arm stops at your door."),
       h("p", {}, [h("b", {}, "Hana: "), "\"You play? I saw the bowls in that box. Everyone here plays pair go. At the end of the season the Society holds its Cup, and I need a partner. Win a stamp from the pair at each place in town, and they'll let us enter.\""]),
-      h("p", { class: "meta-sub" }, "Pair go: you and a partner against two challengers, taking turns. Partners can't talk, so read each other's moves. Collect four stamps, then win the Society Cup at the hall."),
+      h("p", { class: "meta-sub" }, "Pair go: you and a partner against two challengers, taking turns. Partners can't talk, so read each other's moves. The park's game is a quick 9×9 to start; everywhere else plays the full 19×19 board. Collect four stamps, then win the Society Cup at the hall."),
       h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); location.hash = "#/town"; viewTown(); } }, "Start")])]));
     return;
   }
@@ -580,10 +590,11 @@ function townPlace(wrap, st, pl) {
     box.textContent = "";
     box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(p.a.pic, "pt-portrait"), townFace(p.b.pic, "pt-portrait")]), h("b", {}, p.name),
       h("p", {}, say(p, beat && p.after ? p.after : p.hi)),
-      h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.ladder ? `They've been practising since you beat them: ${p.ladder} rank${p.ladder > 1 ? "s" : ""} stronger. ` : ""}${p.note || ""} A win pays ${p.coins} coins${p.main && !beat ? " and their stamp" : ""}.`),
+      h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.ladder ? `They've been practising since you beat them: ${p.ladder} rank${p.ladder > 1 ? "s" : ""} stronger. ` : ""}${p.note || ""} A win pays ${p.coins} coins${p.main && !beat ? " and their stamp" : ""}. ${(p.size || 19) === 9 ? "A quick 9×9 game, to start." : "A full 19×19 game."}`),
       h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
   };
   scene.dataset.place = pl.id;   // (its light: a tint for the people in it, style.css)
+  if (here.length > 1) scene.classList.add("pt-two");   // (two pairs: smaller on phones, style.css)
   // the people here, waist-up at the scene's foot (the user: "scrap the paint ins it looks uncanny go back to the wais
   // up"): kids a little smaller, the pair you're not talking to dimmed, the name above their heads (the Critic, round 3)
   const figs = {};

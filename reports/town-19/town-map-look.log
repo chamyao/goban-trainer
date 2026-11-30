@@ -1,0 +1,62 @@
+--- 1280x800 (1280x800)
+ok   the map: six places (Riverside park, Skate park, Office plaza, Go club, Corner shop, Society hall)
+ok   a fresh save: three places locked (Skate park 🔒, Office plaza 🔒, Go club 🔒)
+NOTE the map is painted (url("https://chamyao.github.io/goban-trainer/assets/town/map); tags on the map
+ok   on screen, a locked place says what opens it ("Beat The Lee siblings to open", "Beat The skate crew to open", "Beat Two from the office to open")
+ok   wide: no place list under the map
+ok   the pins don't overlap (all clear)
+ok   every pin inside the map and the screen (all in)
+ok   tags readable: names 13–13 px, lines under 10.5 px
+ok   no tag cut off (none)
+ok   nothing over a tag (all on top)
+ok   Riverside park: one scene, only the Lee siblings (#/town/park; The Lee siblings)
+ok   the two stand big in it ( 174x274,  203x274 in a 976x549 scene: 50% of its height)
+ok   the figures stay inside the scene
+ok   the talk box is below the scene (scene ends 832, box starts 881)
+ok   its button: "Play them with Hana"
+NOTE the park scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/match/kids.we)
+ok   the button starts the match (#/town/play)
+ok   "Back to town" after the win
+ok   "Back to town" returns to Riverside park, the pair beaten (#/town/park; "The Lee siblings19k & 18k · stamp ✓")
+ok   the skate park is open on the map ( "The skate crew")
+ok   the park's pin shows its stamp ("The Lee siblings · stamp ✓")
+ok   two places still locked (Office plaza, Go club)
+ok   the Corner shop sells gifts (Juice from the machine · +1 bond · 5 🪙, Convenience-store snack · +2 bond · 12 🪙, A go book · +3 bond · 25 🪙 (too dear))
+NOTE the shop scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/shop.webp?v=1)
+ok   a gift bought: coins 20 − 5 = 15; bond points 1 → 2 (level 1)
+ok   the bond goal doesn't pay at bond level 1 (2 bond points)
+ok   the Society hall: the notice board (7 goals, 1 done) and the partners (Hana (yours) [Team up], ???, ???)
+NOTE the hall scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/hall.webp?v=1)
+ok   no page errors (0)
+--- iPhone 13 (390x664)
+ok   the map: six places (Riverside park, Skate park, Office plaza, Go club, Corner shop, Society hall)
+ok   a fresh save: three places locked (Skate park 🔒, Office plaza 🔒, Go club 🔒)
+NOTE the map is painted (url("https://chamyao.github.io/goban-trainer/assets/town/map); icons only on the map, the places listed under it
+ok   narrow: the places listed under the map (Riverside park, Skate park, Office plaza, Go club, Corner shop, Society hall)
+ok   narrow: each locked place says what opens it (Skate park: "Beat The Lee siblings to open"; Office plaza: "Beat The skate crew to open"; Go club: "Beat Two from the office to open")
+ok   narrow: open places are links, with what they hold (Riverside park → #/town/park: "The Lee siblings"; Corner shop → #/town/shop: "Gifts"; Society hall → #/town/hall: "Notice board · partners · the Cup")
+ok   narrow: the list reads (names 14 px, lines 12 px, nothing cut off or off screen)
+ok   the pins don't overlap (icons; all clear)
+ok   every pin inside the map and the screen (all in)
+ok   Riverside park: one scene, only the Lee siblings (#/town/park; The Lee siblings)
+ok   the two stand big in it ( 74x117,  87x117 in a 334x251 scene: 47% of its height)
+ok   the figures stay inside the scene
+ok   the talk box is below the scene (scene ends 736, box starts 791)
+ok   its button: "Play them with Hana"
+NOTE the park scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/match/kids.we)
+ok   the button starts the match (#/town/play)
+ok   "Back to town" after the win
+ok   "Back to town" returns to Riverside park, the pair beaten (#/town/park; "The Lee siblings19k & 18k · stamp ✓")
+ok   the skate park is open on the map ( "The skate crew")
+ok   the park's pin shows its stamp ("The Lee siblings · stamp ✓")
+ok   two places still locked (Office plaza, Go club)
+ok   narrow: the list follows (Skate park → #/town/skate: "The skate crew"; Riverside park: "The Lee siblings · stamp ✓")
+ok   narrow: the Skate park row opens the skate park, the skate crew there
+ok   the Corner shop sells gifts (Juice from the machine · +1 bond · 5 🪙, Convenience-store snack · +2 bond · 12 🪙, A go book · +3 bond · 25 🪙 (too dear))
+NOTE the shop scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/shop.webp?v=1)
+ok   a gift bought: coins 20 − 5 = 15; bond points 1 → 2 (level 1)
+ok   the bond goal doesn't pay at bond level 1 (2 bond points)
+ok   the Society hall: the notice board (7 goals, 1 done) and the partners (Hana (yours) [Team up], ???, ???)
+NOTE the hall scene is painted (url("https://chamyao.github.io/goban-trainer/assets/town/hall.webp?v=1)
+ok   no page errors (0)
+town-map-look: all ok

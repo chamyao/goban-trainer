@@ -19,6 +19,8 @@ const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL '
 const note = w => console.log('NOTE ' + w);
 // twenty quiet moves (no captures), Black and White in turn: a loss "played out"
 const QUIET = (() => { const B = [[0,0],[2,0],[4,0],[6,0],[8,0],[1,2],[3,2],[5,2],[7,2],[0,4]], W = [[0,8],[2,8],[4,8],[6,8],[8,8],[1,6],[3,6],[5,6],[7,6],[8,4]]; const m = []; for (let i = 0; i < 10; i++) m.push(B[i], W[i]); return m; })();
+// on 19x19 (the main game since 6533505f) a game counts as played from 60 moves: sixty quiet stones, Black and White in turn
+const QUIET19 = (() => { const m = []; for (let k = 0; k < 30; k++) { const c = (k % 10) * 2; m.push([c, [1, 5, 9][Math.floor(k / 10)]], [c, [11, 15, 18][Math.floor(k / 10)]]); } return m; })();
 
 async function run(b, size) {
   const m = size.match(/^(\d+)x(\d+)$/), opts = m ? { viewport: { width: +m[1], height: +m[2] } } : { ...devices[size] }, touch = !!opts.hasTouch;
@@ -53,8 +55,8 @@ async function run(b, size) {
   };
   // a game's end, set by hand: won, a played-out loss (twenty quiet stones first) or an early resign
   const end = async how => { await p.evaluate(([how, Q]) => TownPlay.change(S => {
-    if (how === 'played') S.moves = Q.map(x => x.slice());
-    S.phase = 'finished'; S.result = how === 'won' ? { winner: 1, how: 'score', text: 'B+5.5' } : how === 'played' ? { winner: 2, how: 'score', text: 'W+10.5' } : { winner: 2, how: 'resignation' }; }), [how, QUIET]);
+    if (how === 'played') S.moves = (S.size === 19 ? Q[1] : Q[0]).map(x => x.slice());
+    S.phase = 'finished'; S.result = how === 'won' ? { winner: 1, how: 'score', text: 'B+5.5' } : how === 'played' ? { winner: 2, how: 'score', text: 'W+10.5' } : { winner: 2, how: 'resignation' }; }), [how, [QUIET, QUIET19]]);
     await p.waitForTimeout(700); };
   const result = () => p.evaluate(() => { const e = document.querySelector('.pt-result'); return e ? { head: (e.querySelector('.pt-res-head') || {}).textContent || '', text: e.innerText, again: !!([...e.querySelectorAll('button')].find(b => /Play them again/.test(b.textContent))) } : null; });
   let bond0 = 0;
