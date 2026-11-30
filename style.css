@@ -1467,3 +1467,4 @@ body.pt-match main { padding-bottom: calc(30vh + 12px); }
 }
 .pt-map { background-size: cover; background-position: center; }
 .pt-map.painted .pt-map-svg { display: none; }
+@media (max-width: 640px) { .pt-map.painted { aspect-ratio: 16 / 10; } }   /* (the painting's places sit where the pins are: no reshaping on phones) */
