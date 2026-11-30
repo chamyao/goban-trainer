@@ -47,6 +47,7 @@ async function run(b, size) {
   const hist = () => p.evaluate(() => { const e = document.querySelector('.pt-hist'); if (!e) return null; const bt = l => { const x = e.querySelector(`button[aria-label="${l}"]`); if (!x) return null; const q = x.getBoundingClientRect(); return { dis: x.disabled, w: Math.round(q.width), h: Math.round(q.height) }; };
     const live = e.querySelector('.pt-live'), q = live && live.getBoundingClientRect();
     return { text: e.innerText.replace(/\s+/g, ' ').trim(), first: bt('First move'), back: bt('Back a move'), fwd: bt('Forward a move'), live: bt('Live'), backToLive: live ? { w: Math.round(q.width), h: Math.round(q.height) } : null }; });
+  const turnLine = () => p.evaluate(() => [...document.querySelectorAll('#root .meta-sub')].filter(e => !e.closest('.pt-hist') && !e.classList.contains('pt-status')).map(e => e.textContent.trim()).filter(t => /^(Your move\.|Opponent's move\.|Watching\.|Tap the stone again)/.test(t)));
   const hb = label => p.locator(`.pt-hist button[aria-label="${label}"]`);
   const tapPoint = async (c, r) => { const pt = await p.evaluate(([c, r]) => { const svg = document.querySelector('#root .board-card svg'); svg.scrollIntoView({ block: 'center' }); const ls = [...svg.querySelectorAll('line')];
       const xs = [...new Set(ls.filter(l => l.getAttribute('x1') === l.getAttribute('x2')).map(l => +l.getAttribute('x1')))].sort((a, b) => a - b), ys = [...new Set(ls.filter(l => l.getAttribute('y1') === l.getAttribute('y2')).map(l => +l.getAttribute('y1')))].sort((a, b) => a - b);
@@ -111,6 +112,8 @@ async function run(b, size) {
   check(h && new RegExp(`Viewing move ${n - 1} of ${n}`).test(h.text) && h.backToLive && !h.live.dis && !h.fwd.dis, `Back a move: "${h && h.text}"${h && h.backToLive ? `, "Back to live" ${h.backToLive.w}x${h.backToLive.h}` : ''}`);
   const stl = await p.evaluate(() => ((document.querySelector('.pt-status') || {}).textContent || '').trim());
   check(!/Your move/.test(stl) && /Back to live/.test(stl), `browsing, the status line says so: "${stl}"`);
+  const tl0 = await turnLine();
+  check(!tl0.length, `browsing, the grey turn line under the scoreboard is blank (${tl0.length ? `"${tl0.join('", "')}"` : 'no "Your move."'})`);
   // the bar's rows: the four arrows on one row, nothing past the card's edge
   const rows = await p.evaluate(() => { const e = document.querySelector('.pt-hist'), card = e.closest('.sgf-loader, .card, .controls, div[class]') , E = e.getBoundingClientRect(); const items = [...e.children].map(x => { const q = x.getBoundingClientRect(); return { t: (x.getAttribute('aria-label') || x.textContent).trim(), y: Math.round(q.top), b: Math.round(q.bottom), x: Math.round(q.left), r: Math.round(q.right) }; });
     return { items, w: Math.round(E.width), r: Math.round(E.right), vw: innerWidth, rows: [...new Set(items.map(i => i.y))].length }; });
@@ -140,6 +143,8 @@ async function run(b, size) {
   check(!legal, `every move played while browsing is legal (${legal ? `move ${legal} isn't` : 'replayed clean'})`);
   await tap(p.locator('.pt-hist .pt-live')); await p.waitForTimeout(300); h = await hist(); d = await drawn();
   check(!/Viewing/.test(h.text) && d.stones === await stonesAt(q.n) && (await p.evaluate(() => TownPlay.view)) == null, `"Back to live": the game as it now stands (${d.stones} stones at move ${q.n})`);
+  const tl1 = await turnLine();
+  check(tl1.includes('Your move.'), `after "Back to live", the turn line is back ("${tl1.join('", "')}")`);
   // and you can play again
   const n2 = (await st0()).n, pt2 = await pick(); await tapPoint(pt2[0], pt2[1]); await p.waitForTimeout(300);
   check((await st0()).n > n2, 'live again, a tap plays your move');
@@ -202,6 +207,13 @@ async function run(b, size) {
   await p.waitForTimeout(300);
   msg = await offer(true);
   check(!msg && (await p.evaluate(() => location.hash)) === '#/town/play', `a finished game: no question (${msg ? `asked "${msg}"` : 'none'})`);
+  // playGame is shared: an AI game's turn line still there
+  await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('gt-progress') || '{}'); pr.av = { ...(pr.av || {}), own: { ...((pr.av || {}).own || {}), lisu: 1 }, pick: '' }; localStorage.setItem('gt-progress', JSON.stringify(pr)); });
+  await p.goto(BASE + '#/play'); await p.waitForTimeout(1500); await hideAuth();
+  await p.locator('.ai-foe', { hasText: 'Li Su' }).click({ force: true }); await p.locator('.ai-lobby button.primary').click({ force: true }); await p.waitForTimeout(1500); await hideAuth();
+  let tl = await turnLine();
+  for (let i = 0; i < 40 && !tl.length; i++) { await p.waitForTimeout(250); tl = await turnLine(); }
+  check(tl.length && !(await p.locator('.pt-hist').count()), `an AI game (#/ai/lisu): its turn line shows ("${tl.join('", "')}"), no history bar`);
   check(!errs.length, `no page errors (${errs.length})`);
   await ctx.close();
 }
