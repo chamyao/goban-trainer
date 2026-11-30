@@ -1465,6 +1465,5 @@ body.pt-match main { padding-bottom: calc(30vh + 12px); }
   .pt-pin-tag small { display: none; }
   .pt-panels-2 { grid-template-columns: 1fr; }
 }
-/* Graphics' painted map: pins sit at its own places, so keep its shape on phones too */
-.pt-map.painted { aspect-ratio: 16 / 10 !important; background-size: 100% 100%; }
+.pt-map { background-size: cover; background-position: center; }
 .pt-map.painted .pt-map-svg { display: none; }
