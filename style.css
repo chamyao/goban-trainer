@@ -1620,4 +1620,4 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-opener { background: #f3f6ff; }
 .pt-offer { flex-wrap: wrap; background: #fff4e6; }
 .pt-offer > span { flex: 1; min-width: 0; }
-.pt-offer .row { flex-basis: 100%; gap: 8px; margin-top: 4px; }
+.pt-offer .controls { flex-basis: 100%; margin-top: 6px; }

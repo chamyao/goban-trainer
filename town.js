@@ -480,7 +480,7 @@ function viewTownPlay() {
     if (result && !P.shownResult) { P.shownResult = g.S.created; setTimeout(() => { const e = wrap.querySelector(".pt-result"); if (e && innerWidth <= 900) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
     const open = P.opener && g.phase === "play" && k < 4 ? h("div", { class: "pt-say pt-opener" }, [townFace(P.opener.pic), h("span", {}, [h("b", {}, `${P.opener.name}: `), `"${P.opener.text}"`])]) : "";
     const offer = P.offer && g.phase === "play" ? h("div", { class: "pt-say pt-offer" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), "\"They've got this one. Call it, and we'll go again?\""]),
-      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => { P.offer = false; P.resign(); } }, "Call it"), h("button", { onclick: () => { P.offer = false; P.emit(); } }, "Keep playing")])]) : "";
+      h("div", { class: "controls" }, [h("button", { class: "primary", onclick: () => { P.offer = false; P.resign(); } }, "Call it"), h("button", { onclick: () => { P.offer = false; P.emit(); } }, "Keep playing")])]) : "";
     const bub = P.bubble && g.phase === "play" ? h("div", { class: "pt-bubble" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), P.bubble.text])]) : "";
     g.extra = () => h("div", {}, [order, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
