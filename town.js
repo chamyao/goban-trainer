@@ -36,7 +36,7 @@ const TOWN = {
   goals: [
     { id: "first", text: "Win your first pair game", coins: 10, done: s => s.won >= 1 },
     { id: "three", text: "Beat three different pairs", coins: 20, done: s => Object.keys(s.beat || {}).length >= 3 },
-    { id: "all", text: "Beat every pair in the park", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
+    { id: "all", text: "Beat every pair in town", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
     { id: "bond", text: "Reach bond 3 with a partner", coins: 20, done: s => Object.values(s.partners || {}).some(p => (p.bond || 0) >= 3) },
     { id: "trio", text: "Win with three different partners", coins: 30, done: s => Object.keys(s.wonWith || {}).length >= 3 },
   ],
@@ -255,7 +255,7 @@ const TownPlay = {
     this.status = lines.join(" ");
   },
   review(g, err) { FriendPlay.review(g, err); },
-  finishedButtons() { return [h("button", { class: "primary", onclick: () => { const st = Town.load(); if (st) { st.game = null; Town.save(st); } location.hash = "#/town"; } }, "Back to the park")]; },
+  finishedButtons() { return [h("button", { class: "primary", onclick: () => { const st = Town.load(); const pid = st && st.game && st.game.pair && st.game.pair.id, pl = TOWN_PLACES.find(x => x.pair === pid); if (st) { st.game = null; Town.save(st); } location.hash = pl ? `#/town/${pl.id}` : "#/town"; } }, "Back to town")]; },
 };
 
 // ---------------------------------------------------------------- the pages
@@ -298,7 +298,21 @@ function viewTownPlay() {
   P.maybeAI();
 }
 
-function viewTown() {
+// the neighbourhood (the user: "look into bakugan brawlers navigation. what we have now is too congested, the full body
+// showing all right there is too much. I think we need a bigger map w more scenes to distribute it a little"): a map of
+// the town (#/town) and a scene for each place (#/town/<place>), one pair of challengers in each, a place opening when
+// the one before it is won
+const TOWN_PLACES = [
+  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [18, 58], art: "match/kids", blurb: "Benches under the trees. The Lee siblings practise here after school." },
+  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [56, 16], art: "match/rivals", after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
+  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [76, 62], art: "match/office", after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
+  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [86, 34], art: "match/club", after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
+  { id: "shop", name: "Corner shop", icon: "🏪", at: [24, 24], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
+  { id: "hall", name: "Society hall", icon: "📌", at: [44, 82], art: "park", blurb: "The notice board, and where partners meet." },
+];
+const townOpen = (pl, st) => !pl.after || !!(st.beat || {})[pl.after] || !!(st.beat || {})[pl.pair];   // (or already beaten there)
+
+function viewTown(placeId) {
   crumbs.textContent = ""; root.textContent = "";
   crumbs.append(h("a", { href: "#/town" }, "Baduk Society"));
   const wrap = h("div", { class: "pt-town" }); root.append(wrap);
@@ -309,47 +323,76 @@ function viewTown() {
       h("div", { class: "cat-title" }, "Baduk Society"),
       h("p", {}, "Welcome to the Baduk Society: a neighbourhood where everyone plays pair go. You and a partner take on two challengers, taking turns. Partners can't talk, so read each other's moves."),
       h("p", {}, "Hana, who plays at the park every day, will be your first partner."),
-      h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); viewTown(); } }, "Start")])]));
+      h("div", { class: "row" }, [name, h("button", { class: "primary", onclick: () => { Town.save(Town.fresh(name.value.trim() || "You")); location.hash = "#/town"; viewTown(); } }, "Start")])]));
     return;
   }
   if (st.game && st.game.phase !== "finished") {
     wrap.append(h("div", { class: "pt-going" }, [h("span", {}, "A game is under way. "), h("a", { href: "#/town/play" }, "Back to the board →")]));
   }
   const pt = TOWN.partners[st.partner];
-  wrap.append(h("div", { class: "pt-top" }, [h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
-  // the park: the painted scene (Graphics), a drawn stand-in until it's in; the challengers stand in it
-  const scene = h("div", { class: "pt-scene" }, [h("div", { class: "pt-place" }, "The park")]);
-  const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = "assets/town/park.webp?v=1";
-  TOWN.pairs.forEach((p, i) => {
-    const beat = (st.beat || {})[p.id];
-    // the two of them standing on the plaza (figures at the same height in the files: the kids scaled down), their tag below
-    const [x, y, k] = p.spot || [10 + i * 22, 8, 1];
-    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: `left:${x}%;bottom:${y}%;--k:${k}`, onclick: () => talk(p), "aria-label": p.name }, [
-      h("div", { class: "pt-figs" }, [h("img", { src: townFig(p.a.pic), alt: p.a.name }), h("img", { src: townFig(p.b.pic), alt: p.b.name })]),
-      h("div", { class: "pt-tag" }, [h("b", {}, p.name), h("small", {}, `${AIRank.text(p.a.kyu)} & ${AIRank.text(p.b.kyu)}${beat ? " · beaten" : ""}`)])]));
+  wrap.append(h("div", { class: "pt-top" }, [townFace(st.partner), h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), h("span", {}, ` Partner: ${pt.name}, ${AIRank.text(Town.kyuWith(st.partner, st))} (bond ${Town.level((st.partners[st.partner] || {}).bond || 0)})`)]));
+  const place = TOWN_PLACES.find(p => p.id === placeId);
+  if (place && townOpen(place, st)) { crumbs.append(" / ", place.name); return townPlace(wrap, st, place); }
+  // the map: the river, the roads, a pin for each place (locked ones say what opens them)
+  const map = h("div", { class: "pt-map" });
+  map.innerHTML = `<svg class="pt-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="100" height="100" fill="#dfe8c8"/>
+    <path d="M-5 92 C 15 86, 30 100, 50 96 S 80 88, 105 94 L105 105 L-5 105Z" fill="#9fc6dd"/>
+    <path d="M-5 92 C 15 86, 30 100, 50 96 S 80 88, 105 94" fill="none" stroke="#7fb0cc" stroke-width="1"/>
+    <g fill="none" stroke="#f6f1e2" stroke-width="3.2" stroke-linecap="round">
+      <path d="M18 58 L24 24 L56 16 L86 34"/><path d="M18 58 L50 44 L76 62 L44 82 L18 58"/><path d="M56 16 L50 44 L86 34"/></g>
+    <g fill="#c9d6ae"><rect x="8" y="8" width="14" height="12" rx="2"/><rect x="60" y="6" width="14" height="10" rx="2"/><rect x="88" y="40" width="10" height="14" rx="2"/><rect x="36" y="56" width="10" height="10" rx="2"/></g>
+  </svg>`;
+  TOWN_PLACES.forEach(pl => {
+    const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
+    const need = !open && TOWN.pairs.find(p => p.id === pl.after);
+    map.append(h(open ? "a" : "div", { class: "pt-pin" + (open ? "" : " locked") + (beat ? " beat" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
+      h("span", { class: "pt-pin-icon" }, open ? pl.icon : "🔒"),
+      h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, !open ? `Beat ${need ? need.name : "the last pair"}` : pair ? `${pair.name}${beat ? " · beaten" : ""}` : pl.id === "shop" ? "Gifts" : "Notice board · partners")])]));
   });
+  wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."));
+}
+
+// a place: its painted scene, and who's there
+function townPlace(wrap, st, pl) {
+  const pt = TOWN.partners[st.partner];
+  const scene = h("div", { class: "pt-scene pt-scene-one" }, [h("div", { class: "pt-place" }, `${pl.icon} ${pl.name}`)]);
+  if (pl.art) { const img = new Image(); img.onload = () => { scene.style.backgroundImage = `url(${img.src})`; scene.classList.add("painted"); }; img.src = `assets/town/${pl.art}.webp?v=1`; }
+  const back = h("a", { class: "pt-back", href: "#/town" }, "← Town map");
   const box = h("div", { class: "pt-talk" });
-  function talk(p) {
-    box.textContent = "";
-    box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(p.a.pic, "pt-portrait"), townFace(p.b.pic, "pt-portrait")]), h("b", {}, p.name), h("p", {}, `"${p.hi}"`), h("p", { class: "meta-sub" }, `${p.a.name} (${AIRank.text(p.a.kyu)}) and ${p.b.name} (${AIRank.text(p.b.kyu)}). ${p.note} A win pays ${p.coins} coins.`),
-      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(p.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  wrap.append(back, scene, h("div", { class: "meta-sub" }, pl.blurb), box);
+  const pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair);
+  if (pair) {
+    const beat = (st.beat || {})[pair.id];
+    const talk = () => {
+      box.textContent = "";
+      box.append(h("div", { class: "sgf-loader pt-talkbox" }, [h("div", { class: "pt-talkfaces" }, [townFace(pair.a.pic, "pt-portrait"), townFace(pair.b.pic, "pt-portrait")]), h("b", {}, pair.name), h("p", {}, `"${pair.hi}"`), h("p", { class: "meta-sub" }, `${pair.a.name} (${AIRank.text(pair.a.kyu)}) and ${pair.b.name} (${AIRank.text(pair.b.kyu)}). ${pair.note} A win pays ${pair.coins} coins.`),
+        h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => TownPlay.start(pair.id) }, `Play them with ${pt.name}`), h("button", { onclick: () => { box.textContent = ""; } }, "Not now")])]));
+    };
+    // the two of them, standing in their place: one pair a scene, room to breathe
+    scene.append(h("button", { class: "pt-pair" + (beat ? " beat" : ""), style: "left:62%;bottom:4%;--k:1.25", onclick: talk, "aria-label": pair.name }, [
+      h("div", { class: "pt-figs" }, [h("img", { src: townFig(pair.a.pic), alt: pair.a.name }), h("img", { src: townFig(pair.b.pic), alt: pair.b.name })]),
+      h("div", { class: "pt-tag" }, [h("b", {}, pair.name), h("small", {}, `${AIRank.text(pair.a.kyu)} & ${AIRank.text(pair.b.kyu)}${beat ? " · beaten" : ""}`)])]));
+    talk();
   }
-  // partners, the notice board, the shop
-  const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {
-    const mine = st.partners[id];
-    return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
-      mine ? townFace(id, "pt-face pt-face-big") : h("span", { class: "pt-face pt-face-big pt-face-unknown" }, "?"),
-      h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
-      h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
-      mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown(); } }, "Team up") : ""]);
-  })]);
-  const board = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Notice board"), ...TOWN.goals.map(g =>
-    h("div", { class: "pt-goal" + (st.goals[g.id] ? " done" : "") }, `${st.goals[g.id] ? "✓" : "○"} ${g.text} · ${g.coins} coins`))]);
-  const shop = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
-    (b => (b.disabled = st.coins < gf.coins, b))(h("button", { class: "pt-gift", onclick: () => {
-      const s2 = Town.load(); if (s2.coins < gf.coins) return;
-      s2.coins -= gf.coins; s2.partners[s2.partner].bond = (s2.partners[s2.partner].bond || 0) + gf.bond; Town.claim(s2); Town.save(s2); viewTown();
-    } }, `${gf.name} · ${gf.coins} 🪙`)))]);
-  wrap.append(scene, box, h("div", { class: "pt-panels" }, [partners, board, shop]));
+  if (pl.id === "shop") {
+    box.append(h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
+      (b => (b.disabled = st.coins < gf.coins, b))(h("button", { class: "pt-gift", onclick: () => {
+        const s2 = Town.load(); if (s2.coins < gf.coins) return;
+        s2.coins -= gf.coins; s2.partners[s2.partner].bond = (s2.partners[s2.partner].bond || 0) + gf.bond; Town.claim(s2); Town.save(s2); viewTown("shop");
+      } }, `${gf.name} · ${gf.coins} 🪙`)))]));
+  }
+  if (pl.id === "hall") {
+    const partners = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Partners"), ...Object.entries(TOWN.partners).map(([id, p]) => {
+      const mine = st.partners[id];
+      return h("div", { class: "pt-partner" + (st.partner === id ? " on" : "") + (mine ? "" : " locked") }, [
+        mine ? townFace(id, "pt-face pt-face-big") : h("span", { class: "pt-face pt-face-big pt-face-unknown" }, "?"),
+        h("b", {}, mine ? p.name : "???"), h("small", {}, mine ? ` ${AIRank.text(Town.kyuWith(id, st))}${Town.level(mine.bond || 0) ? ` (${AIRank.text(p.kyu)} + bond)` : ""} · ${p.style} · bond ${Town.level(mine.bond || 0)}` : " not met yet"),
+        h("div", { class: "meta-sub" }, mine ? p.about : (TOWN.pairs.find(x => x.id === p.recruit) || {}).note || ""),
+        mine && st.partner !== id ? h("button", { onclick: () => { st.partner = id; Town.save(st); viewTown("hall"); } }, "Team up") : ""]);
+    })]);
+    const board = h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Notice board"), ...TOWN.goals.map(g =>
+      h("div", { class: "pt-goal" + (st.goals[g.id] ? " done" : "") }, `${st.goals[g.id] ? "✓" : "○"} ${g.text} · ${g.coins} coins`))]);
+    box.append(h("div", { class: "pt-panels pt-panels-2" }, [board, partners]));
+  }
 }

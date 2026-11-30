@@ -5965,7 +5965,7 @@ async function route() {
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
   else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Baduk Society)
-  else if (parts[0] === "town") viewTown();
+  else if (parts[0] === "town") viewTown(parts[1]);   // (the map, or a place on it: #/town/<place>)
   else if (parts[0] === "ai") viewAI();
   else if (parts[0] === "play") viewPlay(parts[1]);
   else if (parts[0] === "friend" && parts[1]) viewFriend(parts[1]);
