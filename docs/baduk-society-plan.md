@@ -84,3 +84,17 @@ The painted style is the avatar portraits' style, in a modern everyday setting.
 - **Economy:** an early resign or a loss under 20 moves pays nothing; gifts are +1/+3/+8 bond for 5/12/30 coins, one
   per partner per game played.
 - Tests: `tests/playtest/town-story.js` (the story and the Cup), `tests/playtest/town.js` (the real games).
+
+## After the Critic's round 2 (the user's focuses: navigation, the plot, the figures)
+
+- **People in scenes** stand waist-up at the foot of the painting, visual-novel style, tinted to each place's light
+  (sunset at the skate park, lamps at the club). Full bodies on one fixed spot stood the rivals on a go table and "look
+  like clip art". The full figures stay in assets/town/figures for later use.
+- **What's next:** a "Next:" bar on the map and every place, and a "Next: … →" button in the result panel (in order: a
+  bond talk waiting, a rival waiting, the next stamp, the Cup). A won Cup round has "Play the semi-final now".
+- **Balance:** a win is +1 bond (a played loss pays coins only), gifts +1/+2/+3, so the 15 talks spread across the
+  season. The Cup is stronger (11k/10k, 8k/7k, final 6k/5k) and the second rival meeting is 9k/8k, above the seniors.
+  A lost Cup round can be retried (no restart from the quarter-final).
+- **Hana's arc** pays off in the ending whoever your partner is: with her, "I didn't freeze. Not once."; without her,
+  she's cheering in the front row and promises next season.
+- Fixed: the partner chatter repeated line 0. Buttons in town have their own style.
