@@ -96,39 +96,39 @@ const TOWN = {
   // _me: your partner's own move; _you: yours; _them: the challengers'
   fight: {
     hana: {
-      attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just make it run toward our wall."],
-      attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs."],
-      threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in. One of us should help it."],
-      run_me: ["I'm taking our group at {where} out toward open space.", "Out we go. A group in the open can't be killed easily."],
+      attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just make it run toward our wall.", "I'm taking away the eye space at {where}. Slowly.", "A stone from a distance, so {where} can't settle."],
+      attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs.", "Their {where} group is running in circles. Nice.", "That closed {where} off nicely. No need to rush the kill.", "Lovely. Now it has to come to us at {where}."],
+      threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in. One of us should help it.", "They're leaning on {where}. Let's give that group a base before it gets cold.", "{where} only has one way out. Let's keep it open.", "I don't like the stones around {where}. A quiet move there soon."],
+      run_me: ["I'm taking our group at {where} out toward open space.", "Out we go. A group in the open can't be killed easily.", "{where} needs air. I'm jumping out."],
       run_you: ["Good, run. Head for the open side.", "Yes, out to the centre. Then we can breathe."],
-      run_them: ["Their group at {where} is running. Chase it, but take something on the way.", "Let them run. Every move they spend running is one we get to build."],
-      settle_me: ["I'll make a home at {where}. Two eyes and we stop worrying.", "Quiet move. Our group at {where} needs a base, not a fight."],
+      run_them: ["Their group at {where} is running. Chase it, but take something on the way.", "Let them run. Every move they spend running is one we get to build.", "{where} is out in the open now. We can keep pushing it.", "They're heading for the centre from {where}. Let's build as we follow."],
+      settle_me: ["I'll make a home at {where}. Two eyes and we stop worrying.", "Quiet move. Our group at {where} needs a base, not a fight.", "A small base at {where}. Enough to live."],
       settle_you: ["Nice, that gives {where} room for eyes.", "Good. That group can settle now."],
       settle_them: ["They're making a base at {where}. Fine, we'll take the outside."],
-      safe: ["Our group at {where} is alive now. Phew.", "{where} is settled. Let's look for the next fight."],
-      escaped: ["Their group at {where} got away. That's okay, we took plenty while it ran.", "{where} is safe for them now. Turn to the big points."],
-      enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly."],
-      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "{where} is sealed. Don't let it make two eyes."],
-      lost: ["We lost the group at {where}. Sorry, I didn't freeze… I just misread.", "{where} is gone. Let's make them pay for it elsewhere."],
+      safe: ["Our group at {where} is alive now. Phew.", "{where} is settled. Let's look for the next fight.", "{where} has its eyes. Good.", "That's {where} settled. Breathe.", "{where} won't die now. Let's go and build."],
+      escaped: ["Their group at {where} got away. That's okay, we took plenty while it ran.", "{where} is safe for them now. Turn to the big points.", "They're out at {where}. Never mind, look at our wall.", "{where} lived. Fine, we got the outside.", "It got away at {where}. We'll get the next one."],
+      enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly.", "{where} has no way out. Let's count the eyes slowly.", "We're shut in at {where}. Let's find the vital point."],
+      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "{where} is sealed. Don't let it make two eyes.", "{where} has nowhere to go now.", "They're shut in at {where}. Don't touch it yet, just watch."],
+      lost: ["We lost the group at {where}. Sorry, I misread it.", "{where} is gone. Let's make them pay for it elsewhere."],
       kill: ["Their group at {where} is dead! Don't add a move there.", "That's {where} captured, more or less. Keep calm and play big."],
       race: ["It's a race at {where}: their group or ours. Count liberties first.", "Neither group can live at {where}. Fill their liberties from outside."],
       invade: ["We're inside their area at {where}. Light, light. Don't get heavy.", "An invasion at {where}. If it gets hard, we give up a stone."],
       invaded: ["They jumped into our area at {where}. Don't panic. Keep it small and homeless.", "An invader at {where}. We attack it, but we don't need to kill it."],
     },
     kai: {
-      attack_me: ["Their {where} group has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?"],
-      attack_you: ["Yes! Chase it! Don't let it breathe.", "Ha, {where} is in trouble. Keep swinging."],
-      threat: ["They're coming for {where}. Let them try.", "Okay, {where} is under fire. I'll throw a punch back somewhere."],
+      attack_me: ["Their {where} group has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?", "Chasing {where}. Run faster!", "No eyes at {where}? Too bad."],
+      attack_you: ["Yes! Chase it! Don't let it breathe.", "Ha, {where} is in trouble. Keep swinging.", "That's it, keep hitting {where}!", "Nice shot. {where} is wobbling.", "They're scrambling at {where}. Love it."],
+      threat: ["They're coming for {where}. Let them try.", "Okay, {where} is under fire. I'll throw a punch back somewhere.", "They want {where}? Come and take it.", "{where} is getting crowded. I'll hit back elsewhere.", "Hmm, {where} is under pressure. Fine. So's their stuff."],
       run_me: ["Getting {where} out. Then it's our turn to hit.", "Jumping out. Can't catch me in the open."],
       run_you: ["Run and look for a counterpunch.", "Good, out of the box. Now we bite back."],
-      run_them: ["{where} is running scared. Don't stop now!", "They're fleeing. Hit something on the way past."],
+      run_them: ["{where} is running scared. Don't stop now!", "They're fleeing. Hit something on the way past.", "{where} is running. Chase it into the wall!", "Look at {where} scramble."],
       settle_me: ["Fine, eyes at {where}. Boring but safe.", "I'll give {where} a home so I can fight elsewhere."],
       settle_you: ["Okay, {where} can live. Now let's go hunting."],
       settle_them: ["They're hiding at {where}. Cowards. Take the outside."],
-      safe: ["{where} lives. Now I'm free to cause trouble.", "Alive. Good. Where's the next fight?"],
-      escaped: ["Argh, {where} got away. Next time.", "They slipped out at {where}. Whatever, we got paid."],
-      enclosed: ["{where} is boxed in. Make eyes or start biting.", "We're trapped at {where}. Find something to capture."],
-      trapped: ["{where} is in the cage! Don't open the door.", "They can't get out at {where}. Squeeze it."],
+      safe: ["{where} lives. Now I'm free to cause trouble.", "Alive. Good. Where's the next fight?", "{where} is alive. Let's go break something.", "Safe at {where}. Now we attack.", "{where} made it. Good, I was bored of defending."],
+      escaped: ["Argh, {where} got away. Next time.", "They slipped out at {where}. Whatever, we got paid.", "They slipped out at {where}. Next time I bite harder.", "{where} got loose. Whatever, I'll find another."],
+      enclosed: ["{where} is boxed in. Make eyes or start biting.", "We're trapped at {where}. Find something to capture.", "Boxed in at {where}. Fine, we fight our way out.", "{where} is trapped. Count fast, then bite."],
+      trapped: ["{where} is in the cage! Don't open the door.", "They can't get out at {where}. Squeeze it.", "Nowhere to run at {where}!", "{where} is caged. Squeeze."],
       lost: ["Ugh, {where} died. My fault. I'll get it back.", "We lost {where}. Fine. Now I'm angry."],
       kill: ["{where} is dead! Ha!", "Got it! That group at {where} is ours."],
       race: ["Race at {where}! Count fast, play faster.", "It's them or us at {where}. Take their liberties!"],
@@ -136,19 +136,19 @@ const TOWN = {
       invaded: ["Someone's in our yard at {where}. Kick them out.", "They dared to come in at {where}. Let's teach them."],
     },
     yuna: {
-      attack_me: ["Their {where} group has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it."],
-      attack_you: ["Lovely, keep enclosing {where} and our centre grows.", "Push it toward our side of the picture."],
-      threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes."],
+      attack_me: ["Their {where} group has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it.", "I'll close the frame around {where}. Gently."],
+      attack_you: ["Lovely, keep enclosing {where} and our centre grows.", "Push it toward our side of the picture.", "Beautiful, {where} is framed in.", "That move closes the picture around {where}.", "Yes, keep {where} homeless and let our centre grow."],
+      threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes.", "The lines around {where} are closing. Let's leave it a door.", "{where} is being framed by them. It needs room.", "Hmm, {where} is getting smaller. I'll draw it some space."],
       run_me: ["Bringing {where} out to the open canvas.", "A jump into the centre. Room to breathe."],
       run_you: ["Yes, toward the middle. That's where we're strong.", "Good, link it toward our framework."],
-      run_them: ["{where} is running through our picture. Every chase move adds colour.", "Let it run. We build walls while we chase."],
+      run_them: ["{where} is running through our picture. Every chase move adds colour.", "Let it run. We build walls while we chase.", "{where} is wandering through our canvas.", "Let {where} run. Every chasing move is another stroke for us."],
       settle_me: ["A small home at {where}. Not pretty, but alive.", "Eyes at {where}, then back to the big picture."],
       settle_you: ["That gives {where} a base. Nice."],
       settle_them: ["They're settling small at {where}. We take the outside."],
-      safe: ["{where} is safe now. Back to painting the centre.", "Alive. Good, I was getting nervous."],
-      escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Look how much wall we built though."],
-      enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now."],
-      trapped: ["Their {where} group is inside our picture now. Don't let it make eyes.", "The door at {where} is closed."],
+      safe: ["{where} is safe now. Back to painting the centre.", "Alive. Good, I was getting nervous.", "{where} is settled. Back to the big picture.", "{where} has a home now. Lovely.", "Good, {where} lives. Let's paint somewhere else."],
+      escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Look how much wall we built though.", "{where} drifted out. Our walls are still pretty, though.", "They're free at {where}. We kept the shape we wanted."],
+      enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now.", "{where} has no exit. Careful brushwork for two eyes.", "We're boxed in at {where}. Let's find the shape that lives."],
+      trapped: ["Their {where} group is inside our picture now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their {where} group is sealed inside our picture."],
       lost: ["We lost {where}. Let's use the wall around it, at least.", "{where} is gone. Let's build something bigger elsewhere."],
       kill: ["{where} is ours! What a shape.", "Their group at {where} won't live. Don't play there again."],
       race: ["A race at {where}. Count liberties, both sides.", "Neither group lives at {where}. Squeeze from the outside."],
@@ -316,7 +316,9 @@ const TownPlay = {
   // the fight on the board, read in the background after every move (fight.js), for your partner's lines
   watch() {
     if (!TOWN_FIGHT_LIVE && !this.fightDebug()) { this.reader = null; return; }   // (until it's checked on real games: only with gt-fight on)
-    const g = this.game; this.reader = FightRead.tracker((ev, now) => this.onFight(g, ev, now)); this.look();
+    // (on 9x9 the challengers' moves come from the same engine: the reader waits for your turn; Testing, round 7)
+    const g = this.game; this.reader = FightRead.tracker((ev, now) => this.onFight(g, ev, now),
+      { canRun: () => this.game !== g || g.S.size === 19 || g.phase !== "play" || g.myTurn }); this.look();
   },
   look() {
     const g = this.game; if (!g || !this.reader || g.phase !== "play" || typeof FightRead === "undefined") return;
@@ -330,24 +332,33 @@ const TownPlay = {
   onFight(g, ev, now) {
     if (this.game !== g) return;
     if (this.fightDebug()) { this.fightLog = `Read at move ${now.n}: ` + (ev.map(e => `${e.type} (${e.us ? "ours" : "theirs"}, ${e.place})`).join(" · ") || "nothing new"); this.emit(); }
-    if (g.phase !== "play" || !ev.length) return;
-    const S = g.S, n = S.moves.length, pid = S.pair.partnerId, L = (TOWN.fight || {})[pid]; if (!L) return;
+    if (g.phase !== "play") return;
+    const S = g.S, n = S.moves.length, pid = S.pair.partnerId, L = (TOWN.fight || {})[pid];
+    const talk = () => { const t = this.pendingTalk; this.pendingTalk = null; if (t && n - t.k < 8 && !(this.bubble && this.bubble.k > t.k)) { this.bubble = { text: t.text, k: t.k }; this.emit(); } };
+    if (!ev.length || !L) return talk();
     const RANK = { lost: 9, kill: 9, race: 8, enclosed: 7, trapped: 7 };
-    S.said = S.said || {};
+    S.said = S.said || {}; S.gone = S.gone || [];
+    const gone = new Set(S.gone);
     const e = ev.find(x => {
       const big = RANK[x.type] >= 7;
       if (now.n < (S.size === 19 ? 16 : 6) && !RANK[x.type]) return false;
-      if (n - now.n > 4 && !big) return false;
+      if (n - now.n > 6 && !big) return false;   // (a reading fallen more than a round and a half behind: only the big news)
+      if ((x.type === "lost" || x.type === "kill") && x.stones.some(i => gone.has(i))) return false;   // (a group dies once; Testing: said twice after flip-flopping)
       if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
       if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < 10) return false;
       return big || S.saidAt == null || n - S.saidAt >= 4;
     });
-    if (!e) return;
+    if (!e) return talk();
     const who = e.by === 2 ? "_me" : e.by === 0 ? "_you" : "_them";
-    const lines = L[e.type + who] || L[e.type] || (e.type === "run" || e.type === "settle" ? L[e.type + "_you"] : null);
-    if (!lines || !lines.length) return;
-    const text = lines[(n + (S.created || 0)) % lines.length].replace(/\{where\}/g, e.place);
-    S.said[e.key] = n; S.said[e.type + e.place] = n; S.saidAt = n;
+    const key = L[e.type + who] ? e.type + who : L[e.type] ? e.type : e.type + "_you", lines = L[key];
+    if (!lines || !lines.length) return talk();
+    // the line said least so far this game (Testing: the same few lines came back 3-5 times a game)
+    S.used = S.used || {};
+    const order = lines.map((_, i) => (i + n + (S.created || 0)) % lines.length), pick = order.reduce((b, i) => (S.used[key + i] || 0) < (S.used[key + b] || 0) ? i : b, order[0]);
+    S.used[key + pick] = (S.used[key + pick] || 0) + 1;
+    const text = lines[pick].replace(/\{where\}/g, e.place);
+    S.said[e.key] = n; S.said[e.type + e.place] = n; S.saidAt = n; this.pendingTalk = null;
+    if (e.type === "lost" || e.type === "kill") S.gone = [...gone, ...e.stones];
     this.bubble = { text: text.charAt(0).toUpperCase() + text.slice(1), k: n, fight: e.type }; this.emit();
   },
   persist() { const st = Town.load(); if (st) { st.game = this.game.S; Town.save(st); } },
@@ -424,7 +435,7 @@ const TownPlay = {
     const fr = this.reader && this.reader.last;
     if (fr && this.view == null && this.fightDebug())
       for (const d of fr.dragons) {
-        if (d.status === "safe") continue;
+        if (d.status === "safe" || (d.stones.length < 2 && d.status !== "dead")) continue;
         for (const i of d.stones) {
           const x = goban.px(i % fr.sz), y = goban.py(Math.floor(i / fr.sz)), rr = goban.cell * 0.5;
           if (d.status === "dead") goban.el("path", { d: `M${x - rr * .5} ${y - rr * .5}L${x + rr * .5} ${y + rr * .5}M${x + rr * .5} ${y - rr * .5}L${x - rr * .5} ${y + rr * .5}`, stroke: "#868e96", "stroke-width": 3, "pointer-events": "none" });
@@ -499,7 +510,13 @@ const TownPlay = {
       if (pick && seat === 2 && at >= 0 && !(g.S.saidAt != null && k - g.S.saidAt < 8)) {   // (small talk, when the fight has been quiet)
         const touch = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const x = pick.x + dx, y = pick.y + dy; return x >= 0 && y >= 0 && x < sz && y < sz && grid[y][x] === WHITE; });
         const L = (TOWN.says[P.partnerId] || {})[touch ? "fight" : "calm"] || [];
-        if (L.length) this.bubble = { text: L[(at + (g.S.created || 0)) % L.length], k: k };
+        if (L.length) {
+          const t = { text: L[(at + (g.S.created || 0)) % L.length], k };
+          // with the reader on, small talk waits for its next reading to find nothing to say (a fight line comes first;
+          // Testing: both landed on one move), or 5 s if no reading comes
+          if (this.reader) { this.pendingTalk = t; setTimeout(() => { if (this.pendingTalk === t && this.game === g) { this.pendingTalk = null; if (!(this.bubble && this.bubble.k >= t.k)) { this.bubble = t; this.emit(); } } }, 5000); }
+          else this.bubble = t;
+        }
       }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
     } catch (e) {

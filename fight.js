@@ -127,7 +127,7 @@ const FightRead = (() => {
       const d0 = d.prev !== undefined ? d.prev : match(a0, d), us = d.color === BLACK, mover = moves.filter(m => m.c >= 0 && near(d, m)).pop();
       if (!mover) continue;
       const theirs = mover.color !== d.color, place = where(d, sz), big = d.stones.length >= 2;
-      const ev = (type, extra) => out.push({ type, us, by: mover.seat, place, size: d.stones.length, key: `${type}:${d.stones[0]}`, ...extra });
+      const ev = (type, extra) => out.push({ type, us, by: mover.seat, place, size: d.stones.length, key: `${type}:${d.stones[0]}`, stones: d.stones, ...extra });
       // a new weak group where the other side owned the ground: an invasion (theirs into ours: "invaded")
       if (!d0) { if (d.status === "weak" && !theirs && d.stones.every(i => a0.own[i] * (us ? 1 : -1) < -0.3)) ev(us ? "invade" : "invaded"); continue; }
       // (lives and deaths past a margin, so a group on the line doesn't flicker)
@@ -144,7 +144,7 @@ const FightRead = (() => {
       if (!theirs && (dOut >= step || dEye >= 2 || dS >= 0.1)) { ev(dOut / step >= dEye / 2 ? "run" : "settle"); continue; }
     }
     // a race: an enclosed weak group of each colour, sharing a liberty
-    const enc = a1.dragons.filter(d => d.enclosed);
+    const enc = a1.dragons.filter(d => d.enclosed && d.stones.length >= 2);
     for (const b of enc.filter(d => d.color === BLACK)) for (const w of enc.filter(d => d.color === WHITE))
       if ([...b.libSet].some(i => w.libSet.has(i))) out.push({ type: "race", us: true, by: -1, place: where(b, sz), size: b.stones.length + w.stones.length, key: `race:${b.stones[0]}:${w.stones[0]}` });
     return out.sort((p, q) => RANK[q.type] - RANK[p.type] || q.size - p.size);
@@ -152,17 +152,22 @@ const FightRead = (() => {
 
   // the background reading of a game: one position at a time, always the latest (a move made while one is read waits;
   // the ones in between are skipped), each new reading compared with the last
-  function tracker(onEvents) {
-    let last = null, busy = false, want = null;
+  // (Testing, round 7: without WebGPU a reading takes 10 s or more, and dropping a half-done reading whenever a newer
+  // position waited meant a whole game read nothing. A reading started is finished; the next one takes the latest
+  // position. canRun(): whether to start one now (on 9x9 the opponents' moves come from the same engine: not while
+  // one of them is about to move)
+  function tracker(onEvents, opts = {}) {
+    let last = null, busy = false, want = null, wait = null;
     async function pump() {
       if (busy || !want) return;
+      if (opts.canRun && !opts.canRun()) { clearTimeout(wait); wait = setTimeout(pump, 400); return; }
       const job = want; want = null; busy = true;
       try {
         const { grid, sz, komi, n } = job;
         const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz));
         const ask = p => ScoreEngine.analyze({ board, currentPlayer: p, moveHistory: [], komi, rules: "chinese",
           visits: 1, ownershipMode: "root", topK: 1, analysisPvLen: 1, reuseTree: false }, { background: true });
-        const b = await ask("black"), w = want && want.n > n ? null : await ask("white");   // (a newer position waiting: this one's done with)
+        const b = await ask("black"), w = await ask("white");
         if (b && w && b.ownership && w.ownership && b.ownership.length >= sz * sz) {
           const now = carry(last, { ...read(grid, sz, b.ownership, w.ownership), n, moves: job.moves });
           if (last && last.n < n) { const ev = events(last, now, job.moves.slice(last.n)); now.events = ev; onEvents(ev, now); }
@@ -174,7 +179,7 @@ const FightRead = (() => {
     const T = {
       // a position to read: grid, sz, toMove, komi, n (moves so far), moves (all of them: {c, r, color, seat})
       see(job) { want = job; pump(); },
-      reset() { last = null; want = null; T.last = null; },
+      reset() { last = null; want = null; T.last = null; clearTimeout(wait); },
       last: null,
     };
     return T;
