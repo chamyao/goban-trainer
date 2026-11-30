@@ -532,7 +532,7 @@ function viewTownPlay() {
         (b => (b.disabled = d < 0 ? v === 0 : P.view == null, b))(h("button", { type: "button", title: label, "aria-label": label, onclick: () => P.step(d) }, t))),
       h("span", { class: "meta-sub" }, P.view == null ? `Move ${n}${n ? ` · ${who(n)}` : ""}` : `Viewing move ${v} of ${n}${v ? ` · ${who(v)}` : ""}`),
       P.view != null ? h("button", { type: "button", class: "pt-live", onclick: () => P.step(Infinity) }, "Back to live") : ""]) : "";
-    g.extra = () => h("div", {}, [order, hist, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
+    g.extra = () => h("div", {}, [order, hist, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, P.view != null ? "Viewing an earlier move. Tap Back to live to play." : guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();
