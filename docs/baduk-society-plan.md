@@ -12,10 +12,12 @@ names, characters or art from any other game.
 - **Pair go:** you and a partner (Black) against two challengers (White). The order is you, their first, your partner,
   their second, then round again. Partners don't talk, so you read each other's moves. Two passes in a row end it. The
   score network marks the dead stones; you accept, then it's area scoring (komi 7.5).
-- **The other three seats:** each plays one of the pro-style networks (`aiplay.js` OwnPlay, AI_TIERS: the 7k or the 10k
-  version of Kato, Sakata, Otake, Kitani, Cho Chikun, Takemiya or Go Seigen). Weaker characters draw a smaller random
-  share of the legal points and play the network's favourite of those, as the avatars do. The share is still a guess;
-  tune it from play.
+- **The other three seats:** the score network (ScoreEngine, kata1-b15c192, a full KataGo network trained on every
+  board size), one look per move. A seat's strength is a share of the legal points drawn at random, and it plays the
+  network's favourite of those (aiShare, calibrated on 19x19, still to tune for 9x9). Its style leans among the best
+  few (aiFit: fighter, territorial, influence and so on). The pro-style networks can't be used on 9x9: they're 19x19
+  only, with the policy layer wired to the 361 points, and the first version read a scrambled board through them (the
+  user: "for 9x9 the ai play was insanely bad"). Lionffen also gives 9x9 corners a tenth of its policy.
 - **Board:** 9x9 to start; 13x13 and 19x19 later, as the town opens up.
 
 ## The loop

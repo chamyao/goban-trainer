@@ -72,6 +72,21 @@ const pairGame = (S, me) => new (PairGameClass || (PairGameClass = class extends
   player(color) { const P = this.S.pair; return { username: color === BLACK ? `${this.S.names[BLACK]} & ${P.partner.name}` : `${P.a.name} & ${P.b.name}` }; }
 }))(S, me);
 
+// the policy for the side to move, from the score network (ScoreEngine, kata1-b15c192: a full KataGo network, trained
+// on every board size). The user: "for 9x9 the ai play was insanely bad": the pro-style networks (aiplay.js OwnPlay)
+// are 19x19 only, their policy layer wired to the 361 points, so on 9x9 they read a scrambled board; and Lionffen
+// (Engine) gives 9x9 corners a tenth of its policy. sz*sz points then pass; -1 illegal
+async function townPolicy(g) {
+  const grid = g.replay().grid, sz = g.S.size, me = g.toMove();
+  const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz)), hist = [];
+  g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
+  const a = await ScoreEngine.analyze({ board, currentPlayer: me === BLACK ? "black" : "white", moveHistory: hist, komi: g.S.komi, rules: "chinese",
+    visits: 1, topK: 1, ownershipMode: "none", analysisPvLen: 1, reuseTree: false });
+  return { pol: a.policy || [], grid, sz, me };
+}
+// a character's style (for the lean among good moves), from the pro whose games they echo
+const TOWN_STYLE = { kato: "fighter", sakata: "trickster", otake: "territory", chochikun: "territory", takemiya: "influence", goseigen: "calm", kitani: "solid" };
+
 const TownPlay = {
   game: null, listeners: new Set(), thinking: false, status: "",
   emit() { for (const f of this.listeners) f(); },
@@ -112,11 +127,10 @@ const TownPlay = {
     const P = g.S.pair, seq0 = g.S.seq;
     this.thinking = true; this.status = `${P.partner.name} is thinking about your move…`; this.emit();
     try {
-      const grid = g.replay().grid, sz = g.S.size;
-      const a = await OwnPlay.analyze(g, grid, BLACK, AI_TIERS[P.partner.kyu <= 8 ? "7k" : "10k"].url(P.partner.pro));
+      const { pol, sz } = await townPolicy(g);
       if (this.game !== g || g.S.seq !== seq0) return;
       let best = -1, top = -1;
-      for (let i = 0; i < sz * sz; i++) if (a.policy[i] > top && g.legal(i % sz, Math.floor(i / sz))) { top = a.policy[i]; best = i; }
+      for (let i = 0; i < sz * sz; i++) if (pol[i] > top && g.legal(i % sz, Math.floor(i / sz))) { top = pol[i]; best = i; }
       if (best < 0) { this.status = `${P.partner.name} has no idea either.`; return; }
       this.change(S => { S.hintsUsed = (S.hintsUsed || 0) + 1; S.hint = { idx: best, at: S.moves.length }; });
       this.status = `${P.partner.name} would play at the green mark.`;
@@ -149,7 +163,7 @@ const TownPlay = {
     this.play(c, r);
     this.maybeAI();
   },
-  // the other three seats: the seat's pro-style network (aiplay.js OwnPlay), its version and a share of the legal
+  // the other three seats: the score network (townPolicy), weakened by the seat's strength and leaning to its style
   // points drawn at random by the seat's strength (as the avatars), then the network's favourite of those
   async maybeAI() {
     const g = this.game;
@@ -159,19 +173,22 @@ const TownPlay = {
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit();
     const seq0 = g.S.seq, t0 = Date.now(), think = 900 + Math.random() * 1300;
     try {
-      const grid = g.replay().grid, sz = g.S.size, me = g.toMove();
-      const tier = who.kyu <= 8 ? "7k" : "10k", base = tier === "7k" ? 7 : 11;
-      const a = await OwnPlay.analyze(g, grid, me, AI_TIERS[tier].url(who.pro));
+      const { pol, grid, sz, me } = await townPolicy(g);
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
-      const pol = a.policy || [], legal = [];
+      const legal = [];
       for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0 && g.legal(i % sz, Math.floor(i / sz))) legal.push(i);
       const passP = pol[sz * sz] ?? 0, topP = legal.reduce((m, i) => Math.max(m, pol[i]), 0);
       let pick = null;
       if (legal.length && passP < topP) {
-        const share = Math.max(0.2, Math.min(1, 1 - 0.07 * (who.kyu - base)));   // weaker than its network: a smaller share
-        const n = Math.max(1, Math.round(share * legal.length));
+        // the strength: a share of the legal points drawn at random, the network's favourite of them (aiplay.js aiShare,
+        // calibrated on 19x19: to tune for 9x9); then the style's lean among the best few drawn (half the best's policy
+        // or more, up to 4), as the avatars played before their own networks
+        const n = Math.max(1, Math.min(legal.length, Math.round(aiShare(who.kyu) * legal.length)));
         for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (legal.length - i)); [legal[i], legal[j]] = [legal[j], legal[i]]; }
-        const best = legal.slice(0, n).sort((p, q) => pol[q] - pol[p])[0];
+        const drawn = legal.slice(0, n).sort((p, q) => pol[q] - pol[p]);
+        let best = drawn[0], topF = -1e9;
+        const st = TOWN_STYLE[who.pro] || "calm";
+        drawn.slice(0, 4).filter(i => pol[i] >= pol[drawn[0]] * 0.5).forEach((i, r) => { const f = aiFit(st, grid, me, sz, i % sz, Math.floor(i / sz), r) + Math.random() * 0.4; if (f > topF) { topF = f; best = i; } });
         pick = { x: best % sz, y: Math.floor(best / sz) };
         const lastPass = k && g.S.moves[k - 1][0] < 0;
         if (lastPass && pol[best] < 0.02 && passP > pol[best]) pick = null;
