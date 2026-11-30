@@ -109,6 +109,13 @@ async function run(b, size) {
   await tap(hb('Back a move')); await p.waitForTimeout(300);
   h = await hist(); d = await drawn();
   check(h && new RegExp(`Viewing move ${n - 1} of ${n}`).test(h.text) && h.backToLive && !h.live.dis && !h.fwd.dis, `Back a move: "${h && h.text}"${h && h.backToLive ? `, "Back to live" ${h.backToLive.w}x${h.backToLive.h}` : ''}`);
+  const stl = await p.evaluate(() => ((document.querySelector('.pt-status') || {}).textContent || '').trim());
+  check(!/Your move/.test(stl) && /Back to live/.test(stl), `browsing, the status line says so: "${stl}"`);
+  // the bar's rows: the four arrows on one row, nothing past the card's edge
+  const rows = await p.evaluate(() => { const e = document.querySelector('.pt-hist'), card = e.closest('.sgf-loader, .card, .controls, div[class]') , E = e.getBoundingClientRect(); const items = [...e.children].map(x => { const q = x.getBoundingClientRect(); return { t: (x.getAttribute('aria-label') || x.textContent).trim(), y: Math.round(q.top), b: Math.round(q.bottom), x: Math.round(q.left), r: Math.round(q.right) }; });
+    return { items, w: Math.round(E.width), r: Math.round(E.right), vw: innerWidth, rows: [...new Set(items.map(i => i.y))].length }; });
+  const arrows = rows.items.slice(0, 4), overlapping = rows.items.some((a, i) => rows.items.some((c, j) => j > i && a.r > c.x + 1 && c.r > a.x + 1 && a.b > c.y + 1 && c.b > a.y + 1));
+  check(new Set(arrows.map(a => a.y)).size === 1 && !overlapping && rows.items.every(i => i.r <= rows.vw - 8), `the bar wraps cleanly: ${rows.rows} row(s), the four arrows on one, nothing overlapping or past the edge (${rows.items.map(i => `${i.t} ${i.x}–${i.r}@${i.y}`).join('; ')})`);
   check(d.stones === await stonesAt(n - 1) && d.nums.join() === [n - 4, n - 3, n - 2, n - 1].filter(x => x > 0).join(), `the board at move ${n - 1}: ${d.stones} stones, numbered ${d.nums.join(', ')}`);
   // read-only: a tap on an empty point plays nothing
   const empty = await pick(); await tapPoint(empty[0], empty[1]); await p.waitForTimeout(500);
