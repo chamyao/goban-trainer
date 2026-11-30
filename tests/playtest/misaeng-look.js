@@ -17,7 +17,9 @@ const CJK = /[㐀-鿿가-힯]/;
 
 async function run(b, dev) {
   const opts = dev === 'desktop' ? { viewport: { width: 1280, height: 800 } } : { ...devices[dev] };
-  const ctx = await b.newContext(opts), p = await ctx.newPage(), touch = !!opts.hasTouch;
+  // (no service worker: the site's offline worker, sw.js, answers the map requests from its cache, out of reach of the
+  // p.route that adds the stall, the buyers and the spots below)
+  const ctx = await b.newContext({ ...opts, serviceWorkers: 'block' }), p = await ctx.newPage(), touch = !!opts.hasTouch;
   const tag = dev.replace(/\s+/g, '').toLowerCase();
   const shot = async n => { await p.waitForTimeout(250); await p.screenshot({ path: path.join(__dirname, `out/misaeng-look-${tag}-${n}.png`) }); };
   const tap = async sel => { const l = p.locator(sel).first(); if (touch) await l.tap(); else await l.click(); await p.waitForTimeout(250); };
