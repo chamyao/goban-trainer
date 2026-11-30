@@ -86,8 +86,8 @@ async function run(b, size) {
     if (off.some(Boolean)) note(`${id}: past the screen's edge by ${off.join(', ')} px`);
     const vis = L.foes.map(f => { const visX = Math.max(0, Math.min(f.box.r, L.vw) - Math.max(f.box.x, L.aside ? Math.min(L.aside.r, f.box.r) : f.box.x)); return Math.round(100 * visX / f.box.w); });
     note(`${id}: each challenger shows ${vis.join('%, ')}% of their width beyond the side panel; the board ${L.board.x}–${L.board.r}, the panel ${L.aside && `${L.aside.x}–${L.aside.r}`}, the challengers ${A.box.x}–${A.box.r} and ${B.box.x}–${B.box.r}, partner ${L.lead && `${L.lead.box.x}–${L.lead.box.r}`}`);
-    const off0 = await p.evaluate(() => !TownPlay.reader);
-    check(!L.debug.log && !L.debug.weak && off0, `${id}: the fight reader off without gt-fight (reader ${off0 ? 'none' : 'on'}, log ${L.debug.log}, rings ${L.debug.weak})`);
+    // (the reader runs for everyone since town.js v36, TOWN_FIGHT_LIVE; its debug view only with gt-fight)
+    check(!L.debug.log && !L.debug.weak, `${id}: no fight-reader debug view without gt-fight (log ${L.debug.log}, rings ${L.debug.weak})`);
     await p.screenshot({ path: path.join(OUT, `${tag}-${id}.png`) });
   }
   // the fight reader with gt-fight = 1 (once, at the first size it runs): its log under the board after a few moves

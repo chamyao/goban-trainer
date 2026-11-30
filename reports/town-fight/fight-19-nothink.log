@@ -1,0 +1,35 @@
+--- 1280x800 (1280px)
+NOTE the game: 300 moves, phase play, 7.4 min; 0 readings, 8 lines
+     pauses: after you 1.03–1.80 s, median 1.38 s (75); your partner 1.05–1.88 s, median 1.48 s (75); after your partner 2.08–2.85 s, median 2.49 s (75)
+ok   the pauses as round 5's (medians 1.38 / 1.48 / 2.49 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+     move 7 [talk]: "They pushed; I'll hold the line."  ·  reader at –: no reading
+     move 19 [talk]: "That group of ours is fine. Don't worry."  ·  reader at –: no reading
+     move 35 [talk]: "Nice. I saw what you were doing."  ·  reader at –: no reading
+     move 51 [talk]: "They pushed; I'll hold the line."  ·  reader at –: no reading
+     move 83 [talk]: "I'll shore up our corner."  ·  reader at –: no reading
+     move 123 [talk]: "That group of ours is fine. Don't worry."  ·  reader at –: no reading
+     move 171 [talk]: "Nice. I saw what you were doing."  ·  reader at –: no reading
+     move 227 [talk]: "Careful. I'll answer this one solidly."  ·  reader at –: no reading
+NOTE 8 lines, 0 from the fight; repeated: "They pushed; I'll hold the line." ×2, "That group of ours is fine. Don't worry." ×2, "Nice. I saw what you were doing." ×2
+ok   at most a line a round (the closest two 12 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+NOTE the game: 300 moves, phase play, 7.3 min; 0 readings, 8 lines
+     pauses: after you 1.01–1.82 s, median 1.45 s (75); your partner 1.04–1.84 s, median 1.36 s (75); after your partner 2.08–2.84 s, median 2.44 s (75)
+ok   the pauses as round 5's (medians 1.45 / 1.36 / 2.44 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+     move 7 [talk]: "I'll shore up our corner."  ·  reader at –: no reading
+     move 19 [talk]: "That group of ours is fine. Don't worry."  ·  reader at –: no reading
+     move 35 [talk]: "No overplay. Just a firm block."  ·  reader at –: no reading
+     move 51 [talk]: "They pushed; I'll hold the line."  ·  reader at –: no reading
+     move 83 [talk]: "Careful. I'll answer this one solidly."  ·  reader at –: no reading
+     move 123 [talk]: "No overplay. Just a firm block."  ·  reader at –: no reading
+     move 171 [talk]: "They pushed; I'll hold the line."  ·  reader at –: no reading
+     move 227 [talk]: "Careful. I'll answer this one solidly."  ·  reader at –: no reading
+NOTE 8 lines, 0 from the fight; repeated: "No overplay. Just a firm block." ×2, "They pushed; I'll hold the line." ×2, "Careful. I'll answer this one solidly." ×2
+ok   at most a line a round (the closest two 12 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok

@@ -1,0 +1,35 @@
+--- 1280x800 (1280px)
+NOTE the game: 60 moves, phase play, 3.2 min; 29 readings, 8 lines
+     pauses: after you 2.44–3.00 s, median 2.64 s (15); your partner 2.36–2.84 s, median 2.52 s (15); after your partner 2.61–3.44 s, median 3.20 s (15)
+FAIL the pauses as round 5's (medians 2.64 / 2.52 / 3.20 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 1 moves, worst 1
+     move 7 [talk]: "Steady. One move at a time."  ·  reader at 5: B2 weak @the top-left corner
+     move 10 [run]: "Good, run. Head for the open side."  ·  reader at 9: B3 weak @the top-left corner; B1 weak @the right side
+     move 16 [threat]: "They're after our group at the top-left corner. It still needs eyes."  ·  reader at 16: B4 weak @the top-left corner; W1 weak @the top-left corner; B1 weak @the top side; B2 weak @the left side; B1 dead @the right side
+     move 20 [threat]: "They're after our group at the left side. It still needs eyes."  ·  reader at 20: B5 weak @the top-left corner; W1 weak @the top-left corner; B1 weak shut-in @the top-left corner; B1 weak @the top side; B2 weak @the left side; B1 dead @the right side
+     move 24 [invade]: "We're inside their area at the left side. Light, light. Don't get heavy."  ·  reader at 24: B6 weak @the top-left corner; W1 weak @the top-left corner; B1 weak @the top-left corner; B1 weak shut-in @the top side; W1 weak @the left side; B2 weak @the left side; B1 weak @the left side; B1 dead @the right side
+     move 28 [lost]: "We lost the group at the top side. Sorry, I didn't freeze… I just misread."  ·  reader at 28: B7 dead @the top side; B1 dead @the top side; B2 dead @the left side; B1 dead @the left side; B1 dead @the right side; B1 weak @the bottom-left corner
+     move 46 [attack]: "Good, keep the pressure on the top-left corner. Don't touch it, just surround it."  ·  reader at 45: B14 weak @the top side; W4 weak @the top-left corner; W1 weak @the top-left corner; W1 weak @the left side; B2 weak @the left side; B1 weak shut-in @the left side; B1 dead @the bottom-left corner
+     move 48 [lost]: "We lost the group at the top side. Sorry, I didn't freeze… I just misread."  ·  reader at 48: B14 dead @the top side; B1 dead @the left side; B1 dead @the bottom-left corner
+NOTE 8 lines, 7 from the fight; repeated: "We lost the group at the top side. Sorry, I didn't freeze… I just misread." ×2
+ok   at most a line a round (the closest two 2 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+NOTE the game: 60 moves, phase play, 3.2 min; 29 readings, 6 lines
+     pauses: after you 2.40–2.72 s, median 2.48 s (15); your partner 2.35–2.67 s, median 2.51 s (15); after your partner 2.53–3.40 s, median 3.08 s (15)
+FAIL the pauses as round 5's (medians 2.48 / 2.51 / 3.08 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 1 moves, worst 1
+     move 7 [talk]: "Steady. One move at a time."  ·  reader at 5: B2 weak @the top-left corner
+     move 8 [threat]: "They're after our group at the top-left corner. It still needs eyes."  ·  reader at 8: B2 weak @the top-left corner; B1 weak @the top-right corner
+     move 12 [enclosed]: "Our group at the top-left corner can't get out. We need two eyes right here."  ·  reader at 12: B3 weak shut-in @the top-left corner; B2 weak @the top-right corner; W1 weak @the right side; B1 weak @the left side
+     move 16 [threat]: "They're after our group at the top-right corner. It still needs eyes."  ·  reader at 16: B4 weak @the top-left corner; B2 weak @the top-right corner; B1 weak @the left side; B1 weak @the left side
+     move 26 [enclosed]: "Our group at the top-right corner can't get out. We need two eyes right here."  ·  reader at 25: B8 weak @the top side; W1 weak @the top-right corner; B3 weak shut-in @the top-right corner; B1 dead @the left side; B1 dead @the left side
+     move 28 [lost]: "We lost the group at the top side. Sorry, I didn't freeze… I just misread."  ·  reader at 28: B8 dead @the top side; B3 dead @the top-right corner; B1 dead @the left side; B1 dead @the left side
+NOTE 6 lines, 5 from the fight; repeated: none
+FAIL at most a line a round (the closest two 1 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: 3 failed
