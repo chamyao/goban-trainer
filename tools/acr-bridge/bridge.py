@@ -63,6 +63,10 @@ class MacBackend:
                 return {"x": b["X"], "y": b["Y"], "w": b["Width"], "h": b["Height"], "pid": int(w.get("kCGWindowOwnerPID", 0))}
         return None
 
+    REFUSED = ("macOS refused to capture the window. Allow Screen Recording for your terminal app (System Settings > "
+               "Privacy & Security > Screen & System Audio Recording), quit the terminal with Cmd-Q and reopen it, restart "
+               "the bridge, and check that ACR's Screen Shield is off.")
+
     def frame(self, wid, quality):
         Q, A = self.Q, self.A
         try:   # Quartz's window image (works while the window is covered by others, not while minimized)
@@ -77,7 +81,9 @@ class MacBackend:
         # the system's screencapture, if Quartz's capture isn't available on this macOS
         fd, path = tempfile.mkstemp(suffix=".jpg"); os.close(fd)
         try:
-            subprocess.run(["screencapture", "-x", "-o", "-l", str(wid), "-t", "jpg", path], check=True, timeout=5)
+            r = subprocess.run(["screencapture", "-x", "-o", "-l", str(wid), "-t", "jpg", path], capture_output=True, timeout=5)
+            if r.returncode != 0 or os.path.getsize(path) == 0:
+                raise PermissionError(self.REFUSED)
             with open(path, "rb") as f:
                 return f.read(), "image/jpeg"
         finally:
@@ -241,6 +247,9 @@ def serve(backend, token, port):
                 if u.path == "/log" and isinstance(backend, FakeBackend): return self.reply(200, backend.log)
                 self.reply(404, {"error": "no such thing"})
             except (LookupError, KeyError, ValueError) as e: self.reply(404, {"error": str(e)})
+            except PermissionError as e:
+                if not getattr(H, "warned", False): print(e, flush=True); H.warned = True   # (once, not every frame)
+                self.reply(403, {"error": str(e)})
             except Exception as e: self.reply(500, {"error": f"{type(e).__name__}: {e}"})
 
         def do_POST(self):
