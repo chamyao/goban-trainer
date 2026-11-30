@@ -12,7 +12,8 @@ check(await p.locator('.pt-pin').count()===6,'the town map: six places');
 check(await p.locator('.pt-pin.locked').count()===3,'the skate park, plaza and club open one after another (three locked)');
 check(/Hana/.test(await p.locator('.pt-top').textContent()),'Hana is your first partner');
 await p.locator('.pt-pin',{hasText:'Riverside park'}).click();await p.waitForTimeout(500);
-check(await p.locator('.pt-pair').count()===1,'the park scene: the Lee siblings');
+for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the park painted with its people: their hotspot, .pt-hot)
+check(await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').count()===1,'the park scene: the Lee siblings');
 await p.locator('.pt-talk button.primary').click();await p.waitForTimeout(800);
 check(/#\/town\/play/.test(p.url()),'the game opens');
 const seats=await p.locator('.pt-seat').allTextContents();
@@ -30,7 +31,8 @@ const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 check(st.coins===20&&st.beat.kids===1&&st.partners.hana.bond===1&&st.goals.first===1,'a win: +10 coins, +10 for the first goal, bond +1 ('+st.coins+' coins)');
 check(/You won/.test(await p.locator('.pt-result').textContent()),'the result says so: '+(await p.locator('.pt-result').textContent()).slice(0,80));
 await p.locator('button',{hasText:'Back to town'}).click();await p.waitForTimeout(500);
-check(await p.locator('.pt-pair.beat').count()===1,'back in the park, the pair shows as beaten');
+for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);
+check(/stamp ✓/.test(await p.locator('.pt-scene .pt-hot-tag, .pt-scene .pt-tag').first().textContent()),'back in the park, the pair shows as beaten');
 await p.goto(URL+'#/town');await p.waitForTimeout(400);
 check(await p.locator('.pt-pin.locked').count()===2,'beating them opens the skate park');
 // beat the skate crew: Kai wants to join

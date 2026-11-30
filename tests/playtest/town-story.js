@@ -22,13 +22,15 @@ check(/You won · B\+6.5/.test(res)&&/Stamp collected! \(1\/4\)/.test(res)&&/Ska
 check(/Bond 0 · Acquaintance/.test(res)&&/1\/2/.test(res),'the result panel: the bond bar (a win is +1: the Critic, round 2)');
 // rematch ladder: the siblings a rank stronger, for more coins
 await p.goto(URL+'#/town/park');await p.waitForTimeout(500);
-check(/19k & 18k/.test(await p.locator('.pt-tag').first().textContent())&&/1 rank stronger/.test(await p.locator('.pt-talkbox').textContent())&&/15 coins/.test(await p.locator('.pt-talkbox').textContent()),'beaten pairs come back a rank stronger, for more coins');
+for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the place painted with its people: their hotspots, .pt-hot)
+check(/19k & 18k/.test(await p.locator('.pt-hot-tag, .pt-tag').first().textContent())&&/1 rank stronger/.test(await p.locator('.pt-talkbox').textContent())&&/15 coins/.test(await p.locator('.pt-talkbox').textContent()),'beaten pairs come back a rank stronger, for more coins');
 // the skate crew, then the rival pair turns up there
 await play('rivals',true);
 check(/bond level 1, Teammate/.test(await p.locator('.pt-result').textContent()),'a second win: bond level 1, named');
 check(/Next: Hana has something to tell you at the Society hall/.test(await p.locator('.pt-result').textContent()),'the result panel says what\'s next: a new bond talk first');
 await p.goto(URL+'#/town/skate');await p.waitForTimeout(500);
-check(await p.locator('.pt-pair').count()===2&&/Blue Hour duo/.test(await p.locator('.pt-talkbox').textContent()),'the skate park: the rival pair turns up and speaks first');
+for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the place painted with its people: their hotspots, .pt-hot)
+check(await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').count()===2&&/Blue Hour duo/.test(await p.locator('.pt-talkbox').textContent()),'the skate park: the rival pair turns up and speaks first');
 const c0=(await T()).coins;await play('rival1',false,4);
 check((await T()).coins===c0&&/Resigned/.test(await p.locator('.pt-result').textContent()),'an early loss: no coins, the panel says so');
 await play('rival1',true);
