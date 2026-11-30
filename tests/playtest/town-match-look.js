@@ -50,7 +50,8 @@ async function run(b, size) {
   // 2. a match, started as a player starts one: the first pair in the park, then their greeting's button
   await p.goto(BASE + '#/town'); await p.waitForTimeout(1000);
   await p.locator('.pt-pin', { hasText: 'Riverside park' }).click(); await p.waitForTimeout(600);   // the town map: the park
-  await p.locator('.pt-pair').first().click(); await p.waitForTimeout(400);
+  for (let i = 0; i < 20 && !(await p.evaluate(() => { const s = document.querySelector('.pt-scene'); return !s || s.classList.contains('pt-painted-people'); })); i++) await p.waitForTimeout(150);   // (painted people: town.js v19)
+  await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').first().click(); await p.waitForTimeout(400);
   await p.locator('.pt-talk button.primary').click(); await p.waitForTimeout(1500);
   check(/#\/town\/play/.test(p.url()), 'a match opens (#/town/play)');
   const lines = new Set();
