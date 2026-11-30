@@ -1561,8 +1561,9 @@ body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }
 .pt-sign-new { position: absolute; right: -10px; top: -10px; font: 700 10px/1 system-ui, sans-serif; font-style: normal; padding: 3px 5px; border-radius: 8px; background: #d9480f; color: #fff; transform: rotate(8deg); }
 .pt-map .pt-mhot { position: absolute; z-index: 2; border-radius: 18px; }
 .pt-map .pt-mhot:hover, .pt-map .pt-mhot:focus-visible { background: radial-gradient(ellipse at center, rgba(255,236,190,.35), rgba(255,236,190,0) 70%); outline: none; }
-.pt-map .pt-fog { position: absolute; z-index: 1; border-radius: 22px; backdrop-filter: grayscale(.9) brightness(.82) blur(1px); -webkit-backdrop-filter: grayscale(.9) brightness(.82) blur(1px);
-  background: rgba(220,225,232,.18); pointer-events: none; }
+/* (a soft grey wash, no backdrop filter: Chromium doesn't clip one to the mask, so the fog read as a hard box: the Critic, round 4) */
+.pt-map .pt-fog { position: absolute; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(62,68,80,.5) 30%, rgba(62,68,80,.28) 52%, rgba(62,68,80,0) 72%); }
 .pt-stamps { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 10px; background: rgba(255,248,235,.92); font-size: 0; }
 .pt-stamp { width: 28px; height: 28px; object-fit: contain; transform: rotate(-6deg); }
 .pt-stamp-ink { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #c92a2a; color: #c92a2a;
@@ -1590,7 +1591,7 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-map .pt-sign .pt-pin-tag b { color: #fff6e4; } .pt-map .pt-sign .pt-pin-tag small { color: #f1dcb8; }
 .pt-map .pt-sign.locked .pt-pin-tag b, .pt-map .pt-sign.locked .pt-pin-tag small { color: #ece6de; }
 .pt-map .pt-sign.locked { opacity: 1; }
-.pt-map .pt-fog { -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); }
+
 
 /* Baduk Society, after the Critic's round 3: waist-up people at the scene's foot, names above their heads, the pair
    you're not talking to dimmed, kids smaller; the partner's line in a bubble; phones get a taller scene */
@@ -1600,9 +1601,9 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 .pt-vn { transition: opacity .2s, filter .2s; }
 .pt-vn.dim { filter: grayscale(.4) brightness(.6); }
 .pt-vn.dim:hover { filter: grayscale(.15) brightness(.85); }
-.pt-bubble { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 7px 11px; border-radius: 14px 14px 14px 4px; background: #fffdf2; color: #222;
+.pt-bubble, .pt-say { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 7px 11px; border-radius: 14px 14px 14px 4px; background: #fffdf2; color: #222;
   border: 2px solid #e8590c; box-shadow: 0 2px 6px rgba(0,0,0,.15); font-size: 14px; }
-.pt-bubble .pt-face { width: 30px; height: 30px; margin: 0; }
+.pt-bubble .pt-face, .pt-say .pt-face { width: 30px; height: 30px; margin: 0; }
 @media (max-width: 700px) {
   .pt-scene.pt-scene-one { aspect-ratio: 4 / 3; }
   .pt-vn .pt-figs { height: calc(var(--k, 1) * 60cqh); }
@@ -1614,3 +1615,9 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
   .pt-scene.pt-two .pt-vn .pt-figs { height: calc(var(--k, 1) * 44cqh); }
   .pt-scene.pt-two .pt-vn .pt-figs img + img { margin-left: -22%; }
 }
+
+/* Baduk Society: the opponents' opening line, and your partner's offer to call a lost game (the Critic, round 4) */
+.pt-opener { background: #f3f6ff; }
+.pt-offer { flex-wrap: wrap; background: #fff4e6; }
+.pt-offer > span { flex: 1; min-width: 0; }
+.pt-offer .row { flex-basis: 100%; gap: 8px; margin-top: 4px; }

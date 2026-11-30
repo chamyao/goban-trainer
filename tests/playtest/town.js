@@ -11,7 +11,7 @@ await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro butto
 check(await p.locator('.pt-pin').count()===6,'the town map: six places');
 check(await p.locator('.pt-pin.locked').count()===3,'the skate park, plaza and club open one after another (three locked)');
 check(/Hana/.test(await p.locator('.pt-top').textContent()),'Hana is your first partner');
-await p.locator('.pt-pin',{hasText:'Riverside park'}).click();await p.waitForTimeout(500);
+await p.locator('.pt-pin',{hasText:'Riverside Park'}).click();await p.waitForTimeout(500);
 for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the park painted with its people: their hotspot, .pt-hot)
 check(await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').count()===1,'the park scene: the Lee siblings');
 await p.locator('.pt-talk button.primary').click();await p.waitForTimeout(800);

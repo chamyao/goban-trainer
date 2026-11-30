@@ -91,7 +91,7 @@ async function run(b, size) {
   check(/Bond 0 · Acquaintance/.test(top0.bond) && /0\/2/.test(top0.bond), `the top bar: the bond, "${top0.bond.trim()}"`);
   await laid('.pt-top', 'the top bar');
   // 2. the park: an early resign, a played-out loss, then a win
-  await goPlace('Riverside park'); await playPair('Lee siblings');
+  await goPlace('Riverside Park'); await playPair('Lee siblings');
   await end('early'); let R = await result();
   check(R && /Resigned/.test(R.head) && /No coins or bond/.test(R.text), `an early resign: "${R && R.head}", no pay ("${R && R.text.replace(/\s+/g, ' ').slice(0, 90)}")`);
   let s = await st(); check(s.coins === 0 && (s.partners.hana.bond || 0) === 0, `an early resign pays nothing (coins ${s.coins}, bond ${s.partners.hana.bond || 0})`);
@@ -109,7 +109,7 @@ async function run(b, size) {
   await tap(p.locator('.pt-result button', { hasText: 'Play them again' })); await fresh('"Play them again" (after a loss)');
   await end('won'); R = await result();
   check(R && /You won · B\+5\.5/.test(R.head) && /🪙 \+10/.test(R.text), `a win: "${R && R.head}", +10 coins`);
-  check(R && /Stamp collected! \(1\/4\)/.test(R.text) && /Win your first pair game/.test(R.text) && /Skate park is open/.test(R.text),
+  check(R && /Stamp collected! \(1\/4\)/.test(R.text) && /Win your first pair game/.test(R.text) && /Skate Park is open/.test(R.text),
     `the win's panel: the stamp, the goal, the next place ("${R && R.text.replace(/\s+/g, ' ').slice(0, 260)}")`);
   await bondChecks('the first win');
   await laid('.pt-result', 'the win panel'); await shot('3-win');
@@ -123,9 +123,9 @@ async function run(b, size) {
   const nxt = await p.evaluate(() => { const a = document.querySelector('.pt-next'); return a ? { t: a.textContent, href: a.getAttribute('href') } : null; });
   check(nxt && /^Next: .+ →$/.test(nxt.t) && /^#\/town\/\w+$/.test(nxt.href), `the town's "Next" path: "${nxt && nxt.t}" → ${nxt && nxt.href}`);
   // a gift at the shop (one a game played): bond to the next tier
-  await goPlace('Corner shop');
+  await goPlace('Corner Shop');
   const gifts = await p.evaluate(() => [...document.querySelectorAll('.pt-gift')].map(b => ({ t: b.textContent, off: b.disabled })));
-  check(gifts.length === 3 && gifts.some(g => !g.off), `the shop's gifts (${gifts.map(g => g.t + (g.off ? ' (no)' : '')).join(', ')})`);
+  check(gifts.length === 5 && gifts.some(g => !g.off), `the shop's gifts (${gifts.map(g => g.t + (g.off ? ' (no)' : '')).join(', ')})`);
   const gi = gifts.findIndex(g => !g.off && /\+1 bond/.test(g.t));
   if (gi >= 0) { await tap(p.locator('.pt-gift').nth(gi)); await p.waitForTimeout(700); }
   const after1 = await p.evaluate(() => ({ s: JSON.parse(localStorage.getItem('gt-town')), gifts: [...document.querySelectorAll('.pt-gift')].map(b => b.disabled), msg: (document.querySelector('.pt-panel .meta-sub:last-child') || {}).textContent || '' }));
@@ -133,7 +133,7 @@ async function run(b, size) {
   bond0 = after1.s.partners.hana.bond;
   await laid('.pt-talk', 'the shop');
   // 4. the bond talk at the hall
-  await goPlace('Society hall');
+  await goPlace('Society Hall');
   const tb = p.locator('button', { hasText: 'Talk with Hana ★' });
   check(await tb.count() === 1, 'the hall offers "Talk with Hana ★"');
   if (await tb.count()) { await tap(tb); await p.waitForTimeout(700);
@@ -148,7 +148,7 @@ async function run(b, size) {
   const cup0 = await p.evaluate(() => (document.querySelector('.pt-cup') || {}).innerText || '');
   check(/Collect the four stamps to enter: 1\/4/.test(cup0), `the Cup, locked: "${cup0.replace(/\s+/g, ' ').trim()}"`);
   // 5. the skate park: the crew (Kai, stamp 2), then the rival pair appears
-  await goPlace('Skate park'); await playPair('skate crew'); await end('won'); R = await result();
+  await goPlace('Skate Park'); await playPair('skate crew'); await end('won'); R = await result();
   await bondChecks('the skate crew');
   check(R && /Stamp collected! \(2\/4\)/.test(R.text) && /Kai wants to team up/.test(R.text), `the skate crew beaten: stamp 2, Kai ("${R && R.text.replace(/\s+/g, ' ').slice(0, 200)}")`);
   await backToTown();
@@ -171,9 +171,9 @@ async function run(b, size) {
   await laid('.pt-result', 'the rival win panel');
   await backToTown();
   // 6. the office and the club: the fourth stamp opens the Cup; Yuna; the rivals again at the club
-  await goPlace('Office plaza'); await playPair('office'); await end('won'); R = await result();
+  await goPlace('Office Plaza'); await playPair('office'); await end('won'); R = await result();
   check(R && /Stamp collected! \(3\/4\)/.test(R.text), 'the office pair beaten: stamp 3');
-  await backToTown(); await goPlace('Go club'); await playPair('seniors'); await end('won'); R = await result();
+  await backToTown(); await goPlace('Go Club'); await playPair('seniors'); await end('won'); R = await result();
   check(R && /Stamp collected! \(4\/4\)/.test(R.text) && /Yuna wants to team up/.test(R.text) && /The Society Cup is open at the hall/.test(R.text), `the seniors beaten: stamp 4, Yuna, the Cup open ("${R && R.text.replace(/\s+/g, ' ').slice(0, 260)}")`);
   await laid('.pt-result', 'the fourth stamp panel'); await shot('6-cup-open');
   await backToTown();
@@ -183,7 +183,7 @@ async function run(b, size) {
   const top4 = await p.evaluate(() => [...document.querySelectorAll('.pt-top .pt-stamps i')].map(i => i.className).join(','));
   note(`the stamps in the top bar: ${top4}`);
   // 7. the Society Cup: a loss ends the run, then three wins to champion
-  await goPlace('Society hall');
+  await goPlace('Society Hall');
   let cup = await p.evaluate(() => (document.querySelector('.pt-cup') || {}).innerText || '');
   const C1 = await p.evaluate(() => { const r = Town.pair('cup1'); return `${r.a.name} & ${r.b.name} (${AIRank.text(r.a.kyu)} & ${AIRank.text(r.b.kyu)})`; });
   check(cup.includes(`Next: the quarter-final, ${C1}`), `the Cup open: "${cup.replace(/\s+/g, ' ').trim().slice(0, 140)}"`);
@@ -195,7 +195,7 @@ async function run(b, size) {
   await laid('.pt-result', 'the Cup loss panel');
   if (tryAgain) { await tap(p.locator('.pt-result button', { hasText: 'Try this round again' })); await fresh('"Try this round again"');
     check(await p.evaluate(() => TownPlay.game.S.pair.id === 'cup1'), 'the same round again (the quarter-final)');
-    await goPlace('Society hall'); }   // (left mid-game: the hall's Cup panel starts the round afresh)
+    await goPlace('Society Hall'); }   // (left mid-game: the hall's Cup panel starts the round afresh)
   else await backToTown();
   check(await p.evaluate(() => location.hash) === '#/town/hall', 'after a Cup game: the hall');
   cup = await p.evaluate(() => (document.querySelector('.pt-cup') || {}).innerText || '');

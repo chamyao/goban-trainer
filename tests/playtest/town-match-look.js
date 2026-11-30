@@ -1,4 +1,4 @@
-// Baduk Society's match screen as a player sees it (the town map: Riverside park, the Lee siblings), on wide screens and a phone: in a match (#/town/play) your partner
+// Baduk Society's match screen as a player sees it (the town map: Riverside Park, the Lee siblings), on wide screens and a phone: in a match (#/town/play) your partner
 // (Hana at first) stands in the avatar's corner, bottom left, with their name, not your picked site avatar, and says
 // nothing all game; the two opponents stand bottom right (full figures with name tags at 1280 and wider, small round
 // faces below), the one to move lifted and lit orange; neither covers the board or the side panel's controls (FOES=1;
@@ -38,7 +38,7 @@ async function run(b, size) {
   // 1. the Partners list and the top line: the plain rank at bond 0, the rank with the bond once it's up
   const partner = () => p.evaluate(() => ({ list: ([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).textContent || '', top: (document.querySelector('.pt-top') || {}).textContent || '' }));
   for (let i = 0; i < 20 && !(await p.locator('.pt-pin').count()); i++) await p.waitForTimeout(250);   // the town map
-  await p.locator('.pt-pin', { hasText: 'Society hall' }).click(); await p.waitForTimeout(1000);   // the hall: the Partners list
+  await p.locator('.pt-pin', { hasText: 'Society Hall' }).click(); await p.waitForTimeout(1000);   // the hall: the Partners list
   const b0 = await partner();
   check(/Hana\s*13k · /.test(b0.list) && !/\+ bond/.test(b0.list), `bond 0: the Partners list gives Hana's own rank ("${b0.list.replace(/\s+/g, ' ').slice(0, 60)}")`);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('gt-town')); s.partners.hana.bond = 9; localStorage.setItem('gt-town', JSON.stringify(s)); });   // 9 points: bond level 3
@@ -49,7 +49,7 @@ async function run(b, size) {
   check(/Partner: Hana, 10k\s*Bond 3 · Trusted/.test(b3.top), `bond 3: the top line gives the rank with the bond ("${b3.top.replace(/\s+/g, ' ').trim()}")`);
   // 2. a match, started as a player starts one: the first pair in the park, then their greeting's button
   await p.goto(BASE + '#/town'); await p.waitForTimeout(1000);
-  await p.locator('.pt-pin', { hasText: 'Riverside park' }).click({ force: true }); await p.waitForTimeout(600);   // the town map: the park (force: a "new" sign keeps bobbing, never "stable" to Playwright)
+  await p.locator('.pt-pin', { hasText: 'Riverside Park' }).click({ force: true }); await p.waitForTimeout(600);   // the town map: the park (force: a "new" sign keeps bobbing, never "stable" to Playwright)
   for (let i = 0; i < 20 && !(await p.evaluate(() => { const s = document.querySelector('.pt-scene'); return !s || s.classList.contains('pt-painted-people'); })); i++) await p.waitForTimeout(150);   // (painted people: town.js v19)
   await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').first().click({ force: true, timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400);   // (the place's first pair speaks on arrival anyway)
   await p.locator('.pt-talk button.primary').click(); await p.waitForTimeout(1500);

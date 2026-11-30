@@ -281,7 +281,7 @@ const OwnPlay = {
     for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) board[r * sz + c] = grid[r][c] === BLACK ? 1 : grid[r][c] === WHITE ? -1 : 0;
     const last = g.S.moves.slice(-4).reverse().map(([c, r]) => c >= 0 ? r * sz + c : 361);
     const a = await this.call({ type: "eval", board, black: me === BLACK, ko: -1, last, komi: g.S.komi }, url);
-    return { policy: a.policy.map((p, i) => i < sz * sz && board[i] ? -1 : p) };
+    return { policy: a.policy.map((p, i) => i < sz * sz && board[i] ? -1 : p), value: a.value };   // (value: +1, the side to move wins)
   },
 };
 

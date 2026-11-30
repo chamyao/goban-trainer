@@ -106,6 +106,9 @@ const TOWN = {
     { id: "juice", name: "Juice from the machine", coins: 5, bond: 1 },
     { id: "snack", name: "Convenience-store snack", coins: 12, bond: 2 },
     { id: "book", name: "A go book", coins: 25, bond: 3 },
+    // (the Critic, round 4: 280-350 coins piled up by the end with little to buy)
+    { id: "tickets", name: "Tickets to a pro title match", coins: 60, bond: 4 },
+    { id: "board", name: "A kaya board, their name on the drawer", coins: 120, bond: 6 },
   ],
   BOND: [0, 2, 5, 9, 14, 20],   // bond points for each level (a win +1, a gift +1 to +3, one gift a game: the Critic, round 2)
   PLAYED: 20,   // moves for a game to count as played (a loss pays, a gift may follow)
@@ -134,11 +137,11 @@ const Town = {
   next(st) {
     const B = st.beat || {}, pt = TOWN.partners[st.partner], me = (st.partners || {})[st.partner] || {};
     const at = id => TOWN_PLACES.find(pl => pl.id === id);
-    if (Town.level(me.bond || 0) > (me.seen || 0)) return { text: `${pt.name} has something to tell you at the Society hall`, place: "hall" };
+    if (Town.level(me.bond || 0) > (me.seen || 0)) return { text: `${pt.name} has something to tell you at the Society Hall`, place: "hall" };
     const p = TOWN.pairs.find(x => !B[x.id]);
-    if (p) { const pl = TOWN_PLACES.find(x => x.pair === p.id); return { text: `Win the stamp from ${p.name.replace(/^The /, "the ")} at the ${pl.name.toLowerCase()}`, place: pl.id, pair: p.id }; }
+    if (p) { const pl = TOWN_PLACES.find(x => x.pair === p.id); return { text: `Win the stamp from ${p.name.replace(/^The /, "the ")} at the ${pl.name}`, place: pl.id, pair: p.id }; }
     // the rivals: optional, after the stamps (the Critic, round 3: shown as the next step, they walled a 20k)
-    for (const r of TOWN.story.filter(x => x.place && !x.cup)) if (B[r.need] && !B[r.id]) return { text: `Optional: ${r.name.replace(/, again$/, "")} are waiting at the ${at(r.place).name.toLowerCase()}`, place: r.place, pair: r.id };
+    for (const r of TOWN.story.filter(x => x.place && !x.cup)) if (B[r.need] && !B[r.id]) return { text: `Optional: ${r.name.replace(/, again$/, "")} are waiting at the ${at(r.place).name}`, place: r.place, pair: r.id };
     const c = st.cup || {}, R = ["", "quarter-final", "semi-final", "final"], n = (c.round || 0) + 1;
     return c.champion && !c.round ? { text: "You're the champions. Defend the Cup at the hall, or take on the stronger rematches around town", place: "hall", pair: "cup1" }
       : { text: `The Society Cup: the ${R[n]} waits at the hall`, place: "hall", pair: "cup" + n };
@@ -179,7 +182,7 @@ async function townPolicy(g, who) {
   if (sz === 19 && who && who.pro) {
     const tier = who.kyu <= 8 ? "7k" : "10k";
     const a = await OwnPlay.analyze(g, grid, me, AI_TIERS[tier].url(who.pro));
-    return { pol: a.policy || [], grid, sz, me, own: tier === "7k" ? 7 : 11 };
+    return { pol: a.policy || [], grid, sz, me, own: tier === "7k" ? 7 : 11, value: a.value };
   }
   const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz)), hist = [];
   g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
@@ -206,7 +209,10 @@ const TownPlay = {
     if (((st.streak || {})[pair.id] || 0) >= 2) { S.hints += 1; S.toughHint = 1; }   // (two losses in a row to them: one more, from your partner's sympathy)
     st.game = S; Town.save(st);
     this.game = pairGame(S, { role: "host", color: BLACK, token: null });
-    this.status = /^[A-Z][\w. -]+: /.test(pair.hi) ? pair.hi : `${pair.a.name}: "${pair.hi}"`;
+    // their opening line: a talk card with their face (the Critic, round 4: the final opened on a grey status line)
+    const hi = /^([A-Z][\w. -]+): "?(.*?)"?$/.exec(pair.hi) || [];
+    this.opener = { pic: hi[1] === pair.b.name ? pair.b.pic : pair.a.pic, name: hi[1] || pair.a.name, text: hi[1] ? hi[2] : pair.hi };
+    this.status = ""; this.offer = false;
     // already on the board (a game started from the result panel): no hashchange, so draw the new game here (Testing:
     // "Play them again" ran the new game unseen behind the old result)
     if (location.hash === "#/town/play") viewTownPlay(); else location.hash = "#/town/play";
@@ -289,7 +295,13 @@ const TownPlay = {
     this.thinking = true; this.status = `${who.name} is thinking…`; this.emit(); let failed = false;
     const seq0 = g.S.seq, t0 = Date.now(), think = (g.S.size === 19 ? 450 + Math.random() * 700 : 900 + Math.random() * 1300);   // (a 19x19 game is long: quicker seats)
     try {
-      const { pol, grid, sz, me, own } = await townPolicy(g, who);
+      const { pol, grid, sz, me, own, value } = await townPolicy(g, who);
+      // a hopeless game (the Critic, round 4: a 20k loss dragged on 154 moves to W+88.5): once the opponents' own reading
+      // is sure for a while, late in the game, your partner offers to call it, once a game
+      if (sz === 19 && (seat === 1 || seat === 3) && typeof value === "number" && !g.S.offered) {
+        g.S.sure = value > 0.8 ? (g.S.sure || 0) + 1 : 0;
+        if (g.S.sure >= 4 && k >= 90) { g.S.offered = 1; this.offer = true; }
+      }
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
       const legal = [];
       for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0 && g.legal(i % sz, Math.floor(i / sz))) legal.push(i);
@@ -389,6 +401,7 @@ const TownPlay = {
     lines.push(won ? `You won! +${O.coins} coins.` : O.early ? (O.resigned ? "Resigned early: no coins or bond this time." : "You lost. Too short to count: no coins or bond this time.") : "You lost this one. +2 coins.", O.line);
     this.status = lines.join(" ");
   },
+  quietTurn: true,   // (playGame: whose move it is, said once, in our panel)
   noLobby: true,   // (playGame: no "Back to lobby" here, "Back to town" instead)
   review(g, err) { FriendPlay.review(g, err); },
   finishedButtons() { return [h("button", { class: "primary", onclick: () => {   // back to where the game was played (the hall for the Cup)
@@ -408,7 +421,7 @@ function townResult(g) {
   const O = g.S.outcome, pt = TOWN.partners[O.partner], sc = g.S.result && g.S.result.text;
   const rows = [
     h("div", { class: "pt-res-head " + (O.won ? "won" : "lost") }, O.champion ? "🏆 Society Cup champions!" : O.won ? `You won${sc ? ` · ${sc}` : ""}` : O.early && O.resigned !== false ? "Resigned" : `You lost${sc ? ` · ${sc}` : ""}`),
-    h("div", { class: "pt-res-line" }, [townFace(O.partner, "pt-face pt-face-big"), h("span", {}, O.line)]),
+    O.champion ? "" : h("div", { class: "pt-res-line" }, [townFace(O.partner, "pt-face pt-face-big"), h("span", {}, O.line)]),   // (the Critic, round 4: the Cup ending says it)
     O.their ? h("div", { class: "pt-res-their" }, /^[A-Z][\w. -]+: /.test(O.their) ? O.their : `"${O.their}"`) : "",
     h("div", { class: "pt-res-row" }, [h("span", {}, O.early ? (O.resigned !== false ? "No coins or bond for an early resign." : "Too short to count: no coins or bond.") : `🪙 +${O.coins}`), O.early ? "" : townBond(O.bond.to, true)]),
     Town.level(O.bond.to) > Town.level(O.bond.from) ? h("div", { class: "pt-res-up" }, `${pt.name}: bond level ${Town.level(O.bond.to)}, ${TOWN.TIERS[Town.level(O.bond.to)]}! +1 rank and +1 hint. A new talk waits at the hall.`) : "",
@@ -465,8 +478,11 @@ function viewTownPlay() {
         : (b => (b.disabled = !left, b))(h("button", { onclick: () => P.guide(true) }, `Guide ${name}'s next move`))]) : "";
     const result = g.phase === "finished" && g.S.outcome ? townResult(g) : "";
     if (result && !P.shownResult) { P.shownResult = g.S.created; setTimeout(() => { const e = wrap.querySelector(".pt-result"); if (e && innerWidth <= 900) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+    const open = P.opener && g.phase === "play" && k < 4 ? h("div", { class: "pt-say pt-opener" }, [townFace(P.opener.pic), h("span", {}, [h("b", {}, `${P.opener.name}: `), `"${P.opener.text}"`])]) : "";
+    const offer = P.offer && g.phase === "play" ? h("div", { class: "pt-say pt-offer" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), "\"They've got this one. Call it, and we'll go again?\""]),
+      h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => { P.offer = false; P.resign(); } }, "Call it"), h("button", { onclick: () => { P.offer = false; P.emit(); } }, "Keep playing")])]) : "";
     const bub = P.bubble && g.phase === "play" ? h("div", { class: "pt-bubble" }, [townFace(SP.partnerId), h("span", {}, [h("b", {}, `${SP.partner.name}: `), P.bubble.text])]) : "";
-    g.extra = () => h("div", {}, [order, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
+    g.extra = () => h("div", {}, [order, open, offer, bub, result || h("div", { class: "meta-sub pt-status" }, guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
   };
   P.listeners.add(rerender); rerender();
@@ -478,12 +494,12 @@ function viewTownPlay() {
 // the town (#/town) and a scene for each place (#/town/<place>), one pair of challengers in each, a place opening when
 // the one before it is won
 const TOWN_PLACES = [
-  { id: "park", name: "Riverside park", icon: "🌳", pair: "kids", at: [25, 56], art: ["match/kids"], blurb: "Benches under the trees. The Lee siblings practise here after school." },
-  { id: "skate", name: "Skate park", icon: "🛹", pair: "rivals", at: [52, 24], art: ["match/rivals"], after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
-  { id: "plaza", name: "Office plaza", icon: "⛲", pair: "office", at: [82, 68], art: ["match/office"], after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
-  { id: "club", name: "Go club", icon: "🏮", pair: "club", at: [74, 33], art: ["match/club"], after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
-  { id: "shop", name: "Corner shop", icon: "🏪", at: [11, 18], art: ["shop"], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
-  { id: "hall", name: "Society hall", icon: "📌", at: [46, 72], art: ["hall", "park"], blurb: "The notice board, and where partners meet." },
+  { id: "park", name: "Riverside Park", icon: "🌳", pair: "kids", at: [25, 56], art: ["match/kids"], blurb: "Benches under the trees. The Lee siblings practise here after school." },
+  { id: "skate", name: "Skate Park", icon: "🛹", pair: "rivals", at: [52, 24], art: ["match/rivals"], after: "kids", blurb: "Ramps, rails and a board on an upturned crate." },
+  { id: "plaza", name: "Office Plaza", icon: "⛲", pair: "office", at: [82, 68], art: ["match/office"], after: "rivals", blurb: "The table by the fountain, busy every lunch hour." },
+  { id: "club", name: "Go Club", icon: "🏮", pair: "club", at: [74, 33], art: ["match/club"], after: "office", blurb: "Up the stairs above the bakery. The seniors keep the stones polished." },
+  { id: "shop", name: "Corner Shop", icon: "🏪", at: [11, 18], art: ["shop"], blurb: "Juice, snacks and a shelf of go books. A gift raises your bond." },
+  { id: "hall", name: "Society Hall", icon: "📌", at: [46, 72], art: ["hall", "park"], blurb: "The notice board, and where partners meet." },
 ];
 const townOpen = (pl, st) => !pl.after || !!(st.beat || {})[pl.after] || !!(st.beat || {})[pl.pair];   // (or already beaten there)
 
@@ -560,7 +576,7 @@ function viewTown(placeId) {
   // the painted map (Graphics: assets/town/map.webp), over the drawn one once it loads
   const mimg = new Image(); mimg.onload = () => { map.style.backgroundImage = `url(${mimg.src})`; map.classList.add("painted"); }; mimg.src = "assets/town/map.webp?v=1";
   // phones: the places listed under the map, each with a little painting of the place
-  const THUMB = { park: "scene/park-kids", skate: "scene/skate-crew", plaza: "scene/plaza-office", club: "scene/club-seniors", shop: "shop", hall: "hall" };
+  const THUMB = { park: "match/kids", skate: "match/rivals", plaza: "match/office", club: "match/club", shop: "shop", hall: "hall" };   // (the empty scenes: the user turned down the painted-in people)
   const list = h("div", { class: "pt-place-list" }, TOWN_PLACES.map(pl => {
     const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
     const need = !open && TOWN.pairs.find(p => p.id === pl.after);
@@ -624,7 +640,7 @@ function townPlace(wrap, st, pl) {
   if (pl.id === "shop") {
     // one gift per partner per game played (the Critic, round 1: gifts had no cap and no choice)
     const meP = st.partners[st.partner] || {}, giftOk = meP.giftAt == null || meP.giftAt < (st.played || 0);
-    box.append(h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
+    box.append(h("div", { class: "pt-panel" }, [h("div", { class: "cat-title" }, "Corner Shop"), h("div", { class: "meta-sub" }, `A gift for ${pt.name} raises your bond.`), ...TOWN.gifts.map(gf =>
       (b => (b.disabled = st.coins < gf.coins || !giftOk, b))(h("button", { class: "pt-gift", onclick: () => {
         const s2 = Town.load(), me = s2.partners[s2.partner]; if (s2.coins < gf.coins || (me.giftAt != null && me.giftAt >= (s2.played || 0))) return;
         s2.coins -= gf.coins; me.bond = (me.bond || 0) + gf.bond; me.giftAt = s2.played || 0; Town.claim(s2); Town.save(s2); viewTown("shop");

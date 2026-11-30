@@ -13,12 +13,12 @@ await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{co
 check(/moved into the flat by the river/.test(await p.locator('.pt-intro').textContent())&&/Society holds its Cup/.test(await p.locator('.pt-intro').textContent()),'the intro: you arrive, Hana and the Cup');
 await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
 check(await p.locator('.pt-stamps i').count()===4&&await p.locator('.pt-stamps i.on').count()===0,'the top bar: four empty stamp slots');
-check(/Next: Win the stamp from the Lee siblings at the riverside park/.test(await p.locator('.pt-next').textContent()),'a Next line from the start: the first stamp');
+check(/Next: Win the stamp from the Lee siblings at the Riverside Park/.test(await p.locator('.pt-next').textContent()),'a Next line from the start: the first stamp');
 check(/Bond 0 · Acquaintance/.test(await p.locator('.pt-top').textContent()),'the top bar: the bond by name');
 // win the park: the result panel, a stamp, the skate park opens, a bond level
 await play('kids',true);
 const res=await p.locator('.pt-result').textContent();
-check(/You won · B\+6.5/.test(res)&&/Stamp collected! \(1\/4\)/.test(res)&&/Skate park is open/.test(res),'the result panel: won, a stamp, the skate park open');
+check(/You won · B\+6.5/.test(res)&&/Stamp collected! \(1\/4\)/.test(res)&&/Skate Park is open/.test(res),'the result panel: won, a stamp, the skate park open');
 check(/Bond 0 · Acquaintance/.test(res)&&/1\/2/.test(res),'the result panel: the bond bar (a win is +1: the Critic, round 2)');
 // rematch ladder: the siblings a rank stronger, for more coins
 await p.goto(URL+'#/town/park');await p.waitForTimeout(500);
@@ -27,7 +27,7 @@ check(/19k & 18k/.test(await p.locator('.pt-hot-tag, .pt-tag').first().textConte
 // the skate crew, then the rival pair turns up there
 await play('rivals',true);
 check(/bond level 1, Teammate/.test(await p.locator('.pt-result').textContent()),'a second win: bond level 1, named');
-check(/Next: Hana has something to tell you at the Society hall/.test(await p.locator('.pt-result').textContent()),'the result panel says what\'s next: a new bond talk first');
+check(/Next: Hana has something to tell you at the Society Hall/.test(await p.locator('.pt-result').textContent()),'the result panel says what\'s next: a new bond talk first');
 await p.goto(URL+'#/town/skate');await p.waitForTimeout(500);
 for(let i=0;i<20&&!(await p.evaluate(()=>document.querySelector('.pt-scene').classList.contains('pt-painted-people')));i++)await p.waitForTimeout(150);   // (the place painted with its people: their hotspots, .pt-hot)
 check(await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').count()===2&&/Blue Hour duo/.test(await p.locator('.pt-talkbox').textContent()),'the skate park: the rival pair turns up and speaks first');

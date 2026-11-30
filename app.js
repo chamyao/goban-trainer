@@ -5072,7 +5072,7 @@ function playGame(g, P = OGSPlay) {
     : g.phase === "finished" ? g.resultText()
     : scoring ? (g.scoreText ? g.scoreText() + " " : "") + "Game over by passes — tap groups to mark them dead, then accept the score."
     : g.myTurn ? (g.pending ? "Tap the stone again to play it." : "Your move.")
-    : g.myColor ? "Opponent's move." : "Watching.");
+    : g.myColor ? (P.quietTurn ? "" : "Opponent's move.") : "Watching.");   // (quietTurn: the page names whose move it is itself, Baduk Society)
   const err = h("div", { class: "err" }, g.error);
 
   const buttons = [];

@@ -1,9 +1,9 @@
 // Baduk Society's town map as a player sees it, on a wide screen and phones: #/town is a map of six places, the skate
 // park, office plaza and go club locked ("Beat …") on a fresh save; the pins don't overlap and their tags stay readable
 // (on screen, inside the map, not cut off, 10 px or more; at 700 px and under the map shows icons only and a list of the
-// places under it, each saying what it holds or what opens it, the open ones links); Riverside park is one scene with only the Lee siblings, big,
+// places under it, each saying what it holds or what opens it, the open ones links); Riverside Park is one scene with only the Lee siblings, big,
 // the talk box below it, "Play them with Hana" starting a match; a win's "Back to town" returns to the park, and the
-// skate park is open on the map; the Corner shop sells gifts; the Society hall has the notice board and the partners.
+// skate park is open on the map; the Corner shop sells gifts; the Society Hall has the notice board and the partners.
 // Whether the map, the shop and the hall are painted (Graphics' art) or drawn is logged.
 // PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13, Galaxy S8). Screenshots:
 // out/town-map-<size>-<where>.png.
@@ -54,7 +54,7 @@ async function run(b, size) {
   const narrow = !!M.list;   // (phones: the place list under the map; the signs there show their names only)
   check(M.pins.length === 6, `the map: six places (${M.pins.map(x => x.name).join(', ')})`);
   const locked = M.pins.filter(x => x.locked);
-  check(locked.map(x => x.name).join(',') === 'Skate park,Office plaza,Go club' && locked.every(x => x.icon === '🔒'), `a fresh save: three places locked (${locked.map(x => `${x.name} ${x.icon}`).join(', ')})`);
+  check(locked.map(x => x.name).join(',') === 'Skate Park,Office Plaza,Go Club' && locked.every(x => x.icon === '🔒'), `a fresh save: three places locked (${locked.map(x => `${x.name} ${x.icon}`).join(', ')})`);
   note(`the map is ${M.painted ? 'painted (' + M.bg + ')' : 'drawn (the SVG; no map.webp yet)'}; ${narrow ? 'icons only on the map, the places listed under it' : 'tags on the map'}`);
   // what opens a locked place, on screen: its tag's second line (wide) or its row in the list (narrow)
   if (!narrow) {
@@ -89,9 +89,9 @@ async function run(b, size) {
     check(!hidden.length, `nothing over a tag (${hidden.length ? hidden.map(x => x.name).join(', ') : 'all on top'})`);
   }
   await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-map.png`), fullPage: true });
-  // 2. Riverside park: one scene, only the Lee siblings, big; the talk box below; "Play them with Hana" (narrow: by its
+  // 2. Riverside Park: one scene, only the Lee siblings, big; the talk box below; "Play them with Hana" (narrow: by its
   // row in the list, a link)
-  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside park' }) : p.locator('.pt-pin', { hasText: 'Riverside park' })); await p.waitForTimeout(1200); await painted();
+  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside Park' }) : p.locator('.pt-pin', { hasText: 'Riverside Park' })); await p.waitForTimeout(1200); await painted();
   const park = await p.evaluate(() => {
     const r = e => { if (!e) return null; const R = e.getBoundingClientRect(); return { x: R.left, y: R.top + scrollY, r: R.right, b: R.bottom + scrollY, w: R.width, h: R.height }; };
     // the people: painted into the scene (a hotspot over them, .pt-hot: town.js v19) or the stand-in pictures (.pt-pair)
@@ -99,7 +99,7 @@ async function run(b, size) {
     const tb = document.querySelector('.pt-talk .pt-talkbox'), btn = tb && tb.querySelector('button.primary');
     return { hash: location.hash, scenes: document.querySelectorAll('.pt-scene').length, pairs: pairs.map(e => e.getAttribute('aria-label')), figs: figs.map(i => ({ alt: i.alt, ok: i.complete && i.naturalWidth > 0, ...r(i) })),
       scene: r(sc), painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '', talk: r(tb), btn: btn ? btn.textContent : '' }; });
-  check(park.hash === '#/town/park' && park.scenes === 1 && park.pairs.length === 1 && park.pairs[0] === 'The Lee siblings', `Riverside park: one scene, only the Lee siblings (${park.hash}; ${park.pairs.join(', ')})`);
+  check(park.hash === '#/town/park' && park.scenes === 1 && park.pairs.length === 1 && park.pairs[0] === 'The Lee siblings', `Riverside Park: one scene, only the Lee siblings (${park.hash}; ${park.pairs.join(', ')})`);
   const fh = park.figs.length ? Math.max(...park.figs.map(f => f.h)) : 0;
   check(park.figs.length >= 1 && park.figs.every(f => f.ok) && park.scene && fh >= 0.45 * park.scene.h, `the two stand big in it (${park.figs.map(f => f.alt + ' ' + Math.round(f.w) + 'x' + Math.round(f.h)).join(', ')} in a ${park.scene ? Math.round(park.scene.w) + 'x' + Math.round(park.scene.h) : '?'} scene: ${park.scene ? Math.round(fh / park.scene.h * 100) : 0}% of its height)`);
   const inScene = park.figs.every(f => f.y >= park.scene.y - 1 && f.b <= park.scene.b + 1 && f.x >= park.scene.x - 1 && f.r <= park.scene.r + 1);
@@ -117,20 +117,20 @@ async function run(b, size) {
   await tap(back); await p.waitForTimeout(1200);
   await painted();
   const after = await p.evaluate(() => { const tag = (document.querySelector('.pt-scene .pt-hot-tag, .pt-scene .pt-tag') || {}).textContent || ''; return { hash: location.hash, beat: !!document.querySelector('.pt-scene .pt-pair.beat') || /stamp ✓|beaten/.test(tag), tag }; });
-  check(after.hash === '#/town/park' && after.beat, `"Back to town" returns to Riverside park, the pair beaten (${after.hash}; "${after.tag}")`);
+  check(after.hash === '#/town/park' && after.beat, `"Back to town" returns to Riverside Park, the pair beaten (${after.hash}; "${after.tag}")`);
   await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
   M = await map();
-  const sk = M.pins.find(x => x.name === 'Skate park'), pk = M.pins.find(x => x.name === 'Riverside park');
+  const sk = M.pins.find(x => x.name === 'Skate Park'), pk = M.pins.find(x => x.name === 'Riverside Park');
   check(sk && !sk.locked && sk.href === '#/town/skate' && /skate crew/i.test(sk.sub), `the skate park is open on the map (${sk && sk.icon} "${sk && sk.sub}")`);
   check(pk && pk.beat && /stamp ✓/.test(pk.sub), `the park's pin shows its stamp ("${pk && pk.sub}")`);
   check(M.pins.filter(x => x.locked).length === 2, `two places still locked (${M.pins.filter(x => x.locked).map(x => x.name).join(', ')})`);
-  if (M.list) { const sr = M.list.find(x => x.name === 'Skate park'), pr = M.list.find(x => x.name === 'Riverside park');
-    check(sr && sr.link && sr.href === '#/town/skate' && sr.sub === 'The skate crew' && pr && pr.sub === 'The Lee siblings · stamp ✓', `narrow: the list follows (Skate park → ${sr && sr.href}: "${sr && sr.sub}"; Riverside park: "${pr && pr.sub}")`);
-    await tap(p.locator('.pt-place-row', { hasText: 'Skate park' })); await p.waitForTimeout(1000);
+  if (M.list) { const sr = M.list.find(x => x.name === 'Skate Park'), pr = M.list.find(x => x.name === 'Riverside Park');
+    check(sr && sr.link && sr.href === '#/town/skate' && sr.sub === 'The skate crew' && pr && pr.sub === 'The Lee siblings · stamp ✓', `narrow: the list follows (Skate park → ${sr && sr.href}: "${sr && sr.sub}"; Riverside Park: "${pr && pr.sub}")`);
+    await tap(p.locator('.pt-place-row', { hasText: 'Skate Park' })); await p.waitForTimeout(1000);
     check(await p.evaluate(() => location.hash === '#/town/skate' && /skate crew/i.test((document.querySelector('.pt-scene .pt-hot, .pt-scene .pt-pair') || {}).getAttribute?.('aria-label') || '')), 'narrow: the Skate park row opens the skate park, the skate crew there');
     await tap(p.locator('.pt-back')); await p.waitForTimeout(1000); }
   // 4. the Corner shop: gifts, one bought
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner shop' }) : p.locator('.pt-pin', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner Shop' }) : p.locator('.pt-pin', { hasText: 'Corner Shop' })); await p.waitForTimeout(1200);
   const shop = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'); return { hash: location.hash, gifts: [...document.querySelectorAll('.pt-gift')].map(b => ({ t: b.textContent, off: b.disabled })), coins: JSON.parse(localStorage.getItem('gt-town')).coins, bond: JSON.parse(localStorage.getItem('gt-town')).partners.hana.bond, painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
   check(shop.hash === '#/town/shop' && shop.gifts.length > 0, `the Corner shop sells gifts (${shop.gifts.map(g => g.t + (g.off ? ' (too dear)' : '')).join(', ')})`);
   note(`the shop scene is ${shop.painted ? 'painted (' + shop.bg + ')' : 'drawn'}`);
@@ -147,15 +147,15 @@ async function run(b, size) {
     if (!bg && s2.level < 3) check(true, `the bond goal doesn't pay at bond level ${s2.level} (${s2.bond} bond points)`);
     if (bg) check(s2.level >= 3, `the goal "${bg[0]}" pays at bond level 3, as the game counts bond everywhere else (it paid at ${s2.bond} bond points: bond level ${s2.level})`); }
   else check(false, `a gift can be bought with ${shop.coins} coins`);
-  // 5. the Society hall: the notice board and the partners
+  // 5. the Society Hall: the notice board and the partners
   await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society hall' }) : p.locator('.pt-pin', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society Hall' }) : p.locator('.pt-pin', { hasText: 'Society Hall' })); await p.waitForTimeout(1200);
   const hall = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'), panels = [...document.querySelectorAll('.pt-panel .cat-title')].map(e => e.textContent);
     return { hash: location.hash, panels, goals: [...document.querySelectorAll('.pt-goal')].map(e => e.textContent), partners: [...document.querySelectorAll('.pt-partner')].map(e => (e.querySelector('b') || {}).textContent + (e.classList.contains('on') ? ' (yours)' : '') + (e.querySelector('button') ? ' [Team up]' : '')),
       hana: (([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).querySelector || (() => null)).call([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)), 'small')?.textContent || '',
       painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
   check(hall.hash === '#/town/hall' && hall.panels.includes('Notice board') && hall.panels.includes('Partners') && hall.goals.length && hall.partners.length,
-    `the Society hall: the notice board (${hall.goals.length} goals, ${hall.goals.filter(g => g.startsWith('✓')).length} done) and the partners (${hall.partners.join(', ')})`);
+    `the Society Hall: the notice board (${hall.goals.length} goals, ${hall.goals.filter(g => g.startsWith('✓')).length} done) and the partners (${hall.partners.join(', ')})`);
   const bgoal = hall.goals.find(g => /bond 3/.test(g)) || '';
   if (/^✓/.test(bgoal)) note(`the hall: "${bgoal}" ticked while Hana's line reads "${hall.hana.trim()}"`);
   note(`the hall scene is ${hall.painted ? 'painted (' + hall.bg + ')' : 'drawn'}`);
