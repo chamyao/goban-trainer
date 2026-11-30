@@ -1553,7 +1553,7 @@ body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }
 .pt-map .pt-sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 4px; height: 12px; margin-left: -2px; background: #4a2c14; }
 .pt-map .pt-sign b { font: 700 13px/1.15 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #fff6e4; }
 .pt-map .pt-sign small { font-size: 10.5px; color: #f1dcb8; }
-.pt-map a.pt-sign:hover, .pt-map a.pt-sign:focus-visible { filter: brightness(1.12); transform: translate(-50%, -54%); outline: none; }
+.pt-map a.pt-sign:hover, .pt-map a.pt-sign:focus-visible { filter: brightness(1.15); box-shadow: 0 0 0 3px rgba(255,214,150,.7), 0 3px 7px rgba(0,0,0,.35); outline: none; }
 .pt-map .pt-sign.beat { border-color: #2f6b34; }
 .pt-map .pt-sign.locked { background: linear-gradient(180deg, #7b746c, #5d5750); color: #e8e2da; }
 .pt-sign .pt-lock { position: absolute; right: -14px; top: -14px; width: 30px; height: 30px; }
@@ -1563,7 +1563,6 @@ body.pt-townbg .pt-intro { background: #fffdf7; color: #222; }
 .pt-map .pt-mhot:hover, .pt-map .pt-mhot:focus-visible { background: radial-gradient(ellipse at center, rgba(255,236,190,.35), rgba(255,236,190,0) 70%); outline: none; }
 .pt-map .pt-fog { position: absolute; z-index: 1; border-radius: 22px; backdrop-filter: grayscale(.9) brightness(.82) blur(1px); -webkit-backdrop-filter: grayscale(.9) brightness(.82) blur(1px);
   background: rgba(220,225,232,.18); pointer-events: none; }
-.pt-map .pt-pin { display: none; }
 .pt-stamps { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 10px; background: rgba(255,248,235,.92); font-size: 0; }
 .pt-stamp { width: 28px; height: 28px; object-fit: contain; transform: rotate(-6deg); }
 .pt-stamp-ink { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #c92a2a; color: #c92a2a;
@@ -1584,3 +1583,11 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 }
 
 .pt-town .pt-hot .pt-hot-tag.pt-tag { position: absolute; }   /* (shares .pt-tag's look; stays where .pt-hot-tag puts it) */
+
+.pt-map .pt-sign .pt-pin-tag { display: flex; flex-direction: column; align-items: center; gap: 1px; }   /* (the sign's name and line) */
+.pt-stamps i.on { display: inline-flex; font-style: normal; } .pt-stamps i.on .pt-stamp-ink { font-weight: 700; }
+.pt-map .pt-sign .pt-pin-tag { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.pt-map .pt-sign .pt-pin-tag b { color: #fff6e4; } .pt-map .pt-sign .pt-pin-tag small { color: #f1dcb8; }
+.pt-map .pt-sign.locked .pt-pin-tag b, .pt-map .pt-sign.locked .pt-pin-tag small { color: #ece6de; }
+.pt-map .pt-sign.locked { opacity: 1; }
+.pt-map .pt-fog { -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 45%, transparent 75%); }

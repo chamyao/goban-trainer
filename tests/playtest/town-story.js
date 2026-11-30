@@ -12,7 +12,7 @@ const play=async(id,win,moves)=>{await p.evaluate(i=>{const s=JSON.parse(localSt
 await p.goto(URL+'#/town');await p.waitForTimeout(1500);await p.evaluate(()=>{const m=document.getElementById('authModalBackdrop');if(m)m.hidden=true;});
 check(/moved into the flat by the river/.test(await p.locator('.pt-intro').textContent())&&/Society holds its Cup/.test(await p.locator('.pt-intro').textContent()),'the intro: you arrive, Hana and the Cup');
 await p.locator('.pt-intro input').fill('Cham');await p.locator('.pt-intro button.primary').click();await p.waitForTimeout(500);
-check(await p.locator('.pt-stamps .pt-stamp-empty').count()===4,'the top bar: four empty stamp slots');
+check(await p.locator('.pt-stamps i').count()===4&&await p.locator('.pt-stamps i.on').count()===0,'the top bar: four empty stamp slots');
 check(/Next: Win the stamp from the Lee siblings at the riverside park/.test(await p.locator('.pt-next').textContent()),'a Next line from the start: the first stamp');
 check(/Bond 0 · Acquaintance/.test(await p.locator('.pt-top').textContent()),'the top bar: the bond by name');
 // win the park: the result panel, a stamp, the skate park opens, a bond level

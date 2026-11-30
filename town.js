@@ -488,7 +488,7 @@ function viewTown(placeId) {
   // the stamp card: a hand-pressed ink stamp for each place's pair beaten, a dashed empty slot for the rest
   const stamps = h("span", { class: "pt-stamps", title: "One stamp for each place's pair: all four open the Society Cup" }, TOWN.pairs.map(p => {
     const pl = TOWN_PLACES.find(x => x.pair === p.id) || {}, on = (st.beat || {})[p.id];
-    return on ? (im => (im.onerror = () => { im.replaceWith(h("i", { class: "pt-stamp-ink" }, (pl.name || "?")[0])); }, im))(h("img", { class: "pt-stamp", src: `assets/town/stamps/${pl.id}.webp?v=1`, alt: `${pl.name} stamp`, title: `${pl.name}: stamp` }))
+    return on ? h("i", { class: "on", title: `${pl.name}: stamp` }, (im => (im.onerror = () => { im.replaceWith(h("b", { class: "pt-stamp-ink" }, (pl.name || "?")[0])); }, im))(h("img", { class: "pt-stamp", src: `assets/town/stamps/${pl.id}.webp?v=1`, alt: `${pl.name} stamp` })))
       : h("i", { class: "pt-stamp-empty", title: `${pl.name}: no stamp yet` });
   }));
   wrap.append(h("div", { class: "pt-top" }, [townFace(st.partner), h("b", {}, st.name), h("span", { class: "pt-coins" }, `🪙 ${st.coins}`), stamps,
@@ -516,8 +516,8 @@ function viewTown(placeId) {
   TOWN_PLACES.forEach(pl => {
     const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
     const need = !open && TOWN.pairs.find(p => p.id === pl.after), fresh = open && pair && Town.met(pl, st).some(x => !(st.beat || {})[x.id]);
-    pl._sign = h(open ? "a" : "div", { class: "pt-sign" + (open ? "" : " locked") + (beat ? " beat" : "") + (fresh || (open && pair && !beat) ? " new" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
-      h("b", {}, pl.name), h("small", {}, subOf(pl, open, pair, beat, need)), open ? "" : lockImg(), fresh ? h("i", { class: "pt-sign-new" }, "new!") : ""]);
+    pl._sign = h(open ? "a" : "div", { class: "pt-sign pt-pin" + (open ? "" : " locked") + (beat ? " beat" : "") + (fresh || (open && pair && !beat) ? " new" : ""), style: `left:${pl.at[0]}%;top:${pl.at[1]}%`, ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
+      h("span", { class: "pt-pin-tag" }, [h("b", {}, pl.name), h("small", {}, subOf(pl, open, pair, beat, need))]), open ? "" : lockImg(), fresh ? h("i", { class: "pt-sign-new" }, "new!") : ""]);
     map.append(pl._sign);
   });
   townSpots = townSpots || fetch("assets/town/scene/hotspots.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({}));
