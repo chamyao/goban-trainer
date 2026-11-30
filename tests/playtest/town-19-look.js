@@ -141,11 +141,15 @@ async function run(b, size) {
   await p.screenshot({ path: path.join(OUT, `${tag}-19-result.png`) });
   // a real early resign (the Resign button, at move 0): still "Resigned"
   await start(save({ kids: 1, rivals: 1 }), 'office');
+  await p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });   // (the site's username prompt, on a save with no username)
+  let dialog = '';
+  p.once('dialog', d => { dialog = `${d.type()}: ${d.message()}`; d.accept(); });   // (Resign asks first; a player says yes)
   const rb = p.locator('#root button', { hasText: /^Resign$/ }).first();
   if (touch) await rb.tap(); else await rb.click(); await p.waitForTimeout(500);
   const conf = p.locator('button', { hasText: /^(Resign|Yes|OK|Confirm)/ }).filter({ visible: true });
   if (await p.evaluate(() => TownPlay.game.phase) !== 'finished' && await conf.count()) { await conf.last().click().catch(() => {}); await p.waitForTimeout(600); }
   const rr = await p.evaluate(() => { const e = document.querySelector('.pt-result'); return { how: (TownPlay.game.S.result || {}).how, head: e ? (e.querySelector('.pt-res-head') || {}).textContent : '', text: e ? e.innerText.replace(/\s+/g, ' ').slice(0, 160) : '' }; });
+  if (dialog) note(`Resign asked first: "${dialog}"`);
   check(rr.how === 'resignation' && rr.head === 'Resigned' && /No coins or bond for an early resign/.test(rr.text), `a real early resign still reads "Resigned" ("${rr.head}"; ${rr.text.slice(0, 120)})`);
   await p.screenshot({ path: path.join(OUT, `${tag}-19-resign.png`) });
   check(!errs.length, `no page errors (${errs.length})`);
