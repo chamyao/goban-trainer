@@ -219,8 +219,8 @@ const Avatars = (() => {
     document.body.append(fixed);
     return fixed;
   }
-  // the board pages: a board card beside its side panel (not the Review tab: the user wanted the boards one plays on)
-  const boardRow = () => !location.hash.startsWith("#/review") && [...document.querySelectorAll("#root .board-card")]
+  // the board pages: a board card beside its side panel (the Review tab too: the user, "avatar should be present on review tab")
+  const boardRow = () => [...document.querySelectorAll("#root .board-card")]
     .map(b => { let r = b.parentNode; while (r.classList.contains("avatar-stage") || r.classList.contains("board-col")) r = r.parentNode; return r; })   // (the Stream's board stands in a column with its controls)
     .find(r => r.querySelector(":scope > aside"));
   // a game against an avatar (#/ai): that avatar stands in the corner in place of yours (apo110: "the opponent avatar in
