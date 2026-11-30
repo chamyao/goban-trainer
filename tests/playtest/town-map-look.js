@@ -22,6 +22,7 @@ async function run(b, size) {
   p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
   await p.route('**/script.google.com/**', r => r.fulfill({ status: 404, body: '' }));   // no progress sync with a real account
   await p.route('**/api.github.com/**', r => r.fulfill({ status: 404, body: '' }));
+  const painted = async () => { for (let i = 0; i < 20 && !(await p.evaluate(() => { const s = document.querySelector('.pt-scene'); return !s || s.classList.contains('pt-painted-people'); })); i++) await p.waitForTimeout(150); };   // (a place's painted people: town.js v19)
   const tap = async loc => { if (touch) await loc.tap(); else await loc.click(); };
   // a fresh save (once more if the page reloads itself on a cold load)
   for (let t = 0; ; t++) try { await p.goto(BASE + '#/town', { waitUntil: 'load' }); await p.waitForTimeout(1500);
@@ -41,13 +42,13 @@ async function run(b, size) {
     const clip = x => !!x && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1);
     const M = document.querySelector('.pt-map'), Lst = document.querySelector('.pt-place-list');
     return { painted: !!M && M.classList.contains('painted'), bg: M ? getComputedStyle(M).backgroundImage.slice(0, 60) : '', map: M && r(M),
-      pins: [...document.querySelectorAll('.pt-sign')].map(e => { const t = e.querySelector('.pt-sign'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-sign b');
+      pins: [...document.querySelectorAll('.pt-pin')].map(e => { const t = e.querySelector('.pt-pin-tag'), bb = t.querySelector('b'), sm = t.querySelector('small'), ic = e.querySelector('.pt-pin-icon');
         const ts = t.getBoundingClientRect(), mid = shown(t) && document.elementFromPoint(ts.left + ts.width / 2, ts.top + ts.height / 2);
         return { name: bb.textContent, sub: sm ? sm.textContent : '', locked: e.classList.contains('locked'), beat: e.classList.contains('beat'), icon: ic.textContent, href: e.getAttribute('href') || '',
           tagShown: shown(t), subShown: shown(sm), tag: r(t), icon_: r(ic), fb: parseFloat(getComputedStyle(bb).fontSize), fs: sm ? parseFloat(getComputedStyle(sm).fontSize) : 0,
           clip: shown(t) && (clip(t) || clip(bb) || clip(sm)), ontop: !shown(t) || (!!mid && (t === mid || t.contains(mid) || e.contains(mid))) }; }),
       list: shown(Lst) ? [...Lst.querySelectorAll('.pt-place-row')].map(e => { const bb = e.querySelector('b'), sm = e.querySelector('small'), R = r(e);
-        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-thumb') || {}).textContent, link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
+        return { name: bb.textContent, sub: sm.textContent, icon: (e.querySelector('.pt-place-ic') || {}).textContent, link: e.tagName === 'A', href: e.getAttribute('href') || '', locked: e.classList.contains('locked'),
           fb: parseFloat(getComputedStyle(bb).fontSize), fs: parseFloat(getComputedStyle(sm).fontSize), clip: clip(e) || clip(bb) || clip(sm), in: R.x >= 0 && R.r <= innerWidth + 1, box: R }; }) : null }; });
   let M = await map();
   const narrow = !M.pins.some(x => x.tagShown);
@@ -90,16 +91,17 @@ async function run(b, size) {
   await p.screenshot({ path: path.join(__dirname, `out/town-map-${tag}-map.png`), fullPage: true });
   // 2. Riverside park: one scene, only the Lee siblings, big; the talk box below; "Play them with Hana" (narrow: by its
   // row in the list, a link)
-  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside park' }) : p.locator('.pt-sign', { hasText: 'Riverside park' })); await p.waitForTimeout(1200);
+  await tap(narrow ? p.locator('.pt-place-row', { hasText: 'Riverside park' }) : p.locator('.pt-pin', { hasText: 'Riverside park' })); await p.waitForTimeout(1200); await painted();
   const park = await p.evaluate(() => {
     const r = e => { if (!e) return null; const R = e.getBoundingClientRect(); return { x: R.left, y: R.top + scrollY, r: R.right, b: R.bottom + scrollY, w: R.width, h: R.height }; };
-    const sc = document.querySelector('.pt-scene'), pairs = [...document.querySelectorAll('.pt-scene .pt-pair')], figs = pairs[0] ? [...pairs[0].querySelectorAll('.pt-figs img')] : [];
+    // the people: painted into the scene (a hotspot over them, .pt-hot: town.js v19) or the stand-in pictures (.pt-pair)
+    const sc = document.querySelector('.pt-scene'), pairs = [...document.querySelectorAll('.pt-scene .pt-hot, .pt-scene .pt-pair')], figs = pairs[0] ? (pairs[0].classList.contains('pt-hot') ? [Object.assign(pairs[0], { alt: pairs[0].getAttribute('aria-label'), complete: true, naturalWidth: 1 })] : [...pairs[0].querySelectorAll('.pt-figs img')]) : [];
     const tb = document.querySelector('.pt-talk .pt-talkbox'), btn = tb && tb.querySelector('button.primary');
     return { hash: location.hash, scenes: document.querySelectorAll('.pt-scene').length, pairs: pairs.map(e => e.getAttribute('aria-label')), figs: figs.map(i => ({ alt: i.alt, ok: i.complete && i.naturalWidth > 0, ...r(i) })),
       scene: r(sc), painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '', talk: r(tb), btn: btn ? btn.textContent : '' }; });
   check(park.hash === '#/town/park' && park.scenes === 1 && park.pairs.length === 1 && park.pairs[0] === 'The Lee siblings', `Riverside park: one scene, only the Lee siblings (${park.hash}; ${park.pairs.join(', ')})`);
   const fh = park.figs.length ? Math.max(...park.figs.map(f => f.h)) : 0;
-  check(park.figs.length === 2 && park.figs.every(f => f.ok) && park.scene && fh >= 0.45 * park.scene.h, `the two stand big in it (${park.figs.map(f => f.alt + ' ' + Math.round(f.w) + 'x' + Math.round(f.h)).join(', ')} in a ${park.scene ? Math.round(park.scene.w) + 'x' + Math.round(park.scene.h) : '?'} scene: ${park.scene ? Math.round(fh / park.scene.h * 100) : 0}% of its height)`);
+  check(park.figs.length >= 1 && park.figs.every(f => f.ok) && park.scene && fh >= 0.45 * park.scene.h, `the two stand big in it (${park.figs.map(f => f.alt + ' ' + Math.round(f.w) + 'x' + Math.round(f.h)).join(', ')} in a ${park.scene ? Math.round(park.scene.w) + 'x' + Math.round(park.scene.h) : '?'} scene: ${park.scene ? Math.round(fh / park.scene.h * 100) : 0}% of its height)`);
   const inScene = park.figs.every(f => f.y >= park.scene.y - 1 && f.b <= park.scene.b + 1 && f.x >= park.scene.x - 1 && f.r <= park.scene.r + 1);
   check(inScene, 'the figures stay inside the scene');
   check(park.talk && park.talk.y >= park.scene.b - 1, `the talk box is below the scene (scene ends ${park.scene ? Math.round(park.scene.b) : '?'}, box starts ${park.talk ? Math.round(park.talk.y) : 'none'})`);
@@ -113,7 +115,8 @@ async function run(b, size) {
   const back = p.locator('button', { hasText: 'Back to town' });
   check(await back.count() === 1, '"Back to town" after the win');
   await tap(back); await p.waitForTimeout(1200);
-  const after = await p.evaluate(() => ({ hash: location.hash, beat: !!document.querySelector('.pt-scene .pt-pair.beat'), tag: (document.querySelector('.pt-scene .pt-tag') || {}).textContent || '' }));
+  await painted();
+  const after = await p.evaluate(() => { const tag = (document.querySelector('.pt-scene .pt-hot-tag, .pt-scene .pt-tag') || {}).textContent || ''; return { hash: location.hash, beat: !!document.querySelector('.pt-scene .pt-pair.beat') || /stamp ✓|beaten/.test(tag), tag }; });
   check(after.hash === '#/town/park' && after.beat, `"Back to town" returns to Riverside park, the pair beaten (${after.hash}; "${after.tag}")`);
   await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
   M = await map();
@@ -124,10 +127,10 @@ async function run(b, size) {
   if (M.list) { const sr = M.list.find(x => x.name === 'Skate park'), pr = M.list.find(x => x.name === 'Riverside park');
     check(sr && sr.link && sr.href === '#/town/skate' && sr.sub === 'The skate crew' && pr && pr.sub === 'The Lee siblings · stamp ✓', `narrow: the list follows (Skate park → ${sr && sr.href}: "${sr && sr.sub}"; Riverside park: "${pr && pr.sub}")`);
     await tap(p.locator('.pt-place-row', { hasText: 'Skate park' })); await p.waitForTimeout(1000);
-    check(await p.evaluate(() => location.hash === '#/town/skate' && /skate crew/i.test((document.querySelector('.pt-scene .pt-pair') || {}).getAttribute?.('aria-label') || '')), 'narrow: the Skate park row opens the skate park, the skate crew there');
+    check(await p.evaluate(() => location.hash === '#/town/skate' && /skate crew/i.test((document.querySelector('.pt-scene .pt-hot, .pt-scene .pt-pair') || {}).getAttribute?.('aria-label') || '')), 'narrow: the Skate park row opens the skate park, the skate crew there');
     await tap(p.locator('.pt-back')); await p.waitForTimeout(1000); }
   // 4. the Corner shop: gifts, one bought
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner shop' }) : p.locator('.pt-sign', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Corner shop' }) : p.locator('.pt-pin', { hasText: 'Corner shop' })); await p.waitForTimeout(1200);
   const shop = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'); return { hash: location.hash, gifts: [...document.querySelectorAll('.pt-gift')].map(b => ({ t: b.textContent, off: b.disabled })), coins: JSON.parse(localStorage.getItem('gt-town')).coins, bond: JSON.parse(localStorage.getItem('gt-town')).partners.hana.bond, painted: !!sc && sc.classList.contains('painted'), bg: sc ? getComputedStyle(sc).backgroundImage.slice(0, 70) : '' }; });
   check(shop.hash === '#/town/shop' && shop.gifts.length > 0, `the Corner shop sells gifts (${shop.gifts.map(g => g.t + (g.off ? ' (too dear)' : '')).join(', ')})`);
   note(`the shop scene is ${shop.painted ? 'painted (' + shop.bg + ')' : 'drawn'}`);
@@ -146,7 +149,7 @@ async function run(b, size) {
   else check(false, `a gift can be bought with ${shop.coins} coins`);
   // 5. the Society hall: the notice board and the partners
   await tap(p.locator('.pt-back')); await p.waitForTimeout(1000);
-  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society hall' }) : p.locator('.pt-sign', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
+  await tap(M.list ? p.locator('.pt-place-row', { hasText: 'Society hall' }) : p.locator('.pt-pin', { hasText: 'Society hall' })); await p.waitForTimeout(1200);
   const hall = await p.evaluate(() => { const sc = document.querySelector('.pt-scene'), panels = [...document.querySelectorAll('.pt-panel .cat-title')].map(e => e.textContent);
     return { hash: location.hash, panels, goals: [...document.querySelectorAll('.pt-goal')].map(e => e.textContent), partners: [...document.querySelectorAll('.pt-partner')].map(e => (e.querySelector('b') || {}).textContent + (e.classList.contains('on') ? ' (yours)' : '') + (e.querySelector('button') ? ' [Team up]' : '')),
       hana: (([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)) || {}).querySelector || (() => null)).call([...document.querySelectorAll('.pt-partner')].find(e => /Hana/.test(e.textContent)), 'small')?.textContent || '',

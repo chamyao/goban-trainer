@@ -1,0 +1,14 @@
+--- 1280x800
+ok   Book 1 complete: the goal reads "◆ This book is complete. Book 2 is open: Menu → Book 2."
+ok   Book 1 complete: no "2→ 2" ("Jang Geu-rae This book is complete. Book 2 is open: Menu → Book 2.")
+ok   Book 2 after 0/23 beats, the goal: "The bakery on Jongno, before work. (The bakery)"
+ok   Book 2 after 0 beats, a button: "Take me there"
+ok   Book 2 after 3/23 beats, the goal: "The president's office, at the end of the corridor. (The president's office)"
+ok   Book 2 after 6/23 beats, the goal: "The daycare, before it closes. (Daycare)"
+ok   Book 2 after 9/23 beats, the goal: "The reference room, twelfth floor. (The reference room)"
+ok   Book 2 after 12/23 beats, the goal: "The lobby. (One International)"
+ok   Book 2 after 15/23 beats, the goal: "The PT hall, fourth floor. (The PT hall)"
+ok   Book 2 after 21/23 beats, the goal: "Your desk, Sales Team 3. (Sales Team 3)"
+ok   Book 2 after 23/23 beats, the goal: "This book is complete. The road goes on…"
+ok   no page errors (0)
+misaeng-goal-look: all ok

@@ -8,6 +8,7 @@ anime painting style, in a modern everyday city. Original: nothing from Bakugan 
                                               # raw/<id>.orig.webp), painted from the instruction alone
     python3 tools/gen_town.py scene [KEY ...]  # a place repainted with its people in it (their portraits as face
                                               # references) -> assets/town/scene/<key>.webp, ~$0.09 each (2K)
+    python3 tools/gen_town.py stamps [ID ...] # the stamp card's ink stamps and the padlock -> assets/town/stamps/
     python3 tools/gen_town.py figures [ID ...] # full-body standing figures, edits of each portrait (same person)
                                               # -> assets/town/figures/<id>.webp, cut out, 400 px tall, ~$0.05 each
 
@@ -240,6 +241,41 @@ def scene(keys):
         print(f"  scene/{k}: {buf.tell() // 1024} KB")
 
 
+STAMP = ("A single hand-pressed rubber stamp impression in red vermilion ink on plain white paper, seen flat from above: "
+         "{shape} border with a simple bold emblem in the middle, {emblem}; the ink slightly uneven and patchy at the "
+         "edges like a real stamp, no text, no letters, no numbers. Plain flat pure white background, nothing else.")
+STAMPS = {   # the stamp card (town.js): one per place
+    "park": STAMP.format(shape="a round", emblem="a leafy tree"),
+    "skate": STAMP.format(shape="a rounded-square", emblem="a skateboard seen from the side"),
+    "plaza": STAMP.format(shape="a round", emblem="a fountain with a spray of water"),
+    "club": STAMP.format(shape="a rounded-square", emblem="a hanging paper lantern"),
+    "lock": ("A small painted iron padlock hanging from a short loop of chain, front-on, dark weathered metal with warm "
+             "highlights, in a soft painterly anime illustration style. Plain flat pure white background, nothing else."),
+}
+
+
+def stamps(ids):
+    (OUT / "stamps/raw").mkdir(parents=True, exist_ok=True)
+    for i in ids or STAMPS:
+        raw = _seedream(STAMPS[i], "1:1")
+        raw.save(OUT / "stamps/raw" / f"{i}.webp", quality=95)
+        if i == "lock":
+            cut = _cut(raw); size = 128
+        else:   # ink on paper: the ink's darkness is its alpha, its colour one even vermilion
+            g = raw.convert("L"); a = g.point(lambda v: max(0, min(255, round((235 - v) * 255 / 150))))
+            cut = Image.new("RGBA", raw.size, (200, 48, 32, 0)); cut.putalpha(a)
+            cut = cut.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()); size = 256
+        k = size / max(cut.size)
+        cut = cut.resize((round(cut.width * k), round(cut.height * k)), Image.LANCZOS)
+        out = Image.new("RGBA", (size, size)); out.alpha_composite(cut, ((size - cut.width) // 2, (size - cut.height) // 2))
+        for q in (88, 80, 70, 60):
+            buf = io.BytesIO(); out.save(buf, "WEBP", quality=q)
+            if buf.tell() < 40_000:
+                break
+        (OUT / "stamps" / f"{i}.webp").write_bytes(buf.getvalue())
+        print(f"  stamps/{i}: {size}, {buf.tell() // 1024} KB")
+
+
 def figures(ids):
     (OUT / "figures/raw").mkdir(parents=True, exist_ok=True)
     for i in ids or FIGURES:
@@ -278,6 +314,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["people"]:
         people(a[1:])
+    elif a[:1] == ["stamps"]:
+        stamps(a[1:])
     elif a[:1] == ["scene"]:
         scene(a[1:])
     elif a[:1] == ["fix"]:
