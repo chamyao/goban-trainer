@@ -1455,3 +1455,13 @@ body.pt-match.pt-bright { background: linear-gradient(rgba(10,14,24,.42), rgba(1
 @media (max-width: 640px) { .pt-map.painted { aspect-ratio: 16 / 10; } }   /* (the painting's places sit where the pins are: no reshaping on phones) */
 .avatar-tag { position: absolute; left: 10px; bottom: 10px; padding: 1px 9px; border-radius: 6px; background: rgba(16,12,20,.85); color: #ffd98a; font: 700 13px/1.5 system-ui, sans-serif; pointer-events: none; }
 .avatar-fixed.tucked .avatar-tag { display: none; }
+/* the place list under the map: phones only (the map's tags there would crowd) */
+.pt-place-list { display: none; }
+@media (max-width: 700px) {
+  .pt-pin-tag { display: none; }
+  .pt-place-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .pt-place-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.94); color: #222; text-decoration: none; border: 2px solid #e8590c; }
+  .pt-place-row b { display: block; color: #222; font-size: 14px; } .pt-place-row small { display: block; color: #666; font-size: 12px; }
+  .pt-place-row.beat { border-color: #2f9e44; } .pt-place-row.locked { border-color: #bbb; opacity: .8; }
+  .pt-place-ic { font-size: 22px; width: 30px; text-align: center; }
+}

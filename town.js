@@ -37,7 +37,7 @@ const TOWN = {
     { id: "first", text: "Win your first pair game", coins: 10, done: s => s.won >= 1 },
     { id: "three", text: "Beat three different pairs", coins: 20, done: s => Object.keys(s.beat || {}).length >= 3 },
     { id: "all", text: "Beat every pair in town", coins: 40, done: s => TOWN.pairs.every(p => (s.beat || {})[p.id]) },
-    { id: "bond", text: "Reach bond 3 with a partner", coins: 20, done: s => Object.values(s.partners || {}).some(p => (p.bond || 0) >= 3) },
+    { id: "bond", text: "Reach bond 3 with a partner", coins: 20, done: s => Object.values(s.partners || {}).some(p => Town.level(p.bond || 0) >= 3) },   // (bond level, as shown: not raw points)
     { id: "trio", text: "Win with three different partners", coins: 30, done: s => Object.keys(s.wonWith || {}).length >= 3 },
   ],
   // the gift shop: a gift raises a partner's bond
@@ -347,7 +347,16 @@ function viewTown(placeId) {
   });
   // the painted map (Graphics: assets/town/map.webp, the places where TOWN_PLACES puts them), over the drawn one once it loads
   const mimg = new Image(); mimg.onload = () => { map.style.backgroundImage = `url(${mimg.src})`; map.classList.add("painted"); }; mimg.src = "assets/town/map.webp?v=1";
-  wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."));
+  // phones: the pins alone on the map, the places listed under it with what each holds or what opens it (Testing: on a
+  // phone the tags crowded each other and the "Beat …" line was hidden)
+  const list = h("div", { class: "pt-place-list" }, TOWN_PLACES.map(pl => {
+    const open = townOpen(pl, st), pair = pl.pair && TOWN.pairs.find(p => p.id === pl.pair), beat = pair && (st.beat || {})[pair.id];
+    const need = !open && TOWN.pairs.find(p => p.id === pl.after);
+    const sub = !open ? `Beat ${need ? need.name : "the last pair"} to open` : pair ? `${pair.name}${beat ? " · beaten" : ""}` : pl.id === "shop" ? "Gifts" : "Notice board · partners";
+    return h(open ? "a" : "div", { class: "pt-place-row" + (open ? "" : " locked") + (beat ? " beat" : ""), ...(open ? { href: `#/town/${pl.id}` } : {}) }, [
+      h("span", { class: "pt-place-ic" }, open ? pl.icon : "🔒"), h("span", {}, [h("b", {}, pl.name), h("small", {}, sub)])]);
+  }));
+  wrap.append(map, h("div", { class: "meta-sub pt-map-hint" }, "Tap a place to go there."), list);
 }
 
 // a place: its painted scene, and who's there
