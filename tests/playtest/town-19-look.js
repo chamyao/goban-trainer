@@ -88,6 +88,7 @@ async function run(b, size) {
   console.log(`  pacing (${ROUNDS} rounds): ${[1, 2, 3].map(s => `${names[s]} ${avg(times[s]).toFixed(1)} s avg, ${mx(times[s]).toFixed(1)} s max (${times[s].length})`).join('; ')}`);
   const per = avg([...times[1], ...times[2], ...times[3]]);
   check(!stalls && !retries && per < 6, `the AI seats move without stalls or a lasting "Retry" (${per.toFixed(1)} s a move on average; stalls ${stalls}, Retry up over 2 s ${retries} times)`);
+  check(!flashes, `no "Retry" flashing up between seats (${flashes} in ${ROUNDS} rounds)`);
   if (flashes) note(`"Retry" flashed up ${flashes} times between seats in ${ROUNDS} rounds (shown while no seat is thinking: town.js retry = !P.thinking && !myTurn, between one seat's finally and the next seat's start)`);
   check(tapped === ROUNDS, `your moves by tapping the 19x19 board (${tapped} of ${ROUNDS})`);
   note(`a 19x19 game of about 240 moves has about 180 AI moves: about ${Math.round(per * 180 / 60)} min of AI time, plus your 60 moves`);
@@ -134,8 +135,23 @@ async function run(b, size) {
   if (await acc.count()) { if (touch) await acc.tap(); else await acc.click(); } else await p.evaluate(() => TownPlay.acceptScore());
   await p.waitForTimeout(1200);
   const res = await p.evaluate(() => { const e = document.querySelector('.pt-result'); return { phase: TownPlay.game.phase, result: TownPlay.game.S.result, head: e ? (e.querySelector('.pt-res-head') || {}).textContent : '', text: e ? e.innerText.replace(/\s+/g, ' ').slice(0, 200) : '' }; });
-  check(res.phase === 'finished' && /^[BW]\+\d/.test((res.result || {}).text || '') && /You (won|lost) · [BW]\+/.test(res.head), `the score accepted: the result panel on 19x19 reads the score ("${res.head}"; the game: ${JSON.stringify(res.result)}; ${res.text.slice(0, 120)})`);
+  const short = (res.result || {}).winner === 2 && (await p.evaluate(() => TownPlay.game.S.moves.length)) < 60;
+  check(res.phase === 'finished' && /^[BW]\+\d/.test((res.result || {}).text || '') && /You (won|lost) · [BW]\+/.test(res.head) && (!short || (/Too short to count/.test(res.text) && !/Resigned|resign/.test(res.text))),
+    `the score accepted: the result panel on 19x19 reads the score${short ? ', and "Too short to count" for a game under 60 moves' : ''} ("${res.head}"; ${res.text.slice(0, 140)})`);
   await p.screenshot({ path: path.join(OUT, `${tag}-19-result.png`) });
+  // a real early resign (the Resign button, at move 0): still "Resigned"
+  await start(save({ kids: 1, rivals: 1 }), 'office');
+  await p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });   // (the site's username prompt, on a save with no username)
+  let dialog = '';
+  p.once('dialog', d => { dialog = `${d.type()}: ${d.message()}`; d.accept(); });   // (Resign asks first; a player says yes)
+  const rb = p.locator('#root button', { hasText: /^Resign$/ }).first();
+  if (touch) await rb.tap(); else await rb.click(); await p.waitForTimeout(500);
+  const conf = p.locator('button', { hasText: /^(Resign|Yes|OK|Confirm)/ }).filter({ visible: true });
+  if (await p.evaluate(() => TownPlay.game.phase) !== 'finished' && await conf.count()) { await conf.last().click().catch(() => {}); await p.waitForTimeout(600); }
+  const rr = await p.evaluate(() => { const e = document.querySelector('.pt-result'); return { how: (TownPlay.game.S.result || {}).how, head: e ? (e.querySelector('.pt-res-head') || {}).textContent : '', text: e ? e.innerText.replace(/\s+/g, ' ').slice(0, 160) : '' }; });
+  if (dialog) note(`Resign asked first: "${dialog}"`);
+  check(rr.how === 'resignation' && rr.head === 'Resigned' && /No coins or bond for an early resign/.test(rr.text), `a real early resign still reads "Resigned" ("${rr.head}"; ${rr.text.slice(0, 120)})`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-19-resign.png`) });
   check(!errs.length, `no page errors (${errs.length})`);
   await ctx.close();
 }
