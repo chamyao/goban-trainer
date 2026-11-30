@@ -5089,7 +5089,7 @@ function playGame(g, P = OGSPlay) {
     buttons.push(h("button", { onclick: () => P.resumePlay() }, "Resume play"));
   } else if (g.phase === "finished") {
     buttons.push(h("button", { class: "primary", onclick: () => P.review ? P.review(g, err) : reviewOgsGame(g.id, err) }, "Review this game"));
-    buttons.push(h("button", { onclick: () => { P.game = null; location.hash = "#/play"; } }, "Back to lobby"));
+    if (!P.noLobby) buttons.push(h("button", { onclick: () => { P.game = null; location.hash = "#/play"; } }, "Back to lobby"));   // (Baduk Society: its own "Back to town")
     if (P.finishedButtons) buttons.unshift(...P.finishedButtons(g));
   }
 
@@ -5946,8 +5946,9 @@ async function route() {
   Review.giveBack();   // (a game borrowed by another page)
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   // the stories (#/tk: Three Kingdoms, Misaeng, Red Chamber) wear the site's theme too (the user: "make the tk misaeng etc
-  // have the site theme carry over"); only a Baduk Society match keeps its own painted scene (town.js)
-  Theme.apply(parts[0] === "town" && parts[1] === "play");
+  // have the site theme carry over"); Baduk Society keeps its own look throughout, its painted scenes free of the season's
+  // holly and snow (town.js; the Critic, round 1: three visual languages in a minute)
+  Theme.apply(parts[0] === "town");
   document.body.classList.remove("pt-match", "pt-bright");
   // a story's opening scroll left open when you leave the story (the Library tab, Back) stayed over the page and
   // took its clicks: it goes with the story

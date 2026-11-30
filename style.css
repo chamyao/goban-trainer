@@ -1466,3 +1466,30 @@ body.pt-match.pt-bright { background: linear-gradient(rgba(10,14,24,.42), rgba(1
   .pt-place-row.beat { border-color: #2f9e44; } .pt-place-row.locked { border-color: #bbb; opacity: .8; }
   .pt-place-ic { font-size: 22px; width: 30px; text-align: center; }
 }
+
+/* Baduk Society, from the Critic's round 1: no clock voice in town matches; on phones the partner's fixed portrait sat
+   over the board (her face is in the seat chips), so it stays out there; the talk box reads as a speech panel */
+body.pt-match .byo-voice { display: none; }
+@media (max-width: 700px) { body.pt-match .avatar-fixed { display: none !important; } body.pt-match main { padding-bottom: 16px; } }
+.pt-talkbox { background: #fffdf7; color: #222; border-radius: 12px; border-left: 5px solid #e8590c; padding: 12px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.pt-talkbox b { font-size: 16px; } .pt-talkbox .meta-sub { color: #666; }
+
+/* Baduk Society: stamps, bond bars, the result panel, the Cup */
+.pt-stamps { display: inline-flex; gap: 3px; } .pt-stamps i { font-style: normal; filter: grayscale(1) opacity(.35); } .pt-stamps i.on { filter: none; }
+.pt-champ { font-weight: 700; color: #b8860b; }
+.pt-bond { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.pt-bond-name { font-weight: 600; }
+.pt-bond-bar { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: rgba(0,0,0,.15); overflow: hidden; }
+.pt-bond-bar i { display: block; height: 100%; background: linear-gradient(90deg, #e8590c, #ffb347); }
+.pt-bond.small { font-size: 12px; } .pt-bond.small .pt-bond-bar { width: 54px; }
+.pt-bond small { color: #777; }
+.pt-result { margin: 8px 0; padding: 12px 14px; border-radius: 12px; background: #fffdf7; color: #222; box-shadow: 0 2px 10px rgba(0,0,0,.15); display: flex; flex-direction: column; gap: 7px; }
+.pt-res-head { font-size: 19px; font-weight: 800; } .pt-res-head.won { color: #2f9e44; } .pt-res-head.lost { color: #b8322a; }
+.pt-res-line { display: flex; align-items: center; gap: 4px; } .pt-res-line .pt-face-big { float: none; margin: 0 8px 0 0; }
+.pt-res-their { font-style: italic; color: #555; }
+.pt-res-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 600; }
+.pt-res-up { padding: 5px 9px; border-radius: 8px; background: rgba(232,89,12,.12); color: #8a3a08; font-weight: 600; }
+.pt-res-goal { color: #2f9e44; font-weight: 600; }
+.pt-res-champ { padding: 8px 10px; border-radius: 8px; background: linear-gradient(90deg, #fff4d1, #ffe8a3); color: #5a4100; }
+.pt-cup { margin-bottom: 10px; border: 2px solid #d4a63a; }
+.pt-pair.rival .pt-tag { border-color: #3b5bdb; }

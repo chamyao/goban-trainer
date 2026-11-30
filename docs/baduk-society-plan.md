@@ -64,3 +64,23 @@ The painted style is the avatar portraits' style, in a modern everyday setting.
 - The art in place: the park painting, figures in the scene, portraits in the talk box and next to the board.
 - More places and pairs, bond rewards, outfits in the shop, 13x13.
 - Syncing (`progress.town`) once the shape settles.
+
+## Story and progression (after the Critic's round 1; the user: "just go for an entertaining game")
+
+- **The arrival:** you've just moved in by the river bridge. Hana sees your go bowls in a moving box: the Society
+  holds its Cup at the end of the season, and she needs a partner. Win a stamp from the pair at each place to enter.
+- **Stamps:** beating a place's pair the first time gives its stamp, shown in the top bar. All four open the
+  **Society Cup** at the hall: three games in a row (the skate crew at their Cup strength, then the go club seniors,
+  then the rival pair). A loss ends the run, and you can enter again any time. Winning the final makes you champion:
+  an ending line, 100 coins and a goal. You can defend the Cup again.
+- **The rival pair, the Blue Hour duo** (Dae-ho, cocky; Mina, cool): met at the skate park after the skate crew, at
+  the go club after the seniors, and in the Cup final (14k/13k, then 11k/10k, then 8k/7k).
+- **Rematch ladder:** each win over a town pair brings them back a rank stronger (up to 5), for 5 more coins each.
+- **Bond tiers:** Acquaintance, Teammate, Friend, Trusted, Close, Kindred, with a bar toward the next level. Each new
+  level has a short scene with that partner, told at the hall ("Talk with Hana ★").
+- **Partners in play:** a line now and then after their own move. "Ask" hints lean toward the partner's style.
+- **The result panel:** the score, the partner's line, the opponents' line, coins, the bond bar, stamps, goals paid,
+  places opened, recruits and Cup progress. After a normal loss there's "Play them again".
+- **Economy:** an early resign or a loss under 20 moves pays nothing; gifts are +1/+3/+8 bond for 5/12/30 coins, one
+  per partner per game played.
+- Tests: `tests/playtest/town-story.js` (the story and the Cup), `tests/playtest/town.js` (the real games).

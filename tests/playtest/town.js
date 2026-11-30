@@ -46,6 +46,13 @@ const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 await p.locator('.pt-gift').first().click();await p.waitForTimeout(300);
 const after=await p.evaluate(()=>JSON.parse(localStorage.getItem('gt-town')));
 check(after.coins===before.coins-5&&after.partners.kai.bond===before.partners.kai.bond+1,'a gift: -5 coins, +1 bond');
+check(await p.locator('.pt-gift').first().isDisabled(),'one gift per partner per game played: the next waits');
+// an early resign pays nothing (the Critic, round 1)
+const r0=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));return [s.coins,s.partners[s.partner].bond];});
+await p.evaluate(()=>{TownPlay.start('kids');TownPlay.resign();});await p.waitForTimeout(300);
+const r1=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));return [s.coins,s.partners[s.partner].bond];});
+check(r1[0]===r0[0]&&r1[1]===r0[1],'an early resign: no coins, no bond ('+JSON.stringify(r0)+' -> '+JSON.stringify(r1)+')');
+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));});
 // hints (one per bond level): ask your partner (a green mark), or guide their next move (you tap it)
 await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gt-town'));s.partner='hana';s.partners.hana.bond=5;s.game=null;localStorage.setItem('gt-town',JSON.stringify(s));});
 await p.evaluate(()=>TownPlay.start('office'));await p.waitForTimeout(600);
