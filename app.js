@@ -2480,6 +2480,11 @@ async function viewLibrary() {
       h("div", { class: "t" }, "Poker · postflop"), h("div", { class: "n" }, "heads-up 100bb hands played from the flop to the river, each decision against a solver; rated like the Stream"),
       h("div", { class: "row" }, [h("span", { class: "badge" }, "solver"), h("span", { class: "cnt" }, prog.pokerElo ? `rating ${prog.pokerElo.r}` : "rated")]),
     ]),
+    // a 6-max sit & go against bots, every hand kept for a solver's check (sng.js)
+    "~sng": () => h("a", { class: "book book-poker", href: "#/sng" }, [
+      h("div", { class: "t" }, "Poker · Sit & Go"), h("div", { class: "n" }, "a 6-max turbo tournament against five bots of different styles; every hand saved"),
+      h("div", { class: "row" }, [h("span", { class: "badge" }, "new"), h("span", { class: "cnt" }, (() => { try { const t = JSON.parse(localStorage.getItem("gt-sng")); return t && t.done.length ? `${t.done.length} played` : "tournament"; } catch { return "tournament"; } })())]),
+    ]),
     // the Stream heads the Tsumego shelf: a book with no end, dealt by the story mode's own rating (viewStream)
     "~stream": () => h("div", { class: "book book-stream", onclick: () => location.hash = "#/stream" }, [
       h("div", { class: "t" }, "Stream"),
@@ -2531,7 +2536,7 @@ async function viewLibrary() {
   for (const [cat, title] of Object.entries(cats))
     shelf(title, [...(cat === "tsumego" ? [show("~stream"), show("~turning"), show("~keymoves")] : []), ...index.filter(b => b.category === cat).map(bookCard)]);
   shelf("Game records", [show("~joseki"), ...GAME_SHELVES.map(([id]) => show(`~games:${id}`))]);
-  shelf("Poker", [show("~poker")]);
+  shelf("Poker", [show("~poker"), show("~sng")]);
 }
 
 // A shelf of game records (data/games/<id>.json): the games by date, a search, and each opens in the Review tab
@@ -5970,6 +5975,7 @@ async function route() {
   else if (parts[0] === "review") viewReview();
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
+  else if (parts[0] === "sng") SNG.view(parts[1]);   // (sng.js: the sit & go)
   else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Baduk Society)
   else if (parts[0] === "town") viewTown(parts[1]);   // (the map, or a place on it: #/town/<place>)
   else if (parts[0] === "ai") viewAI();
