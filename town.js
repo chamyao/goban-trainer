@@ -98,8 +98,8 @@ const TOWN = {
   // other side's area; nothing about walls or frameworks it never measured. The user: "theres also no wall to speak of")
   fight: {
     hana: {
-      attack_me: ["Their group at {where} has no eyes yet. I'm going after it.", "Their group at {where} is in trouble. My turn to push.", "Their {where} stones look thin. Let's see how they answer.", "Pressure on {where}. Your move next, don't let up."],
-      attack_you: ["Good move. Their group at {where} is in trouble now.", "Their group at {where} has no home yet. Nice.", "That hurt them at {where}.", "Ooh, {where} is wobbling. Keep going.", "I see it. Their {where} group is under pressure."],
+      attack_me: ["Their group at {where} has no eyes yet. I'm going after it.", "Their group at {where} is in trouble. My turn to push.", "Their stones at {where} look thin. Let's see how they answer.", "Pressure on {where}. They have to answer that."],
+      attack_you: ["Good move. Their group at {where} is in trouble now.", "Their group at {where} has no home yet. Nice.", "That hurt them at {where}.", "Ooh, {where} is wobbling. Keep going.", "I see it. Their group at {where} is under pressure."],
       threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in.", "They're leaning on {where}. That group needs some help.", "Our group at {where} is getting squeezed.", "I don't like how {where} looks. It's thin."],
       run_me: ["I'm taking our group at {where} out.", "Out we go from {where}.", "{where} needs air. I'm jumping out."],
       run_you: ["Good, out of there.", "Yes, out into the open. Phew."],
@@ -138,7 +138,7 @@ const TOWN = {
       invaded: ["Someone's in our yard at {where}. Kick them out.", "They dared to come in at {where}. Let's teach them."],
     },
     yuna: {
-      attack_me: ["Their group at {where} has no eyes. I'm closing it in.", "I'm drawing a line around {where}.", "Their {where} group looks unfinished. Let's push it."],
+      attack_me: ["Their group at {where} has no eyes. I'm closing it in.", "I'm drawing a line around {where}.", "Their group at {where} looks unfinished. Let's push it."],
       attack_you: ["Lovely, their group at {where} is in trouble.", "Nice stroke. {where} is homeless now.", "Beautiful, {where} is boxed in a little more.", "That move squeezes {where}.", "Yes, {where} is struggling."],
       threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes.", "The lines around {where} are closing.", "{where} is being boxed in by them.", "Hmm, {where} is getting smaller."],
       run_me: ["Bringing {where} out to the open canvas.", "A jump out. Room to breathe."],
