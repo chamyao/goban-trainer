@@ -1,0 +1,51 @@
+--- 1280x800 (1280px)
+ok   office, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.7903256231027751,"3":-0.965672911026907})
+ok   office: from move 100, within a few of their turns (at move 109)
+ok   office: "Mr. Park and Ms. Ito resign." (status: "Mr. Park and Ms. Ito resign. You won! +20 coins. Hana: "We read each other well today!"")
+ok   office: the result panel "You won · B+R" ("You won · B+R")
+ok   office: paid as a win: coins 100 → 120 (+20), bond 2 → 3, office beaten 0 → 1
+ok   office: the stamps 2 → 3
+ok   rivals, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.9124162126738887,"3":-0.7527435642858344})
+ok   rivals: from move 100, within a few of their turns (at move 109)
+ok   rivals: "Dex and Rio resign." (status: "Dex and Rio resign. You won! +15 coins. Hana: "We read each other well today!"")
+ok   rivals: the result panel "You won · B+R" ("You won · B+R")
+ok   rivals: paid as a win: coins 100 → 115 (+15), bond 2 → 3, rivals beaten 0 → 1
+ok   rivals: the stamps 1 → 2
+ok   club, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.9547161131517786,"3":-0.8839721844400007})
+ok   club: from move 100, within a few of their turns (at move 109)
+ok   club: "Mr. Oh and Mrs. Han resign." (status: "Mr. Oh and Mrs. Han resign. You won! +30 coins. Hana: "We read each other well today!"")
+ok   club: the result panel "You won · B+R" ("You won · B+R")
+ok   club: paid as a win: coins 100 → 130 (+30), bond 2 → 3, club beaten 0 → 1
+ok   club: the stamps 3 → 4 (the Cup open)
+NOTE club: the panel says: "You won · B+R Hana: "We read each other well today!" "Hmph. In my day... no. Well played. The club's door is open to you." 🪙 +30 Bond 1 · Teammate 3/5 Stamp collected! (4/4) Yuna wants to team up with you! Meet at the hall. All four stamps! The Society Cup is"
+ok   town, lost for them from move 60: no resignation before move 100 (play at move 124; "down" reached 0 by move –)
+NOTE town from 60: still playing at move 124
+ok   town 19x19, won for them: no resignation over moves 104–128 ("down" 0)
+ok   town 9x9, lost for them: no resignation (stone removal at move 43)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+ok   office, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.7926596082284716,"3":-0.9749682394450955})
+ok   office: from move 100, within a few of their turns (at move 109)
+ok   office: "Mr. Park and Ms. Ito resign." (status: "Mr. Park and Ms. Ito resign. You won! +20 coins. Hana: "We read each other well today!"")
+ok   office: the result panel "You won · B+R" ("You won · B+R")
+ok   office: paid as a win: coins 100 → 120 (+20), bond 2 → 3, office beaten 0 → 1
+ok   office: the stamps 2 → 3
+ok   rivals, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.9124162126738887,"3":-0.7969051307673085})
+ok   rivals: from move 100, within a few of their turns (at move 109)
+ok   rivals: "Dex and Rio resign." (status: "Dex and Rio resign. You won! +15 coins. Hana: "We read each other well today!"")
+ok   rivals: the result panel "You won · B+R" ("You won · B+R")
+ok   rivals: paid as a win: coins 100 → 115 (+15), bond 2 → 3, rivals beaten 0 → 1
+ok   rivals: the stamps 1 → 2
+ok   club, lost for them: they resign (finished, {"winner":1,"how":"resignation","text":"B+R"} at move 109; streak 0,0,0,0,1,1,2,2,3,3; last values {"1":-0.9547161131517786,"3":-0.8839721844400007})
+ok   club: from move 100, within a few of their turns (at move 109)
+ok   club: "Mr. Oh and Mrs. Han resign." (status: "Mr. Oh and Mrs. Han resign. You won! +30 coins. Hana: "We read each other well today!"")
+ok   club: the result panel "You won · B+R" ("You won · B+R")
+ok   club: paid as a win: coins 100 → 130 (+30), bond 2 → 3, club beaten 0 → 1
+ok   club: the stamps 3 → 4 (the Cup open)
+NOTE club: the panel says: "You won · B+R Hana: "We read each other well today!" "Hmph. In my day... no. Well played. The club's door is open to you." 🪙 +30 Bond 1 · Teammate 3/5 Stamp collected! (4/4) Yuna wants to team up with you! Meet at the hall. All four stamps! The Society Cup is"
+ok   town, lost for them from move 60: no resignation before move 100 (play at move 124; "down" reached 0 by move –)
+NOTE town from 60: still playing at move 124
+ok   town 19x19, won for them: no resignation over moves 104–128 ("down" 0)
+ok   town 9x9, lost for them: no resignation (stone removal at move 43)
+ok   no console or page errors (0)
+resign-look: all ok
