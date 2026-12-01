@@ -1,0 +1,14 @@
+NOTE A's season: Ayla: score 44, coins 245, beat club,kids,office,rival1,rivals, bond 6, stamps 4, cup {"round":1}, a game vs club at move 4
+ok   A synced up: the server holds a progress row
+ok   B, a fresh browser offline: the intro, a new season to start
+NOTE B's new season (newer, offline): Bo: score 0, coins 0, beat -, bond 0, stamps 0, cup null, a game vs kids at move 1
+ok   B after its sync: A's season (Ayla: score 44, coins 245, beat club,kids,office,rival1,rivals, bond 6, stamps 4, cup {"round":1}, a game vs club at move 4)
+ok   B's own new season kept aside in gt-town-prev (Bo with a game)
+ok   A after syncing: its season intact (Ayla: score 44, coins 245, beat club,kids,office,rival1,rivals, bond 6, stamps 4, cup {"round":1}, a game vs club at move 4)
+ok   A's game under way still resumes after the sync (vs club, move 4, #/town/play)
+ok   B reloaded: the map with A's season, no intro ({"intro":false,"s":"Ayla"})
+FAIL equal progress (score 44): the newer save in both (A Ayla, B Ayla)
+NOTE starting over: the season cleared and the page reloaded (the sync pulls on load): no intro, the season "Veteran" back
+NOTE after the new start and a sync: "Veteran" (Veteran: score 43, coins 300, beat kids,office,rivals, bond 0, stamps 3, cup null); the old season CAME BACK: a player can't start over while the old one is on the server
+ok   no page errors (0)
+town-sync-look: 1 failed
