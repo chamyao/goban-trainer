@@ -120,6 +120,29 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
     check(calls === 5, `heads-up, you all-in for 15 from the big blind, the bot (${label}) in the small blind, 5 more to call into 25: it calls (${acts.join(' ')})`);
   }
 
+  // ---- 4c. a bet into a big pot (sng.js v10: a bot always calls 10% of the pot or less, on every street): a bot with
+  // nothing (7-2 on A-K-9-5-3) facing your flop bet of 20, 40, a third of the pot and two-thirds, 20 deals each; the
+  // preflop scripted (you raise to 200, the bot calls), the flop its own
+  const airCalls = {};
+  for (const [lbl, bet] of [['20 (min)', 20], ['40', 40], ['1/3 pot', 133], ['2/3 pot', 267]]) {
+    let c = 0, n = 0;
+    for (let k = 0; k < 20; k++) {
+      T = table([3000, 0, 0, 3000, 0, 0], 0); T.handNo = 0;   // (you on the button: you act first preflop, last after)
+      rig([['7c', '2d'], ['Qh', 'Jh']], ['Ah', 'Kd', '9s', '5c', '3h']);   // (the bot, seat 3, the big blind, dealt first)
+      ctx.__script = (s2, lr, H) => H.street === 'pre' ? { a: 'c' } : null;
+      ctx.__hero = (s2, lr, H) => H.street === 'pre' ? { a: 'r', to: 200 } : H.street === 'flop' && !H.actions.some(x => x.st === 'flop' && x.s === 0) ? { a: 'r', to: bet } : { a: E.cur() > H.bet[s2] ? 'f' : 'x' };
+      await E.playHand(); const h5 = E.T.hands[E.T.hands.length - 1];
+      // (only where the bot checked and your bet was that size: a bot that bet first made yours a raise)
+      const hb = h5.actions.findIndex(y => y.st === 'flop' && y.s === 0 && y.a === 'b' && y.to === bet);
+      const a = hb < 0 ? null : h5.actions.slice(hb + 1).find(x => x.st === 'flop' && x.s === 3);
+      if (a) { n++; if (a.a === 'c' || a.a === 'r') c++; else if (process.env.DEBUG_AIR) console.log('     fold: ' + h5.actions.map(x => `${x.st} ${x.s} ${x.a}${x.to != null ? ' ' + x.to : ''}`).join(', ')); }
+    }
+    airCalls[lbl] = `${c}/${n}`;
+  }
+  note(`a bot with nothing facing your flop bet into a pot of 400 calls: ${Object.entries(airCalls).map(([k, v]) => `${k}: ${v}`).join(', ')}`);
+  check(airCalls['20 (min)'].split('/')[0] === airCalls['20 (min)'].split('/')[1], `a bet of 10% of the pot or less is always called (v10) (${airCalls['20 (min)']})`);
+  check(+airCalls['2/3 pot'].split('/')[0] < +airCalls['2/3 pot'].split('/')[1], `but a real bet is folded to with nothing, at least sometimes (2/3 pot: ${airCalls['2/3 pot']} called)`);
+
   // ---- 5. whole tournaments with the real bots: you play a simple plan; after every hand the chips, the levels;
   // at the end the places
   const N = +(process.argv[2] || 30);
