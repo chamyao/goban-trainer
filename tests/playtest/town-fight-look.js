@@ -40,12 +40,12 @@ async function run(b, size) {
   await p.evaluate(id => TownPlay.start(id), pairId); await p.waitForTimeout(1500); await hideAuth();
   // the page's own log: each move's landing (time, seat), each new line, each new reading
   await p.evaluate(() => {
-    window.__L = { moves: [], lines: [], reads: [] }; let n = -1, bub = null, fl = null;
+    window.__L = { moves: [], lines: [], reads: [], clears: [] }; let n = -1, bub = null, fl = null;
     const R = e => { if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; };
     const weak = () => { const fr = TownPlay.reader && TownPlay.reader.last; if (!fr) return null; return { n: fr.n, groups: fr.dragons.filter(d => d.status !== 'safe').map(d => ({ color: d.color === BLACK ? 'B' : 'W', status: d.status, enclosed: !!d.enclosed, size: d.stones.length, where: FightRead.where(d, fr.sz) })) }; };
     window.__LI = setInterval(() => { const g = TownPlay.game; if (!g) return;
       const k = g.S.moves.length; if (k !== n) { window.__L.moves.push([k, performance.now(), k ? g.seat(k - 1) % 4 : -1, g.S.moves[k - 1] || null]); n = k; }
-      const B = TownPlay.bubble; if (B && B !== bub) { const el = document.querySelector('.pt-bubble'); window.__L.lines.push({ n: k, k: B.k, text: B.text, fight: B.fight || null, weak: weak(), box: R(el), board: R(document.querySelector('#root .board-card svg')), card: R(document.querySelector('#root .rv-actions')), vw: innerWidth }); } bub = B;
+      const B = TownPlay.bubble; if (!B && bub) window.__L.clears.push({ n: k, text: bub.text }); if (B && B !== bub) { const el = document.querySelector('.pt-bubble'); window.__L.lines.push({ n: k, k: B.k, text: B.text, fight: B.fight || null, weak: weak(), box: R(el), board: R(document.querySelector('#root .board-card svg')), card: R(document.querySelector('#root .rv-actions')), vw: innerWidth }); } bub = B;
       const F = TownPlay.fightLog; if (F && F !== fl) window.__L.reads.push({ n: k, at: performance.now(), log: F }); fl = F;
     }, 40); });
   const S = () => p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn && !TownPlay.thinking, phase: g.phase, offer: !!document.querySelector('.pt-say.pt-offer') }; });
@@ -82,6 +82,15 @@ async function run(b, size) {
   const rep = Object.entries(counts).filter(([, c]) => c > 1);
   for (const l of L.lines) console.log(`     move ${l.n}${l.fight ? ` [${l.fight}]` : ' [talk]'}: "${l.text}"  ·  reader at ${l.weak ? l.weak.n : '–'}: ${l.weak ? l.weak.groups.map(g => `${g.color}${g.size} ${g.status}${g.enclosed ? ' shut-in' : ''} @${g.where}`).join('; ') || 'no weak groups' : 'no reading'}`);
   note(`${L.lines.length} lines, ${L.lines.filter(l => l.fight).length} from the fight; repeated: ${rep.length ? rep.map(([t, c]) => `"${t}" ×${c}`).join(', ') : 'none'}`);
+  // how long each line stayed up (moves): until the next line or its clearing
+  const shown = L.lines.map((l, i) => { const nx = L.lines[i + 1], cl = L.clears.find(c => c.n >= l.n && c.text === l.text); const end = Math.min(nx ? nx.n : Infinity, cl ? cl.n : Infinity); return { l, moves: end === Infinity ? null : end - l.n }; });
+  const talkUp = shown.filter(x => !x.l.fight && x.moves != null), shortTalk = talkUp.filter(x => x.moves < 3);
+  console.log(`     each line up for (moves): ${shown.map(x => `${x.l.n}${x.l.fight ? '' : 't'}:${x.moves == null ? 'end' : x.moves}`).join(' ')}`);
+  check(!shortTalk.length, `small talk stays up (${talkUp.length ? talkUp.map(x => x.moves).join(', ') : 'none'} moves; under 3: ${shortTalk.length ? shortTalk.map(x => 'move ' + x.l.n).join(', ') : 'none'})`);
+  const tf = L.lines.map((l, i) => i && !L.lines[i - 1].fight && l.fight && l.n - L.lines[i - 1].n < 4 ? `${L.lines[i - 1].n}→${l.n} [${l.fight}]` : null).filter(Boolean);
+  check(!tf.length, `no small talk then a fight line within 4 moves (${tf.length ? tf.join(', ') : 'none'})`);
+  const bad = L.lines.filter(l => /\bTheir the\b|\b(?:at|in|from|to) the the\b/i.test(l.text));
+  check(!bad.length, `the wording: no "Their the …" (${bad.length ? bad.map(l => `"${l.text}"`).join(', ') : 'none'}; "Their group at": ${L.lines.filter(l => /Their group at/.test(l.text)).length})`);
   const gapsL = L.lines.map((l, i) => i ? l.n - L.lines[i - 1].n : null).filter(x => x != null);
   check(gapsL.every(x => x >= 2), `at most a line a round (the closest two ${gapsL.length ? Math.min(...gapsL) : '–'} moves apart)`);
   const ovl = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
