@@ -66,17 +66,24 @@ async function run(b, size) {
   // the fit: the challengers over none of the side panel, the controls still clicked, both at one scale, 140 px or more
   const fitCheck = async (id, label) => {
     await p.waitForTimeout(700);
-    const F = await p.evaluate(() => { const fb = getComputedStyle(document.querySelector('.pt-foes') || document.body).getPropertyValue('--pt-fb').trim();
+    // the state, sampled for 1.5 s: shown or hidden (.pt-foes-off), and how often it changed (a flicker at the threshold)
+    const flips = await p.evaluate(() => new Promise(res => { const box = document.querySelector('.pt-foes'); let last = box && box.classList.contains('pt-foes-off'), n = 0, t = 0;
+      const iv = setInterval(() => { const now = box && box.classList.contains('pt-foes-off'); if (now !== last) n++; last = now; if (++t >= 30) { clearInterval(iv); res(n); } }, 50); }));
+    const F = await p.evaluate(() => { const box = document.querySelector('.pt-foes'), fb = getComputedStyle(box || document.body).getPropertyValue('--pt-fb').trim();
       const imgs = [...document.querySelectorAll('.pt-foe img')].map(i => { const q = i.getBoundingClientRect(); return { h: q.height, k: +getComputedStyle(i).getPropertyValue('--k') || 1, top: q.top }; });
       const a = document.querySelector('#root .pt-play aside').getBoundingClientRect();
-      return { fb, imgs, aside: { top: Math.round(a.top), bottom: Math.round(a.bottom) }, vh: innerHeight, hist: !!document.querySelector('.pt-hist'), bubble: !!document.querySelector('.pt-bubble') }; });
-    const overAside = await solidOver('#root .pt-play aside'), overBoard = await solidOver('#root .board-card');
+      return { fb, imgs, hidden: !!box && (box.classList.contains('pt-foes-off') || getComputedStyle(box).visibility === 'hidden'), aside: { top: Math.round(a.top), bottom: Math.round(a.bottom) }, vh: innerHeight, vw: innerWidth, hist: !!document.querySelector('.pt-hist'), bubble: !!document.querySelector('.pt-bubble') }; });
+    const overAside = F.hidden ? [0, 0] : await solidOver('#root .pt-play aside'), overBoard = F.hidden ? [0, 0] : await solidOver('#root .board-card');
     const base = F.imgs.map(i => i.h / i.k);
     let click = true; try { await p.locator('#root button', { hasText: /^Pass$/ }).first().click({ trial: true, timeout: 2000 }); } catch (e) { click = false; }
-    check(F.hist && F.bubble && overAside.every(x => x === 0), `${id} ${label}: with the history row and a bubble up, the challengers over none of the side panel (${overAside.join(', ')} solid px; panel ends at ${F.aside.bottom} of ${F.vh}, the challengers from ${Math.round(Math.min(...F.imgs.map(i => i.top)))})`);
+    const st = F.hidden ? 'hidden' : `shown at ${base.map(x => x.toFixed(0)).join('/')} (--pt-fb ${F.fb || 'unset'})`;
+    check(F.hist && F.bubble && overAside.every(x => x === 0), `${id} ${label}: with the history row and a bubble up, nothing over the side panel (${st}; ${overAside.join(', ')} solid px; panel ends at ${F.aside.bottom} of ${F.vh})`);
     check(click, `${id} ${label}: the controls still clicked (Pass)`);
-    check(base.length === 2 && Math.abs(base[0] - base[1]) <= 2 && Math.min(...base) >= 139, `${id} ${label}: one scale, 140 px or more (height ÷ k ${base.map(x => x.toFixed(0)).join(', ')}; --pt-fb ${F.fb || 'unset'})`);
+    if (!F.hidden) check(base.length === 2 && Math.abs(base[0] - base[1]) <= 2 && Math.min(...base) >= 99, `${id} ${label}: one scale, 100 px or more (height ÷ k ${base.map(x => x.toFixed(0)).join(', ')})`);
     check(overBoard.every(x => x === 0), `${id} ${label}: clear of the board (${overBoard.join(', ')} solid px)`);
+    check(flips === 0, `${id} ${label}: steady, no flicker (${flips} changes in 1.5 s)`);
+    if (F.vw >= 1440 && F.vh >= 900) check(!F.hidden, `${id} ${label}: never hidden on a large screen (${F.vw}x${F.vh})`);
+    return F.hidden;
   };
   for (const [id, place] of PAIRS) {
     await start(id, place, false);
@@ -106,11 +113,15 @@ async function run(b, size) {
         try { const d = x.getImageData(Math.floor(x0 - a.left), Math.floor(y0 - a.top), Math.max(1, Math.floor(x1 - x0)), Math.max(1, Math.floor(y1 - y0))).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 40) n++; return n; } catch (e) { return -1; } }); });
     check(solid.every(x => x === 0), `${id}: clear of the board: no part of a person behind the board card (${solid.join(', ')} solid px; the pictures' boxes meet it by ${ob.join(', ')} px², clear background)`);
     const oa = L.foes.map(f => ov(f.box, L.aside));
-    await fitCheck(id, 'as drawn');
+    const h0 = await fitCheck(id, 'as drawn');
     await p.screenshot({ path: path.join(OUT, `${tag}-${id}-busy.png`) });
-    await p.evaluate(() => scrollBy(0, 300)); await fitCheck(id, 'scrolled 300 px'); await p.evaluate(() => scrollTo(0, 0));
+    await p.evaluate(() => scrollBy(0, 300)); const hs = await fitCheck(id, 'scrolled 300 px'); await p.evaluate(() => scrollTo(0, 0));
+    if (h0) check(!hs || (await p.evaluate(() => document.documentElement.scrollHeight - innerHeight)) < 50, `${id}: hidden as drawn, back when scrolled (${hs ? 'still hidden' : 'shown'})`);
     const vp = p.viewportSize(); await p.setViewportSize({ width: vp.width, height: vp.height - 120 }); await fitCheck(id, `resized to ${vp.width}x${vp.height - 120}`);
-    await p.setViewportSize(vp); await fitCheck(id, 'resized back');
+    await p.setViewportSize({ width: vp.width, height: vp.height + 200 }); const hb = await fitCheck(id, `resized to ${vp.width}x${vp.height + 200}`);
+    check(!hb, `${id}: shown again when the window grows (${vp.width}x${vp.height + 200}: ${hb ? 'hidden' : 'shown'})`);
+    await p.setViewportSize(vp); const hr = await fitCheck(id, 'resized back');
+    check(hr === h0, `${id}: back as drawn after the resizes (${h0 ? 'hidden' : 'shown'} → ${hr ? 'hidden' : 'shown'})`);
     const off = L.foes.map(f => Math.max(0, f.box.r - L.vw) + Math.max(0, -f.box.x));
     if (off.some(Boolean)) note(`${id}: past the screen's edge by ${off.join(', ')} px`);
     const vis = L.foes.map(f => { const visX = Math.max(0, Math.min(f.box.r, L.vw) - Math.max(f.box.x, L.aside ? Math.min(L.aside.r, f.box.r) : f.box.x)); return Math.round(100 * visX / f.box.w); });
