@@ -44,8 +44,8 @@ async function run(b, size) {
       const mv = []; let k = 0; for (let i = 0; i < N; i++) mv.push(isStone(i) && k < pts.length ? pts[k++] : [-1, -1]); return mv; }`;
 
   // ---- Baduk Society
-  const town = async (pairId, place, N, lostForThem, extra) => {
-    await p.evaluate(s => { localStorage.setItem('gt-town', JSON.stringify(s)); localStorage.setItem('gt-username', 'playtest-town'); }, save());
+  const town = async (pairId, place, N, lostForThem, extra, sv = save()) => {
+    await p.evaluate(s => { localStorage.setItem('gt-town', JSON.stringify(s)); localStorage.setItem('gt-username', 'playtest-town'); }, sv);
     await p.goto(BASE + `#/town/${place}`); await p.reload(); await ready(); await hideAuth();
     await p.evaluate(([id, N, lost, SETUP]) => { TownPlay.start(id); const g = TownPlay.game, setup = eval(SETUP);
       // seats: 0 you (Black), 1 them, 2 your partner (Black), 3 them; their seats pass (lost for them) or yours do
@@ -55,8 +55,8 @@ async function run(b, size) {
     const log = []; let res = null;
     const t0 = Date.now(), cap = N + extra;
     while (Date.now() - t0 < 8 * 60000) {
-      const s = await p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn && !TownPlay.thinking, phase: g.phase, down: g.S.down || 0, result: g.S.result, status: TownPlay.status }; });
-      if (log.length === 0 || log[log.length - 1].n !== s.n) log.push({ n: s.n, down: s.down });
+      const s = await p.evaluate(() => { const g = TownPlay.game; return { n: g.S.moves.length, my: g.myTurn && !TownPlay.thinking, phase: g.phase, down: g.S.down || 0, vals: JSON.stringify(g.S.vals || null), result: g.S.result, status: TownPlay.status }; });
+      if (log.length === 0 || log[log.length - 1].n !== s.n) log.push({ n: s.n, down: s.down, vals: s.vals });
       if (s.phase !== 'play') { res = s; break; }
       if (s.n >= cap) { res = s; break; }
       if (await p.locator('.pt-say.pt-offer').count()) await p.locator('.pt-say.pt-offer button', { hasText: 'Keep playing' }).click({ force: true }).catch(() => {});
@@ -66,19 +66,29 @@ async function run(b, size) {
     return { res, log };
   };
   if (want('town')) {
-    // lost for them from move 100
-    const st0 = save();
-    let { res, log } = await town('office', 'plaza', 100, true, 40);
-    await p.waitForTimeout(1500);
-    const panel = await p.evaluate(() => { const e = document.querySelector('.pt-result'); return e ? e.innerText.replace(/\s+/g, ' ').slice(0, 240) : ''; });
-    const st = await p.evaluate(() => JSON.parse(localStorage.getItem('gt-town')));
-    const stTxt = await p.evaluate(() => (document.querySelector('.pt-play') || document.body).innerText);
-    check(res && res.phase === 'finished' && res.result && res.result.how === 'resignation' && res.result.text === 'B+R', `town 19x19, lost for them: they resign (${res ? `${res.phase}, ${JSON.stringify(res.result)} at move ${res.n}` : 'no end'}; their "down" count ${log.map(l => l.down).join(',')})`);
-    check(res && res.n >= 100 && res.n <= 120, `town: after move 100, within a few of their turns (at move ${res && res.n})`);
-    check(/Mr\. Park and Ms\. Ito resign\./.test(stTxt) || /Mr\. Park and Ms\. Ito resign\./.test(res && res.status || ''), `town: "Mr. Park and Ms. Ito resign." (status: "${res && res.status}")`);
-    check(/You won|won/i.test(panel), `town: the result panel a win ("${panel}")`);
-    check(st.coins === st0.coins + 20 && st.partners.hana.bond === 3 && st.beat.office === 1, `town: paid as a win: coins ${st0.coins} → ${st.coins} (+20), bond 2 → ${st.partners.hana.bond}, the office stamp ${st.beat.office ? 'won' : 'not won'}`);
-    await p.screenshot({ path: path.join(OUT, `${tag}-town-resigned.png`) });
+    // lost for them from move 100, each 19x19 pair: they resign, a win paid
+    const PAIRS19 = [['office', 'plaza', 'Mr. Park and Ms. Ito', { kids: 1, rivals: 1 }], ['rivals', 'skate', 'Dex and Rio', { kids: 1 }], ['club', 'club', 'Mr. Oh and Mrs. Han', { kids: 1, rivals: 1, office: 1 }]];
+    for (const [id, place, who, beat] of PAIRS19) {
+      const st0 = { ...save(), beat: { ...beat }, won: Object.keys(beat).length };
+      const coins = await p.evaluate(id => (Town.pair(id) || {}).coins, id).catch(() => null);
+      let { res, log } = await town(id, place, 100, true, 40, st0);
+      await p.waitForTimeout(1500);
+      const panel = await p.evaluate(() => { const e = document.querySelector('.pt-result'); return e ? e.innerText.replace(/\s+/g, ' ').slice(0, 260) : ''; });
+      const head = await p.evaluate(() => { const e = document.querySelector('.pt-res-head, .pt-result h3, .pt-result b'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; });
+      const st = await p.evaluate(() => JSON.parse(localStorage.getItem('gt-town')));
+      const stamps = await p.evaluate(s => Town.stamps(s), st), stamps0 = await p.evaluate(s => Town.stamps(s), st0);
+      const stTxt = await p.evaluate(() => (document.querySelector('.pt-play') || document.body).innerText);
+      const last = log[log.length - 1] || {};
+      check(res && res.phase === 'finished' && res.result && res.result.how === 'resignation' && res.result.text === 'B+R', `${id}, lost for them: they resign (${res ? `${res.phase}, ${JSON.stringify(res.result)} at move ${res.n}` : 'no end'}; streak ${log.map(l => l.down).join(',')}; last values ${last.vals})`);
+      check(res && res.n >= 100 && res.n <= 120, `${id}: from move 100, within a few of their turns (at move ${res && res.n})`);
+      check(new RegExp(who.replace(/\./g, '\\.') + ' resign\\.').test(stTxt + ' ' + (res && res.status || '')), `${id}: "${who} resign." (status: "${res && res.status}")`);
+      check(/You won · B\+R/.test(panel) || /You won · B\+R/.test(head), `${id}: the result panel "You won · B+R" ("${head || panel}")`);
+      check(coins && st.coins === st0.coins + coins && st.partners.hana.bond === 3 && st.beat[id] === (beat[id] || 0) + 1, `${id}: paid as a win: coins ${st0.coins} → ${st.coins} (+${coins}), bond 2 → ${st.partners.hana.bond}, ${id} beaten ${beat[id] || 0} → ${st.beat[id]}`);
+      check(stamps === stamps0 + (beat[id] ? 0 : 1), `${id}: the stamps ${stamps0} → ${stamps}${stamps >= 4 && stamps0 < 4 ? ' (the Cup open)' : ''}`);
+      if (stamps >= 4 && stamps0 < 4) note(`${id}: the panel says: "${panel}"`);
+      await p.screenshot({ path: path.join(OUT, `${tag}-${id}-resigned.png`) });
+    }
+    let res, log;
     // lost for them from move 60: not before move 100
     ({ res, log } = await town('office', 'plaza', 60, true, 64));
     const early = log.filter(l => l.n < 100 && l.down >= 4);
