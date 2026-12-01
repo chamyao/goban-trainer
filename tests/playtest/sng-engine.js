@@ -143,7 +143,7 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
       const total = Object.values(hd2.stacks0).reduce((a, b) => a + b, 0);
       if (total !== 9000) bad.push(`t${t} hand ${hd2.no}: ${total}`);
       const lv = Math.floor((hd2.no - 1) / E.PER_LEVEL), want = E.LEVELS[Math.min(E.LEVELS.length - 1, lv)];
-      if (hd2.sb !== want[0] || hd2.bb !== want[1] || hd2.level !== lv + 1) levels.push(`t${t} hand ${hd2.no}: ${hd2.sb}/${hd2.bb} level ${hd2.level}`);
+      if (hd2.sb !== want[0] || hd2.bb !== want[1] || hd2.level !== Math.min(lv + 1, E.LEVELS.length))   // (the label stops at the last level) levels.push(`t${t} hand ${hd2.no}: ${hd2.sb}/${hd2.bb} level ${hd2.level}`);
       if (Object.keys(hd2.stacks0).length === 2) { hu.hands++; const sbBy = hd2.actions.find(a => a.a === 'sb'); if (!sbBy || hd2.pos[sbBy.s] !== 'BTN') hu.wrong++; }
       const won = Object.values(hd2.won || {}).reduce((a, b) => a + b, 0), put = hd2.actions.reduce((a, x) => a, 0);
     }

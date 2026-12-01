@@ -152,8 +152,21 @@ async function run(b, size) {
 
   // 5. played to the end by tapping: fold, but check when free, call now and then
   const t0 = Date.now(); let taps = 0;
+  // at each of your turns: nothing of the table (names, stacks, the pot, the bets) under the bar; between them, while the
+  // bots act, the page not jumping; and while it isn't your turn, the lower seats reachable
+  const coverAt = [], jumps = [], unreach = []; let turns = 0;
+  const cover = () => p.evaluate(() => { const ctrl = document.querySelector('.sng-ctrl'); if (!ctrl) return null; const c = ctrl.getBoundingClientRect(); if (c.height < 10) return null;
+    const hit = []; for (const e of document.querySelectorAll('.sng-seat .sng-name, .sng-seat .sng-stack, .sng-pot, .sng-bet')) { const q = e.getBoundingClientRect(); if (q.width < 1) continue;
+      const o = Math.max(0, Math.min(q.right, c.right) - Math.max(q.left, c.left)) * Math.max(0, Math.min(q.bottom, c.bottom) - Math.max(q.top, c.top));
+      const off = q.bottom > innerHeight + 1 || q.top < -1; if (o > 4 || off) hit.push((e.closest('.sng-seat') ? e.closest('.sng-seat').querySelector('.sng-name').textContent.split(/\s/)[0] + ' ' : '') + e.className.replace('sng-', '') + (off ? ' (off screen)' : '')); }
+    return { hit, y: Math.round(scrollY), street: SNG._state().H && SNG._state().H.street }; });
+  let lastY = null;
   for (;;) {
+    // (while the bots act: the scroll position sampled)
+    for (let i = 0; i < 8; i++) { const st = await p.evaluate(() => ({ y: Math.round(scrollY), wait: typeof SNG !== 'undefined' && !!SNG._state().waiting })); if (st.wait) break; if (lastY != null && Math.abs(st.y - lastY) > 2) jumps.push(`${lastY}→${st.y}`); lastY = st.y; await p.waitForTimeout(120); }
+    if (turns === 2 && touch) { const r = await p.evaluate(() => { scrollTo(0, document.documentElement.scrollHeight); const out = []; for (const e of document.querySelectorAll('.sng-seat')) { const q = e.getBoundingClientRect(); if (q.bottom > innerHeight + 1) out.push(e.querySelector('.sng-name').textContent); } return out; }); if (r.length) unreach.push(...r); }
     q = await waitFor(q => q.wait || q.over, 120000);
+    if (q.wait && !q.over) { await p.waitForTimeout(250); const cv = await cover(); turns++; if (cv && cv.hit.length) coverAt.push(`turn ${turns} (${cv.street}): ${cv.hit.join(', ')}`); lastY = cv ? cv.y : null; }
     if (q.over || !q.wait || Date.now() - t0 > 12 * 60000) break;
     const btns = await p.evaluate(() => [...document.querySelectorAll('.sng-ctrl button')].map(b => b.textContent.trim()));
     const checkB = btns.find(t => t === 'Check'), callB = btns.find(t => /^Call \d+$/.test(t));
@@ -162,7 +175,10 @@ async function run(b, size) {
     if (taps === 3) await p.evaluate(() => SNG._speed('fast'));   // (the bots quicker from here)
     await p.waitForTimeout(150);
   }
-  await p.waitForSelector('.sng-over', { timeout: 120000 }).catch(() => {});   // (when you're out, the bots finish it unseen first)
+  await p.waitForSelector('.sng-over', { timeout: 120000 }).catch(() => {});
+  check(!coverAt.length, `at each of your ${turns} turns nothing of the table under the bar or off screen (${coverAt.length ? coverAt.slice(0, 4).join(' | ') : 'all clear'})`);
+  check(!jumps.length, `the page doesn't jump while the bots act (${jumps.length ? jumps.slice(0, 6).join(', ') : 'steady'})`);
+  if (touch) check(!unreach.length, `while it isn't your turn the lower seats can be scrolled to (${unreach.join(', ') || 'all reachable'})`);   // (when you're out, the bots finish it unseen first)
   const fin = await p.evaluate(() => { const e = document.querySelector('.sng-over'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; });
   const done = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')); return st.done[0] ? { place: st.done[0].place, prize: st.done[0].prize, hands: st.done[0].hands.length, cur: !!st.cur } : null; });
   check(!!done && /You (won the tournament|finished \d)/.test(fin), `played to the end (${taps} taps): "${fin.slice(0, 160)}"`);
