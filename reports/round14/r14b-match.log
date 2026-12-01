@@ -1,0 +1,100 @@
+--- 1024x768 (1024x768)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 10,737 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   the two opponents stand on the right, named (Minho, Jiwoo)
+ok   their heads come out one size (height / scale 169, 169 px)
+ok   they stand on the right half
+ok   they keep off the board (0 px² over it)
+ok   no control sits under them (4 controls on top)
+ok   no sideways scroll
+ok   tucked away, the name tag goes with the portrait (tucked true, tag hidden)
+ok   brought back, so is the name (tag shown)
+ok   narrow, scrolled through: the opponents' faces stay off the board (worst 0 px² at scroll 0)
+ok   narrow: any control under the faces still takes a tap
+ok   the one to move is lifted and lit orange, only then (64+72 looks on their turn)
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- 1280x800 (1280x800)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 18,769 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   the two opponents stand on the right, named (Minho, Jiwoo)
+ok   their heads come out one size (height / scale 248, 248 px)
+ok   they stand on the right half
+ok   they keep off the board (0 px² over it)
+ok   no control sits under them (4 controls on top)
+ok   no sideways scroll
+ok   the one to move is lifted and lit orange, only then (63+82 looks on their turn)
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- 1440x900 (1440x900)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 84,869 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   the two opponents stand on the right, named (Minho, Jiwoo)
+ok   their heads come out one size (height / scale 360, 360 px)
+ok   they stand on the right half
+ok   they keep off the board (0 px² over it)
+ok   no control sits under them (4 controls on top)
+ok   no sideways scroll
+ok   the one to move is lifted and lit orange, only then (66+90 looks on their turn)
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- 1920x1080 (1920x1080)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 324,1049 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   the two opponents stand on the right, named (Minho, Jiwoo)
+ok   their heads come out one size (height / scale 380, 380 px)
+ok   they stand on the right half
+ok   they keep off the board (0 px² over it)
+ok   no control sits under them (4 controls on top)
+ok   no sideways scroll
+ok   the one to move is lifted and lit orange, only then (66+77 looks on their turn)
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- iPhone 13 (390x664)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   phone: no fixed partner portrait over the board (her face is in the seat chips)
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   phones: no opponents' portraits (the board needs the width)
+ok   no sideways scroll
+ok   narrow, scrolled through: the opponents' faces stay off the board (worst 0 px² at scroll 0)
+ok   narrow: any control under the faces still takes a tap
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 18385 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+town-match-look: all ok

@@ -116,11 +116,14 @@ async function run(b, size) {
     const h0 = await fitCheck(id, 'as drawn');
     await p.screenshot({ path: path.join(OUT, `${tag}-${id}-busy.png`) });
     await p.evaluate(() => scrollBy(0, 300)); const hs = await fitCheck(id, 'scrolled 300 px'); await p.evaluate(() => scrollTo(0, 0));
-    if (h0) check(!hs || (await p.evaluate(() => document.documentElement.scrollHeight - innerHeight)) < 50, `${id}: hidden as drawn, back when scrolled (${hs ? 'still hidden' : 'shown'})`);
+    // hidden as drawn: back when the page scrolls far enough for the room (100 px x their k) under the panel
+    if (h0) { const room = await p.evaluate(() => { scrollBy(0, 300); const a = document.querySelector('#root .pt-play aside').getBoundingClientRect(); const r = innerHeight - a.bottom - 10; scrollTo(0, 0); return Math.round(r); });
+      const need = Math.round(100 * Math.max(...L.foes.map(f => f.k)));
+      check(room < need ? hs : !hs, `${id}: hidden as drawn; scrolled 300 px the room is ${room} px for ${need} needed: ${hs ? 'still hidden' : 'shown'}`); }
     const vp = p.viewportSize(); await p.setViewportSize({ width: vp.width, height: vp.height - 120 }); await fitCheck(id, `resized to ${vp.width}x${vp.height - 120}`);
     await p.setViewportSize({ width: vp.width, height: vp.height + 200 }); const hb = await fitCheck(id, `resized to ${vp.width}x${vp.height + 200}`);
     check(!hb, `${id}: shown again when the window grows (${vp.width}x${vp.height + 200}: ${hb ? 'hidden' : 'shown'})`);
-    await p.setViewportSize(vp); const hr = await fitCheck(id, 'resized back');
+    await p.setViewportSize(vp); await p.evaluate(() => scrollTo(0, 0)); const hr = await fitCheck(id, 'resized back');   // (a resize can leave the page scrolled: back to the top, as drawn)
     check(hr === h0, `${id}: back as drawn after the resizes (${h0 ? 'hidden' : 'shown'} → ${hr ? 'hidden' : 'shown'})`);
     const off = L.foes.map(f => Math.max(0, f.box.r - L.vw) + Math.max(0, -f.box.x));
     if (off.some(Boolean)) note(`${id}: past the screen's edge by ${off.join(', ')} px`);

@@ -53,7 +53,10 @@ async function run(b, size) {
   await p.goto(BASE + '#/town'); await p.waitForTimeout(1000);
   await p.locator('.pt-pin', { hasText: 'Riverside Park' }).click({ force: true }); await p.waitForTimeout(600);   // the town map: the park (force: a "new" sign keeps bobbing, never "stable" to Playwright)
   for (let i = 0; i < 20 && !(await p.evaluate(() => { const s = document.querySelector('.pt-scene'); return !s || s.classList.contains('pt-painted-people'); })); i++) await p.waitForTimeout(150);   // (painted people: town.js v19)
-  await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').first().click({ force: true, timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400);   // (the place's first pair speaks on arrival anyway)
+  // (the pair tapped until their greeting is up: a tap while the scene still paints can miss; 1280 timed out once in
+  // rounds 8 and 14 waiting for it)
+  for (let t = 0; t < 4 && !(await p.locator('.pt-talk button.primary').count()); t++) {
+    await p.locator('.pt-scene .pt-hot, .pt-scene .pt-pair').first().click({ force: true, timeout: 5000 }).catch(() => {}); await p.waitForTimeout(600); }
   await p.locator('.pt-talk button.primary').click(); await p.waitForTimeout(1500);
   check(/#\/town\/play/.test(p.url()), 'a match opens (#/town/play)');
   const lines = new Set();

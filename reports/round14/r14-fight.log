@@ -1,0 +1,27 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 4.5 min; 24 readings, 9 lines
+     pauses: after you 1.00–1.80 s, median 1.50 s (30); your partner 1.08–1.84 s, median 1.56 s (30); after your partner 2.16–2.81 s, median 2.48 s (30)
+ok   the pauses as round 5's (medians 1.50 / 1.56 / 2.48 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 6
+     move 8 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 19 [talk]: "They pushed; I'll hold the line."  ·  reader at 15: no weak groups
+     move 36 [talk]: "Careful. I'll answer this one solidly."  ·  reader at 28: W2 weak @the top side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 42 [attack]: "Their group at the right side has no home yet. Nice."  ·  reader at 37: W2 weak @the top side; W1 weak @the right side; B2 weak @the right side; B2 weak @the right side; W3 weak @the right side; W1 weak @the bottom-right corner; B2 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 47 [lost]: "The right side is gone. Let's keep our heads up."  ·  reader at 42: B2 dead @the right side; B2 weak @the right side; W1 weak @the bottom-right corner; B3 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 56 [safe]: "Our group at the bottom side is alive now. Phew."  ·  reader at 52: B1 weak @the centre; B2 dead @the right side; W1 dead @the bottom-right corner
+     move 70 [invade]: "We're inside their area at the bottom-left corner. Let's see if we can live."  ·  reader at 65: B2 dead @the right side; W1 dead @the bottom-right corner; B1 weak @the bottom-left corner
+     move 83 [talk]: "They pushed; I'll hold the line."  ·  reader at 79: B1 weak @the left side; W1 weak @the left side; B2 dead @the right side; W1 weak @the left side; W1 weak @the bottom-left corner; B1 weak @the bottom-left corner; W1 dead @the bottom-right corner
+     move 106 [kill]: "Their group at the left side is dead!"  ·  reader at 101: W4 dead @the left side; B2 dead @the right side; W1 weak @the bottom-left corner; W1 dead @the bottom-right corner
+NOTE 9 lines, 5 from the fight; repeated: "They pushed; I'll hold the line." ×2
+     each line up for (moves): 8t:5 19t:4 36t:5 42:4 47:4 56:5 70:4 83t:4 106:4
+ok   small talk stays up (5, 4, 5, 4 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (lost@right side 47, kill@left side 106)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 0 such lines)
+NOTE lines that read as advice or claim a gain: none
+ok   the wording: no "Their the …" (none; "Their group at": 2)
+ok   at most a line a round (the closest two 5 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok
