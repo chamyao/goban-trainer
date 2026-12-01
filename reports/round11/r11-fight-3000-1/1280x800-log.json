@@ -1,0 +1,2477 @@
+{
+ "moves": [
+  [
+   0,
+   3732.0999999999767,
+   -1,
+   null
+  ],
+  [
+   1,
+   7363.599999999977,
+   0,
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   2,
+   8850,
+   1,
+   [
+    3,
+    15
+   ]
+  ],
+  [
+   3,
+   10371.29999999993,
+   2,
+   [
+    16,
+    3
+   ]
+  ],
+  [
+   4,
+   12769.599999999977,
+   3,
+   [
+    15,
+    15
+   ]
+  ],
+  [
+   5,
+   16176.79999999993,
+   0,
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   6,
+   17851.5,
+   1,
+   [
+    14,
+    3
+   ]
+  ],
+  [
+   7,
+   19092.399999999907,
+   2,
+   [
+    14,
+    2
+   ]
+  ],
+  [
+   8,
+   21569.699999999953,
+   3,
+   [
+    15,
+    3
+   ]
+  ],
+  [
+   9,
+   25062.399999999907,
+   0,
+   [
+    15,
+    2
+   ]
+  ],
+  [
+   10,
+   26569.79999999993,
+   1,
+   [
+    16,
+    4
+   ]
+  ],
+  [
+   11,
+   28211.5,
+   2,
+   [
+    16,
+    2
+   ]
+  ],
+  [
+   12,
+   30814.899999999907,
+   3,
+   [
+    13,
+    3
+   ]
+  ],
+  [
+   13,
+   34261.5,
+   0,
+   [
+    12,
+    2
+   ]
+  ],
+  [
+   14,
+   35413.69999999995,
+   1,
+   [
+    12,
+    3
+   ]
+  ],
+  [
+   15,
+   36970.29999999993,
+   2,
+   [
+    11,
+    2
+   ]
+  ],
+  [
+   16,
+   39610.39999999991,
+   3,
+   [
+    17,
+    4
+   ]
+  ],
+  [
+   17,
+   43122.19999999995,
+   0,
+   [
+    16,
+    9
+   ]
+  ],
+  [
+   18,
+   44812.29999999993,
+   1,
+   [
+    16,
+    11
+   ]
+  ],
+  [
+   19,
+   46089.79999999993,
+   2,
+   [
+    16,
+    6
+   ]
+  ],
+  [
+   20,
+   48619.59999999998,
+   3,
+   [
+    13,
+    2
+   ]
+  ],
+  [
+   21,
+   52101.79999999993,
+   0,
+   [
+    13,
+    1
+   ]
+  ],
+  [
+   22,
+   53249.79999999993,
+   1,
+   [
+    12,
+    1
+   ]
+  ],
+  [
+   23,
+   54969.79999999993,
+   2,
+   [
+    11,
+    1
+   ]
+  ],
+  [
+   24,
+   57689.79999999993,
+   3,
+   [
+    14,
+    1
+   ]
+  ],
+  [
+   25,
+   61237.59999999998,
+   0,
+   [
+    12,
+    0
+   ]
+  ],
+  [
+   26,
+   62612.59999999998,
+   1,
+   [
+    15,
+    1
+   ]
+  ],
+  [
+   27,
+   64409.79999999993,
+   2,
+   [
+    16,
+    1
+   ]
+  ],
+  [
+   28,
+   66620.69999999995,
+   3,
+   [
+    16,
+    0
+   ]
+  ],
+  [
+   29,
+   70040.29999999993,
+   0,
+   [
+    17,
+    0
+   ]
+  ],
+  [
+   30,
+   71169.8999999999,
+   1,
+   [
+    17,
+    3
+   ]
+  ],
+  [
+   31,
+   73009.79999999993,
+   2,
+   [
+    17,
+    2
+   ]
+  ],
+  [
+   32,
+   75849.79999999993,
+   3,
+   [
+    18,
+    2
+   ]
+  ],
+  [
+   33,
+   79335.8999999999,
+   0,
+   [
+    15,
+    0
+   ]
+  ],
+  [
+   34,
+   80849.79999999993,
+   1,
+   [
+    18,
+    1
+   ]
+  ],
+  [
+   35,
+   82249.79999999993,
+   2,
+   [
+    14,
+    0
+   ]
+  ],
+  [
+   36,
+   84369.79999999993,
+   3,
+   [
+    10,
+    4
+   ]
+  ],
+  [
+   37,
+   87798.8999999999,
+   0,
+   [
+    14,
+    9
+   ]
+  ],
+  [
+   38,
+   89414.79999999993,
+   1,
+   [
+    14,
+    11
+   ]
+  ],
+  [
+   39,
+   91249.79999999993,
+   2,
+   [
+    12,
+    9
+   ]
+  ],
+  [
+   40,
+   93489.79999999993,
+   3,
+   [
+    12,
+    11
+   ]
+  ],
+  [
+   41,
+   96814.8999999999,
+   0,
+   [
+    10,
+    9
+   ]
+  ],
+  [
+   42,
+   98461.09999999998,
+   1,
+   [
+    10,
+    11
+   ]
+  ],
+  [
+   43,
+   100169.79999999993,
+   2,
+   [
+    9,
+    16
+   ]
+  ],
+  [
+   44,
+   102809.69999999995,
+   3,
+   [
+    7,
+    16
+   ]
+  ],
+  [
+   45,
+   106206.5,
+   0,
+   [
+    12,
+    16
+   ]
+  ],
+  [
+   46,
+   107649.79999999993,
+   1,
+   [
+    14,
+    16
+   ]
+  ],
+  [
+   47,
+   108970.69999999995,
+   2,
+   [
+    5,
+    16
+   ]
+  ],
+  [
+   48,
+   111329.69999999995,
+   3,
+   [
+    4,
+    16
+   ]
+  ],
+  [
+   49,
+   114772.8999999999,
+   0,
+   [
+    5,
+    15
+   ]
+  ],
+  [
+   50,
+   115809.79999999993,
+   1,
+   [
+    5,
+    17
+   ]
+  ],
+  [
+   51,
+   117569.79999999993,
+   2,
+   [
+    6,
+    17
+   ]
+  ],
+  [
+   52,
+   119651.69999999995,
+   3,
+   [
+    4,
+    17
+   ]
+  ],
+  [
+   53,
+   123124.79999999993,
+   0,
+   [
+    6,
+    16
+   ]
+  ],
+  [
+   54,
+   124849.69999999995,
+   1,
+   [
+    3,
+    13
+   ]
+  ],
+  [
+   55,
+   126329.69999999995,
+   2,
+   [
+    2,
+    11
+   ]
+  ],
+  [
+   56,
+   128495.3999999999,
+   3,
+   [
+    2,
+    9
+   ]
+  ],
+  [
+   57,
+   131864.29999999993,
+   0,
+   [
+    4,
+    11
+   ]
+  ],
+  [
+   58,
+   133210.69999999995,
+   1,
+   [
+    2,
+    6
+   ]
+  ],
+  [
+   59,
+   134332.5,
+   2,
+   [
+    5,
+    13
+   ]
+  ],
+  [
+   60,
+   136575,
+   3,
+   [
+    2,
+    12
+   ]
+  ],
+  [
+   61,
+   140096.59999999998,
+   0,
+   [
+    2,
+    10
+   ]
+  ],
+  [
+   62,
+   141210.8999999999,
+   1,
+   [
+    3,
+    9
+   ]
+  ],
+  [
+   63,
+   142889.8999999999,
+   2,
+   [
+    4,
+    10
+   ]
+  ],
+  [
+   64,
+   145614.59999999998,
+   3,
+   [
+    5,
+    8
+   ]
+  ],
+  [
+   65,
+   148999.8999999999,
+   0,
+   [
+    16,
+    16
+   ]
+  ],
+  [
+   66,
+   150093.19999999995,
+   1,
+   [
+    16,
+    15
+   ]
+  ],
+  [
+   67,
+   151331.09999999986,
+   2,
+   [
+    17,
+    15
+   ]
+  ],
+  [
+   68,
+   154129.69999999995,
+   3,
+   [
+    17,
+    14
+   ]
+  ],
+  [
+   69,
+   157636.30000000005,
+   0,
+   [
+    17,
+    17
+   ]
+  ],
+  [
+   70,
+   158898.69999999995,
+   1,
+   [
+    18,
+    15
+   ]
+  ],
+  [
+   71,
+   160729.80000000005,
+   2,
+   [
+    18,
+    16
+   ]
+  ],
+  [
+   72,
+   162815.8999999999,
+   3,
+   [
+    17,
+    16
+   ]
+  ],
+  [
+   73,
+   166246,
+   0,
+   [
+    9,
+    3
+   ]
+  ],
+  [
+   74,
+   167291.80000000005,
+   1,
+   [
+    18,
+    17
+   ]
+  ],
+  [
+   75,
+   168412.69999999995,
+   2,
+   [
+    9,
+    4
+   ]
+  ],
+  [
+   76,
+   170930.3999999999,
+   3,
+   [
+    14,
+    6
+   ]
+  ],
+  [
+   77,
+   174395.09999999986,
+   0,
+   [
+    15,
+    5
+   ]
+  ],
+  [
+   78,
+   175849.80000000005,
+   1,
+   [
+    14,
+    5
+   ]
+  ],
+  [
+   79,
+   176969.80000000005,
+   2,
+   [
+    15,
+    4
+   ]
+  ],
+  [
+   80,
+   179809.69999999995,
+   3,
+   [
+    14,
+    4
+   ]
+  ],
+  [
+   81,
+   183291.5,
+   0,
+   [
+    15,
+    6
+   ]
+  ],
+  [
+   82,
+   185090.69999999995,
+   1,
+   [
+    10,
+    5
+   ]
+  ],
+  [
+   83,
+   186892.19999999995,
+   2,
+   [
+    8,
+    6
+   ]
+  ],
+  [
+   84,
+   189381.8999999999,
+   3,
+   [
+    10,
+    7
+   ]
+  ],
+  [
+   85,
+   192825.19999999995,
+   0,
+   [
+    8,
+    8
+   ]
+  ],
+  [
+   86,
+   193896.5,
+   1,
+   [
+    10,
+    3
+   ]
+  ],
+  [
+   87,
+   195649.80000000005,
+   2,
+   [
+    9,
+    2
+   ]
+  ],
+  [
+   88,
+   198009.80000000005,
+   3,
+   [
+    13,
+    8
+   ]
+  ],
+  [
+   89,
+   201538.5,
+   0,
+   [
+    13,
+    9
+   ]
+  ],
+  [
+   90,
+   202781.59999999986,
+   1,
+   [
+    15,
+    8
+   ]
+  ],
+  [
+   91,
+   204490.80000000005,
+   2,
+   [
+    15,
+    9
+   ]
+  ],
+  [
+   92,
+   207049.69999999995,
+   3,
+   [
+    14,
+    8
+   ]
+  ],
+  [
+   93,
+   210591.80000000005,
+   0,
+   [
+    16,
+    8
+   ]
+  ],
+  [
+   94,
+   212049.80000000005,
+   1,
+   [
+    17,
+    6
+   ]
+  ],
+  [
+   95,
+   213849.8999999999,
+   2,
+   [
+    17,
+    7
+   ]
+  ],
+  [
+   96,
+   216570.5,
+   3,
+   [
+    15,
+    7
+   ]
+  ],
+  [
+   97,
+   220064.5,
+   0,
+   [
+    16,
+    7
+   ]
+  ],
+  [
+   98,
+   221090.80000000005,
+   1,
+   [
+    17,
+    5
+   ]
+  ],
+  [
+   99,
+   222929.80000000005,
+   2,
+   [
+    17,
+    10
+   ]
+  ],
+  [
+   100,
+   225369.69999999995,
+   3,
+   [
+    17,
+    11
+   ]
+  ],
+  [
+   101,
+   228958.09999999986,
+   0,
+   [
+    12,
+    8
+   ]
+  ],
+  [
+   102,
+   230129.69999999995,
+   1,
+   [
+    12,
+    7
+   ]
+  ],
+  [
+   103,
+   231969.69999999995,
+   2,
+   [
+    13,
+    7
+   ]
+  ],
+  [
+   104,
+   234585.3999999999,
+   3,
+   [
+    14,
+    7
+   ]
+  ],
+  [
+   105,
+   238186,
+   0,
+   [
+    11,
+    7
+   ]
+  ],
+  [
+   106,
+   239409.80000000005,
+   1,
+   [
+    12,
+    6
+   ]
+  ],
+  [
+   107,
+   241012.30000000005,
+   2,
+   [
+    11,
+    6
+   ]
+  ],
+  [
+   108,
+   243809.80000000005,
+   3,
+   [
+    12,
+    5
+   ]
+  ],
+  [
+   109,
+   247429.80000000005,
+   0,
+   [
+    10,
+    6
+   ]
+  ],
+  [
+   110,
+   248849.69999999995,
+   1,
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   111,
+   250009.69999999995,
+   2,
+   [
+    4,
+    4
+   ]
+  ],
+  [
+   112,
+   252729.8999999999,
+   3,
+   [
+    5,
+    4
+   ]
+  ],
+  [
+   113,
+   256264,
+   0,
+   [
+    3,
+    5
+   ]
+  ],
+  [
+   114,
+   257689.8999999999,
+   1,
+   [
+    3,
+    6
+   ]
+  ],
+  [
+   115,
+   259209.8999999999,
+   2,
+   [
+    5,
+    5
+   ]
+  ],
+  [
+   116,
+   261329.59999999986,
+   3,
+   [
+    4,
+    6
+   ]
+  ],
+  [
+   117,
+   265015.5,
+   0,
+   [
+    6,
+    5
+   ]
+  ],
+  [
+   118,
+   266609.80000000005,
+   1,
+   [
+    4,
+    3
+   ]
+  ],
+  [
+   119,
+   268249.80000000005,
+   2,
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   120,
+   270732.3999999999,
+   3,
+   [
+    4,
+    2
+   ]
+  ]
+ ],
+ "lines": [
+  {
+   "n": 8,
+   "k": 8,
+   "text": "No overplay. Just a firm block.",
+   "fight": null,
+   "weak": {
+    "n": 0,
+    "groups": []
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 441.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 579.09375,
+    "r": 1224.59375,
+    "b": 620.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 19,
+   "k": 19,
+   "text": "Steady. One move at a time.",
+   "fight": null,
+   "weak": {
+    "n": 14,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 418
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 600.59375,
+    "r": 1224.59375,
+    "b": 641.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 24,
+   "k": 24,
+   "text": "A stone from a distance, so the top-right corner can't settle.",
+   "fight": "attack",
+   "weak": {
+    "n": 19,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 6,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 616.59375,
+    "r": 1224.59375,
+    "b": 657.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 28,
+   "k": 28,
+   "text": "I don't like the stones around the top-right corner. A quiet move there soon.",
+   "fight": "threat",
+   "weak": {
+    "n": 24,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 4,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 474.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 676.59375,
+    "r": 1224.59375,
+    "b": 717.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 33,
+   "k": 33,
+   "text": "Their group at the top-right corner is dead! Don't add a move there.",
+   "fight": "kill",
+   "weak": {
+    "n": 28,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 370,
+    "r": 1135,
+    "b": 430
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 632.09375,
+    "r": 1135,
+    "b": 673.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 37,
+   "k": 37,
+   "text": "That's the top-right corner settled. Breathe.",
+   "fight": "safe",
+   "weak": {
+    "n": 33,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 632.09375,
+    "r": 1224.59375,
+    "b": 673.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 52,
+   "k": 52,
+   "text": "No overplay. Just a firm block.",
+   "fight": null,
+   "weak": {
+    "n": 47,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 10,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 394.75,
+    "r": 1135,
+    "b": 442.75
+   },
+   "board": {
+    "x": 147,
+    "y": 156,
+    "r": 747,
+    "b": 756
+   },
+   "card": {
+    "x": 811,
+    "y": 605.84375,
+    "r": 1135,
+    "b": 646.84375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 56,
+   "k": 56,
+   "text": "They're leaning on the bottom-left corner. Let's give that group a base before it gets cold.",
+   "fight": "threat",
+   "weak": {
+    "n": 52,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 10,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the bottom-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 474.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 657.09375,
+    "r": 1224.59375,
+    "b": 698.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 71,
+   "k": 71,
+   "text": "The left side has its eyes. Good.",
+   "fight": "safe",
+   "weak": {
+    "n": 66,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 10,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 418
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 620.09375,
+    "r": 1224.59375,
+    "b": 661.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 76,
+   "k": 76,
+   "text": "An invasion at the bottom-right corner. If it gets hard, we give up a stone.",
+   "fight": "invade",
+   "weak": {
+    "n": 71,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 10,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 393.5,
+    "r": 1135,
+    "b": 474.5
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 657.09375,
+    "r": 1135,
+    "b": 698.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 86,
+   "k": 86,
+   "text": "That's the top-right corner captured, more or less. Keep calm and play big.",
+   "fight": "kill",
+   "weak": {
+    "n": 81,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 451
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 672.59375,
+    "r": 1224.59375,
+    "b": 713.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 91,
+   "k": 91,
+   "text": "They're making a base at the top-right corner. Fine, we'll take the outside.",
+   "fight": "settle",
+   "weak": {
+    "n": 86,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 96,
+   "k": 96,
+   "text": "They're out at the top side. Never mind, look at our wall.",
+   "fight": "escaped",
+   "weak": {
+    "n": 91,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 616.59375,
+    "r": 1224.59375,
+    "b": 657.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 100,
+   "k": 100,
+   "text": "Careful, the top-right corner is being closed in. One of us should help it.",
+   "fight": "threat",
+   "weak": {
+    "n": 96,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 4,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 393.5,
+    "r": 1135,
+    "b": 453.5
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 675.09375,
+    "r": 1135,
+    "b": 716.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 105,
+   "k": 105,
+   "text": "Their group at the top-right corner is dead! Don't add a move there.",
+   "fight": "kill",
+   "weak": {
+    "n": 100,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 632.09375,
+    "r": 1224.59375,
+    "b": 673.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 111,
+   "k": 111,
+   "text": "Their group at the top-right corner is running in circles. Nice.",
+   "fight": "attack",
+   "weak": {
+    "n": 105,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 13,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the centre"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the right side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the left side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": true,
+      "size": 1,
+      "where": "the bottom side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 651.59375,
+    "r": 1224.59375,
+    "b": 692.59375
+   },
+   "vw": 1280
+  }
+ ],
+ "reads": [
+  {
+   "n": 9,
+   "at": 26049.899999999907,
+   "log": "Read at move 4: nothing new"
+  },
+  {
+   "n": 14,
+   "at": 36369.79999999993,
+   "log": "Read at move 9: nothing new"
+  },
+  {
+   "n": 19,
+   "at": 47090,
+   "log": "Read at move 14: run (theirs, the top-right corner)"
+  },
+  {
+   "n": 24,
+   "at": 58497.89999999991,
+   "log": "Read at move 19: attack (theirs, the top-right corner)"
+  },
+  {
+   "n": 28,
+   "at": 68690.59999999998,
+   "log": "Read at move 24: threat (ours, the top-right corner) · threat (ours, the top side) · invaded (theirs, the top-right corner) · invaded (theirs, the top-right corner)"
+  },
+  {
+   "n": 33,
+   "at": 79383.8999999999,
+   "log": "Read at move 28: kill (theirs, the top-right corner) · escaped (theirs, the top-right corner)"
+  },
+  {
+   "n": 37,
+   "at": 89289.79999999993,
+   "log": "Read at move 33: safe (ours, the top-right corner) · safe (ours, the top-right corner)"
+  },
+  {
+   "n": 43,
+   "at": 100297.19999999995,
+   "log": "Read at move 37: nothing new"
+  },
+  {
+   "n": 47,
+   "at": 110449.79999999993,
+   "log": "Read at move 43: nothing new"
+  },
+  {
+   "n": 52,
+   "at": 120533.19999999995,
+   "log": "Read at move 47: nothing new"
+  },
+  {
+   "n": 56,
+   "at": 130890.3999999999,
+   "log": "Read at move 52: threat (ours, the bottom-left corner)"
+  },
+  {
+   "n": 61,
+   "at": 140812.29999999993,
+   "log": "Read at move 56: nothing new"
+  },
+  {
+   "n": 67,
+   "at": 151331.09999999986,
+   "log": "Read at move 61: nothing new"
+  },
+  {
+   "n": 71,
+   "at": 162061.59999999986,
+   "log": "Read at move 66: safe (ours, the left side) · run (theirs, the left side)"
+  },
+  {
+   "n": 76,
+   "at": 172937.59999999986,
+   "log": "Read at move 71: invade (ours, the bottom-right corner) · invade (ours, the bottom-right corner)"
+  },
+  {
+   "n": 81,
+   "at": 183667.19999999995,
+   "log": "Read at move 76: nothing new"
+  },
+  {
+   "n": 86,
+   "at": 195210,
+   "log": "Read at move 81: kill (theirs, the top-right corner) · kill (theirs, the top-right corner) · attack (theirs, the top-right corner)"
+  },
+  {
+   "n": 91,
+   "at": 205810,
+   "log": "Read at move 86: settle (theirs, the top-right corner)"
+  },
+  {
+   "n": 96,
+   "at": 217493.59999999986,
+   "log": "Read at move 91: escaped (theirs, the top side)"
+  },
+  {
+   "n": 100,
+   "at": 228181,
+   "log": "Read at move 96: threat (ours, the top-right corner) · invaded (theirs, the top-right corner) · escaped (theirs, the top-right corner) · settle (theirs, the top-right corner)"
+  },
+  {
+   "n": 105,
+   "at": 239129.80000000005,
+   "log": "Read at move 100: kill (theirs, the top-right corner) · kill (theirs, the top-right corner)"
+  },
+  {
+   "n": 111,
+   "at": 250613.80000000005,
+   "log": "Read at move 105: attack (theirs, the top-right corner) · attack (theirs, the top side) · invade (ours, the right side)"
+  },
+  {
+   "n": 115,
+   "at": 261089.69999999995,
+   "log": "Read at move 111: nothing new"
+  }
+ ],
+ "clears": [
+  {
+   "n": 13,
+   "text": "No overplay. Just a firm block."
+  },
+  {
+   "n": 23,
+   "text": "Steady. One move at a time."
+  },
+  {
+   "n": 33,
+   "text": "I don't like the stones around the top-right corner. A quiet move there soon."
+  },
+  {
+   "n": 37,
+   "text": "Their group at the top-right corner is dead! Don't add a move there."
+  },
+  {
+   "n": 41,
+   "text": "That's the top-right corner settled. Breathe."
+  },
+  {
+   "n": 61,
+   "text": "They're leaning on the bottom-left corner. Let's give that group a base before it gets cold."
+  },
+  {
+   "n": 75,
+   "text": "The left side has its eyes. Good."
+  },
+  {
+   "n": 81,
+   "text": "An invasion at the bottom-right corner. If it gets hard, we give up a stone."
+  },
+  {
+   "n": 90,
+   "text": "That's the top-right corner captured, more or less. Keep calm and play big."
+  },
+  {
+   "n": 95,
+   "text": "They're making a base at the top-right corner. Fine, we'll take the outside."
+  },
+  {
+   "n": 105,
+   "text": "Careful, the top-right corner is being closed in. One of us should help it."
+  },
+  {
+   "n": 109,
+   "text": "Their group at the top-right corner is dead! Don't add a move there."
+  },
+  {
+   "n": 115,
+   "text": "Their group at the top-right corner is running in circles. Nice."
+  }
+ ]
+}
