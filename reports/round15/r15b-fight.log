@@ -1,0 +1,31 @@
+--- iPhone 13 (390px)
+NOTE the game: 200 moves, phase play, 7.5 min; 37 readings, 8 lines
+     pauses: after you 1.03–1.80 s, median 1.43 s (50); your partner 1.04–1.84 s, median 1.44 s (50); after your partner 2.08–2.84 s, median 2.47 s (50)
+ok   the pauses as round 5's (medians 1.43 / 1.44 / 2.47 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 7
+     move 8 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 31 [run]: "Their group at the top-right corner is running."  ·  reader at 26: W2 weak @the top-right corner
+     move 63 [threat]: "Our group at the bottom-left corner is getting squeezed."  ·  reader at 58: B2 weak @the left side; B1 weak @the right side; B4 weak @the bottom-left corner; B1 weak @the bottom-left corner; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 84 [safe]: "Our group at the bottom-right corner won't die now."  ·  reader at 79: W1 weak @the left side
+     move 109 [invaded]: "They jumped into our area at the bottom-left corner."  ·  reader at 104: W1 weak @the left side; W1 weak @the bottom-left corner
+     move 139 [kill]: "Their group at the bottom-right corner is dead!"  ·  reader at 134: W1 weak @the left side; W1 dead @the left side; W3 dead @the bottom-right corner; B1 dead @the bottom-left corner; W1 weak @the bottom-right corner
+     move 160 [attack]: "Their group at the top-right corner is in trouble. My turn to push."  ·  reader at 155: W3 weak @the top-right corner; B1 weak @the left side; W1 dead @the left side; B1 dead @the bottom-left corner; W1 weak @the bottom-right corner
+     move 179 [kill]: "That's the top-left corner captured, more or less."  ·  reader at 175: W1 dead @the top-left corner; W1 dead @the top-left corner; W2 dead @the top-left corner; W1 dead @the top-left corner; B1 weak @the right side; B1 weak @the left side; W1 dead @the left side; B1 dead @the bottom-left corner; W1 weak @the bottom-right corner
+NOTE 8 lines, 7 from the fight; repeated: none
+     each line up for (moves): 8t:5 31:4 63:4 84:5 109:4 139:4 160:5 179:4
+ok   small talk stays up (5 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (kill@bottom-right corner 139, kill@top-left corner 179)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 1 such lines)
+NOTE lines that read as advice or claim a gain: none
+     lines at moves: 8t 31f 63f 84f 109f 139B 160f 179B
+ok   the gaps (fight 20, big 10, talk after 24 quiet moves): all kept
+ok   the first round's line (move 8: "No overplay. Just a firm block.")
+ok   about 6-10 lines in 200 moves (8)
+NOTE trapped / enclosed / safe lines: safe "Our group at the bottom-right corner won't die now."
+ok   the wording: no "Their the …" (none; "Their group at": 3)
+ok   at most a line a round (the closest two 19 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok

@@ -1,0 +1,53 @@
+--- 1280x800 (1280px)
+NOTE the game: 200 moves, phase play, 7.4 min; 40 readings, 7 lines
+     pauses: after you 1.07–1.81 s, median 1.45 s (50); your partner 1.04–1.85 s, median 1.47 s (50); after your partner 2.04–2.84 s, median 2.48 s (50)
+ok   the pauses as round 5's (medians 1.45 / 1.47 / 2.48 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 7
+     move 8 [talk]: "They pushed; I'll hold the line."  ·  reader at 0: no weak groups
+     move 30 [threat]: "I don't like how the top-right corner looks. It's thin."  ·  reader at 24: B2 weak @the top side; B4 weak @the top-right corner; B1 weak @the top-right corner; B1 weak @the right side; B1 weak @the right side
+     move 53 [escaped]: "They're out at the centre. Oh well."  ·  reader at 48: B1 dead @the top side; B1 weak @the top-right corner; B1 weak @the right side; B1 weak @the right side; B1 weak @the right side
+     move 87 [enclosed]: "The right side is shut in. Let's find two eyes."  ·  reader at 82: B1 dead @the top side; B2 weak shut-in @the right side; B5 weak shut-in @the right side; B1 weak shut-in @the right side; W1 weak @the left side; B2 weak @the bottom side; B5 weak @the bottom-right corner; B1 weak @the bottom side; W1 weak @the bottom-right corner
+     move 111 [threat]: "They're after our group at the right side. It still needs eyes."  ·  reader at 106: B1 dead @the top side; B13 weak @the right side; W1 dead @the left side; B2 weak @the centre; W1 dead @the bottom-left corner; B2 weak @the bottom side; B5 weak @the bottom-right corner; B1 weak @the bottom side; W1 weak @the bottom-right corner
+     move 152 [trapped]: "They're shut in at the top-left corner."  ·  reader at 148: W4 weak shut-in @the top-left corner; B2 weak @the top-left corner; B2 weak @the top-left corner; W1 weak @the top-left corner; W1 weak @the top-left corner; B1 weak @the top-left corner; W1 weak @the top-left corner; B1 weak @the top-left corner; B1 dead @the top side; W1 dead @the left side; W1 dead @the right side; W1 dead @the bottom-left corner; W1 dead @the bottom side; W1 weak @the bottom-right corner
+     move 172 [attack]: "Pressure on the top-left corner. They have to answer that."  ·  reader at 167: W11 weak @the top-left corner; B2 weak @the top-left corner; W1 dead @the top-left corner; W1 weak @the top-left corner; W1 weak @the top-left corner; B1 dead @the top side; W1 weak @the left side; W1 dead @the left side; W1 dead @the right side; W1 dead @the bottom-left corner; W1 dead @the bottom side; W1 weak @the bottom-right corner
+NOTE 7 lines, 6 from the fight; repeated: none
+     each line up for (moves): 8t:5 30:4 53:4 87:4 111:4 152:5 172:5
+ok   small talk stays up (5 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (none)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 1 such lines)
+NOTE lines that read as advice or claim a gain: none
+     lines at moves: 8t 30f 53f 87B 111f 152B 172f
+ok   the gaps (fight 20, big 10, talk after 24 quiet moves): all kept
+ok   the first round's line (move 8: "They pushed; I'll hold the line.")
+ok   about 6-10 lines in 200 moves (7)
+NOTE trapped / enclosed / safe lines: enclosed "The right side is shut in. Let's find two eyes." | trapped "They're shut in at the top-left corner."
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two 20 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+CONSOLE [town] Error: weights 503
+    at w.onmessage (https://chamyao.github.io/goban-trainer/aiplay.js?v=42:271:122)
+NOTE the game: 3 moves, phase play, 15.0 min; 1 readings, 0 lines
+     pauses: after you 1.31–1.31 s, median 1.31 s (1); your partner 1.69–1.69 s, median 1.69 s (1); after your partner none
+ok   the pauses as round 5's (medians 1.31 / 1.69 / 0.00 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 0 moves, worst 0
+NOTE 0 lines, 0 from the fight; repeated: none
+     each line up for (moves): 
+ok   small talk stays up (none moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (none)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 0 such lines)
+NOTE lines that read as advice or claim a gain: none
+     lines at moves: 
+ok   the gaps (fight 20, big 10, talk after 24 quiet moves): all kept
+FAIL the first round's line (none)
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two – moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+FAIL no console or page errors (1: [town] Error: weights 503
+    at w.onmessage (https://chamyao.github.io/goban-trainer/aiplay.js?v=42:271:122))
+town-fight-look: 2 failed
