@@ -1676,7 +1676,7 @@ body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button:disabled { op
 .sng-stack { font-variant-numeric: tabular-nums; color: #ffd98a; }
 .sng-style { font-size: 11px; opacity: .7; }
 .sng-btn { display: inline-block; margin-left: 4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; color: #111; font-size: 10px; line-height: 16px; }
-.sng-bet { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); padding: 1px 8px; border-radius: 10px; background: #f1c40f; color: #222; font-weight: 700; font-size: 12px; }
+.sng-bet { position: absolute; transform: translate(-50%, -50%); z-index: 2; padding: 1px 8px; border-radius: 10px; background: #f1c40f; color: #222; font-weight: 700; font-size: 12px; }
 .sng-mid { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); text-align: center; color: #fff; }
 .sng-board { display: flex; gap: 4px; justify-content: center; min-height: 64px; }
 .sng-pot { margin-top: 6px; font-weight: 700; }
@@ -1706,3 +1706,17 @@ body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button:disabled { op
   .sng-board .pk-card { width: 34px; height: 48px; }
 }
 .sng-over .meta-sub, .sng-lobby .meta-sub, .sng-hist .meta-sub { color: #5c564b; }
+
+.sng-mine { display: none; align-items: center; gap: 4px; }
+.sng-mine small { margin-left: 6px; color: #f3efe6; }
+.sng-hint { font-size: 12px; opacity: .8; }
+.sng-amt.bad { border-color: #e03131; outline: 2px solid rgba(224,49,49,.35); }
+.sng-ctrl .sng-size { min-height: 44px; min-width: 44px; }
+body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; Testing) */
+@media (max-width: 700px) {
+  .sng-table { height: 360px; }
+  .sng-ctrl:not(:empty) { position: sticky; bottom: 0; z-index: 6; margin: 0 -12px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(20,22,26,.95); color: #f3efe6; }
+  .sng-ctrl .sng-mine { display: inline-flex; flex-basis: 100%; }
+  .sng-mine .pk-card { width: 30px; height: 42px; } .sng-mine .pk-card b { font-size: 14px; } .sng-mine .pk-card i { font-size: 12px; }
+  .sng-ctrl button { padding: 10px 14px; min-height: 44px; }
+}

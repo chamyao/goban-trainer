@@ -56,14 +56,17 @@ const SNG = (() => {
   function startHand() {
     const live = order(T), [sb, bb] = blinds(), m = live.length;
     const names = posNames(m), pos = {}; live.forEach((s, i) => { pos[s] = names[i]; });
-    const deck = C.shuffle([...Array(52).keys()]);
+    const mid = T.mid; T.mid = null;   // (a hand under way when the page was left: its deck and decisions, replayed)
+    const deck = mid ? mid.deck.slice() : C.shuffle([...Array(52).keys()]);
     H = { no: T.handNo + 1, level: Math.floor(T.handNo / PER_LEVEL) + 1, sb, bb, btn: T.btn, live, pos, deck,
       stacks0: Object.fromEntries(live.map(s => [s, T.players[s].stack])), hole: {}, board: [], contrib: {}, bet: {}, folded: new Set(), allin: new Set(),
-      actions: [], street: "pre", ranges: {}, raises: 0, aggressor: null, shown: {}, result: null };
+      actions: [], street: "pre", ranges: {}, raises: 0, aggressor: null, shown: {}, result: null,
+      deck0: deck.slice(), log: mid ? mid.log.slice() : [], replay: mid ? mid.log.slice() : [] };
     for (const s of live) { H.contrib[s] = 0; H.bet[s] = 0; H.hole[s] = [deck.pop(), deck.pop()]; H.ranges[s] = [0, 1]; }
     const [sbSeat, bbSeat] = m === 2 ? [live[1], live[0]] : [live[0], live[1]];
     put(sbSeat, sb, "sb"); put(bbSeat, bb, "bb");
     H.sbSeat = sbSeat; H.bbSeat = bbSeat;
+    persistMid();   // (dealt: a reload now replays these cards, it doesn't deal new ones; Testing)
   }
   // chips from a stack into the pot (all-in when it runs out)
   function put(s, amt, kind) {
@@ -88,16 +91,28 @@ const SNG = (() => {
     if (H.street === "pre" && pending.size <= 1 && cur() <= H.bet[[...pending][0]]) pending.clear();
     let lastRaise = H.street === "pre" ? H.bb : 0, i = first;
     if (H.street !== "pre" && canAct().length < 2) return;
+    // who has acted since the last full raise: an all-in for less than a full raise doesn't reopen the raising for them,
+    // they may only call or fold (TDA; Testing: UTG 60, HJ all-in 70, and UTG could raise to 300)
+    let acted = new Set(); const capped = new Set();
     while (pending.size && inHand().length > 1) {
       const s = live[i % m]; i++;
       if (!pending.has(s)) continue;
-      const choice = s === 0 ? await heroAct(s, lastRaise) : (await think(), botAct(s, lastRaise));
-      pending.delete(s);
+      const cap = capped.has(s), saved = H.replay && H.replay.length ? H.replay.shift() : null;
+      let choice;
+      if (saved) { choice = saved.ch; if (saved.range) H.ranges[s] = saved.range; }   // (a hand resumed after a reload: its actions so far, as made)
+      else choice = s === 0 ? await heroAct(s, lastRaise, cap) : (await think(), botAct(s, lastRaise));
+      if (cap && choice.a === "r") choice = { a: "c" };
+      if (!saved) { H.log.push({ s, ch: choice, range: H.ranges[s] }); persistMid(); }
+      pending.delete(s); capped.delete(s);
       const before = cur();
       apply(s, choice, lastRaise);
-      if (cur() > before) {   // a bet or raise: the others act again
-        const size = cur() - before; if (size >= lastRaise) lastRaise = size;
-        pending = new Set(canAct().filter(x => x !== s));
+      if (choice.a !== "f") acted.add(s);
+      if (cur() > before) {
+        const size = cur() - before;
+        if (size >= lastRaise) {   // a full bet or raise: everyone else acts again, free to raise
+          lastRaise = size; acted = new Set([s]); capped.clear();
+          pending = new Set(canAct().filter(x => x !== s));
+        } else for (const x of canAct()) if (x !== s) { pending.add(x); if (acted.has(x)) capped.add(x); }   // (a short all-in)
       }
       emit();
     }
@@ -201,9 +216,9 @@ const SNG = (() => {
   }
 
   // ---------------------------------------------------------------- you
-  function heroAct(s, lastRaise) {
+  function heroAct(s, lastRaise, cap) {
     return new Promise(res => {
-      waiting = { s, lastRaise, res: ch => { waiting = null; heroRange(s, ch); res(ch); } };
+      waiting = { s, lastRaise, cap, res: ch => { waiting = null; heroRange(s, ch); res(ch); } };
       emit();
     });
   }
@@ -290,6 +305,13 @@ const SNG = (() => {
     T.hands.push({ no: H.no, level: H.level, sb: H.sb, bb: H.bb, btn: H.btn, pos: H.pos, stacks0: H.stacks0,
       hero: H.hole[0] || null, shown: H.shown, board: H.board.slice(), actions: H.actions, won: H.result.won });
   }
+  // during a hand: the tournament as it was when the hand began, with its deck and the decisions so far
+  function persistMid() {
+    if (!T || T.places[0]) return;   // (you're out: the rest is played unseen, nothing to resume)
+    const st = load();
+    st.cur = { ...T, players: T.players.map((p, i) => ({ ...p, stack: H.stacks0[i] ?? p.stack })), mid: { deck: H.deck0, log: H.log } };
+    save(st);
+  }
   function persist() {
     const st = load();
     if (T.over || T.places[0]) {
@@ -354,8 +376,8 @@ const SNG = (() => {
         h("div", { class: "sng-name" }, [p.name, H && H.btn === s ? h("span", { class: "sng-btn" }, "D") : "", H && H.pos[s] ? h("small", {}, ` ${H.pos[s]}`) : ""]),
         h("div", { class: "sng-stack" }, out ? (T.places[s] ? `out · ${ord(T.places[s])}` : "out") : `${p.stack}`),
         s ? h("div", { class: "sng-style" }, STYLES[p.style].tag) : "",
-        H && H.bet[s] && !H.result ? h("div", { class: "sng-bet" }, String(H.bet[s])) : "",
       ]));
+      if (H && H.bet[s] && !H.result) felt.append(h("div", { class: "sng-bet", style: `left:${x + (50 - x) * 0.42}%;top:${y + (47 - y) * 0.42}%` }, String(H.bet[s])));   // (between the seat and the pot)
     });
     felt.append(h("div", { class: "sng-mid" }, [
       h("div", { class: "sng-board" }, H ? H.board.map(cardEl) : []),
@@ -378,17 +400,22 @@ const SNG = (() => {
     if (!waiting || !H) return h("div", { class: "sng-ctrl" });
     const s = waiting.s, p = T.players[s], toCall = cur() - H.bet[s], potNow = pot();
     const minTo = cur() === 0 ? H.bb : cur() + Math.max(waiting.lastRaise, H.bb), maxTo = p.stack + H.bet[s];
-    const amount = h("input", { type: "number", class: "sng-amt", min: Math.min(minTo, maxTo), max: maxTo, step: 1, value: Math.min(maxTo, minTo) });
+    const lo = Math.min(minTo, maxTo);
+    const hint = h("small", { class: "sng-hint" }, `${lo}–${maxTo}`);
+    const amount = h("input", { type: "number", class: "sng-amt", min: lo, max: maxTo, step: 1, value: lo, "aria-label": `Raise to, ${lo} to ${maxTo}`,
+      oninput: () => { const v = +amount.value; const bad = !(v >= lo && v <= maxTo); amount.classList.toggle("bad", bad); hint.textContent = bad ? (v < lo ? `at least ${lo}` : `at most ${maxTo} (all-in)`) : `${lo}–${maxTo}`; } });
     const go = ch => waiting && waiting.res(ch);
     const pre = H.street === "pre";
     const sizes = pre ? (H.raises ? [["3x", cur() * 3], ["4x", cur() * 4]] : [["2.2bb", Math.round(H.bb * 2.2)], ["3bb", H.bb * 3]])
       : [["⅓ pot", Math.round(H.bet[s] + toCall + (potNow + toCall) / 3)], ["½", Math.round(H.bet[s] + toCall + (potNow + toCall) / 2)], ["¾", Math.round(H.bet[s] + toCall + (potNow + toCall) * 0.75)], ["pot", Math.round(H.bet[s] + toCall + potNow + toCall)]];
     return h("div", { class: "sng-ctrl" }, [
+      h("span", { class: "sng-mine" }, [...H.hole[s].map(cardEl), h("small", {}, toCall ? `to call ${Math.min(toCall, p.stack)} · pot ${potNow}` : `pot ${potNow}`)]),
       h("button", { onclick: () => go({ a: "f" }) }, "Fold"),
       h("button", { onclick: () => go({ a: toCall ? "c" : "x" }) }, toCall ? `Call ${Math.min(toCall, p.stack)}` : "Check"),
+      waiting.cap ? h("small", { class: "sng-hint" }, "The all-in was less than a full raise: call or fold.") :
       maxTo > cur() ? h("span", { class: "sng-raise" }, [
         ...sizes.filter(([, v]) => v >= minTo && v < maxTo).map(([l, v]) => h("button", { class: "sng-size", onclick: () => { amount.value = v; } }, l)),
-        amount,
+        amount, hint,
         h("button", { class: "primary", onclick: () => go({ a: "r", to: Math.max(minTo, Math.min(maxTo, Math.round(+amount.value || minTo))) }) }, cur() ? "Raise to" : "Bet"),
         h("button", { onclick: () => go({ a: "r", to: maxTo }) }, `All-in ${maxTo}`),
       ]) : "",

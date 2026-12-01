@@ -55,7 +55,7 @@ async function run(b, size) {
   check(q.wait, `a tournament starts and comes to your turn (hand ${q.hand})`);
   const L = await p.evaluate(() => { const R = e => { const q = e.getBoundingClientRect(); return { x: Math.round(q.left), y: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom), w: Math.round(q.width), h: Math.round(q.height) }; };
     const ctrl = document.querySelector('.sng-ctrl'), tbl = document.querySelector('.sng-table');
-    return { ctrl: ctrl && R(ctrl), table: tbl && R(tbl), vw: innerWidth, sw: document.documentElement.scrollWidth,
+    return { ctrl: ctrl && R(ctrl), table: tbl && R(tbl), vw: innerWidth, vh: innerHeight, sw: document.documentElement.scrollWidth,
       buttons: [...document.querySelectorAll('.sng-ctrl button')].map(b => ({ t: b.textContent.trim(), ...R(b) })), amt: (e => e && { ...R(e), min: e.min, max: e.max, value: e.value })(document.querySelector('.sng-amt')),
       seats: [...document.querySelectorAll('.sng-seat')].map(e => ({ t: e.querySelector('.sng-name').textContent, ...R(e) })), mid: (e => e && R(e))(document.querySelector('.sng-mid')) }; });
   const ov = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
@@ -64,7 +64,9 @@ async function run(b, size) {
   const small = L.buttons.filter(b => b.h < (touch ? 40 : 28) || b.w < (touch ? 40 : 28));
   check(!small.length, `the buttons a ${touch ? 'fingertip' : 'pointer'}'s size (${L.buttons.map(b => `${b.t} ${b.w}x${b.h}`).join(', ')}${L.amt ? `; amount ${L.amt.w}x${L.amt.h}` : ''})`);
   const onTable = L.buttons.filter(b => ov(b, L.table) > 0);
-  check(!onTable.length && L.ctrl && L.table && ov(L.ctrl, L.table) === 0, `the controls clear of the table (${onTable.length ? onTable.map(b => b.t).join(', ') : 'none over it'}; controls ${L.ctrl && `${L.ctrl.y}–${L.ctrl.b}`}, table ${L.table && `${L.table.y}–${L.table.b}`})`);
+  // (phones: the controls are a bar fixed at the bottom of the screen, over the table's foot, so they're always in reach)
+  if (touch) check(L.ctrl && L.ctrl.b <= L.vh + 1 && L.ctrl.y < L.vh, `phones: the controls in view at the bottom (${L.ctrl && `${L.ctrl.y}–${L.ctrl.b}`} of ${L.vh})`);
+  else check(!onTable.length && L.ctrl && L.table && ov(L.ctrl, L.table) === 0, `the controls clear of the table (${onTable.length ? onTable.map(b => b.t).join(', ') : 'none over it'}; controls ${L.ctrl && `${L.ctrl.y}–${L.ctrl.b}`}, table ${L.table && `${L.table.y}–${L.table.b}`})`);
   check(L.sw <= L.vw + 1 && L.buttons.every(b => b.r <= L.vw + 1 && b.x >= -1), `nothing past the screen's edge (page ${L.sw} in ${L.vw}; buttons ${Math.min(...L.buttons.map(b => b.x))}–${Math.max(...L.buttons.map(b => b.r))})`);
   const seatOv = []; for (let i = 0; i < L.seats.length; i++) for (let j = i + 1; j < L.seats.length; j++) { const o = ov(L.seats[i], L.seats[j]); if (o > 20) seatOv.push(`${L.seats[i].t}/${L.seats[j].t} ${o}px²`); }
   const seatMid = L.seats.filter(s => ov(s, L.mid) > 20).map(s => s.t);

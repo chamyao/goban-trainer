@@ -24,7 +24,7 @@ let src = fs.readFileSync(path.join(DIR, 'sng.js'), 'utf8');
 const splice = (a, b) => { if (!src.includes(a)) { console.log('FAIL the hook point is gone: ' + a.slice(0, 60)); process.exit(1); } src = src.replace(a, b); };
 splice('const sleep = ms => new Promise(r => setTimeout(r, ms));', 'const sleep = ms => Promise.resolve();');
 splice('function botAct(s, lastRaise) {', 'function botAct(s, lastRaise) { if (globalThis.__script) { const x = globalThis.__script(s, lastRaise, H, T); if (x) return x; }');
-splice('function heroAct(s, lastRaise) {', 'function heroAct(s, lastRaise) { if (globalThis.__hero) { const ch = globalThis.__hero(s, lastRaise, H, T); heroRange(s, ch); return Promise.resolve(ch); }');
+splice('function heroAct(s, lastRaise, cap) {', 'function heroAct(s, lastRaise, cap) { if (globalThis.__hero) { const ch = globalThis.__hero(s, lastRaise, H, T, cap); heroRange(s, ch); return Promise.resolve(ch); }');
 splice('return { view, load,', 'return { _int: { startHand, round, payout, playHand, apply, cur, pot, newTournament, get H() { return H; }, get T() { return T; }, set T(v) { T = v; }, LEVELS, PER_LEVEL, START }, view, load,');
 vm.runInContext(src + '\nglobalThis.SNG = SNG;', ctx);
 const C = ctx.SNGCore, E = ctx.SNG._int, name = C.name, P = C.parse;
