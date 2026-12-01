@@ -1715,7 +1715,8 @@ body.pt-match aside > .panel:has(> .rv-actions) .rv-actions button:disabled { op
 body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; Testing) */
 @media (max-width: 700px) {
   .sng-table { height: 360px; scroll-margin-top: 34px; }
-  .sng:has(.sng-ctrl:not(:empty)) { padding-bottom: 240px; }   /* (room to scroll the lower seats above the controls bar) */
+  .sng { padding-bottom: 240px; }   /* (room to scroll the lower seats above the controls bar; kept on all the time so the page doesn't jump between turns) */
+  .sng-log { min-height: calc(6 * 1.5em); }   /* (six lines held, so a new hand doesn't shrink the page) */
   .sng-ctrl:not(:empty) { position: sticky; bottom: 0; z-index: 6; margin: 0 -12px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(20,22,26,.95); color: #f3efe6; }
   .sng-ctrl .sng-mine { display: inline-flex; flex-basis: 100%; }
   .sng-mine .pk-card { width: 30px; height: 42px; } .sng-mine .pk-card b { font-size: 14px; } .sng-mine .pk-card i { font-size: 12px; }
