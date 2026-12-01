@@ -107,7 +107,7 @@ const SNG = (() => {
     const toCall = cur() - H.bet[s], p = T.players[s];
     if (ch.a === "f") { H.folded.add(s); H.actions.push({ st: H.street, s, a: "f" }); return; }
     if (ch.a === "x" || (ch.a === "c" && toCall === 0)) { H.actions.push({ st: H.street, s, a: "x" }); return; }
-    if (ch.a === "c") { put(s, toCall, null); H.actions.push({ st: H.street, s, a: "c", amt: Math.min(toCall, p.stack + toCall), to: H.bet[s], allin: p.stack === 0 }); return; }
+    if (ch.a === "c") { const paid = put(s, toCall, null); H.actions.push({ st: H.street, s, a: "c", amt: paid, to: H.bet[s], allin: p.stack === 0 }); return; }
     // a bet or raise to ch.to: at least the minimum (or all-in)
     const minTo = cur() === 0 ? H.bb : cur() + Math.max(lastRaise, H.bb);
     let to = Math.max(ch.to, minTo); to = Math.min(to, H.bet[s] + p.stack);

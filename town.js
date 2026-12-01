@@ -110,7 +110,7 @@ const TOWN = {
       safe: ["Our group at {where} is alive now. Phew.", "Our group at {where} is settled. Okay!", "Our group at {where} has its eyes. Good.", "That's our group at {where} settled. Breathe.", "Our group at {where} won't die now."],
       escaped: ["Their group at {where} got away.", "{where} is safe for them now.", "They're out at {where}. Oh well.", "{where} lived. Can't win them all.", "It got away at {where}. We'll get the next one."],
       enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly.", "{where} is shut in. Let's find two eyes.", "We're shut in at {where}. Let's find the vital point."],
-      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "Their group at {where} is sealed. Don't let it make two eyes.", "Their group at {where} has nowhere to go now.", "They're shut in at {where}."],
+      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "Their group at {where} is sealed. Two eyes will be hard now.", "Their group at {where} has nowhere to go now.", "They're shut in at {where}."],
       lost: ["We lost the group at {where}. Sorry, I misread it.", "{where} is gone. Let's keep our heads up."],
       kill: ["Their group at {where} is dead!", "That's {where} captured, more or less."],
       race: ["It's a race at {where}: their group or ours. Count liberties first.", "Neither group can live at {where}. Every liberty counts now."],
