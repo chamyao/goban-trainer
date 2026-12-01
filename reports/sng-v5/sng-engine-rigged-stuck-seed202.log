@@ -1,0 +1,60 @@
+ok   the minimum raise: UTG's raise to 30 made 40 (a full big blind more); HJ's to 70 kept (+30); CO's to 80 made 100 (the last raise, +30, again) (2:40 3:70 4:100)
+ok   an all-in for less than a full raise doesn't reopen the raising: UTG, who raised to 60, faced HJ's all-in to 70 (+10) and could only call or fold (r 60, c 70)
+ok   a full raise reopens it: UTG re-raises to 300 after HJ's raise to 100 (r 60, r 300)
+ok   side pots: the main pot 4 x 100 to the aces (400), the first side 3 x 200 to the kings (600), the second 2 x 300 to the queens (600), the 900 nobody matched back to its owner (400, 600, 600, 900)
+ok   side pots: every chip kept (2500 → 2500)
+ok   a call kept as what it put in: You "calls 90" (all-in), put in 90; Mika "calls 280" (all-in), put in 280
+ok   nobody busted there (all four still in)
+ok   a split pot with an odd chip: 63 split 32/31, the third out (32, 31, 0)
+ok   heads-up, button seat 0: posts the small blind (0), the other the big (3); first preflop 0, first on the flop 3; positions {"0":"BTN","3":"BB"}
+ok   heads-up, button seat 3: posts the small blind (3), the other the big (0); first preflop 3, first on the flop 0; positions {"0":"BB","3":"BTN"}
+     seed 202 (SEED=202 replays this run; ONLY_T=n plays only tournament n)
+     STUCK t4: plan 2, 400 hands seen, handNo 400, stacks 3548/0/0/5452/0/0, places {"1":3,"2":4,"4":5,"5":6}
+       hand 381 L48 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 382 L48 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 383 L48 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 384 L48 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 385 L49 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 386 L49 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 387 L49 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 388 L49 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 389 L49 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 390 L49 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 391 L49 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 392 L49 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 393 L50 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 394 L50 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 395 L50 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 396 L50 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 397 L50 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 398 L50 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 399 L50 1500/3000 btn Old Tom/nit stacks You/you 3548, Old Tom/nit 5452 | Old Tom/nit sb 1500, You bb 3000, Old Tom/nit f | won {"0":4500}
+       hand 400 L50 1500/3000 btn You stacks You/you 5048, Old Tom/nit 3952 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+     STUCK t7: plan 2, 400 hands seen, handNo 400, stacks 3084/0/0/5916/0/0, places {"1":3,"2":5,"4":4,"5":6}
+       hand 381 L48 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 382 L48 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 383 L48 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 384 L48 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 385 L49 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 386 L49 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 387 L49 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 388 L49 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 389 L49 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 390 L49 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 391 L49 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 392 L49 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 393 L50 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 394 L50 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 395 L50 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 396 L50 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 397 L50 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 398 L50 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+       hand 399 L50 1500/3000 btn You stacks You/you 3084, Old Tom/nit 5916 | You sb 1500, Old Tom/nit bb 3000, You f | won {"3":4500}
+       hand 400 L50 1500/3000 btn Old Tom/nit stacks You/you 1584, Old Tom/nit 7416 | Old Tom/nit sb 1500, You bb 1584!, Old Tom/nit f | won {"0":3084}
+FAIL 30 tournaments played to the end (yours or the whole) with the real bots (28)
+FAIL the chips: 9000 at the start of every hand you saw, and at the end (t4 (seed 202, ONLY_T=4): no end in 400 hands; t7 (seed 202, ONLY_T=7): no end in 400 hands)
+ok   the blind levels: up every 8 hands, 10/20, 15/30, 25/50, … (all)
+ok   the places: 1st to 6th, each once (all)
+ok   heads-up hands with the real bots: the button posts the small blind (634 hands, 0 wrong)
+NOTE hands you saw per tournament: 53–400; prizes by place: {"2":21,"3":0,"4":0}
+sng-engine: 2 failed

@@ -58,7 +58,7 @@ const SNG = (() => {
     const names = posNames(m), pos = {}; live.forEach((s, i) => { pos[s] = names[i]; });
     const mid = T.mid; T.mid = null;   // (a hand under way when the page was left: its deck and decisions, replayed)
     const deck = mid ? mid.deck.slice() : C.shuffle([...Array(52).keys()]);
-    H = { no: T.handNo + 1, level: Math.floor(T.handNo / PER_LEVEL) + 1, sb, bb, btn: T.btn, live, pos, deck,
+    H = { no: T.handNo + 1, level: Math.min(LEVELS.length, Math.floor(T.handNo / PER_LEVEL) + 1), sb, bb, btn: T.btn, live, pos, deck,
       stacks0: Object.fromEntries(live.map(s => [s, T.players[s].stack])), hole: {}, board: [], contrib: {}, bet: {}, folded: new Set(), allin: new Set(),
       actions: [], street: "pre", ranges: {}, raises: 0, aggressor: null, shown: {}, result: null,
       deck0: deck.slice(), log: mid ? mid.log.slice() : [], replay: mid ? mid.log.slice() : [] };
@@ -357,7 +357,7 @@ const SNG = (() => {
       // foot covered its lower half; Testing)
       if (waiting && waiting !== turnSeen && matchMedia("(max-width: 700px)").matches) {
         turnSeen = waiting; const tb = wrap.querySelector(".sng-table");
-        if (tb && tb.getBoundingClientRect().top > 8) tb.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (tb && tb.getBoundingClientRect().top > 8) tb.scrollIntoView({ block: "start" });
       }
     };
     listeners.add(draw);
@@ -394,7 +394,7 @@ const SNG = (() => {
         h("div", { class: "sng-stack" }, out ? (T.places[s] ? `out · ${ord(T.places[s])}` : "out") : `${p.stack}`),
         s ? h("div", { class: "sng-style" }, STYLES[p.style].tag) : "",
       ]));
-      if (H && H.bet[s] && !H.result) felt.append(h("div", { class: "sng-bet", style: `left:${x + (50 - x) * 0.42}%;top:${y + (47 - y) * 0.42}%` }, String(H.bet[s])));   // (between the seat and the pot)
+      if (H && H.bet[s] && !H.result) felt.append(h("div", { class: "sng-bet", style: `left:${x + (50 - x) * 0.42}%;top:${y + (47 - y) * (y > 80 ? 0.62 : 0.42)}%` }, String(H.bet[s])));   // (yours further in: your cards stand above your seat)   // (between the seat and the pot)
     });
     felt.append(h("div", { class: "sng-mid" }, [
       h("div", { class: "sng-board" }, H ? H.board.map(cardEl) : []),
