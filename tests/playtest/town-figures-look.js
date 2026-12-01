@@ -117,7 +117,7 @@ async function run(b, size) {
         ctrls: [...document.querySelectorAll('#root button')].filter(x => x.getBoundingClientRect().height && !b2.contains(x)).map(x => ({ t: x.textContent.trim().slice(0, 20), ...r(x) })) } : null }; });
     if (q.bub && !bub) { bub = { ...q.bub, n: q.n }; await p.screenshot({ path: path.join(OUT, `${tag}-bubble.png`) }); }
     if (bub && !q.bub && gone == null) gone = q.n;
-    if (q.phase !== 'play' || q.n >= 12 || (bub && gone != null)) break;
+    if (q.phase !== 'play' || q.n >= 20 || (bub && gone != null)) break;   // (a line stays a round since town.js v40: up to 4 moves)
     if (q.my) await p.evaluate(() => { const g = TownPlay.game; for (const [x, y] of [[4, 4], [2, 6], [6, 2], [2, 2], [6, 6], [4, 2], [2, 4], [6, 4], [4, 6]]) if (g.legal(x, y)) return TownPlay.move(x, y); });
     await p.waitForTimeout(150);
   }
@@ -125,7 +125,7 @@ async function run(b, size) {
   if (bub) {
     const onBoard = ov(bub.box, bub.board), onCtrl = bub.ctrls.filter(c => ov(bub.box, c) > 0).map(c => c.t);
     check(!onBoard && !onCtrl.length, `the bubble clear of the board and the controls (board ${Math.round(onBoard)} px²${onCtrl.length ? '; over ' + onCtrl.join(', ') : ''})`);
-    check(gone != null && gone >= bub.n, `the bubble goes on her next turn (gone at move ${gone})`);
+    check(gone != null && gone >= bub.n + 3 && gone <= bub.n + 6, `the bubble stays a round, then goes (shown at move ${bub.n}, gone at move ${gone})`);
   }
   check(!errs.length, `no page errors (${errs.length})`);
   await ctx.close();

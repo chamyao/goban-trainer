@@ -1,0 +1,6864 @@
+{
+ "moves": [
+  [
+   0,
+   3520.399999999907,
+   -1,
+   null
+  ],
+  [
+   1,
+   7175.29999999993,
+   0,
+   [
+    3,
+    2
+   ]
+  ],
+  [
+   2,
+   8760.29999999993,
+   1,
+   [
+    3,
+    15
+   ]
+  ],
+  [
+   3,
+   10360.29999999993,
+   2,
+   [
+    16,
+    3
+   ]
+  ],
+  [
+   4,
+   12920.399999999907,
+   3,
+   [
+    16,
+    15
+   ]
+  ],
+  [
+   5,
+   16223.399999999907,
+   0,
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   6,
+   17280.29999999993,
+   1,
+   [
+    14,
+    3
+   ]
+  ],
+  [
+   7,
+   18400.29999999993,
+   2,
+   [
+    14,
+    2
+   ]
+  ],
+  [
+   8,
+   20646.599999999977,
+   3,
+   [
+    15,
+    3
+   ]
+  ],
+  [
+   9,
+   24006.199999999953,
+   0,
+   [
+    15,
+    2
+   ]
+  ],
+  [
+   10,
+   25040.29999999993,
+   1,
+   [
+    16,
+    4
+   ]
+  ],
+  [
+   11,
+   26680.29999999993,
+   2,
+   [
+    13,
+    3
+   ]
+  ],
+  [
+   12,
+   29482.599999999977,
+   3,
+   [
+    16,
+    2
+   ]
+  ],
+  [
+   13,
+   32963.69999999995,
+   0,
+   [
+    17,
+    3
+   ]
+  ],
+  [
+   14,
+   34280.19999999995,
+   1,
+   [
+    17,
+    2
+   ]
+  ],
+  [
+   15,
+   35600.29999999993,
+   2,
+   [
+    17,
+    4
+   ]
+  ],
+  [
+   16,
+   38400.19999999995,
+   3,
+   [
+    16,
+    5
+   ]
+  ],
+  [
+   17,
+   41769.89999999991,
+   0,
+   [
+    17,
+    5
+   ]
+  ],
+  [
+   18,
+   43080.29999999993,
+   1,
+   [
+    16,
+    6
+   ]
+  ],
+  [
+   19,
+   44730.09999999998,
+   2,
+   [
+    16,
+    1
+   ]
+  ],
+  [
+   20,
+   47280.30000000005,
+   3,
+   [
+    17,
+    1
+   ]
+  ],
+  [
+   21,
+   50866.80000000005,
+   0,
+   [
+    15,
+    1
+   ]
+  ],
+  [
+   22,
+   52560.39999999991,
+   1,
+   [
+    13,
+    4
+   ]
+  ],
+  [
+   23,
+   53923.30000000005,
+   2,
+   [
+    12,
+    3
+   ]
+  ],
+  [
+   24,
+   56760.30000000005,
+   3,
+   [
+    14,
+    5
+   ]
+  ],
+  [
+   25,
+   60080.39999999991,
+   0,
+   [
+    17,
+    6
+   ]
+  ],
+  [
+   26,
+   61480.30000000005,
+   1,
+   [
+    12,
+    4
+   ]
+  ],
+  [
+   27,
+   63320.30000000005,
+   2,
+   [
+    11,
+    3
+   ]
+  ],
+  [
+   28,
+   65680.30000000005,
+   3,
+   [
+    16,
+    7
+   ]
+  ],
+  [
+   29,
+   69133.3999999999,
+   0,
+   [
+    14,
+    15
+   ]
+  ],
+  [
+   30,
+   70480.19999999995,
+   1,
+   [
+    14,
+    16
+   ]
+  ],
+  [
+   31,
+   71600.30000000005,
+   2,
+   [
+    13,
+    16
+   ]
+  ],
+  [
+   32,
+   74283.5,
+   3,
+   [
+    15,
+    16
+   ]
+  ],
+  [
+   33,
+   77704.80000000005,
+   0,
+   [
+    13,
+    15
+   ]
+  ],
+  [
+   34,
+   78800.30000000005,
+   1,
+   [
+    16,
+    13
+   ]
+  ],
+  [
+   35,
+   80200.30000000005,
+   2,
+   [
+    9,
+    16
+   ]
+  ],
+  [
+   36,
+   83040.3999999999,
+   3,
+   [
+    7,
+    16
+   ]
+  ],
+  [
+   37,
+   86517.30000000005,
+   0,
+   [
+    9,
+    14
+   ]
+  ],
+  [
+   38,
+   88001.69999999995,
+   1,
+   [
+    7,
+    14
+   ]
+  ],
+  [
+   39,
+   89760.30000000005,
+   2,
+   [
+    2,
+    13
+   ]
+  ],
+  [
+   40,
+   92240.19999999995,
+   3,
+   [
+    2,
+    15
+   ]
+  ],
+  [
+   41,
+   95634.19999999995,
+   0,
+   [
+    2,
+    10
+   ]
+  ],
+  [
+   42,
+   97001.30000000005,
+   1,
+   [
+    9,
+    2
+   ]
+  ],
+  [
+   43,
+   98410.09999999986,
+   2,
+   [
+    7,
+    2
+   ]
+  ],
+  [
+   44,
+   100640.09999999986,
+   3,
+   [
+    9,
+    4
+   ]
+  ],
+  [
+   45,
+   104182.80000000005,
+   0,
+   [
+    7,
+    4
+   ]
+  ],
+  [
+   46,
+   105601.09999999986,
+   1,
+   [
+    11,
+    4
+   ]
+  ],
+  [
+   47,
+   107000.3999999999,
+   2,
+   [
+    10,
+    3
+   ]
+  ],
+  [
+   48,
+   109600.59999999986,
+   3,
+   [
+    9,
+    3
+   ]
+  ],
+  [
+   49,
+   113052.69999999995,
+   0,
+   [
+    10,
+    4
+   ]
+  ],
+  [
+   50,
+   114360.30000000005,
+   1,
+   [
+    10,
+    5
+   ]
+  ],
+  [
+   51,
+   116041.69999999995,
+   2,
+   [
+    9,
+    5
+   ]
+  ],
+  [
+   52,
+   118163.69999999995,
+   3,
+   [
+    8,
+    5
+   ]
+  ],
+  [
+   53,
+   121667.19999999995,
+   0,
+   [
+    9,
+    6
+   ]
+  ],
+  [
+   54,
+   122800.5,
+   1,
+   [
+    8,
+    4
+   ]
+  ],
+  [
+   55,
+   124520.8999999999,
+   2,
+   [
+    8,
+    6
+   ]
+  ],
+  [
+   56,
+   127360.3999999999,
+   3,
+   [
+    7,
+    5
+   ]
+  ],
+  [
+   57,
+   130762.8999999999,
+   0,
+   [
+    7,
+    6
+   ]
+  ],
+  [
+   58,
+   132091.30000000005,
+   1,
+   [
+    6,
+    5
+   ]
+  ],
+  [
+   59,
+   133440.19999999995,
+   2,
+   [
+    6,
+    6
+   ]
+  ],
+  [
+   60,
+   135840.69999999995,
+   3,
+   [
+    5,
+    5
+   ]
+  ],
+  [
+   61,
+   139244.80000000005,
+   0,
+   [
+    5,
+    3
+   ]
+  ],
+  [
+   62,
+   140400.30000000005,
+   1,
+   [
+    3,
+    5
+   ]
+  ],
+  [
+   63,
+   141640.30000000005,
+   2,
+   [
+    2,
+    5
+   ]
+  ],
+  [
+   64,
+   144408.8999999999,
+   3,
+   [
+    3,
+    7
+   ]
+  ],
+  [
+   65,
+   147789.09999999986,
+   0,
+   [
+    4,
+    6
+   ]
+  ],
+  [
+   66,
+   149014,
+   1,
+   [
+    3,
+    6
+   ]
+  ],
+  [
+   67,
+   150760.30000000005,
+   2,
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   68,
+   153120.30000000005,
+   3,
+   [
+    3,
+    4
+   ]
+  ],
+  [
+   69,
+   156565.09999999986,
+   0,
+   [
+    4,
+    4
+   ]
+  ],
+  [
+   70,
+   158080.30000000005,
+   1,
+   [
+    3,
+    3
+   ]
+  ],
+  [
+   71,
+   159728.80000000005,
+   2,
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   72,
+   162320.30000000005,
+   3,
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   73,
+   165757,
+   0,
+   [
+    4,
+    3
+   ]
+  ],
+  [
+   74,
+   166840.19999999995,
+   1,
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   75,
+   168560.30000000005,
+   2,
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   76,
+   171404.69999999995,
+   3,
+   [
+    5,
+    2
+   ]
+  ],
+  [
+   77,
+   174966.3999999999,
+   0,
+   [
+    6,
+    2
+   ]
+  ],
+  [
+   78,
+   176603.19999999995,
+   1,
+   [
+    5,
+    1
+   ]
+  ],
+  [
+   79,
+   178403.09999999986,
+   2,
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   80,
+   181209.19999999995,
+   3,
+   [
+    5,
+    6
+   ]
+  ],
+  [
+   81,
+   184631.8999999999,
+   0,
+   [
+    4,
+    7
+   ]
+  ],
+  [
+   82,
+   186160.30000000005,
+   1,
+   [
+    5,
+    7
+   ]
+  ],
+  [
+   83,
+   187640.30000000005,
+   2,
+   [
+    4,
+    8
+   ]
+  ],
+  [
+   84,
+   189960.30000000005,
+   3,
+   [
+    5,
+    8
+   ]
+  ],
+  [
+   85,
+   193381.3999999999,
+   0,
+   [
+    5,
+    9
+   ]
+  ],
+  [
+   86,
+   194403.59999999986,
+   1,
+   [
+    6,
+    9
+   ]
+  ],
+  [
+   87,
+   195604.30000000005,
+   2,
+   [
+    4,
+    9
+   ]
+  ],
+  [
+   88,
+   198200.30000000005,
+   3,
+   [
+    7,
+    8
+   ]
+  ],
+  [
+   89,
+   201754.19999999995,
+   0,
+   [
+    9,
+    8
+   ]
+  ],
+  [
+   90,
+   202840.30000000005,
+   1,
+   [
+    6,
+    10
+   ]
+  ],
+  [
+   91,
+   204240.30000000005,
+   2,
+   [
+    9,
+    10
+   ]
+  ],
+  [
+   92,
+   206840.19999999995,
+   3,
+   [
+    4,
+    11
+   ]
+  ],
+  [
+   93,
+   210513.09999999986,
+   0,
+   [
+    3,
+    11
+   ]
+  ],
+  [
+   94,
+   212120.19999999995,
+   1,
+   [
+    4,
+    12
+   ]
+  ],
+  [
+   95,
+   213480.30000000005,
+   2,
+   [
+    1,
+    14
+   ]
+  ],
+  [
+   96,
+   216042.80000000005,
+   3,
+   [
+    1,
+    15
+   ]
+  ],
+  [
+   97,
+   219677.80000000005,
+   0,
+   [
+    4,
+    13
+   ]
+  ],
+  [
+   98,
+   221126.69999999995,
+   1,
+   [
+    3,
+    12
+   ]
+  ],
+  [
+   99,
+   222240.30000000005,
+   2,
+   [
+    2,
+    12
+   ]
+  ],
+  [
+   100,
+   224921.19999999995,
+   3,
+   [
+    3,
+    13
+   ]
+  ],
+  [
+   101,
+   228426,
+   0,
+   [
+    7,
+    13
+   ]
+  ],
+  [
+   102,
+   229487,
+   1,
+   [
+    6,
+    13
+   ]
+  ],
+  [
+   103,
+   230800.69999999995,
+   2,
+   [
+    7,
+    12
+   ]
+  ],
+  [
+   104,
+   233324.8999999999,
+   3,
+   [
+    6,
+    12
+   ]
+  ],
+  [
+   105,
+   236837.69999999995,
+   0,
+   [
+    7,
+    11
+   ]
+  ],
+  [
+   106,
+   237920.19999999995,
+   1,
+   [
+    8,
+    9
+   ]
+  ],
+  [
+   107,
+   239160.19999999995,
+   2,
+   [
+    9,
+    9
+   ]
+  ],
+  [
+   108,
+   241760.30000000005,
+   3,
+   [
+    8,
+    10
+   ]
+  ],
+  [
+   109,
+   245334.19999999995,
+   0,
+   [
+    9,
+    11
+   ]
+  ],
+  [
+   110,
+   246920.3999999999,
+   1,
+   [
+    8,
+    11
+   ]
+  ],
+  [
+   111,
+   248217,
+   2,
+   [
+    9,
+    12
+   ]
+  ],
+  [
+   112,
+   250280.3999999999,
+   3,
+   [
+    11,
+    1
+   ]
+  ],
+  [
+   113,
+   253912.8999999999,
+   0,
+   [
+    12,
+    1
+   ]
+  ],
+  [
+   114,
+   255084.09999999986,
+   1,
+   [
+    9,
+    1
+   ]
+  ],
+  [
+   115,
+   256840.09999999986,
+   2,
+   [
+    11,
+    0
+   ]
+  ],
+  [
+   116,
+   259040.30000000005,
+   3,
+   [
+    10,
+    0
+   ]
+  ],
+  [
+   117,
+   262620.30000000005,
+   0,
+   [
+    12,
+    0
+   ]
+  ],
+  [
+   118,
+   263920.30000000005,
+   1,
+   [
+    7,
+    1
+   ]
+  ],
+  [
+   119,
+   265284.3999999999,
+   2,
+   [
+    6,
+    1
+   ]
+  ],
+  [
+   120,
+   267360.30000000005,
+   3,
+   [
+    6,
+    0
+   ]
+  ]
+ ],
+ "lines": [
+  {
+   "n": 8,
+   "k": 8,
+   "text": "Careful. I'll answer this one solidly.",
+   "fight": null,
+   "weak": {
+    "n": 0,
+    "groups": []
+   },
+   "box": {
+    "x": 811,
+    "y": 393.5,
+    "r": 1135,
+    "b": 453.5
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 591.09375,
+    "r": 1135,
+    "b": 632.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 19,
+   "k": 19,
+   "text": "No overplay. Just a firm block.",
+   "fight": null,
+   "weak": {
+    "n": 14,
+    "groups": [
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 418
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 620.09375,
+    "r": 1224.59375,
+    "b": 661.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 23,
+   "k": 23,
+   "text": "Their the top-right corner stones look thin. Let's see how they answer.",
+   "fight": "attack",
+   "weak": {
+    "n": 19,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 370,
+    "r": 1135,
+    "b": 430
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 632.09375,
+    "r": 1135,
+    "b": 673.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 28,
+   "k": 28,
+   "text": "They're shut in at the top-right corner.",
+   "fight": "trapped",
+   "weak": {
+    "n": 23,
+    "groups": [
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": true,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 4,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 655.59375,
+    "r": 1224.59375,
+    "b": 696.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 32,
+   "k": 32,
+   "text": "That's the top-right corner captured, more or less.",
+   "fight": "kill",
+   "weak": {
+    "n": 28,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 616.59375,
+    "r": 1224.59375,
+    "b": 657.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 52,
+   "k": 52,
+   "text": "Careful. I'll answer this one solidly.",
+   "fight": null,
+   "weak": {
+    "n": 47,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 616.59375,
+    "r": 1224.59375,
+    "b": 657.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 56,
+   "k": 56,
+   "text": "They're trying to escape at the top side.",
+   "fight": "run",
+   "weak": {
+    "n": 52,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 616.59375,
+    "r": 1224.59375,
+    "b": 657.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 66,
+   "k": 66,
+   "text": "I see it. Their the top side group is under pressure.",
+   "fight": "attack",
+   "weak": {
+    "n": 61,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 71,
+   "k": 70,
+   "text": "That's the top side settled. Breathe.",
+   "fight": "safe",
+   "weak": {
+    "n": 66,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 75,
+   "k": 75,
+   "text": "Our group at the top-left corner is getting squeezed.",
+   "fight": "threat",
+   "weak": {
+    "n": 70,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 2,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 79,
+   "k": 79,
+   "text": "The top-left corner has nowhere to go now.",
+   "fight": "trapped",
+   "weak": {
+    "n": 75,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": true,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 370,
+    "r": 1135,
+    "b": 430
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 651.59375,
+    "r": 1135,
+    "b": 692.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 84,
+   "k": 84,
+   "text": "The top-left corner has its eyes. Good.",
+   "fight": "safe",
+   "weak": {
+    "n": 79,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 8,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": true,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 393.5,
+    "r": 1135,
+    "b": 453.5
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 636.09375,
+    "r": 1135,
+    "b": 677.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 88,
+   "k": 88,
+   "text": "Their group at the top-left corner is dead!",
+   "fight": "kill",
+   "weak": {
+    "n": 84,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 11,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 811,
+    "y": 393.5,
+    "r": 1135,
+    "b": 453.5
+   },
+   "board": {
+    "x": 147,
+    "y": 154.75,
+    "r": 747,
+    "b": 754.75
+   },
+   "card": {
+    "x": 811,
+    "y": 636.09375,
+    "r": 1135,
+    "b": 677.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 93,
+   "k": 93,
+   "text": "Careful, the top side is being closed in.",
+   "fight": "threat",
+   "weak": {
+    "n": 88,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 98,
+   "k": 98,
+   "text": "The top side is safe for them now.",
+   "fight": "escaped",
+   "weak": {
+    "n": 93,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the left side"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 108,
+   "k": 108,
+   "text": "They're out at the bottom-left corner. Oh well.",
+   "fight": "escaped",
+   "weak": {
+    "n": 103,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": true,
+      "size": 1,
+      "where": "the bottom-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 393.5,
+    "r": 1224.59375,
+    "b": 453.5
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 636.09375,
+    "r": 1224.59375,
+    "b": 677.09375
+   },
+   "vw": 1280
+  },
+  {
+   "n": 117,
+   "k": 116,
+   "text": "I don't like how the top side looks. It's thin.",
+   "fight": "threat",
+   "weak": {
+    "n": 112,
+    "groups": [
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 3,
+      "where": "the top-right corner"
+     },
+     {
+      "color": "W",
+      "status": "dead",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top-left corner"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 5,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "W",
+      "status": "weak",
+      "enclosed": false,
+      "size": 1,
+      "where": "the top side"
+     },
+     {
+      "color": "B",
+      "status": "dead",
+      "enclosed": false,
+      "size": 1,
+      "where": "the bottom-left corner"
+     }
+    ]
+   },
+   "box": {
+    "x": 900.59375,
+    "y": 370,
+    "r": 1224.59375,
+    "b": 430
+   },
+   "board": {
+    "x": 236.59375,
+    "y": 154.75,
+    "r": 836.59375,
+    "b": 754.75
+   },
+   "card": {
+    "x": 900.59375,
+    "y": 612.59375,
+    "r": 1224.59375,
+    "b": 653.59375
+   },
+   "vw": 1280
+  }
+ ],
+ "reads": [
+  {
+   "n": 10,
+   "at": 25400.399999999907,
+   "log": "Read at move 4: nothing new"
+  },
+  {
+   "n": 14,
+   "at": 35367.59999999998,
+   "log": "Read at move 10: nothing new"
+  },
+  {
+   "n": 19,
+   "at": 46524.19999999995,
+   "log": "Read at move 14: threat (ours, the top-right corner) · threat (ours, the top-right corner)"
+  },
+  {
+   "n": 23,
+   "at": 56562.89999999991,
+   "log": "Read at move 19: attack (theirs, the top-right corner) · attack (theirs, the top-right corner)"
+  },
+  {
+   "n": 28,
+   "at": 66480.8999999999,
+   "log": "Read at move 23: trapped (theirs, the top-right corner) · threat (ours, the top-right corner) · safe (ours, the top-right corner)"
+  },
+  {
+   "n": 32,
+   "at": 76931.09999999986,
+   "log": "Read at move 28: kill (theirs, the top-right corner)"
+  },
+  {
+   "n": 37,
+   "at": 87480.19999999995,
+   "log": "Read at move 32: nothing new"
+  },
+  {
+   "n": 42,
+   "at": 97841.09999999986,
+   "log": "Read at move 37: nothing new"
+  },
+  {
+   "n": 47,
+   "at": 108441.59999999986,
+   "log": "Read at move 42: nothing new"
+  },
+  {
+   "n": 52,
+   "at": 118680.3999999999,
+   "log": "Read at move 47: nothing new"
+  },
+  {
+   "n": 56,
+   "at": 128960.30000000005,
+   "log": "Read at move 52: run (theirs, the top side)"
+  },
+  {
+   "n": 61,
+   "at": 139444,
+   "log": "Read at move 56: nothing new"
+  },
+  {
+   "n": 66,
+   "at": 149760.30000000005,
+   "log": "Read at move 61: attack (theirs, the top side)"
+  },
+  {
+   "n": 71,
+   "at": 159729,
+   "log": "Read at move 66: safe (ours, the top side)"
+  },
+  {
+   "n": 75,
+   "at": 169800.3999999999,
+   "log": "Read at move 70: threat (ours, the top-left corner)"
+  },
+  {
+   "n": 79,
+   "at": 179964.69999999995,
+   "log": "Read at move 75: trapped (theirs, the top-left corner) · attack (theirs, the top side) · safe (ours, the top-left corner)"
+  },
+  {
+   "n": 84,
+   "at": 190764.8999999999,
+   "log": "Read at move 79: safe (ours, the top-left corner) · run (theirs, the top side)"
+  },
+  {
+   "n": 88,
+   "at": 200807.30000000005,
+   "log": "Read at move 84: kill (theirs, the top-left corner) · threat (ours, the top side)"
+  },
+  {
+   "n": 93,
+   "at": 210960.5,
+   "log": "Read at move 88: threat (ours, the top side)"
+  },
+  {
+   "n": 98,
+   "at": 221201.69999999995,
+   "log": "Read at move 93: escaped (theirs, the top side)"
+  },
+  {
+   "n": 103,
+   "at": 231840.30000000005,
+   "log": "Read at move 98: nothing new"
+  },
+  {
+   "n": 108,
+   "at": 242092.5,
+   "log": "Read at move 103: escaped (theirs, the bottom-left corner)"
+  },
+  {
+   "n": 112,
+   "at": 252280.3999999999,
+   "log": "Read at move 108: nothing new"
+  },
+  {
+   "n": 117,
+   "at": 262620.30000000005,
+   "log": "Read at move 112: threat (ours, the top side)"
+  }
+ ],
+ "clears": [
+  {
+   "n": 13,
+   "text": "Careful. I'll answer this one solidly."
+  },
+  {
+   "n": 23,
+   "text": "No overplay. Just a firm block."
+  },
+  {
+   "n": 27,
+   "text": "Their the top-right corner stones look thin. Let's see how they answer."
+  },
+  {
+   "n": 37,
+   "text": "That's the top-right corner captured, more or less."
+  },
+  {
+   "n": 61,
+   "text": "They're trying to escape at the top side."
+  },
+  {
+   "n": 70,
+   "text": "I see it. Their the top side group is under pressure."
+  },
+  {
+   "n": 74,
+   "text": "That's the top side settled. Breathe."
+  },
+  {
+   "n": 79,
+   "text": "Our group at the top-left corner is getting squeezed."
+  },
+  {
+   "n": 83,
+   "text": "The top-left corner has nowhere to go now."
+  },
+  {
+   "n": 93,
+   "text": "Their group at the top-left corner is dead!"
+  },
+  {
+   "n": 97,
+   "text": "Careful, the top side is being closed in."
+  },
+  {
+   "n": 102,
+   "text": "The top side is safe for them now."
+  },
+  {
+   "n": 113,
+   "text": "They're out at the bottom-left corner. Oh well."
+  }
+ ],
+ "evs": [
+  {
+   "n": 10,
+   "at": 4,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "at": 10,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      52,
+      53
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      73
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      92
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "at": 14,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top-right corner",
+     "stones": [
+      52,
+      53
+     ]
+    },
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top-right corner",
+     "stones": [
+      73,
+      74
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      52,
+      53
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      54,
+      55
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      73,
+      74
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      92
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "at": 19,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "attack",
+     "us": false,
+     "place": "the top-right corner",
+     "stones": [
+      92,
+      111,
+      130
+     ]
+    },
+    {
+     "type": "attack",
+     "us": false,
+     "place": "the top-right corner",
+     "stones": [
+      71,
+      72
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      35,
+      52,
+      53,
+      70
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      54,
+      55
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      71,
+      72
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      92,
+      111,
+      130
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "at": 23,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "trapped",
+     "us": false,
+     "place": "the top-right corner",
+     "stones": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top-right corner",
+     "stones": [
+      73,
+      74,
+      93,
+      112
+     ]
+    },
+    {
+     "type": "safe",
+     "us": true,
+     "place": "the top-right corner",
+     "stones": [
+      34,
+      35,
+      53,
+      52,
+      69,
+      70
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      71,
+      72,
+      92,
+      111,
+      130
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      73,
+      74,
+      93,
+      112
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      89
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "at": 28,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "kill",
+     "us": false,
+     "place": "the top-right corner",
+     "stones": [
+      36,
+      55,
+      54
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "at": 32,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      299
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      317
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "at": 37,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "at": 42,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "at": 47,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      85
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "at": 52,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "run",
+     "us": false,
+     "place": "the top side",
+     "stones": [
+      47,
+      66,
+      85
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      105,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      103
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      104
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "at": 56,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      104,
+      123,
+      122
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "at": 61,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "attack",
+     "us": false,
+     "place": "the top side",
+     "stones": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      62
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "at": 66,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "safe",
+     "us": true,
+     "place": "the top side",
+     "stones": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      62
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      78,
+      97
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      118
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "at": 70,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top-left corner",
+     "stones": [
+      78,
+      97
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      41
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      62
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      78,
+      97
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      80,
+      99,
+      118
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "at": 75,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "trapped",
+     "us": false,
+     "place": "the top-left corner",
+     "stones": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "type": "attack",
+     "us": false,
+     "place": "the top side",
+     "stones": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "type": "safe",
+     "us": true,
+     "place": "the top-left corner",
+     "stones": [
+      61,
+      62,
+      80,
+      99,
+      118
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      45
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      61,
+      62,
+      80,
+      99,
+      118
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "at": 79,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "safe",
+     "us": true,
+     "place": "the top-left corner",
+     "stones": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "type": "run",
+     "us": false,
+     "place": "the top side",
+     "stones": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      83
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "at": 84,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "kill",
+     "us": false,
+     "place": "the top-left corner",
+     "stones": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top side",
+     "stones": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "at": 88,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top side",
+     "stones": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      105,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "at": 93,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "escaped",
+     "us": false,
+     "place": "the top side",
+     "stones": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      161
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192,
+      212
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      199
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      213
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "at": 98,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      161
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      199
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      212
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      213,
+      232,
+      231
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      249
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      251
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      267
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      286,
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "at": 103,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "escaped",
+     "us": false,
+     "place": "the bottom-left corner",
+     "stones": [
+      213,
+      232,
+      231,
+      250,
+      286,
+      287,
+      288
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      161
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192,
+      212,
+      230,
+      249,
+      267
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      199
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      213,
+      232,
+      231,
+      250,
+      286,
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      235,
+      254
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      251
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      253
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      273
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 112,
+   "at": 108,
+   "sz": 19,
+   "ev": [],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52,
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196,
+      179,
+      198
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120,
+      161,
+      180,
+      199
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192,
+      212,
+      230,
+      249,
+      267
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      213,
+      232,
+      231,
+      250,
+      234,
+      253,
+      273,
+      286,
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      216,
+      235,
+      254
+     ]
+    },
+    {
+     "c": "B",
+     "st": "dead",
+     "s": [
+      251
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      275
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  },
+  {
+   "n": 116,
+   "at": 112,
+   "sz": 19,
+   "ev": [
+    {
+     "type": "threat",
+     "us": true,
+     "place": "the top side",
+     "stones": [
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    }
+   ],
+   "dr": [
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      21,
+      40,
+      41,
+      59,
+      78,
+      97
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      22
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      24,
+      43,
+      42
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      30
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      34,
+      35,
+      53,
+      52
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      36,
+      55,
+      54
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      44,
+      45,
+      61,
+      62,
+      80,
+      99,
+      118,
+      137,
+      156,
+      175,
+      176
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      47,
+      66,
+      85,
+      84,
+      103,
+      102,
+      101,
+      100,
+      119,
+      138,
+      157,
+      159,
+      177,
+      196,
+      179,
+      198,
+      217
+     ]
+    },
+    {
+     "c": "W",
+     "st": "dead",
+     "s": [
+      60,
+      79,
+      98,
+      117,
+      136
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      67,
+      68,
+      86,
+      69,
+      70
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      71,
+      72,
+      87,
+      88,
+      89,
+      92,
+      111,
+      130,
+      149,
+      109
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      73,
+      74,
+      93,
+      112,
+      131
+     ]
+    },
+    {
+     "c": "B",
+     "st": "weak",
+     "s": [
+      83
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      104,
+      123,
+      122,
+      121,
+      120,
+      161,
+      180,
+      199,
+      218,
+      237,
+      275
+     ]
+    },
+    {
+     "c": "W",
+     "st": "weak",
+     "s": [
+      105
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      192,
+      212,
+      230,
+      249,
+      267
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      213,
+      232,
+      231,
+      250,
+      234,
+      253,
+      273,
+      286,
+      287,
+      288
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      216,
+      235,
+      254
+     ]
+    },
+    {
+     "c": "B",
+     "st": "dead",
+     "s": [
+      251
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      263
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      298,
+      299,
+      317
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      301,
+      318,
+      319
+     ]
+    },
+    {
+     "c": "W",
+     "st": "safe",
+     "s": [
+      311
+     ]
+    },
+    {
+     "c": "B",
+     "st": "safe",
+     "s": [
+      313
+     ]
+    }
+   ]
+  }
+ ]
+}

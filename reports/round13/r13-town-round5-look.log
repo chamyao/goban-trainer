@@ -1,0 +1,95 @@
+--- 1280x800 (1280px)
+     19×19: after you 1.32–1.45 s, mean 1.37 s (4); your partner 1.32–1.51 s, mean 1.43 s (4); after your partner 2.17–2.81 s, mean 2.39 s (4); your own stone 24/1/1/2 ms after the tap
+ok   19×19: the others pause at least 1 s before a move (shortest 1.32 s)
+ok   19×19: the seat after your partner takes a second more: at least 2 s (2.17–2.81 s, mean 2.39 s (4); after you, mean 1.37 s)
+ok   19×19: no pause drags (longest 2.81 s)
+ok   19×19: your own stone lands at once (24, 1, 1, 2 ms)
+ok   19×19: "… is thinking…" shown through the pauses (97% of the time)
+NOTE 19×19: a round of the three others takes about 5.2 s before it's your move again
+     9×9: after you 2.52–3.43 s, mean 2.84 s (3); your partner 1.46–2.42 s, mean 1.91 s (3); after your partner 2.33–2.75 s, mean 2.60 s (3); your own stone 19/2/9 ms after the tap
+ok   9×9: the others pause at least 1.2 s before a move (shortest 1.46 s)
+ok   9×9: the seat after your partner takes a second more: at least 2.2 s (2.33–2.75 s, mean 2.60 s (3); after you, mean 2.84 s)
+ok   9×9: no pause drags (longest 3.43 s)
+ok   9×9: your own stone lands at once (19, 2, 9 ms)
+ok   9×9: "… is thinking…" shown through the pauses (98% of the time)
+NOTE 9×9: a round of the three others takes about 7.3 s before it's your move again
+ok   the history bar, live: "⏮ ◀ ▶ ⏭ Move 12 · Jiwoo" (Back on; Forward and Live off; no "Back to live")
+ok   live: the last four stones numbered (9, 10, 11, 12 at move 12)
+NOTE history buttons at 1280: 36x33, 36x33, 36x33, 36x33
+ok   Back a move: "⏮ ◀ ▶ ⏭ Viewing move 11 of 12 · Hana Back to live", "Back to live" 94x33
+ok   browsing, the status line says so: "Viewing an earlier move. Tap Back to live to play."
+ok   browsing, the grey turn line under the scoreboard is blank (no "Your move.")
+ok   the bar wraps cleanly: 3 row(s), the four arrows on one, nothing overlapping or past the edge (First move 815–851@297; Back a move 857–893@297; Forward a move 899–935@297; Live 941–977@297; Viewing move 11 of 12 · Hana 819–995@343; Back to live 1005–1099@336)
+ok   the board at move 11: 11 stones, numbered 8, 9, 10, 11
+ok   browsing, the board is read-only: a tap played nothing (moves 12, still 12)
+ok   First move: "⏮ ◀ ▶ ⏭ Viewing move 0 of 12 Back to live", an empty board, First and Back off
+ok   Forward a move: "⏮ ◀ ▶ ⏭ Viewing move 1 of 12 · Tester Back to live", one stone numbered 1
+ok   Live: back to the game ("⏮ ◀ ▶ ⏭ Move 12 · Jiwoo", 12 stones)
+ok   the others play on while you browse (13 → 16 moves), the board stays at move 12 ("⏮ ◀ ▶ ⏭ Viewing move 12 of 16 · Jiwoo Back to live")
+ok   every move played while browsing is legal (replayed clean)
+ok   "Back to live": the game as it now stands (16 stones at move 16)
+ok   after "Back to live", the turn line is back ("Your move.")
+ok   live again, a tap plays your move
+NOTE the board and the history bar together span 428 px of a 800 px screen
+ok   the history bar clear of the board and on screen (0 px²)
+ok   the season in the synced progress: progress.town stamped 03:56:01, its game at move 20 (live 20, this browser 20)
+ok   a reload: the same game back at move 20
+ok   Sync.mergeInto: a remote with no town keeps this browser's season
+ok   Sync.mergeInto: an older remote copy doesn't clobber the newer local one (coins and game kept)
+ok   Sync.mergeInto: a remote copy seeded from an old save (at 1) never wins
+ok   Sync.mergeInto: a newer remote copy is adopted into this browser (gt-town)
+ok   an old save: seeded into progress.town (at 1, stamped old)
+ok   a game under way: asked first ("Your game against Mr. Park & Ms. Ito is still going (move 4). Start a new one instead?")
+ok   Cancel: back to that game, unchanged (office, move 4, #/town/play)
+ok   OK: the new game against the skate crew (rivals, move 0)
+ok   a finished game: no question (none)
+ok   an AI game (#/ai/lisu): its turn line shows ("Your move."), no history bar
+ok   no page errors (0)
+--- iPhone 13 (390px)
+     19×19: after you 1.06–1.76 s, mean 1.48 s (4); your partner 1.08–1.55 s, mean 1.33 s (4); after your partner 2.20–2.75 s, mean 2.53 s (4); your own stone 2/2/3/2 ms after the tap
+ok   19×19: the others pause at least 1 s before a move (shortest 1.06 s)
+ok   19×19: the seat after your partner takes a second more: at least 2 s (2.20–2.75 s, mean 2.53 s (4); after you, mean 1.48 s)
+ok   19×19: no pause drags (longest 2.75 s)
+ok   19×19: your own stone lands at once (2, 2, 3, 2 ms)
+ok   19×19: "… is thinking…" shown through the pauses (97% of the time)
+NOTE 19×19: a round of the three others takes about 5.3 s before it's your move again
+     9×9: after you 2.37–3.41 s, mean 2.81 s (3); your partner 1.86–2.41 s, mean 2.09 s (3); after your partner 2.50–3.29 s, mean 2.78 s (3); your own stone 1/4/2 ms after the tap
+ok   9×9: the others pause at least 1.2 s before a move (shortest 1.86 s)
+ok   9×9: the seat after your partner takes a second more: at least 2.2 s (2.50–3.29 s, mean 2.78 s (3); after you, mean 2.81 s)
+ok   9×9: no pause drags (longest 3.41 s)
+ok   9×9: your own stone lands at once (1, 4, 2 ms)
+ok   9×9: "… is thinking…" shown through the pauses (98% of the time)
+NOTE 9×9: a round of the three others takes about 7.7 s before it's your move again
+ok   the history bar, live: "⏮ ◀ ▶ ⏭ Move 12 · Jiwoo" (Back on; Forward and Live off; no "Back to live")
+ok   live: the last four stones numbered (9, 10, 11, 12 at move 12)
+ok   the history buttons' tap size on the phone (44x44, 44x44, 44x44, 44x44; Pass/Resign are 41 tall)
+ok   Back a move: "⏮ ◀ ▶ ⏭ Viewing move 11 of 12 · Hana Back to live", "Back to live" 98x44
+ok   browsing, the status line says so: "Viewing an earlier move. Tap Back to live to play."
+ok   browsing, the grey turn line under the scoreboard is blank (no "Your move.")
+ok   the bar wraps cleanly: 3 row(s), the four arrows on one, nothing overlapping or past the edge (First move 34–78@320; Back a move 84–128@320; Forward a move 134–178@320; Live 184–228@320; Viewing move 11 of 12 · Hana 38–214@382; Back to live 224–322@370)
+ok   the board at move 11: 11 stones, numbered 8, 9, 10, 11
+ok   browsing, the board is read-only: a tap played nothing (moves 12, still 12)
+ok   First move: "⏮ ◀ ▶ ⏭ Viewing move 0 of 12 Back to live", an empty board, First and Back off
+ok   Forward a move: "⏮ ◀ ▶ ⏭ Viewing move 1 of 12 · Tester Back to live", one stone numbered 1
+ok   Live: back to the game ("⏮ ◀ ▶ ⏭ Move 12 · Jiwoo", 12 stones)
+ok   the others play on while you browse (13 → 16 moves), the board stays at move 12 ("⏮ ◀ ▶ ⏭ Viewing move 12 of 16 · Jiwoo Back to live")
+ok   every move played while browsing is legal (replayed clean)
+ok   "Back to live": the game as it now stands (16 stones at move 16)
+ok   after "Back to live", the turn line is back ("Your move.")
+ok   live again, a tap plays your move
+NOTE the board and the history bar together span 572 px of a 664 px screen
+ok   the history bar clear of the board and on screen (0 px²)
+ok   the season in the synced progress: progress.town stamped 03:57:38, its game at move 20 (live 20, this browser 20)
+ok   a reload: the same game back at move 20
+ok   Sync.mergeInto: a remote with no town keeps this browser's season
+ok   Sync.mergeInto: an older remote copy doesn't clobber the newer local one (coins and game kept)
+ok   Sync.mergeInto: a remote copy seeded from an old save (at 1) never wins
+ok   Sync.mergeInto: a newer remote copy is adopted into this browser (gt-town)
+ok   an old save: seeded into progress.town (at 1, stamped old)
+ok   a game under way: asked first ("Your game against Mr. Park & Ms. Ito is still going (move 4). Start a new one instead?")
+ok   Cancel: back to that game, unchanged (office, move 4, #/town/play)
+ok   OK: the new game against the skate crew (rivals, move 0)
+ok   a finished game: no question (none)
+ok   an AI game (#/ai/lisu): its turn line shows ("Opponent's move."), no history bar
+ok   no page errors (0)
+town-round5-look: all ok

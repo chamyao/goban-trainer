@@ -1,0 +1,29 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 4.4 min; 24 readings, 11 lines
+     pauses: after you 1.05–1.81 s, median 1.49 s (30); your partner 1.08–1.85 s, median 1.44 s (30); after your partner 2.12–2.84 s, median 2.44 s (30)
+ok   the pauses as round 5's (medians 1.49 / 1.44 / 2.44 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 6
+     move 8 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 20 [talk]: "Steady. One move at a time."  ·  reader at 15: W2 weak @the top-right corner; W2 weak @the top-right corner; W1 weak @the top-right corner
+     move 24 [threat]: "They're leaning on the top-right corner. That group needs some help."  ·  reader at 20: B4 weak @the top-right corner; B3 weak @the top-right corner; W4 weak @the top-right corner; B1 weak @the top-right corner
+     move 36 [talk]: "I'll shore up our corner."  ·  reader at 28: B4 weak @the top-right corner; B3 weak @the right side
+     move 43 [threat]: "Careful, the top-right corner is being closed in."  ·  reader at 38: B1 weak @the top side; B4 weak @the top-right corner; B3 weak @the top-right corner
+     move 52 [settle]: "A small base at the top-right corner. Enough to live, I hope."  ·  reader at 47: B4 weak @the top-right corner
+     move 64 [threat]: "Our group at the top-right corner is getting squeezed."  ·  reader at 60: B4 weak @the top-right corner; B4 weak @the top-right corner; B2 weak @the bottom side; B1 weak @the bottom side
+     move 83 [trapped]: "The left side has nowhere to go now."  ·  reader at 79: B4 weak @the top-right corner; W1 weak shut-in @the top-left corner; W1 weak shut-in @the top-left corner; W3 weak shut-in @the left side; B2 weak @the bottom side; B1 weak @the bottom side
+     move 92 [attack]: "Pressure on the top-left corner. Your move next, don't let up."  ·  reader at 87: B4 weak @the top-right corner; W5 weak @the top-left corner; W1 dead @the top-left corner; B2 weak @the bottom side
+     move 106 [lost]: "The bottom-right corner is gone. Let's keep our heads up."  ·  reader at 101: B4 weak @the top-right corner; W1 dead @the top-left corner; B3 weak @the bottom side; B1 dead @the bottom-right corner; B1 dead @the bottom-right corner; B1 dead @the bottom-right corner; B2 dead @the bottom-right corner; B1 dead @the bottom-right corner
+     move 110 [threat]: "I don't like how the right side looks. It's thin."  ·  reader at 106: B4 weak @the top-right corner; W1 dead @the top-left corner; B2 weak @the top-right corner; B8 weak @the right side; B3 weak @the bottom side; B1 dead @the bottom-right corner; B6 dead @the bottom-right corner
+NOTE 11 lines, 8 from the fight; repeated: none
+     each line up for (moves): 8t:5 20t:4 24:5 36t:5 43:4 52:5 64:5 83:4 92:5 106:4 110:4
+ok   small talk stays up (5, 4, 5 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (lost@bottom-right corner 106)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 1 such lines)
+NOTE lines that read as advice or claim a gain: none
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two 4 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok

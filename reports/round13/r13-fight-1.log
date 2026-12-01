@@ -1,0 +1,29 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 4.5 min; 23 readings, 11 lines
+     pauses: after you 1.03–1.82 s, median 1.50 s (30); your partner 1.16–1.84 s, median 1.52 s (30); after your partner 2.09–2.84 s, median 2.60 s (30)
+ok   the pauses as round 5's (medians 1.50 / 1.52 / 2.60 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 6
+     move 8 [talk]: "They pushed; I'll hold the line."  ·  reader at 0: no weak groups
+     move 19 [talk]: "I'll shore up our corner."  ·  reader at 15: no weak groups
+     move 35 [talk]: "No overplay. Just a firm block."  ·  reader at 30: B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 52 [talk]: "Nice. I saw what you were doing."  ·  reader at 44: B1 weak @the right side; B2 weak @the bottom side; W1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 60 [safe]: "The bottom side has its eyes. Good."  ·  reader at 55: B1 weak @the right side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 75 [safe]: "That's the right side settled. Breathe."  ·  reader at 69: W1 weak @the right side; W1 weak @the right side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 88 [threat]: "They're after our group at the bottom side. It still needs eyes."  ·  reader at 84: W1 weak @the right side; B3 weak @the right side; W1 weak @the right side; W1 weak @the bottom side; B7 weak @the bottom side; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 98 [attack]: "Good move. Their group at the top-right corner is in trouble now."  ·  reader at 93: W6 weak @the top-right corner; W2 weak @the top-right corner; W1 weak shut-in @the right side; W1 dead @the right side; W1 weak @the bottom side; B9 weak @the bottom side; W2 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 103 [run]: "They're trying to escape at the top-right corner."  ·  reader at 98: W1 dead @the top-right corner; W6 weak @the top-right corner; W2 weak @the top-right corner; W1 weak @the top-right corner; W1 weak @the top side; W1 weak @the right side; W1 dead @the right side; W1 weak @the bottom side; W2 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 108 [kill]: "Their group at the top-right corner is dead!"  ·  reader at 103: W1 dead @the top-right corner; W6 dead @the top-right corner; W2 dead @the top-right corner; W1 dead @the top-right corner; W1 dead @the right side; W1 dead @the right side; W1 weak @the bottom side; B7 weak @the bottom side; W2 weak @the bottom-right corner; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 112 [threat]: "I don't like how the bottom-left corner looks. It's thin."  ·  reader at 108: W1 dead @the top-right corner; W6 dead @the top-right corner; W2 dead @the top-right corner; W1 dead @the top-right corner; W1 dead @the right side; W1 dead @the right side; B7 weak @the bottom side; W2 weak @the bottom-right corner; B1 weak shut-in @the bottom-left corner; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-left corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B2 weak @the bottom-left corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+NOTE 11 lines, 7 from the fight; repeated: none
+     each line up for (moves): 8t:5 19t:4 35t:4 52t:5 60:5 75:4 88:5 98:4 103:4 108:4 112:5
+ok   small talk stays up (5, 4, 4, 5 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (kill@top-right corner 108)
+ok   no escape / run / settle of theirs with a weak group of ours within 4 points (none; 1 such lines)
+NOTE lines that read as advice or claim a gain: none
+ok   the wording: no "Their the …" (none; "Their group at": 2)
+ok   at most a line a round (the closest two 4 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok
