@@ -1,0 +1,35 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 2.8 min; 15 readings, 6 lines
+     pauses: after you 1.03–1.80 s, median 1.38 s (30); your partner 1.04–1.84 s, median 1.40 s (30); after your partner 2.08–2.80 s, median 2.40 s (30)
+ok   the pauses as round 5's (medians 1.38 / 1.40 / 2.40 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 7 moves, worst 9
+     move 9 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 21 [talk]: "Nice. I saw what you were doing."  ·  reader at 14: B1 weak @the top-right corner; W5 weak @the top-right corner
+     move 38 [talk]: "Careful. I'll answer this one solidly."  ·  reader at 21: W7 weak @the top-right corner; B1 weak @the top-right corner; B1 weak @the right side
+     move 53 [talk]: "I'll shore up our corner."  ·  reader at 46: B1 weak @the top-right corner; B1 weak @the right side; B1 weak @the bottom side; B1 weak @the bottom-left corner; B1 weak @the bottom-left corner; B1 weak @the bottom-left corner
+     move 59 [attack]: "Good, keep the pressure on the bottom-left corner. Don't touch it, just surround it."  ·  reader at 53: B1 weak @the top-right corner; B1 weak @the right side; W3 weak @the bottom-left corner; W4 weak @the bottom-left corner; B1 weak @the bottom side; B1 weak @the bottom-left corner
+     move 86 [talk]: "They pushed; I'll hold the line."  ·  reader at 75: B1 weak @the top-right corner; B1 weak @the right side; W2 weak @the bottom side; B7 weak @the bottom-left corner; W4 weak @the bottom-left corner; W5 weak @the bottom-left corner; B1 weak @the bottom-left corner; W1 weak @the bottom side
+NOTE 6 lines, 1 from the fight; repeated: none
+ok   at most a line a round (the closest two 6 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+NOTE the game: 120 moves, phase play, 2.9 min; 15 readings, 8 lines
+     pauses: after you 1.01–1.78 s, median 1.37 s (30); your partner 1.08–1.84 s, median 1.52 s (30); after your partner 2.05–2.84 s, median 2.40 s (30)
+ok   the pauses as round 5's (medians 1.37 / 1.52 / 2.40 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 7 moves, worst 8
+     move 10 [talk]: "Nice. I saw what you were doing."  ·  reader at 0: no weak groups
+     move 22 [talk]: "Steady. One move at a time."  ·  reader at 7: W1 weak @the top-right corner
+     move 39 [talk]: "I'll shore up our corner."  ·  reader at 23: W1 weak @the top-right corner; B1 weak @the top side; W1 weak @the top-right corner; B1 weak @the top side
+     move 53 [talk]: "They pushed; I'll hold the line."  ·  reader at 46: B1 weak @the top side; W1 weak @the top-right corner; B1 weak @the top side; W1 weak @the top-right corner; B1 weak @the top side; B1 weak @the centre
+     move 59 [safe]: "Our group at the top side is alive now. Phew."  ·  reader at 53: W1 weak @the top side; B1 weak @the top side; W1 weak @the top side; B1 weak @the top-right corner; W1 weak @the top-right corner; B1 weak @the top side; B1 weak @the top-right corner; B1 weak @the top side; W1 weak @the top-right corner; B1 weak @the top side; B1 weak @the centre
+     move 82 [trapped]: "The top side is sealed. Don't let it make two eyes."  ·  reader at 75: W6 weak shut-in @the top side; W2 weak @the top side; W1 weak @the top-right corner; W1 weak @the top-right corner; W1 weak @the top-left corner; B1 weak @the top side; W2 weak @the top side; W1 weak @the centre
+     move 95 [escaped]: "The top side is safe for them now. Turn to the big points."  ·  reader at 89: W1 weak @the top-right corner; W1 weak @the top-right corner; B3 weak @the centre; B1 weak @the left side; W1 weak @the centre
+     move 110 [lost]: "The top side is gone. Let's make them pay for it elsewhere."  ·  reader at 103: W1 weak @the top-right corner; W1 weak @the top-right corner; B1 weak @the top-left corner; B4 dead @the top side; W1 weak shut-in @the left side; W1 weak @the bottom-left corner
+NOTE 8 lines, 4 from the fight; repeated: none
+ok   at most a line a round (the closest two 6 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok

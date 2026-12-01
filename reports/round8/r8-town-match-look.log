@@ -1,0 +1,39 @@
+--- 1280x800 (1280x800)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+ok   a match opens (#/town/play)
+ok   the corner holds Hana's portrait, not the picked avatar (src "assets/town/people/hana.webp?v=1")
+ok   the picked site avatar is not shown in the match
+ok   the corner names her: "Hana" on screen at 18,769 51x22
+ok   the name tag covers no more of the board than the portrait (tag over the board 0 px², 0 px² of it off the portrait)
+ok   the two opponents stand on the right, named (Minho, Jiwoo)
+ok   their heads come out one size (height / scale 320, 320 px)
+ok   they stand on the right half
+ok   they keep off the board (0 px² over it)
+ok   no control sits under them (4 controls on top)
+ok   no sideways scroll
+ok   the one to move is lifted and lit orange, only then (69+78 looks on their turn)
+ok   the partner says nothing during the game (no lines)
+NOTE for comparison, on Stream the picked avatar covers the board by 0 px²
+ok   another board page (Stream): the picked avatar is back (src "assets/tk/portraits/ms_jang.webp?v=19", "Jang Geu-rae"), no partner's tag, no opponents
+ok   no page errors (0)
+--- iPhone 13 (390x664)
+ok   bond 0: the Partners list gives Hana's own rank ("Hana 13k · steady, takes territoryBond 0 · Acquaintance0/2Pl")
+ok   bond 3: the Partners list reads "10k (13k + bond)" ("Hana 10k (13k + bond) · steady, takes territoryBond 3 · Trusted9/14Pla")
+ok   bond 3: the top line gives the rank with the bond ("Tester🪙 0 Partner: Hana, 10kBond 3 · Trusted9/14")
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.pt-talk button.primary')[22m
+
+    at run (/home/user/goban-trainer/tests/playtest/town-match-look.js:57:46)
+    at async /home/user/goban-trainer/tests/playtest/town-match-look.js:184:26 {
+  log: [ "  - waiting for locator('.pt-talk button.primary')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

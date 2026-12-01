@@ -1,0 +1,33 @@
+--- 1280x800 (1280px)
+NOTE the game: 60 moves, phase play, 2.8 min; 14 readings, 7 lines
+     pauses: after you 1.28–2.32 s, median 2.12 s (15); your partner 1.33–2.40 s, median 1.88 s (15); after your partner 2.44–3.36 s, median 2.81 s (15)
+FAIL the pauses as round 5's (medians 2.12 / 1.88 / 2.81 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 0 moves, worst 0
+     move 8 [talk]: "Steady. One move at a time."  ·  reader at 8: B2 weak @the top-left corner; B1 weak @the top side; B1 weak @the left side
+     move 12 [run]: "Good, run. Head for the open side."  ·  reader at 12: B3 weak @the top-left corner; B1 weak @the top side; B1 weak @the left side; B1 weak shut-in @the bottom side
+     move 16 [threat]: "I don't like the stones around the top-left corner. A quiet move there soon."  ·  reader at 16: B4 weak @the top-left corner; B1 weak @the top side; B1 weak shut-in @the right side; B1 weak shut-in @the left side; B1 dead @the bottom side
+     move 20 [threat]: "The left side only has one way out. Let's keep it open."  ·  reader at 20: B5 weak @the top-left corner; B1 dead @the top side; W1 weak @the left side; B2 weak @the left side; B1 dead @the right side; B1 dead @the bottom side
+     move 24 [enclosed]: "Our group at the left side can't get out. We need two eyes right here."  ·  reader at 24: B6 weak @the top-left corner; W1 weak @the top side; B3 weak @the top-right corner; B2 weak shut-in @the left side; B1 dead @the bottom side
+     move 28 [lost]: "We lost the group at the top-right corner. Sorry, I misread it."  ·  reader at 28: B7 weak shut-in @the top side; B1 dead @the top-left corner; B3 dead @the top-right corner; B2 dead @the left side; B1 dead @the bottom side
+     move 36 [lost]: "The top side is gone. Let's make them pay for it elsewhere."  ·  reader at 36: B9 dead @the top side; B1 dead @the top-left corner; B3 dead @the top-right corner; B2 dead @the left side; B1 dead @the bottom side
+NOTE 7 lines, 6 from the fight; repeated: none
+ok   at most a line a round (the closest two 4 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+NOTE the game: 60 moves, phase play, 2.8 min; 14 readings, 5 lines
+     pauses: after you 1.40–2.40 s, median 1.88 s (15); your partner 1.36–2.40 s, median 2.08 s (15); after your partner 2.32–3.36 s, median 2.80 s (15)
+FAIL the pauses as round 5's (medians 1.88 / 2.08 / 2.80 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 0 moves, worst 0
+     move 8 [talk]: "Steady. One move at a time."  ·  reader at 4: B1 weak @the top-left corner; B1 weak @the right side
+     move 12 [settle]: "Quiet move. Our group at the top-left corner needs a base, not a fight."  ·  reader at 12: B3 weak @the top-left corner; B1 weak @the top side; B1 dead @the right side; B1 weak @the left side
+     move 16 [threat]: "Careful, the top-left corner is being closed in. One of us should help it."  ·  reader at 16: B4 weak @the top-left corner; W1 weak @the top side; B2 weak @the top-right corner; B1 dead @the right side; B1 dead @the left side
+     move 20 [enclosed]: "Our group at the top-right corner can't get out. We need two eyes right here."  ·  reader at 20: B5 weak @the top-left corner; B1 weak shut-in @the top side; B2 weak shut-in @the top-right corner; B1 dead @the right side; B1 dead @the left side
+     move 28 [lost]: "We lost the group at the top-left corner. Sorry, I misread it."  ·  reader at 28: B6 dead @the top-left corner; B2 dead @the top-right corner; B2 dead @the top-left corner; B2 dead @the top-right corner; B1 dead @the right side; B1 dead @the left side
+NOTE 5 lines, 4 from the fight; repeated: none
+ok   at most a line a round (the closest two 4 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: 2 failed
