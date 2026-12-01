@@ -12,7 +12,7 @@
    blinds, stacks, your cards (and anyone's shown down), the board, and each action in order. */
 const SNG = (() => {
   const C = SNGCore, KEY = "gt-sng";
-  const LEVELS = [[10, 20], [15, 30], [25, 50], [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [400, 800], [600, 1200], [800, 1600], [1000, 2000], [1500, 3000]];
+  const LEVELS = [[10, 20], [15, 30], [25, 50], [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [400, 800], [600, 1200], [800, 1600], [1000, 2000], [1500, 3000], [2000, 4000], [3000, 6000], [5000, 10000]];   // (the last above all the chips: a tournament always ends)
   const PER_LEVEL = 8, START = 1500, BUYIN = 10, PAY = [0.65, 0.35];
   const STYLES = {
     reg: { tag: "reg", open: 1, call: 1, tb: 1, aggr: 1, bluff: 0.22, margin: 0.02 },
@@ -149,6 +149,13 @@ const SNG = (() => {
     const st = STYLES[T.players[s].style] || STYLES.reg, p = T.players[s];
     const toCall = cur() - H.bet[s], bb = H.bb, rnd = Math.random();
     const pf = H.street === "pre", eff = effStack(s) / bb;
+    // everyone else all-in (no more betting to come): a call when the price is right, by equity against their ranges
+    // (Testing: heads-up, a short big blind all-in for 1903 against 1500 put in, folded by the button every time, and
+    // the two stacks swapped back and forth for 400 hands)
+    if (toCall > 0 && canAct().every(x => x === s)) {
+      const eq = C.equity(H.hole[s], H.board, inHand().filter(x => x !== s).map(x => H.ranges[x]), 300);
+      return eq >= toCall / (pot() + toCall) - 0.02 ? { a: "c" } : { a: "f" };
+    }
     if (pf) {
       const pc = C.pct(...H.hole[s]), pos = H.pos[s];
       const behind = H.live.length - 1 - H.live.indexOf(s) + (pos === "SB" || pos === "BB" ? 0 : 2);
