@@ -29,7 +29,8 @@ async function run(b, size) {
   console.log(`--- ${size} (${await p.evaluate(() => innerWidth)}px)`);
   const hideAuth = () => p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
   const tap = async loc => { if (touch) await loc.tap(); else await loc.click(); };
-  const S = () => p.evaluate(() => { const s = SNG._state(), T = s.T, H = s.H; return { wait: !!s.waiting, hand: H ? H.no : null, result: !!(H && H.result), over: !!(T && (T.over || T.result || (T.places && T.places[0]))), stacks: T ? T.players.map(p => p.stack) : null, hole: H && H.hole[0] ? H.hole[0].slice() : null, stacks0: H ? H.stacks0 : null, street: H && H.street }; });
+  const S = () => p.evaluate(() => { if (typeof SNG === 'undefined') return { wait: false, hand: null, result: false, over: false, stacks: null };   // (between a reload and the scripts)
+    const s = SNG._state(), T = s.T, H = s.H; return { wait: !!s.waiting, hand: H ? H.no : null, result: !!(H && H.result), over: !!(T && (T.over || T.result || (T.places && T.places[0]))), stacks: T ? T.players.map(p => p.stack) : null, hole: H && H.hole[0] ? H.hole[0].slice() : null, stacks0: H ? H.stacks0 : null, street: H && H.street }; });
   const waitFor = async (f, ms = 60000) => { const t0 = Date.now(); let q = await S(); while (!f(q) && Date.now() - t0 < ms) { await p.waitForTimeout(120); q = await S(); } return q; };
 
   // 1. the way in: the Poker shelf's card, and the poker page as before
@@ -71,6 +72,25 @@ async function run(b, size) {
   const seatOv = []; for (let i = 0; i < L.seats.length; i++) for (let j = i + 1; j < L.seats.length; j++) { const o = ov(L.seats[i], L.seats[j]); if (o > 20) seatOv.push(`${L.seats[i].t}/${L.seats[j].t} ${o}px²`); }
   const seatMid = L.seats.filter(s => ov(s, L.mid) > 20).map(s => s.t);
   check(!seatOv.length && !seatMid.length, `the seats apart, and off the board and pot (${seatOv.join(', ') || 'no overlap'}${seatMid.length ? '; over the middle: ' + seatMid.join(', ') : ''})`);
+  // v5: the bar in view on your turn without scrolling; on a phone every button 44 px; the bets between seat and pot, off
+  // the cards; nothing over the seats' names (the mascot hidden on the table); the amount's range shown
+  const V = await p.evaluate(() => { const R = e => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; };
+    const ctrl = document.querySelector('.sng-ctrl'), c = ctrl && R(ctrl);
+    const cards = [...document.querySelectorAll('.sng-seat .sng-cards')].map(R).filter(r => r.r > r.x);
+    const bets = [...document.querySelectorAll('.sng-bet')].map(e => ({ t: e.textContent, ...R(e) }));
+    const covered = [...document.querySelectorAll('.sng-seat .sng-name')].filter(n => { const q = n.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return false; const el = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return el && !n.contains(el) && !el.contains(n) && !el.closest('.sng-seat'); }).map(n => n.textContent);
+    const hint = document.querySelector('.sng-ctrl .sng-hint'), mine = document.querySelector('.sng-ctrl .sng-mine');
+    return { c, vh: innerHeight, scrollY, pos: ctrl && getComputedStyle(ctrl).position, cards, bets, covered, hint: hint && hint.textContent, mine: mine && mine.innerText.replace(/\s+/g, ' ') }; });
+  check(V.c && V.c.b <= V.vh + 1 && V.c.y >= 0, `on your turn the controls in view without scrolling (${V.c && `${Math.round(V.c.y)}–${Math.round(V.c.b)}`} of ${V.vh}, page at ${V.scrollY}${V.pos ? ', ' + V.pos : ''})`);
+  if (touch) { const lt = L.buttons.filter(b => b.h < 44 || b.w < 44); check(!lt.length, `on the phone every button 44 px or more (${L.buttons.map(b => `${b.t} ${b.w}x${b.h}`).join(', ')})`);
+    check(!!V.mine, `the bar shows your cards, the call and the pot ("${V.mine}")`); }
+  const betOnCards = V.bets.filter(b => V.cards.some(c => ov({ x: b.x, y: b.y, r: b.r, b: b.b }, c) > 4)).map(b => b.t);
+  check(!betOnCards.length, `the bets between the seats and the pot, off the cards (${V.bets.map(b => b.t).join(', ') || 'no bets'}${betOnCards.length ? '; over cards: ' + betOnCards.join(', ') : ''})`);
+  check(!V.covered.length, `nothing over the seats' names (the mascot hidden here) (${V.covered.join(', ') || 'all clear'})`);
+  check(V.hint && /^\d+–\d+$/.test(V.hint), `the amount's range shown ("${V.hint}")`);
+  await p.locator('.sng-amt').fill('1'); await p.locator('.sng-amt').dispatchEvent('input');
+  const bad = await p.evaluate(() => ({ cls: document.querySelector('.sng-amt').classList.contains('bad'), hint: document.querySelector('.sng-ctrl .sng-hint').textContent }));
+  check(bad.cls && /at least \d+/.test(bad.hint), `an amount under the range marked ("${bad.hint}", ${bad.cls ? 'marked' : 'not marked'})`);
   await p.screenshot({ path: path.join(OUT, `${tag}-turn.png`) });
 
   // 3. an amount too small, then too big: what goes in
@@ -104,19 +124,30 @@ async function run(b, size) {
     check(kept && start && start.join() === kept.stacks.join(), `a reload between hands: the next hand starts from the stacks as saved (${kept && kept.stacks.join('/')} → ${start && start.join('/')})`);
     check(after.hand === kept.hand + 1, `and the next hand dealt (hand ${after.hand}, ${kept.hand} played)`);
   }
-  q = await waitFor(q => q.wait || q.over, 90000);
-  if (q.wait && !q.over) {
-    const mid = await S();
-    const sum0 = mid.stacks.reduce((a, b) => a + b, 0);
-    await p.reload(); await ready(); await hideAuth(); await p.waitForTimeout(800);
-    const back = await waitFor(q => q.hand != null, 10000);
-    const s0 = mid.stacks0 ? Object.entries(mid.stacks0).map(([s, v]) => `${s}:${v}`).join(' ') : '';
-    const afterStart = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')); return st.cur.players.map(p => p.stack); });
-    check(back.hand === mid.hand, `a reload in the middle of hand ${mid.hand}: the same hand number after (${back.hand})`);
-    const same = back.hole && mid.hole && back.hole.join() === mid.hole.join();
-    check(same, `and the same cards (${mid.hole} before, ${back.hole} after${same ? '' : ': the hand was dealt again, so a reload swaps a bad hand for a new one'})`);
-    const chips0 = afterStart.reduce((a, b) => a + b, 0);
-    check(chips0 === 9000, `the chips after the reload: ${chips0} in all (the blinds of the abandoned deal back in the stacks)`);
+  // a reload in the middle of a hand, on your turn preflop, on the flop and on the river: the same cards, board and
+  // actions after, and the chips as they were (v5 keeps the deck and the decisions)
+  const snap = async () => { await p.waitForFunction(() => typeof SNG !== 'undefined' && SNG._state().H, null, { timeout: 20000 }).catch(() => {}); return p.evaluate(() => { const s = SNG._state(), H = s.H; return { hand: H.no, street: H.street, hole: H.hole[0].join(), board: H.board.join(), acts: H.actions.map(a => `${a.s}${a.a}${a.to ?? ''}`).join(' '), stacks: s.T.players.map(p => p.stack).join('/'), wait: !!s.waiting }; }); };
+  for (const want of ['pre', 'flop', 'river']) {
+    let got = null;
+    for (let tries = 0; tries < 40 && !got; tries++) {
+      q = await waitFor(q => q.wait || q.over, 90000); if (q.over || !q.wait) break;
+      if (q.street === want) { got = await snap(); break; }
+      // on to the street wanted: call or check (fold an all-in, so the hand isn't over at once)
+      const btns = await p.evaluate(() => [...document.querySelectorAll('.sng-ctrl button')].map(b => b.textContent.trim()));
+      const callB = btns.find(t => /^Call \d+$/.test(t)), checkB = btns.find(t => t === 'Check');
+      const toCall = callB ? +callB.split(' ')[1] : 0, stack = (await S()).stacks[0];
+      const pick = checkB ? 'Check' : (callB && toCall < stack * 0.25) ? callB : 'Fold';
+      await tap(p.locator('.sng-ctrl button', { hasText: new RegExp('^' + pick + '$') }).first()); await p.waitForTimeout(200);
+    }
+    if (!got) { note(`no turn of yours on the ${want} came up (40 tries)`); continue; }
+    await p.reload(); await ready(); await hideAuth();
+    await waitFor(q => q.wait || q.over, 30000);
+    const back = await snap();
+    const same = back.hand === got.hand && back.hole === got.hole && back.board === got.board && back.acts === got.acts && back.stacks === got.stacks && back.street === got.street;
+    check(same, `a reload on your turn, ${want}, hand ${got.hand}: ${same ? 'the same cards, board, actions and stacks after' : `before ${JSON.stringify(got)}, after ${JSON.stringify(back)}`}`);
+    await p.waitForFunction(() => typeof SNG !== 'undefined' && SNG._state().H, null, { timeout: 20000 }).catch(() => {});
+    const total = await p.evaluate(() => { const s = SNG._state(); return s.T.players.reduce((a, p) => a + p.stack, 0) + Object.values(s.H.contrib).reduce((a, b) => a + b, 0); });
+    check(total === 9000, `and every chip there (${total})`);
   }
 
   // 5. played to the end by tapping: fold, but check when free, call now and then

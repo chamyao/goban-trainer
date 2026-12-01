@@ -14,7 +14,11 @@ const note = w => console.log('NOTE ' + w);
 
 // ---- the engine, loaded with its hooks
 const store = {};
-const ctx = { console, setTimeout, clearTimeout, Promise, Math, JSON, Date, Object, Array, Set, Map, Number, String, Blob: function () {}, URL: { createObjectURL: () => '' },
+// seeded randomness (SEED, else from the clock), each tournament its own seed, printed with any failure so it can be replayed
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const SEED = +(process.env.SEED || (Date.now() % 1e9)), ONLY_T = process.env.ONLY_T != null ? +process.env.ONLY_T : null;
+const M = Object.create(Math); M.random = Math.random;
+const ctx = { console, setTimeout, clearTimeout, Promise, Math: M, JSON, Date, Object, Array, Set, Map, Number, String, Blob: function () {}, URL: { createObjectURL: () => '' },
   localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
   document: { body: { append() {} } }, h: () => ({ append() {}, addEventListener() {} }), root: { textContent: '', append() {} }, crumbs: { textContent: '', append() {} }, module: undefined };
 ctx.globalThis = ctx;
@@ -28,6 +32,7 @@ splice('function heroAct(s, lastRaise, cap) {', 'function heroAct(s, lastRaise, 
 splice('return { view, load,', 'return { _int: { startHand, round, payout, playHand, apply, cur, pot, newTournament, get H() { return H; }, get T() { return T; }, set T(v) { T = v; }, LEVELS, PER_LEVEL, START }, view, load,');
 vm.runInContext(src + '\nglobalThis.SNG = SNG;', ctx);
 const C = ctx.SNGCore, E = ctx.SNG._int, name = C.name, P = C.parse;
+const SHUFFLE = C.shuffle;   // (the real one: the stacked decks of 1-4 put back before the whole tournaments)
 
 // a table: stacks by seat (0 = you), the button's seat
 const table = (stacks, btn) => { const T = E.newTournament(); T.players.forEach((p, i) => { p.stack = stacks[i] ?? 0; }); T.btn = btn; T.handNo = 0; E.T = T; return T; };
@@ -103,9 +108,13 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
   // at the end the places
   const N = +(process.argv[2] || 30);
   let bad = [], levels = [], hu = { hands: 0, wrong: 0 }, done = 0, minHands = 1e9, maxHands = 0, placesBad = [], prizes = {};
+  if (!process.env.KEEP_RIG) C.shuffle = SHUFFLE;   // (KEEP_RIG=1: the old run, the last stacked deck dealt every hand)
+  console.log(`     seed ${SEED} (SEED=${SEED} replays this run; ONLY_T=n plays only tournament n)`);
   for (let t = 0; t < N; t++) {
+    if (ONLY_T != null && t !== ONLY_T) continue;
+    M.random = mulberry(SEED + t * 7919);
     ctx.__script = null;
-    const plan = t % 3;   // 0: fold all but the big blind's check; 1: call down; 2: shove the top 20%
+    const plan = process.env.PLAN != null ? +process.env.PLAN : t % 3;   // 0: fold all but the big blind's check; 1: call down; 2: shove the top 20%
     ctx.__hero = (s, lr, H) => { const toCall = E.cur() - H.bet[s], pc = C.pct(...H.hole[s]);
       if (plan === 0) return toCall ? { a: 'f' } : { a: 'x' };
       if (plan === 1) return { a: toCall ? 'c' : 'x' };
@@ -122,7 +131,11 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
       if (Object.keys(hd2.stacks0).length === 2) { hu.hands++; const sbBy = hd2.actions.find(a => a.a === 'sb'); if (!sbBy || hd2.pos[sbBy.s] !== 'BTN') hu.wrong++; }
       const won = Object.values(hd2.won || {}).reduce((a, b) => a + b, 0), put = hd2.actions.reduce((a, x) => a, 0);
     }
-    if (guard >= 400) bad.push(`t${t}: no end in 400 hands`);
+    if (guard >= 400) { bad.push(`t${t} (seed ${SEED}, ONLY_T=${t}): no end in 400 hands`);
+      // the stuck one: the level, the stacks and every action over its last 20 hands
+      const nm = s2 => T.players[s2].name + (s2 ? '/' + T.players[s2].style : '');
+      console.log(`     STUCK t${t}: plan ${plan}, ${T.hands.length} hands seen, handNo ${T.handNo}, stacks ${T.players.map(p => p.stack).join('/')}, places ${JSON.stringify(T.places)}`);
+      for (const h3 of T.hands.slice(-20)) console.log(`       hand ${h3.no} L${h3.level} ${h3.sb}/${h3.bb} btn ${nm(h3.btn)} stacks ${Object.entries(h3.stacks0).map(([k, v]) => `${nm(k)} ${v}`).join(', ')} | ${h3.actions.map(a => `${nm(a.s)} ${a.a}${a.to != null ? ' ' + a.to : ''}${a.allin ? '!' : ''}`).join(', ')} | won ${JSON.stringify(h3.won)}`); }
     if (T.over || T.places[0]) done++;
     const pl = Object.values(T.places).sort((a, b) => a - b);
     if (T.over && pl.join() !== '1,2,3,4,5,6') placesBad.push(`t${t}: ${JSON.stringify(T.places)}`);

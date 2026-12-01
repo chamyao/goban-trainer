@@ -1,0 +1,27 @@
+ok   the earlier game moved into progress.aig
+ok   the lobby offers the earlier game
+ok   a game vs Li Su at #/ai/lisu
+ok   at 10k, for 9k: Li Su's 5k version at 4 stones (you never give stones: the 10k version would need it) {"d":4,"tier":"7k","setup":4,"me":1,"komi":0.5}
+ok   Li Su answered
+ok   a game vs Ahn Young-yi at #/ai/ms_ahn
+ok   Ahn's 6k version, with stones
+ok   both games kept
+ok   the lobby marks both, with the move: 李肃 Li Su move 4 / Ahn Young-yi move 4
+ok   picking Li Su offers to resume (Resume vs 李肃 Li Su)
+ok   after a reload, Li Su's game as it was
+ok   a merge takes the later copy of each game ({"l":5,"a":3})
+ok   a new game vs Li Su, Ahn's untouched
+ok   Undo takes back your move and its reply: {"before":3,"after":1,"mine":true,"btn":"Pass|Undo|Score: off|Dot: on|Resign"}
+ok   Undo while it thinks: its move is dropped, your turn {"k":2,"after":1,"mine":true,"thinking":false}
+ok   apo110's last loss cleared once (true / true,false)
+ok   a win toward 9k: A win toward 9k (last games: W).
+ok   then a loss: A loss toward 9k (last games: W L).
+ok   W L W: two wins in three, promoted to 9k (Promoted to 9k!)
+ok   at 9k, Ahn for 8k: the 6k version at 2 stones {"tier":"7k","d":2,"target":8}
+ok   never giving stones: Jang even at 10k (his 9k version), Dong Zhuo even at 12k, Diaochan even when you pass every version [{"tier":"10k","d":0,"target":9},{"tier":"10k","d":0,"target":11},{"tier":"7k","d":0,"target":3}]
+ok   the lobby: Your rank: 9k · promotion to 8k: 2 wins in any 3 games
+ok   a game started for 9k, won after the promotion: not counted
+ok   L L: no demotion, the two kept for the window (A loss toward 8k (last games: L L).)
+ok   L L W: one win in the last three
+ok   L W W: promoted to 8k (Promoted to 8k!)
+ok   the rank merges by its later copy

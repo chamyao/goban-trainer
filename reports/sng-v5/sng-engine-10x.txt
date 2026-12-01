@@ -1,0 +1,20 @@
+     seed 2001 (SEED=2001 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2010 (SEED=2010 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2002 (SEED=2002 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2003 (SEED=2003 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2004 (SEED=2004 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2005 (SEED=2005 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2006 (SEED=2006 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2007 (SEED=2007 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2008 (SEED=2008 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 2009 (SEED=2009 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
