@@ -58,7 +58,7 @@ const SNG = (() => {
     const names = posNames(m), pos = {}; live.forEach((s, i) => { pos[s] = names[i]; });
     const mid = T.mid; T.mid = null;   // (a hand under way when the page was left: its deck and decisions, replayed)
     const deck = mid ? mid.deck.slice() : C.shuffle([...Array(52).keys()]);
-    H = { no: T.handNo + 1, level: Math.floor(T.handNo / PER_LEVEL) + 1, sb, bb, btn: T.btn, live, pos, deck,
+    H = { no: T.handNo + 1, level: Math.min(LEVELS.length, Math.floor(T.handNo / PER_LEVEL) + 1), sb, bb, btn: T.btn, live, pos, deck,
       stacks0: Object.fromEntries(live.map(s => [s, T.players[s].stack])), hole: {}, board: [], contrib: {}, bet: {}, folded: new Set(), allin: new Set(),
       actions: [], street: "pre", ranges: {}, raises: 0, aggressor: null, shown: {}, result: null,
       deck0: deck.slice(), log: mid ? mid.log.slice() : [], replay: mid ? mid.log.slice() : [] };
