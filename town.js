@@ -342,7 +342,7 @@ const TownPlay = {
     const e = ev.find(x => {
       const big = RANK[x.type] >= 7;
       if (now.n < (S.size === 19 ? 16 : 6) && !RANK[x.type]) return false;
-      if (n - now.n > 6 && !big) return false;   // (a reading fallen more than a round and a half behind: only the big news)
+      if (n - now.n > (S.size === 19 ? 9 : 6) && !big) return false;   // (a reading fallen more than a round and a half behind: only the big news)
       if ((x.type === "lost" || x.type === "kill") && x.stones.some(i => gone.has(i))) return false;
       if (!big && this.bubble && n - this.bubble.k < 4) return false;   // (a line a round, small talk included; Testing, round 8)   // (a group dies once; Testing: said twice after flip-flopping)
       if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
@@ -532,7 +532,7 @@ const TownPlay = {
           const t = { text: L[(at + (g.S.created || 0)) % L.length], k };
           // with the reader on, small talk waits for its next reading to find nothing to say (a fight line comes first;
           // Testing: both landed on one move), or 5 s if no reading comes
-          if (this.reader) { this.pendingTalk = t; setTimeout(() => { if (this.pendingTalk === t && this.game === g) { this.pendingTalk = null; if (!(this.bubble && this.bubble.k >= t.k)) { this.bubble = t; this.emit(); } } }, 5000); }
+          if (this.reader) { this.pendingTalk = t; setTimeout(() => { if (this.pendingTalk === t && this.game === g) { this.pendingTalk = null; if (!(this.bubble && this.bubble.k >= t.k)) { this.bubble = { text: t.text, k: g.S.moves.length }; this.emit(); } } }, 5000); }
           else this.bubble = t;
         }
       }
