@@ -349,7 +349,17 @@ const SNG = (() => {
     listeners.clear();
     if (sub === "history") return viewHistory();
     const wrap = h("div", { class: "sng" }); root.append(wrap);
-    const draw = () => { if (!wrap.isConnected) { listeners.delete(draw); return; } wrap.textContent = ""; wrap.append(T ? table() : lobby()); };
+    let turnSeen = null;
+    const draw = () => {
+      if (!wrap.isConnected) { listeners.delete(draw); return; }
+      wrap.textContent = ""; wrap.append(T ? table() : lobby());
+      // phones: on your turn, the table brought up under the top of the screen, once a decision (the controls bar at the
+      // foot covered its lower half; Testing)
+      if (waiting && waiting !== turnSeen && matchMedia("(max-width: 700px)").matches) {
+        turnSeen = waiting; const tb = wrap.querySelector(".sng-table");
+        if (tb && tb.getBoundingClientRect().top > 8) tb.scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+    };
     listeners.add(draw);
     if (!T) { const st = load(); if (st.cur) T = st.cur; }
     draw();
@@ -391,7 +401,8 @@ const SNG = (() => {
       h("div", { class: "sng-pot" }, H ? `Pot ${pot()}` : ""),
       H && H.result ? h("div", { class: "sng-result" }, H.result.text) : "",
     ]));
-    const last = H ? H.actions.slice(-6).map(a => h("div", {}, `${T.players[a.s].name} ${words(a)}`)) : [];
+    const you = t => t.replace(/^(posts|folds|checks|calls|bets|raises)/, m => m.slice(0, -1));   // ("You post", not "You posts")
+    const last = H ? H.actions.slice(-6).map(a => h("div", {}, `${T.players[a.s].name} ${a.s === 0 ? you(words(a)) : words(a)}`)) : [];
     return h("div", {}, [head, felt, controls(), T.result ? finished() : "", h("div", { class: "sng-log meta-sub" }, last)]);
   }
   const ord = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
