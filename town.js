@@ -346,7 +346,7 @@ const TownPlay = {
       if ((x.type === "lost" || x.type === "kill") && x.stones.some(i => gone.has(i))) return false;
       if (!big && this.bubble && n - this.bubble.k < 4) return false;   // (a line a round, small talk included; Testing, round 8)   // (a group dies once; Testing: said twice after flip-flopping)
       if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
-      if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < 10) return false;
+      if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < (x.type === "lost" || x.type === "kill" ? 30 : 10)) return false;   // (a death in one place: once in 30 moves; Testing, round 11: one corner "captured" 3x)
       return big || S.saidAt == null || n - S.saidAt >= 4;
     });
     if (!e) return talk();
