@@ -100,17 +100,17 @@ const TOWN = {
     hana: {
       attack_me: ["Their group at {where} has no eyes yet. I'm going after it.", "Their group at {where} is in trouble. My turn to push.", "Their stones at {where} look thin. Let's see how they answer.", "Pressure on {where}. They have to answer that."],
       attack_you: ["Good move. Their group at {where} is in trouble now.", "Their group at {where} has no home yet. Nice.", "That hurt them at {where}.", "Ooh, {where} is wobbling. Keep going.", "I see it. Their group at {where} is under pressure."],
-      threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in.", "They're leaning on {where}. That group needs some help.", "Our group at {where} is getting squeezed.", "I don't like how {where} looks. It's thin."],
+      threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in.", "They're leaning on our group at {where}.", "Our group at {where} is getting squeezed.", "I don't like how {where} looks. It's thin."],
       run_me: ["I'm taking our group at {where} out.", "Out we go from {where}.", "{where} needs air. I'm jumping out."],
       run_you: ["Good, out of there.", "Yes, out into the open. Phew."],
       run_them: ["Their group at {where} is running.", "They're heading out from {where}.", "{where} is on the move.", "They're trying to escape at {where}."],
       settle_me: ["I'll make a home at {where}. Two eyes and we stop worrying.", "Our group at {where} needs eyes. I'm on it.", "A small base at {where}. Enough to live, I hope."],
       settle_you: ["Nice, that gives {where} room for eyes.", "Good. That group can settle now."],
       settle_them: ["They're making a home at {where}.", "They're settling at {where}."],
-      safe: ["Our group at {where} is alive now. Phew.", "{where} is settled. Okay!", "{where} has its eyes. Good.", "That's {where} settled. Breathe.", "{where} won't die now."],
+      safe: ["Our group at {where} is alive now. Phew.", "Our group at {where} is settled. Okay!", "Our group at {where} has its eyes. Good.", "That's our group at {where} settled. Breathe.", "Our group at {where} won't die now."],
       escaped: ["Their group at {where} got away.", "{where} is safe for them now.", "They're out at {where}. Oh well.", "{where} lived. Can't win them all.", "It got away at {where}. We'll get the next one."],
       enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly.", "{where} is shut in. Let's find two eyes.", "We're shut in at {where}. Let's find the vital point."],
-      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "{where} is sealed. Don't let it make two eyes.", "{where} has nowhere to go now.", "They're shut in at {where}."],
+      trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "Their group at {where} is sealed. Don't let it make two eyes.", "Their group at {where} has nowhere to go now.", "They're shut in at {where}."],
       lost: ["We lost the group at {where}. Sorry, I misread it.", "{where} is gone. Let's keep our heads up."],
       kill: ["Their group at {where} is dead!", "That's {where} captured, more or less."],
       race: ["It's a race at {where}: their group or ours. Count liberties first.", "Neither group can live at {where}. Every liberty counts now."],
@@ -147,10 +147,10 @@ const TOWN = {
       settle_me: ["A small home at {where}. Not pretty, but alive.", "Eyes at {where}, then back to the big picture."],
       settle_you: ["That gives {where} a base. Nice."],
       settle_them: ["They're settling at {where}."],
-      safe: ["{where} is safe now. Back to the big picture.", "Alive. Good, I was getting nervous.", "{where} is settled.", "{where} has a home now. Lovely.", "Good, {where} lives."],
+      safe: ["Our group at {where} is safe now. Back to the big picture.", "Alive. Good, I was getting nervous.", "Our group at {where} is settled.", "Our group at {where} has a home now. Lovely.", "Good, our group at {where} lives."],
       escaped: ["{where} slipped out of the frame.", "They got out at {where}. Oh well.", "{where} drifted out of reach.", "They're free at {where}."],
       enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now.", "{where} has no exit. Careful brushwork for two eyes.", "We're boxed in at {where}. Let's find the shape that lives."],
-      trapped: ["Their group at {where} is shut in now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their group at {where} is sealed in."],
+      trapped: ["Their group at {where} is shut in now. Don't let it make eyes.", "The door is closed on their group at {where}.", "Their group at {where} has no exit now.", "Their group at {where} is sealed in."],
       lost: ["We lost {where}. Deep breath, next fight.", "{where} is gone. Next stroke."],
       kill: ["{where} is ours! What a shape.", "Their group at {where} won't live."],
       race: ["A race at {where}. Count liberties, both sides.", "Neither group lives at {where}. Every liberty counts."],
@@ -621,11 +621,15 @@ const townFitFoes = (() => {
     raf = 0;
     const box = document.querySelector(".pt-foes"), aside = document.querySelector("#root .pt-play aside");
     if (!box || !aside || getComputedStyle(box).display === "none") return;
-    box.style.removeProperty("--pt-fb");
+    box.style.removeProperty("--pt-fb"); box.classList.remove("pt-foes-off");
     const imgs = [...box.querySelectorAll("img")], ks = imgs.map(im => +(im.style.getPropertyValue("--k") || 1));
     const full = imgs.length ? imgs[0].getBoundingClientRect().height / ks[0] : 0; if (!full) return;
-    const room = innerHeight - aside.getBoundingClientRect().bottom - 10, need = Math.max(...ks);
-    const base = Math.max(140, Math.min(full, room / need));
+    // (only where they stand under the panel; no floor: too small to read under 100 px, they step out of sight rather
+    // than cover the panel. Testing, round 13: the 140 px floor put Park over "Resign" at 1280x720)
+    const A = aside.getBoundingClientRect(), B = box.getBoundingClientRect();
+    if (B.left >= A.right || B.right <= A.left) return;
+    const room = innerHeight - A.bottom - 10, need = Math.max(...ks), base = Math.min(full, room / need);
+    if (base < 100) { box.classList.add("pt-foes-off"); return; }
     if (base < full - 1) box.style.setProperty("--pt-fb", base + "px");
   }
   const later = () => { if (!raf) raf = requestAnimationFrame(fit); };

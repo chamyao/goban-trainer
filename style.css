@@ -1640,7 +1640,8 @@ body.pt-townbg .pt-stamps { background: rgba(255,248,235,.92); }
 :root { --pt-fh: clamp(220px, 40vh, 380px); }
 .pt-foe img { display: block; height: calc(var(--pt-fb, var(--pt-fh)) * var(--k, 1)); width: auto; max-width: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
 .avatar-lead.pt-lead { height: calc(var(--pt-fh) * var(--k, 1)); width: auto; max-width: none; max-height: none; object-fit: contain; }
-.pt-foe figcaption { position: absolute; bottom: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(16,12,20,.82); color: #ffd98a; font: 700 12px/1.5 system-ui, sans-serif; }
+.pt-foes.pt-foes-off { visibility: hidden; }   /* (no room under the panel: town.js townFitFoes) */
+.pt-foe figcaption { position: absolute; z-index: 3; bottom: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(16,12,20,.82); color: #ffd98a; font: 700 12px/1.5 system-ui, sans-serif; }
 .pt-foe { position: relative; }
 .pt-foe.now { transform: translateY(-6px); z-index: 1; }
 .pt-foe.now figcaption { background: #e8590c; color: #fff; }
