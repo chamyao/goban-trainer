@@ -1,0 +1,7 @@
+Challengers' own-network value (their side to move), 19x19, Black 45 stones on good points against White 0
+(White passed the first 100 moves), live town.js v38, moves 101-123:
+office: Mr. Park (pro10/chochikun) -0.73..-0.81; Ms. Ito (pro10/goseigen) -0.96..-0.98
+rivals: Dex (pro10/kato) -0.90..-0.92; Rio (pro10/chochikun) -0.75..-0.80
+club:   Mr. Oh (pro10/sakata) -0.95..-0.96; Mrs. Han (pro10/otake) -0.83..-0.89
+(the partner Hana, pro10/otake, for Black: +0.99999)
+g.S.down is shared by both challengers and resets on any value >= -0.9, so no 19x19 pair reaches 4 in a row.
