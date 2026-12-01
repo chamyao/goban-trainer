@@ -359,7 +359,7 @@ const SNG = (() => {
       // foot covered its lower half; Testing)
       if (waiting && waiting !== turnSeen && matchMedia("(max-width: 700px)").matches) {
         turnSeen = waiting; const tb = wrap.querySelector(".sng-table");
-        if (tb && tb.getBoundingClientRect().top > 8) tb.scrollIntoView({ block: "start" });
+        if (tb && (t => t > 8 || t < 0)(tb.getBoundingClientRect().top)) tb.scrollIntoView({ block: "start" });
       }
     };
     listeners.add(draw);
