@@ -336,7 +336,7 @@ const TownPlay = {
     if (this.fightDebug()) { this.fightLog = `Read at move ${now.n}: ` + (ev.map(e => `${e.type} (${e.us ? "ours" : "theirs"}, ${e.place})`).join(" · ") || "nothing new"); this.emit(); }
     if (g.phase !== "play") return;
     const S = g.S, n = S.moves.length, pid = S.pair.partnerId, L = (TOWN.fight || {})[pid];
-    const talk = () => { const t = this.pendingTalk; this.pendingTalk = null; if (t && n - t.k < 8 && !(this.bubble && this.bubble.k > t.k)) { this.bubble = { text: t.text, k: n }; this.emit(); } };
+    const talk = () => { const t = this.pendingTalk; this.pendingTalk = null; if (t && n - t.k < 8 && !(this.bubble && this.bubble.k > t.k)) { this.bubble = { text: t.text, k: n }; g.S.saidAt = n; this.emit(); } };
     if (!ev.length || !L) return talk();
     const RANK = { lost: 9, kill: 9, race: 8, enclosed: 7, trapped: 7 };
     S.said = S.said || {}; S.gone = S.gone || [];
@@ -349,7 +349,9 @@ const TownPlay = {
       if (!big && this.bubble && n - this.bubble.k < 4) return false;   // (a line a round, small talk included; Testing, round 8)   // (a group dies once; Testing: said twice after flip-flopping)
       if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
       if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < (x.type === "lost" || x.type === "kill" ? 30 : 10)) return false;   // (a death in one place: once in 30 moves; Testing, round 11: one corner "captured" 3x)
-      return big || S.saidAt == null || n - S.saidAt >= 4;
+      // (the user: "the partner diaologue frequency is too hign", "even rarer": a line every 20 moves at most, the big
+      // news every 10)
+      return S.saidAt == null || n - S.saidAt >= (big ? 10 : 20);
     });
     if (!e) return talk();
     const who = e.by === 2 ? "_me" : e.by === 0 ? "_you" : "_them";
@@ -526,16 +528,16 @@ const TownPlay = {
       // your partner says something now and then after their own move (their 2nd, 5th, 9th and 13th)
       // your partner speaks now and then after their own move, in a bubble, until their next turn: a fighting line only if
       // the move touched one of their stones
-      const at = [1, 4, 8, 12, 20, 30, 42, 56].indexOf(Math.floor(k / 4));
-      if (pick && seat === 2 && at >= 0 && !(g.S.saidAt != null && k - g.S.saidAt < 8)) {   // (small talk, when the fight has been quiet)
+      const at = [1, 25].indexOf(Math.floor(k / 4));   // (small talk twice a game, after a quiet 24 moves)
+      if (pick && seat === 2 && at >= 0 && !(g.S.saidAt != null && k - g.S.saidAt < 24)) {   // (small talk, when the fight has been quiet)
         const touch = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const x = pick.x + dx, y = pick.y + dy; return x >= 0 && y >= 0 && x < sz && y < sz && grid[y][x] === WHITE; });
         const L = (TOWN.says[P.partnerId] || {})[touch ? "fight" : "calm"] || [];
         if (L.length) {
           const t = { text: L[(at + (g.S.created || 0)) % L.length], k };
           // with the reader on, small talk waits for its next reading to find nothing to say (a fight line comes first;
           // Testing: both landed on one move), or 5 s if no reading comes
-          if (this.reader) { this.pendingTalk = t; setTimeout(() => { if (this.pendingTalk === t && this.game === g) { this.pendingTalk = null; if (!(this.bubble && this.bubble.k >= t.k)) { this.bubble = { text: t.text, k: g.S.moves.length }; this.emit(); } } }, 5000); }
-          else this.bubble = t;
+          if (this.reader) { this.pendingTalk = t; setTimeout(() => { if (this.pendingTalk === t && this.game === g) { this.pendingTalk = null; if (!(this.bubble && this.bubble.k >= t.k)) { this.bubble = { text: t.text, k: g.S.moves.length }; g.S.saidAt = g.S.moves.length; this.emit(); } } }, 5000); }
+          else { this.bubble = t; g.S.saidAt = k; }
         }
       }
       this.play(pick ? pick.x : -1, pick ? pick.y : -1);
