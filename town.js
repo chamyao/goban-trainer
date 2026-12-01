@@ -196,9 +196,26 @@ const Town = {
     try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch {}
     try { const p = loadProgress(); p.town = { s, at: Date.now() }; localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); if (typeof Sync !== "undefined") Sync.scheduleSave(); } catch {}
   },
-  merge(l, r) { return !r ? l : !l ? r : (r.at || 0) > (l.at || 0) ? r : l; },
-  // after a sync: the synced copy, when it's newer than this browser's, becomes this browser's
-  adopt(t) { if (t && t.s) try { localStorage.setItem(this.KEY, JSON.stringify(t.s)); } catch {} },
+  // two copies of the season (this browser's, the synced one): the one further along wins, the one saved last only on a
+  // tie (apo110: "I was playing the old people after defeating the mona duo for the first time but my progress reset":
+  // the copy saved last won, so a new season started on another device, or an older one saved again, wiped the real
+  // one). How far: games played and won, pairs beaten, Cups won, each only ever growing
+  progress(t) { const s = t && t.s; if (!s) return -1; return (s.played || 0) + 2 * (s.won || 0) + 5 * Object.keys(s.beat || {}).length + 20 * ((s.cup || {}).champion || 0); },
+  merge(l, r) {
+    if (!r) return l; if (!l) return r;
+    const a = this.progress(l), b = this.progress(r);
+    return a !== b ? (b > a ? r : l) : (r.at || 0) > (l.at || 0) ? r : l;
+  },
+  // after a sync: the synced copy, when it's further along, becomes this browser's (this browser's kept aside first, the
+  // last three, in gt-town-prev)
+  adopt(t) {
+    if (!t || !t.s) return;
+    try {
+      const old = localStorage.getItem(this.KEY);
+      if (old) { const prev = JSON.parse(localStorage.getItem(this.KEY + "-prev") || "[]"); prev.unshift({ at: Date.now(), s: JSON.parse(old) }); localStorage.setItem(this.KEY + "-prev", JSON.stringify(prev.slice(0, 3))); }
+      localStorage.setItem(this.KEY, JSON.stringify(t.s));
+    } catch {}
+  },
   fresh(name) { return { name, coins: 0, partner: "hana", partners: { hana: { bond: 0 } }, won: 0, beat: {}, wonWith: {}, goals: {}, game: null }; },
   // a partner's strength with you: one rank stronger per bond level (the user: "the bond should also increase strength,
   // lets say 1 rank per bond")
