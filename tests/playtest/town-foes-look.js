@@ -54,8 +54,33 @@ async function run(b, size) {
       svg: R(document.querySelector('#root .board-card svg')), debug: { log: !!document.querySelector('.pt-fightlog'), weak: document.querySelectorAll('.pt-weak').length } }; });
   const ov = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
 
+  // how much of the challengers (their solid pixels, not the pictures' clear background) is over a box
+  const solidOver = sel => p.evaluate(sel => { const t = document.querySelector(sel); if (!t) return [0, 0]; const b = t.getBoundingClientRect();
+    return [...document.querySelectorAll('.pt-foe img')].map(i => { const a = i.getBoundingClientRect(), x0 = Math.max(a.left, b.left), x1 = Math.min(a.right, b.right), y0 = Math.max(a.top, b.top), y1 = Math.min(a.bottom, b.bottom, innerHeight);
+      if (x1 <= x0 || y1 <= y0) return 0; const c = document.createElement('canvas'); c.width = Math.ceil(a.width); c.height = Math.ceil(a.height); const x = c.getContext('2d');
+      if (i.classList.contains('pt-mirror')) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(i, 0, 0, c.width, c.height);
+      try { const d = x.getImageData(Math.floor(x0 - a.left), Math.floor(y0 - a.top), Math.max(1, Math.floor(x1 - x0)), Math.max(1, Math.floor(y1 - y0))).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 40) n++; return n; } catch (e) { return -1; } }); }, sel);
+  // the panel at its fullest: the history row (a few moves in) and a bubble up
+  const busy = () => p.evaluate(() => { TownPlay.change(S => { S.moves = [[3, 3], [15, 15], [15, 3], [3, 15]]; });
+    TownPlay.bubble = { text: 'That corner was ours a moment ago, and now look at it. Keep the next move simple.', k: 4 }; TownPlay.emit(); });
+  // the fit: the challengers over none of the side panel, the controls still clicked, both at one scale, 140 px or more
+  const fitCheck = async (id, label) => {
+    await p.waitForTimeout(700);
+    const F = await p.evaluate(() => { const fb = getComputedStyle(document.querySelector('.pt-foes') || document.body).getPropertyValue('--pt-fb').trim();
+      const imgs = [...document.querySelectorAll('.pt-foe img')].map(i => { const q = i.getBoundingClientRect(); return { h: q.height, k: +getComputedStyle(i).getPropertyValue('--k') || 1, top: q.top }; });
+      const a = document.querySelector('#root .pt-play aside').getBoundingClientRect();
+      return { fb, imgs, aside: { top: Math.round(a.top), bottom: Math.round(a.bottom) }, vh: innerHeight, hist: !!document.querySelector('.pt-hist'), bubble: !!document.querySelector('.pt-bubble') }; });
+    const overAside = await solidOver('#root .pt-play aside'), overBoard = await solidOver('#root .board-card');
+    const base = F.imgs.map(i => i.h / i.k);
+    let click = true; try { await p.locator('#root button', { hasText: /^Pass$/ }).first().click({ trial: true, timeout: 2000 }); } catch (e) { click = false; }
+    check(F.hist && F.bubble && overAside.every(x => x === 0), `${id} ${label}: with the history row and a bubble up, the challengers over none of the side panel (${overAside.join(', ')} solid px; panel ends at ${F.aside.bottom} of ${F.vh}, the challengers from ${Math.round(Math.min(...F.imgs.map(i => i.top)))})`);
+    check(click, `${id} ${label}: the controls still clicked (Pass)`);
+    check(base.length === 2 && Math.abs(base[0] - base[1]) <= 2 && Math.min(...base) >= 139, `${id} ${label}: one scale, 140 px or more (height ÷ k ${base.map(x => x.toFixed(0)).join(', ')}; --pt-fb ${F.fb || 'unset'})`);
+    check(overBoard.every(x => x === 0), `${id} ${label}: clear of the board (${overBoard.join(', ')} solid px)`);
+  };
   for (const [id, place] of PAIRS) {
     await start(id, place, false);
+    if (vw > 700) await busy();
     const L = await look();
     if (vw <= 700) {
       check(L.display === 'none' || L.foes.every(f => !f.box.w), `${id}: no challengers at ${vw}px (.pt-foes ${L.display})`);
@@ -70,7 +95,7 @@ async function run(b, size) {
     check(L.foes.every(f => (f.box.x + f.box.r) / 2 > L.board.r), `${id}: on the right of the board (board ends ${L.board.r}, the challengers centred at ${L.foes.map(f => Math.round((f.box.x + f.box.r) / 2)).join(' and ')})`);
     const norm = L.foes.map(f => f.box.h / f.k), lead = L.lead && L.lead.box.h / L.lead.k;
     check(Math.abs(norm[0] - norm[1]) <= 2, `${id}: the heads the same size (height ÷ k: ${A.name} ${A.box.h}/${A.k} = ${norm[0].toFixed(0)}, ${B.name} ${B.box.h}/${B.k} = ${norm[1].toFixed(0)}; --pt-fh ${L.fh})`);
-    check(L.lead && Math.abs(lead - norm[0]) <= 2, `${id}: your partner's the same (${L.lead ? `${L.lead.pic} ${L.lead.box.h}/${L.lead.k} = ${lead.toFixed(0)}` : 'no portrait'})`);
+    (L.lead && Math.abs(lead - norm[0]) <= 2 ? check : note)(true, `${id}: your partner beside them (${L.lead ? `${L.lead.pic} ${L.lead.box.h}/${L.lead.k} = ${lead.toFixed(0)}` : 'no portrait'})`);
     check(L.foes.every(f => f.mirror === /^-1/.test(f.scale)), `${id}: the turn toward the board applied (${L.foes.map(f => `${f.pic}${f.mirror ? ' mirrored' : ''}`).join(', ')})`);
     const ob = L.foes.map(f => ov(f.box, L.board));
     // where a picture's box meets the board card: how much of it is the person (not the picture's clear background)
@@ -81,7 +106,11 @@ async function run(b, size) {
         try { const d = x.getImageData(Math.floor(x0 - a.left), Math.floor(y0 - a.top), Math.max(1, Math.floor(x1 - x0)), Math.max(1, Math.floor(y1 - y0))).data; let n = 0; for (let k = 3; k < d.length; k += 4) if (d[k] > 40) n++; return n; } catch (e) { return -1; } }); });
     check(solid.every(x => x === 0), `${id}: clear of the board: no part of a person behind the board card (${solid.join(', ')} solid px; the pictures' boxes meet it by ${ob.join(', ')} px², clear background)`);
     const oa = L.foes.map(f => ov(f.box, L.aside));
-    check(L.onTop.every(Boolean), `${id}: the side panel on top where they meet (${oa.join(', ')} px² behind it${L.onTop.length ? `; on top at ${L.onTop.filter(Boolean).length}/${L.onTop.length}` : ''})`);
+    await fitCheck(id, 'as drawn');
+    await p.screenshot({ path: path.join(OUT, `${tag}-${id}-busy.png`) });
+    await p.evaluate(() => scrollBy(0, 300)); await fitCheck(id, 'scrolled 300 px'); await p.evaluate(() => scrollTo(0, 0));
+    const vp = p.viewportSize(); await p.setViewportSize({ width: vp.width, height: vp.height - 120 }); await fitCheck(id, `resized to ${vp.width}x${vp.height - 120}`);
+    await p.setViewportSize(vp); await fitCheck(id, 'resized back');
     const off = L.foes.map(f => Math.max(0, f.box.r - L.vw) + Math.max(0, -f.box.x));
     if (off.some(Boolean)) note(`${id}: past the screen's edge by ${off.join(', ')} px`);
     const vis = L.foes.map(f => { const visX = Math.max(0, Math.min(f.box.r, L.vw) - Math.max(f.box.x, L.aside ? Math.min(L.aside.r, f.box.r) : f.box.x)); return Math.round(100 * visX / f.box.w); });

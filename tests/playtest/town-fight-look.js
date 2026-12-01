@@ -40,7 +40,10 @@ async function run(b, size) {
   await p.evaluate(id => TownPlay.start(id), pairId); await p.waitForTimeout(1500); await hideAuth();
   // the page's own log: each move's landing (time, seat), each new line, each new reading
   await p.evaluate(() => {
-    window.__L = { moves: [], lines: [], reads: [], clears: [] }; let n = -1, bub = null, fl = null;
+    window.__L = { moves: [], lines: [], reads: [], clears: [], evs: [] };
+    // every reading the partner's lines come from: its events (with their stones) and the groups it saw
+    if (!TownPlay.__wrapped) { const of = TownPlay.onFight; TownPlay.onFight = function (g, ev, now) { try { window.__L.evs.push({ n: g.S.moves.length, at: now.n, sz: g.S.size,
+      ev: ev.map(e => ({ type: e.type, us: !!e.us, place: e.place, stones: e.stones || [] })), dr: (now.dragons || []).map(d => ({ c: d.color === BLACK ? 'B' : 'W', st: d.status, s: d.stones })) }); } catch (e) {} return of.apply(this, arguments); }; TownPlay.__wrapped = 1; } let n = -1, bub = null, fl = null;
     const R = e => { if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; };
     const weak = () => { const fr = TownPlay.reader && TownPlay.reader.last; if (!fr) return null; return { n: fr.n, groups: fr.dragons.filter(d => d.status !== 'safe').map(d => ({ color: d.color === BLACK ? 'B' : 'W', status: d.status, enclosed: !!d.enclosed, size: d.stones.length, where: FightRead.where(d, fr.sz) })) }; };
     window.__LI = setInterval(() => { const g = TownPlay.game; if (!g) return;
@@ -94,6 +97,18 @@ async function run(b, size) {
   const deaths = L.lines.filter(l => l.fight === 'kill' || l.fight === 'lost').map(l => ({ n: l.n, place: placeOf(l.text), type: l.fight }));
   const again = deaths.filter((d, i) => d.place && deaths.slice(0, i).some(e => e.place === d.place && d.n - e.n < 30));
   check(!again.length, `a death said once per place in 30 moves (${deaths.map(d => `${d.type}@${d.place || '?'} ${d.n}`).join(', ') || 'none'}${again.length ? '; again: ' + again.map(d => `${d.place} ${d.n}`).join(', ') : ''})`);
+  // their escape / run / settle said while a weak group of ours (2+ stones) was within 4 points (fight.js v5 drops those)
+  const near = (a, b, sz) => a.some(i => b.some(j => Math.max(Math.abs(i % sz - j % sz), Math.abs(Math.floor(i / sz) - Math.floor(j / sz))) <= 4));
+  const theirsNear = [];
+  for (const l of L.lines.filter(l => ['escaped', 'run', 'settle'].includes(l.fight))) {
+    const r = L.evs.filter(e => e.n <= l.n && e.ev.some(x => x.type === l.fight)).pop(); if (!r) continue;
+    for (const x of r.ev.filter(x => x.type === l.fight && !x.us)) { const ours = r.dr.filter(d => d.c === 'B' && d.st === 'weak' && d.s.length >= 2 && near(x.stones, d.s, r.sz)); if (ours.length) theirsNear.push(`move ${l.n} ${l.fight}@${x.place} (our weak B${ours[0].s.length} within 4)`); }
+  }
+  check(!theirsNear.length, `no escape / run / settle of theirs with a weak group of ours within 4 points (${theirsNear.join(', ') || 'none'}; ${L.lines.filter(l => ['escaped', 'run', 'settle'].includes(l.fight)).length} such lines)`);
+  // advice in the lines (what to do, rather than a reaction): listed for reading
+  const ADVICE = /don't touch|from a distance|don't kill|no need to rush|keep calm|play big|turn to the big points|let's give|one of us should|a quiet move there|keep the pressure|don't let it|don't add a move|let's profit|keep pushing|let's keep it open|count the eyes|find the vital|light, light|don't get heavy|give up a stone|keep it small|took plenty|got the outside|look at our wall/i;
+  const adv = L.lines.filter(l => l.fight && ADVICE.test(l.text));
+  note(`lines that read as advice or claim a gain: ${adv.length ? adv.map(l => `move ${l.n} "${l.text}"`).join(' | ') : 'none'}`);
   const bad = L.lines.filter(l => /\bTheir the\b|\b(?:at|in|from|to) the the\b/i.test(l.text));
   check(!bad.length, `the wording: no "Their the …" (${bad.length ? bad.map(l => `"${l.text}"`).join(', ') : 'none'}; "Their group at": ${L.lines.filter(l => /Their group at/.test(l.text)).length})`);
   const gapsL = L.lines.map((l, i) => i ? l.n - L.lines[i - 1].n : null).filter(x => x != null);
