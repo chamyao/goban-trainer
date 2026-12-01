@@ -109,6 +109,19 @@ async function run(b, size) {
   const ADVICE = /don't touch|from a distance|don't kill|no need to rush|keep calm|play big|turn to the big points|let's give|one of us should|a quiet move there|keep the pressure|don't let it|don't add a move|let's profit|keep pushing|let's keep it open|count the eyes|find the vital|light, light|don't get heavy|give up a stone|keep it small|took plenty|got the outside|look at our wall/i;
   const adv = L.lines.filter(l => l.fight && ADVICE.test(l.text));
   note(`lines that read as advice or claim a gain: ${adv.length ? adv.map(l => `move ${l.n} "${l.text}"`).join(' | ') : 'none'}`);
+  // how rare (town.js v49): a fight line at most one per 20 moves, a big one (lost, kill, race, enclosed, trapped) one per
+  // 10, small talk only at the first round and after 24 quiet moves; about 6-10 lines in 200 moves
+  const BIG = new Set(['lost', 'kill', 'race', 'enclosed', 'trapped']), gapsBad = [];
+  L.lines.forEach((l, i) => { if (!i) return; const prev = L.lines[i - 1], gap = l.n - prev.n;
+    if (l.fight && BIG.has(l.fight)) { if (gap < 10) gapsBad.push(`${l.fight} at ${l.n}, ${gap} after the last line`); }
+    else if (l.fight) { const pf = L.lines.slice(0, i).filter(x => x.fight).pop(); const gf = pf ? l.n - pf.n : Infinity; if (gf < 20) gapsBad.push(`${l.fight} at ${l.n}, ${gf} after the last fight line`); }
+    else if (gap < 24) gapsBad.push(`talk at ${l.n}, ${gap} after the last line`); });
+  console.log(`     lines at moves: ${L.lines.map(l => `${l.n}${l.fight ? (BIG.has(l.fight) ? 'B' : 'f') : 't'}`).join(' ')}`);
+  check(!gapsBad.length, `the gaps (fight 20, big 10, talk after 24 quiet moves): ${gapsBad.length ? gapsBad.join('; ') : 'all kept'}`);
+  check(L.lines.length && !L.lines[0].fight && L.lines[0].n <= 12, `the first round's line (${L.lines[0] ? `move ${L.lines[0].n}: "${L.lines[0].text}"` : 'none'})`);
+  if (q.n >= 180) check(L.lines.length >= 5 && L.lines.length <= 12, `about 6-10 lines in ${q.n} moves (${L.lines.length})`);
+  const trappedL = L.lines.filter(l => l.fight === 'trapped' || l.fight === 'enclosed' || l.fight === 'safe');
+  if (trappedL.length) note(`trapped / enclosed / safe lines: ${trappedL.map(l => `${l.fight} "${l.text}"`).join(' | ')}`);
   const bad = L.lines.filter(l => /\bTheir the\b|\b(?:at|in|from|to) the the\b/i.test(l.text));
   check(!bad.length, `the wording: no "Their the …" (${bad.length ? bad.map(l => `"${l.text}"`).join(', ') : 'none'}; "Their group at": ${L.lines.filter(l => /Their group at/.test(l.text)).length})`);
   const gapsL = L.lines.map((l, i) => i ? l.n - L.lines[i - 1].n : null).filter(x => x != null);
