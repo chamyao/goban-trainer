@@ -1,0 +1,26 @@
+     seed 100 (SEED=100 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 101 (SEED=101 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 102 (SEED=102 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 103 (SEED=103 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 104 (SEED=104 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 105 (SEED=105 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 106 (SEED=106 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 107 (SEED=107 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 200 (SEED=200 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 201 (SEED=201 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+     seed 202 (SEED=202 replays this run; ONLY_T=n plays only tournament n)
+FAIL the chips: 9000 at the start of every hand you saw, and at the end (t4 (seed 202, ONLY_T=4): no end in 400 hands; t7 (seed 202, ONLY_T=7): no end in 400 hands)
+sng-engine: 2 failed
+     seed 203 (SEED=203 replays this run; ONLY_T=n plays only tournament n)
+FAIL the chips: 9000 at the start of every hand you saw, and at the end (t10 (seed 203, ONLY_T=10): no end in 400 hands)
+sng-engine: 2 failed
