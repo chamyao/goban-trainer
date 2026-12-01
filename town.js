@@ -97,7 +97,7 @@ const TOWN = {
   fight: {
     hana: {
       attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just make it run toward our wall.", "I'm taking away the eye space at {where}. Slowly.", "A stone from a distance, so {where} can't settle."],
-      attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs.", "Their {where} group is running in circles. Nice.", "That closed {where} off nicely. No need to rush the kill.", "Lovely. Now it has to come to us at {where}."],
+      attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs.", "Their group at {where} is running in circles. Nice.", "That closed {where} off nicely. No need to rush the kill.", "Lovely. Now it has to come to us at {where}."],
       threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in. One of us should help it.", "They're leaning on {where}. Let's give that group a base before it gets cold.", "{where} only has one way out. Let's keep it open.", "I don't like the stones around {where}. A quiet move there soon."],
       run_me: ["I'm taking our group at {where} out toward open space.", "Out we go. A group in the open can't be killed easily.", "{where} needs air. I'm jumping out."],
       run_you: ["Good, run. Head for the open side.", "Yes, out to the centre. Then we can breathe."],
@@ -116,7 +116,7 @@ const TOWN = {
       invaded: ["They jumped into our area at {where}. Don't panic. Keep it small and homeless.", "An invader at {where}. We attack it, but we don't need to kill it."],
     },
     kai: {
-      attack_me: ["Their {where} group has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?", "Chasing {where}. Run faster!", "No eyes at {where}? Too bad."],
+      attack_me: ["Their group at {where} has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?", "Chasing {where}. Run faster!", "No eyes at {where}? Too bad."],
       attack_you: ["Yes! Chase it! Don't let it breathe.", "Ha, {where} is in trouble. Keep swinging.", "That's it, keep hitting {where}!", "Nice shot. {where} is wobbling.", "They're scrambling at {where}. Love it."],
       threat: ["They're coming for {where}. Let them try.", "Okay, {where} is under fire. I'll throw a punch back somewhere.", "They want {where}? Come and take it.", "{where} is getting crowded. I'll hit back elsewhere.", "Hmm, {where} is under pressure. Fine. So's their stuff."],
       run_me: ["Getting {where} out. Then it's our turn to hit.", "Jumping out. Can't catch me in the open."],
@@ -136,7 +136,7 @@ const TOWN = {
       invaded: ["Someone's in our yard at {where}. Kick them out.", "They dared to come in at {where}. Let's teach them."],
     },
     yuna: {
-      attack_me: ["Their {where} group has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it.", "I'll close the frame around {where}. Gently."],
+      attack_me: ["Their group at {where} has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it.", "I'll close the frame around {where}. Gently."],
       attack_you: ["Lovely, keep enclosing {where} and our centre grows.", "Push it toward our side of the picture.", "Beautiful, {where} is framed in.", "That move closes the picture around {where}.", "Yes, keep {where} homeless and let our centre grow."],
       threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes.", "The lines around {where} are closing. Let's leave it a door.", "{where} is being framed by them. It needs room.", "Hmm, {where} is getting smaller. I'll draw it some space."],
       run_me: ["Bringing {where} out to the open canvas.", "A jump into the centre. Room to breathe."],
@@ -148,7 +148,7 @@ const TOWN = {
       safe: ["{where} is safe now. Back to painting the centre.", "Alive. Good, I was getting nervous.", "{where} is settled. Back to the big picture.", "{where} has a home now. Lovely.", "Good, {where} lives. Let's paint somewhere else."],
       escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Look how much wall we built though.", "{where} drifted out. Our walls are still pretty, though.", "They're free at {where}. We kept the shape we wanted."],
       enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now.", "{where} has no exit. Careful brushwork for two eyes.", "We're boxed in at {where}. Let's find the shape that lives."],
-      trapped: ["Their {where} group is inside our picture now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their {where} group is sealed inside our picture."],
+      trapped: ["Their group at {where} is inside our picture now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their group at {where} is sealed inside our picture."],
       lost: ["We lost {where}. Let's use the wall around it, at least.", "{where} is gone. Let's build something bigger elsewhere."],
       kill: ["{where} is ours! What a shape.", "Their group at {where} won't live. Don't play there again."],
       race: ["A race at {where}. Count liberties, both sides.", "Neither group lives at {where}. Squeeze from the outside."],
@@ -334,7 +334,7 @@ const TownPlay = {
     if (this.fightDebug()) { this.fightLog = `Read at move ${now.n}: ` + (ev.map(e => `${e.type} (${e.us ? "ours" : "theirs"}, ${e.place})`).join(" · ") || "nothing new"); this.emit(); }
     if (g.phase !== "play") return;
     const S = g.S, n = S.moves.length, pid = S.pair.partnerId, L = (TOWN.fight || {})[pid];
-    const talk = () => { const t = this.pendingTalk; this.pendingTalk = null; if (t && n - t.k < 8 && !(this.bubble && this.bubble.k > t.k)) { this.bubble = { text: t.text, k: t.k }; this.emit(); } };
+    const talk = () => { const t = this.pendingTalk; this.pendingTalk = null; if (t && n - t.k < 8 && !(this.bubble && this.bubble.k > t.k)) { this.bubble = { text: t.text, k: n }; this.emit(); } };
     if (!ev.length || !L) return talk();
     const RANK = { lost: 9, kill: 9, race: 8, enclosed: 7, trapped: 7 };
     S.said = S.said || {}; S.gone = S.gone || [];
