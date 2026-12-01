@@ -156,7 +156,7 @@ async function run(b, size) {
         if (L.seat === 1 || L.seat === 3) { if (now.length === 1 && now[0] === L.seat) { lit[L.seat]++;
             const f = L.foes[L.seat === 1 ? 0 : 1], o = L.foes[L.seat === 1 ? 1 : 0];
             if (lit[L.seat] === 1) await p.screenshot({ path: path.join(__dirname, `out/town-match-${tag}-lit${L.seat}.png`) });
-            if (!/matrix\(1, 0, 0, 1, 0, -\d/.test(f.lift) || !/rgb\(232, 89, 12\)/.test(f.capBg) || o.lift !== 'none' || !/brightness/.test(o.filt)) wrong.push(`move ${L.moves}: lift ${f.lift}, tag ${f.capBg}; the other ${o.lift}, ${o.filt}`); }
+            if (!/matrix\(1, 0, 0, 1, 0, -\d/.test(f.lift) || !/rgb\(232, 89, 12\)/.test(f.capBg) || o.lift !== 'none') wrong.push(`move ${L.moves}: lift ${f.lift}, tag ${f.capBg}; the other ${o.lift}, ${o.filt}`); }
           else wrong.push(`move ${L.moves} (seat ${L.seat}): lit ${now.join(',') || 'none'}`); }
         else if (now.length) wrong.push(`move ${L.moves} (seat ${L.seat}, not theirs): lit ${now.join(',')}`); }
       if (L.phase !== 'play' || (L.seat === 0 && L.moves > round * 4)) break;

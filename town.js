@@ -94,19 +94,21 @@ const TOWN = {
   // what a partner says about the fight on the board (fight.js FightRead: the weak groups, and what each move did to
   // them; the user: "for the purpose of guiding the character dialogue"). {where}: "the right side", "the top-left corner"…
   // _me: your partner's own move; _you: yours; _them: the challengers'
+  // (each line says only what the reader knows: weak, shut in, running out, settling, safe, dead, an invasion of the
+  // other side's area; nothing about walls or frameworks it never measured. The user: "theres also no wall to speak of")
   fight: {
     hana: {
-      attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just make it run toward our wall.", "I'm taking away the eye space at {where}. Slowly.", "A stone from a distance, so {where} can't settle."],
+      attack_me: ["Their group at {where} has no eyes yet. I'm closing the way out.", "I won't kill it. I'll just keep it running while we take points.", "I'm taking away the eye space at {where}. Slowly.", "A stone from a distance, so {where} can't settle."],
       attack_you: ["Good, keep the pressure on {where}. Don't touch it, just surround it.", "Their group at {where} is homeless now. Let's profit while it runs.", "Their group at {where} is running in circles. Nice.", "That closed {where} off nicely. No need to rush the kill.", "Lovely. Now it has to come to us at {where}."],
       threat: ["They're after our group at {where}. It still needs eyes.", "Careful, {where} is being closed in. One of us should help it.", "They're leaning on {where}. Let's give that group a base before it gets cold.", "{where} only has one way out. Let's keep it open.", "I don't like the stones around {where}. A quiet move there soon."],
       run_me: ["I'm taking our group at {where} out toward open space.", "Out we go. A group in the open can't be killed easily.", "{where} needs air. I'm jumping out."],
-      run_you: ["Good, run. Head for the open side.", "Yes, out to the centre. Then we can breathe."],
-      run_them: ["Their group at {where} is running. Chase it, but take something on the way.", "Let them run. Every move they spend running is one we get to build.", "{where} is out in the open now. We can keep pushing it.", "They're heading for the centre from {where}. Let's build as we follow."],
+      run_you: ["Good, run. Head for the open side.", "Yes, out into the open. Then we can breathe."],
+      run_them: ["Their group at {where} is running. Chase it, but take something on the way.", "Let them run. Every move they spend running is one we get to build.", "{where} is out in the open now. We can keep pushing it.", "They're heading out from {where}. Let's build as we follow."],
       settle_me: ["I'll make a home at {where}. Two eyes and we stop worrying.", "Quiet move. Our group at {where} needs a base, not a fight.", "A small base at {where}. Enough to live."],
       settle_you: ["Nice, that gives {where} room for eyes.", "Good. That group can settle now."],
       settle_them: ["They're making a base at {where}. Fine, we'll take the outside."],
       safe: ["Our group at {where} is alive now. Phew.", "{where} is settled. Let's look for the next fight.", "{where} has its eyes. Good.", "That's {where} settled. Breathe.", "{where} won't die now. Let's go and build."],
-      escaped: ["Their group at {where} got away. That's okay, we took plenty while it ran.", "{where} is safe for them now. Turn to the big points.", "They're out at {where}. Never mind, look at our wall.", "{where} lived. Fine, we got the outside.", "It got away at {where}. We'll get the next one."],
+      escaped: ["Their group at {where} got away. That's okay, we took plenty while it ran.", "{where} is safe for them now. Turn to the big points.", "They're out at {where}. Never mind, there are other fights.", "{where} lived. Fine. Let's see what we got for it.", "It got away at {where}. We'll get the next one."],
       enclosed: ["Our group at {where} can't get out. We need two eyes right here.", "No way out at {where}. Count the eyes, slowly.", "{where} has no way out. Let's count the eyes slowly.", "We're shut in at {where}. Let's find the vital point."],
       trapped: ["Their group at {where} is shut in. It has to live in a tiny space now.", "{where} is sealed. Don't let it make two eyes.", "{where} has nowhere to go now.", "They're shut in at {where}. Don't touch it yet, just watch."],
       lost: ["We lost the group at {where}. Sorry, I misread it.", "{where} is gone. Let's make them pay for it elsewhere."],
@@ -116,12 +118,12 @@ const TOWN = {
       invaded: ["They jumped into our area at {where}. Don't panic. Keep it small and homeless.", "An invader at {where}. We attack it, but we don't need to kill it."],
     },
     kai: {
-      attack_me: ["Their group at {where} has no eyes. I'm hunting it.", "Run, little group, run! Right into our wall.", "Cap! Where are you going now?", "Chasing {where}. Run faster!", "No eyes at {where}? Too bad."],
+      attack_me: ["Their group at {where} has no eyes. I'm hunting it.", "Run, little group, run!", "Cap! Where are you going now?", "Chasing {where}. Run faster!", "No eyes at {where}? Too bad."],
       attack_you: ["Yes! Chase it! Don't let it breathe.", "Ha, {where} is in trouble. Keep swinging.", "That's it, keep hitting {where}!", "Nice shot. {where} is wobbling.", "They're scrambling at {where}. Love it."],
       threat: ["They're coming for {where}. Let them try.", "Okay, {where} is under fire. I'll throw a punch back somewhere.", "They want {where}? Come and take it.", "{where} is getting crowded. I'll hit back elsewhere.", "Hmm, {where} is under pressure. Fine. So's their stuff."],
       run_me: ["Getting {where} out. Then it's our turn to hit.", "Jumping out. Can't catch me in the open."],
       run_you: ["Run and look for a counterpunch.", "Good, out of the box. Now we bite back."],
-      run_them: ["{where} is running scared. Don't stop now!", "They're fleeing. Hit something on the way past.", "{where} is running. Chase it into the wall!", "Look at {where} scramble."],
+      run_them: ["{where} is running scared. Don't stop now!", "They're fleeing. Hit something on the way past.", "{where} is running. Chase it!", "Look at {where} scramble."],
       settle_me: ["Fine, eyes at {where}. Boring but safe.", "I'll give {where} a home so I can fight elsewhere."],
       settle_you: ["Okay, {where} can live. Now let's go hunting."],
       settle_them: ["They're hiding at {where}. Cowards. Take the outside."],
@@ -136,24 +138,24 @@ const TOWN = {
       invaded: ["Someone's in our yard at {where}. Kick them out.", "They dared to come in at {where}. Let's teach them."],
     },
     yuna: {
-      attack_me: ["Their group at {where} has no eyes. I'll draw the walls around it, from a distance.", "I'm not touching it. I'm framing it.", "I'll close the frame around {where}. Gently."],
-      attack_you: ["Lovely, keep enclosing {where} and our centre grows.", "Push it toward our side of the picture.", "Beautiful, {where} is framed in.", "That move closes the picture around {where}.", "Yes, keep {where} homeless and let our centre grow."],
+      attack_me: ["Their group at {where} has no eyes. I'll close it in, from a distance.", "I'm not touching it. I'm framing it.", "I'll close the frame around {where}. Gently."],
+      attack_you: ["Lovely, keep enclosing {where}.", "Keep it homeless. No need to touch it.", "Beautiful, {where} is framed in.", "That move closes the picture around {where}.", "Yes, keep {where} homeless."],
       threat: ["They're drawing a box around {where}. Let's not live in it.", "Our {where} group is getting surrounded. It needs air or eyes.", "The lines around {where} are closing. Let's leave it a door.", "{where} is being framed by them. It needs room.", "Hmm, {where} is getting smaller. I'll draw it some space."],
-      run_me: ["Bringing {where} out to the open canvas.", "A jump into the centre. Room to breathe."],
-      run_you: ["Yes, toward the middle. That's where we're strong.", "Good, link it toward our framework."],
-      run_them: ["{where} is running through our picture. Every chase move adds colour.", "Let it run. We build walls while we chase.", "{where} is wandering through our canvas.", "Let {where} run. Every chasing move is another stroke for us."],
+      run_me: ["Bringing {where} out to the open canvas.", "A jump out. Room to breathe."],
+      run_you: ["Yes, toward the middle. That's where we're strong.", "Good, out into open space."],
+      run_them: ["{where} is running. Let's draw lines as we chase.", "Let it run. Every chasing move can build something.", "{where} is wandering out into the open.", "Let {where} run. Every chasing move is another stroke for us."],
       settle_me: ["A small home at {where}. Not pretty, but alive.", "Eyes at {where}, then back to the big picture."],
       settle_you: ["That gives {where} a base. Nice."],
       settle_them: ["They're settling small at {where}. We take the outside."],
-      safe: ["{where} is safe now. Back to painting the centre.", "Alive. Good, I was getting nervous.", "{where} is settled. Back to the big picture.", "{where} has a home now. Lovely.", "Good, {where} lives. Let's paint somewhere else."],
-      escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Look how much wall we built though.", "{where} drifted out. Our walls are still pretty, though.", "They're free at {where}. We kept the shape we wanted."],
+      safe: ["{where} is safe now. Back to the big picture.", "Alive. Good, I was getting nervous.", "{where} is settled. Back to the big picture.", "{where} has a home now. Lovely.", "Good, {where} lives. Let's paint somewhere else."],
+      escaped: ["{where} slipped out of the frame. It's fine.", "They got out at {where}. Oh well.", "{where} drifted out of reach. Let it go.", "They're free at {where}. We kept the shape we wanted."],
       enclosed: ["{where} has no way out. Let's find two eyes in it.", "Shut in at {where}. Careful brushwork now.", "{where} has no exit. Careful brushwork for two eyes.", "We're boxed in at {where}. Let's find the shape that lives."],
-      trapped: ["Their group at {where} is inside our picture now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their group at {where} is sealed inside our picture."],
-      lost: ["We lost {where}. Let's use the wall around it, at least.", "{where} is gone. Let's build something bigger elsewhere."],
+      trapped: ["Their group at {where} is shut in now. Don't let it make eyes.", "The door at {where} is closed.", "{where} has no exit now.", "Their group at {where} is sealed in."],
+      lost: ["We lost {where}. Deep breath, next fight.", "{where} is gone. Let's build something bigger elsewhere."],
       kill: ["{where} is ours! What a shape.", "Their group at {where} won't live. Don't play there again."],
       race: ["A race at {where}. Count liberties, both sides.", "Neither group lives at {where}. Squeeze from the outside."],
-      invade: ["We're inside their framework at {where}. Light strokes.", "An invasion at {where}. Stay light, we can give up a stone."],
-      invaded: ["They came into our picture at {where}. Let's frame it in.", "An invader at {where}. Attack it from a distance."],
+      invade: ["We're inside their area at {where}. Light strokes.", "An invasion at {where}. Stay light, we can give up a stone."],
+      invaded: ["They came into our area at {where}. Let's close it in.", "An invader at {where}. Attack it from a distance."],
     },
   },
   // the notice board
@@ -611,6 +613,25 @@ const TownPlay = {
   } }, "Back to town")]; },
 };
 
+// the challengers fit under the side panel (the user: "you can resize to smaller if that was the issue"): both scaled
+// down together, heads still one size, as far as the room below the panel needs, not below 140 px for the scale
+const townFitFoes = (() => {
+  let on = false, raf = 0;
+  function fit() {
+    raf = 0;
+    const box = document.querySelector(".pt-foes"), aside = document.querySelector("#root .pt-play aside");
+    if (!box || !aside || getComputedStyle(box).display === "none") return;
+    box.style.removeProperty("--pt-fb");
+    const imgs = [...box.querySelectorAll("img")], ks = imgs.map(im => +(im.style.getPropertyValue("--k") || 1));
+    const full = imgs.length ? imgs[0].getBoundingClientRect().height / ks[0] : 0; if (!full) return;
+    const room = innerHeight - aside.getBoundingClientRect().bottom - 10, need = Math.max(...ks);
+    const base = Math.max(140, Math.min(full, room / need));
+    if (base < full - 1) box.style.setProperty("--pt-fb", base + "px");
+  }
+  const later = () => { if (!raf) raf = requestAnimationFrame(fit); };
+  return { on() { later(); if (!on) { on = true; addEventListener("resize", later); addEventListener("scroll", later, { passive: true }); } }, fit: later };
+})();
+
 // ---------------------------------------------------------------- the pages
 // a bond bar: level name and the points toward the next
 const townBond = (pts, small) => { const v = Town.bondView(pts); return h("span", { class: "pt-bond" + (small ? " small" : "") }, [
@@ -696,11 +717,13 @@ function viewTownPlay() {
     // (the user: "lets have the opponents show up on the right of the board with similar size")
     const now = g.phase === "play" ? g.seat(k) : -1;
     wrap.append(h("div", { class: "pt-foes", "aria-hidden": "true" }, [[1, SP.a], [3, SP.b]].map(([i, who]) =>
-      h("figure", { class: "pt-foe" + (now === i ? " now" : "") }, [h("img", { src: townPic(who.pic), alt: "", class: TOWN_LOOKS.right.has(who.pic) ? "pt-mirror" : "", style: `--k:${townHeadK(who.pic)}` }), h("figcaption", {}, who.name)]))));
+      h("figure", { class: "pt-foe" + (now === i ? " now" : "") }, [h("img", { src: townPic(who.pic), alt: "", class: TOWN_LOOKS.right.has(who.pic) ? "pt-mirror" : "", style: `--k:${townHeadK(who.pic)}`, onload: () => townFitFoes.fit() }), h("figcaption", {}, who.name)]))));
     g.extra = () => h("div", {}, [order, hist, open, offer, bub, flog, result || h("div", { class: "meta-sub pt-status" }, P.view != null ? "Viewing an earlier move. Tap Back to live to play." : guided ? next : P.status || next), hints, retry]);
     wrap.append(...playGame(g, P));
+    townFitFoes.fit();   // (the panel's height changes with its lines)
   };
   P.listeners.add(rerender); rerender();
+  townFitFoes.on();
   P.maybeAI();
 }
 

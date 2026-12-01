@@ -147,7 +147,13 @@ const FightRead = (() => {
     const enc = a1.dragons.filter(d => d.enclosed && d.stones.length >= 2);
     for (const b of enc.filter(d => d.color === BLACK)) for (const w of enc.filter(d => d.color === WHITE))
       if ([...b.libSet].some(i => w.libSet.has(i))) out.push({ type: "race", us: true, by: -1, place: where(b, sz), size: b.stones.length + w.stones.length, key: `race:${b.stones[0]}:${w.stones[0]}` });
-    return out.sort((p, q) => RANK[q.type] - RANK[p.type] || q.size - p.size);
+    // their group doing well beside a weak group of ours isn't news to cheer: it's pressure on ours (the user: "The
+    // bottom-right corner is safe for them now. Turn to the big points" — while they were attacking us). Their escapes,
+    // runs and settling are left out with a weak group of ours within 4 points
+    const ourWeak = a1.dragons.filter(d => d.color === BLACK && d.status === "weak" && d.stones.length >= 2);
+    const close = (st, d) => st.some(i => d.stones.some(j => Math.max(Math.abs(i % sz - j % sz), Math.abs(Math.floor(i / sz) - Math.floor(j / sz))) <= 4));
+    const kept = out.filter(e => !(!e.us && (e.type === "escaped" || e.type === "run" || e.type === "settle") && e.stones && ourWeak.some(d => close(e.stones, d))));
+    return kept.sort((p, q) => RANK[q.type] - RANK[p.type] || q.size - p.size);
   }
 
   // the background reading of a game: one position at a time, always the latest (a move made while one is read waits;
