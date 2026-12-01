@@ -1,0 +1,691 @@
+Hand 1 · level 1 (10/20) · button Mika
+Stacks: You (CO) 1500, Mika (BTN) 1500, Dara (SB) 1500, Old Tom (BB) 1500, Sunny (UTG) 1500, Vex (HJ) 1500
+You: Tc 2h
+Dara: posts the small blind 10
+Old Tom: posts the big blind 20
+Sunny: folds
+Vex: folds
+You: raises to 40
+Mika: folds
+Dara: folds
+Old Tom: folds
+You wins 70
+
+Hand 2 · level 1 (10/20) · button Dara
+Stacks: You (HJ) 1530, Mika (CO) 1500, Dara (BTN) 1490, Old Tom (SB) 1480, Sunny (BB) 1500, Vex (UTG) 1500
+You: Tc 3d
+Old Tom: posts the small blind 10
+Sunny: posts the big blind 20
+Vex: folds
+You: raises to 1530 (all-in)
+Mika: folds
+Dara: folds
+Old Tom: folds
+Sunny: calls 1510 (all-in)
+You shows Tc 3d
+Sunny shows 2c 5c
+Board: 7s 3h 3c 9s Ks
+You wins 3040
+
+Hand 3 · level 1 (10/20) · button Old Tom
+Stacks: You (BB) 3040, Mika (HJ) 1500, Dara (CO) 1490, Old Tom (BTN) 1470, Vex (SB) 1500
+You: 6c Ah
+Vex: posts the small blind 10
+You: posts the big blind 20
+Mika: folds
+Dara: folds
+Old Tom: raises to 44
+Vex: folds
+You: calls 24
+*** FLOP *** Ad 7d Jc
+You: checks
+Old Tom: checks
+*** TURN *** Ad 7d Jc 2d
+You: checks
+Old Tom: bets 59
+You: folds
+Board: Ad 7d Jc 2d
+Old Tom wins 157
+
+Hand 4 · level 1 (10/20) · button Vex
+Stacks: You (SB) 2996, Mika (BB) 1500, Dara (HJ) 1490, Old Tom (CO) 1524, Vex (BTN) 1490
+You: 7d 6s
+You: posts the small blind 10
+Mika: posts the big blind 20
+Dara: folds
+Old Tom: folds
+Vex: raises to 44
+You: calls 34
+Mika: calls 24
+*** FLOP *** Tc 9s 8h
+You: checks
+Mika: checks
+Vex: checks
+*** TURN *** Tc 9s 8h 8c
+You: checks
+Mika: checks
+Vex: bets 79
+You: folds
+Mika: calls 79
+*** RIVER *** Tc 9s 8h 8c 9c
+Mika: checks
+Vex: bets 174
+Mika: calls 174
+Mika shows Kh Jh
+Vex shows Td Ah
+Board: Tc 9s 8h 8c 9c
+Vex wins 638
+
+Hand 5 · level 1 (10/20) · button You
+Stacks: You (BTN) 2952, Mika (SB) 1203, Dara (BB) 1490, Old Tom (HJ) 1524, Vex (CO) 1831
+You: 6h 6c
+Mika: posts the small blind 10
+Dara: posts the big blind 20
+Old Tom: folds
+Vex: raises to 44
+You: calls 44
+Mika: folds
+Dara: folds
+*** FLOP *** 3d Ts Ks
+Vex: bets 71
+You: folds
+Board: 3d Ts Ks
+Vex wins 189
+
+Hand 6 · level 1 (10/20) · button Mika
+Stacks: You (CO) 2908, Mika (BTN) 1193, Dara (SB) 1470, Old Tom (BB) 1524, Vex (HJ) 1905
+You: 7c Ac
+Dara: posts the small blind 10
+Old Tom: posts the big blind 20
+Vex: raises to 44
+You: folds
+Mika: folds
+Dara: folds
+Old Tom: calls 24
+*** FLOP *** 9h Tc 2d
+Old Tom: checks
+Vex: bets 32
+Old Tom: calls 32
+*** TURN *** 9h Tc 2d 2c
+Old Tom: checks
+Vex: checks
+*** RIVER *** 9h Tc 2d 2c 8c
+Old Tom: checks
+Vex: bets 107
+Old Tom: calls 107
+Old Tom shows 5h 5s
+Vex shows Kh 4h
+Board: 9h Tc 2d 2c 8c
+Old Tom wins 376
+
+Hand 7 · level 1 (10/20) · button Dara
+Stacks: You (HJ) 2908, Mika (CO) 1193, Dara (BTN) 1460, Old Tom (SB) 1717, Vex (BB) 1722
+You: As 3c
+Old Tom: posts the small blind 10
+Vex: posts the big blind 20
+You: folds
+Mika: folds
+Dara: raises to 44
+Old Tom: raises to 158
+Vex: folds
+Dara: folds
+Old Tom wins 222
+
+Hand 8 · level 1 (10/20) · button Old Tom
+Stacks: You (BB) 2908, Mika (HJ) 1193, Dara (CO) 1416, Old Tom (BTN) 1781, Vex (SB) 1702
+You: Td Qd
+Vex: posts the small blind 10
+You: posts the big blind 20
+Mika: folds
+Dara: folds
+Old Tom: folds
+Vex: folds
+You wins 30
+
+Hand 9 · level 2 (15/30) · button Vex
+Stacks: You (SB) 2918, Mika (BB) 1193, Dara (HJ) 1416, Old Tom (CO) 1781, Vex (BTN) 1692
+You: 4c 9h
+You: posts the small blind 15
+Mika: posts the big blind 30
+Dara: folds
+Old Tom: folds
+Vex: folds
+You: calls 15
+Mika: checks
+*** FLOP *** 7c 7d 3s
+You: checks
+Mika: bets 45
+You: folds
+Board: 7c 7d 3s
+Mika wins 105
+
+Hand 10 · level 2 (15/30) · button You
+Stacks: You (BTN) 2888, Mika (SB) 1223, Dara (BB) 1416, Old Tom (HJ) 1781, Vex (CO) 1692
+You: Td Ac
+Mika: posts the small blind 15
+Dara: posts the big blind 30
+Old Tom: raises to 66
+Vex: folds
+You: folds
+Mika: folds
+Dara: calls 36
+*** FLOP *** 3s 8h 4d
+Dara: checks
+Old Tom: checks
+*** TURN *** 3s 8h 4d 3c
+Dara: checks
+Old Tom: checks
+*** RIVER *** 3s 8h 4d 3c Ts
+Dara: checks
+Old Tom: checks
+Dara shows As 4h
+Old Tom shows Qh Ad
+Board: 3s 8h 4d 3c Ts
+Dara wins 147
+
+Hand 11 · level 2 (15/30) · button Mika
+Stacks: You (CO) 2888, Mika (BTN) 1208, Dara (SB) 1497, Old Tom (BB) 1715, Vex (HJ) 1692
+You: Td Qs
+Dara: posts the small blind 15
+Old Tom: posts the big blind 30
+Vex: folds
+You: calls 30
+Mika: folds
+Dara: raises to 66
+Old Tom: folds
+You: folds
+Dara wins 126
+
+Hand 12 · level 2 (15/30) · button Dara
+Stacks: You (HJ) 2858, Mika (CO) 1208, Dara (BTN) 1557, Old Tom (SB) 1685, Vex (BB) 1692
+You: 8s Qd
+Old Tom: posts the small blind 15
+Vex: posts the big blind 30
+You: folds
+Mika: folds
+Dara: folds
+Old Tom: folds
+Vex wins 45
+
+Hand 13 · level 2 (15/30) · button Old Tom
+Stacks: You (BB) 2858, Mika (HJ) 1208, Dara (CO) 1557, Old Tom (BTN) 1670, Vex (SB) 1707
+You: 8h 2s
+Vex: posts the small blind 15
+You: posts the big blind 30
+Mika: folds
+Dara: raises to 66
+Old Tom: folds
+Vex: raises to 238
+You: folds
+Dara: folds
+Vex wins 334
+
+Hand 14 · level 2 (15/30) · button Vex
+Stacks: You (SB) 2828, Mika (BB) 1208, Dara (HJ) 1491, Old Tom (CO) 1670, Vex (BTN) 1803
+You: Kc Jc
+You: posts the small blind 15
+Mika: posts the big blind 30
+Dara: folds
+Old Tom: raises to 66
+Vex: folds
+You: calls 51
+Mika: folds
+*** FLOP *** 6h 7c 4c
+You: checks
+Old Tom: bets 97
+You: folds
+Board: 6h 7c 4c
+Old Tom wins 259
+
+Hand 15 · level 2 (15/30) · button You
+Stacks: You (BTN) 2762, Mika (SB) 1178, Dara (BB) 1491, Old Tom (HJ) 1766, Vex (CO) 1803
+You: 9c 8h
+Mika: posts the small blind 15
+Dara: posts the big blind 30
+Old Tom: folds
+Vex: folds
+You: folds
+Mika: folds
+Dara wins 45
+
+Hand 16 · level 2 (15/30) · button Mika
+Stacks: You (CO) 2762, Mika (BTN) 1163, Dara (SB) 1506, Old Tom (BB) 1766, Vex (HJ) 1803
+You: Kd Jd
+Dara: posts the small blind 15
+Old Tom: posts the big blind 30
+Vex: raises to 66
+You: calls 66
+Mika: folds
+Dara: folds
+Old Tom: folds
+*** FLOP *** 8h Td 6d
+Vex: bets 106
+You: folds
+Board: 8h Td 6d
+Vex wins 283
+
+Hand 17 · level 3 (25/50) · button Dara
+Stacks: You (HJ) 2696, Mika (CO) 1163, Dara (BTN) 1491, Old Tom (SB) 1736, Vex (BB) 1914
+You: Jd 7s
+Old Tom: posts the small blind 25
+Vex: posts the big blind 50
+You: folds
+Mika: folds
+Dara: raises to 110
+Old Tom: folds
+Vex: calls 60
+*** FLOP *** 8h 5d As
+Vex: checks
+Dara: bets 184
+Vex: calls 184
+*** TURN *** 8h 5d As 6h
+Vex: bets 368
+Dara: calls 368
+*** RIVER *** 8h 5d As 6h 7d
+Vex: bets 809
+Dara: calls 809
+Dara shows Ad 2h
+Vex shows 8s 6c
+Board: 8h 5d As 6h 7d
+Vex wins 2967
+
+Hand 18 · level 3 (25/50) · button Old Tom
+Stacks: You (BB) 2696, Mika (HJ) 1163, Dara (CO) 20, Old Tom (BTN) 1711, Vex (SB) 3410
+You: Kh 6h
+Vex: posts the small blind 25
+You: posts the big blind 50
+Mika: folds
+Dara: folds
+Old Tom: folds
+Vex: raises to 110
+You: folds
+Vex wins 160
+
+Hand 19 · level 3 (25/50) · button Vex
+Stacks: You (SB) 2646, Mika (BB) 1163, Dara (HJ) 20, Old Tom (CO) 1711, Vex (BTN) 3460
+You: Jc Ac
+You: posts the small blind 25
+Mika: posts the big blind 50
+Dara: calls 50 (all-in)
+Old Tom: folds
+Vex: folds
+You: calls 25
+Mika: checks
+*** FLOP *** 2d 8h 8s
+You: checks
+Mika: bets 90
+You: folds
+Mika shows 8d 4d
+Dara shows 6s Kh
+Board: 2d 8h 8s Ts Td
+Mika wins 210
+
+Hand 20 · level 3 (25/50) · button You
+Stacks: You (BTN) 2596, Mika (SB) 1233, Old Tom (BB) 1711, Vex (CO) 3460
+You: Kh 3h
+Mika: posts the small blind 25
+Old Tom: posts the big blind 50
+Vex: raises to 110
+You: folds
+Mika: folds
+Old Tom: calls 60
+*** FLOP *** 3c 2d 7c
+Old Tom: checks
+Vex: bets 184
+Old Tom: calls 184
+*** TURN *** 3c 2d 7c 9s
+Old Tom: checks
+Vex: bets 460
+Old Tom: calls 460
+*** RIVER *** 3c 2d 7c 9s 9h
+Old Tom: checks
+Vex: bets 1150
+Old Tom: calls 1150 (all-in)
+Old Tom shows Ad 8d
+Vex shows Kc Kd
+Board: 3c 2d 7c 9s 9h
+Vex wins 3640
+
+Hand 21 · level 3 (25/50) · button Mika
+Stacks: You (BB) 2596, Mika (BTN) 1208, Vex (SB) 5196
+You: 5d Td
+Vex: posts the small blind 25
+You: posts the big blind 50
+Mika: raises to 110
+Vex: folds
+You: calls 60
+*** FLOP *** 9c Ks 4s
+You: checks
+Mika: bets 147
+You: folds
+Board: 9c Ks 4s
+Mika wins 392
+
+Hand 22 · level 3 (25/50) · button Vex
+Stacks: You (SB) 2486, Mika (BB) 1343, Vex (BTN) 5171
+You: 6d 8d
+You: posts the small blind 25
+Mika: posts the big blind 50
+Vex: raises to 110
+You: folds
+Mika: folds
+Vex wins 185
+
+Hand 23 · level 3 (25/50) · button You
+Stacks: You (BTN) 2461, Mika (SB) 1293, Vex (BB) 5246
+You: Qh Ks
+Mika: posts the small blind 25
+Vex: posts the big blind 50
+You: calls 50
+Mika: folds
+Vex: checks
+*** FLOP *** Ah Kd Qc
+Vex: checks
+You: checks
+*** TURN *** Ah Kd Qc 5c
+Vex: bets 83
+You: folds
+Board: Ah Kd Qc 5c
+Vex wins 208
+
+Hand 24 · level 3 (25/50) · button Mika
+Stacks: You (BB) 2411, Mika (BTN) 1268, Vex (SB) 5321
+You: 8h Kd
+Vex: posts the small blind 25
+You: posts the big blind 50
+Mika: folds
+Vex: raises to 110
+You: folds
+Vex wins 160
+
+Hand 25 · level 4 (50/100) · button Vex
+Stacks: You (SB) 2361, Mika (BB) 1268, Vex (BTN) 5371
+You: Js 4s
+You: posts the small blind 50
+Mika: posts the big blind 100
+Vex: raises to 220
+You: calls 170
+Mika: folds
+*** FLOP *** 6s 8s 8h
+You: checks
+Vex: bets 178
+You: folds
+Board: 6s 8s 8h
+Vex wins 718
+
+Hand 26 · level 4 (50/100) · button You
+Stacks: You (BTN) 2141, Mika (SB) 1168, Vex (BB) 5691
+You: Tc Jd
+Mika: posts the small blind 50
+Vex: posts the big blind 100
+You: folds
+Mika: folds
+Vex wins 150
+
+Hand 27 · level 4 (50/100) · button Mika
+Stacks: You (BB) 2141, Mika (BTN) 1118, Vex (SB) 5741
+You: 4c Ks
+Vex: posts the small blind 50
+You: posts the big blind 100
+Mika: folds
+Vex: raises to 220
+You: calls 120
+*** FLOP *** 7d 3d Tc
+Vex: bets 264
+You: folds
+Board: 7d 3d Tc
+Vex wins 704
+
+Hand 28 · level 4 (50/100) · button Vex
+Stacks: You (SB) 1921, Mika (BB) 1118, Vex (BTN) 5961
+You: 8d 9d
+You: posts the small blind 50
+Mika: posts the big blind 100
+Vex: raises to 220
+You: folds
+Mika: raises to 1118 (all-in)
+Vex: folds
+Mika wins 1388
+
+Hand 29 · level 4 (50/100) · button You
+Stacks: You (BTN) 1871, Mika (SB) 1388, Vex (BB) 5741
+You: Tc 2h
+Mika: posts the small blind 50
+Vex: posts the big blind 100
+You: folds
+Mika: folds
+Vex wins 150
+
+Hand 30 · level 4 (50/100) · button Mika
+Stacks: You (BB) 1871, Mika (BTN) 1338, Vex (SB) 5791
+You: Ad 9c
+Vex: posts the small blind 50
+You: posts the big blind 100
+Mika: folds
+Vex: folds
+You wins 150
+
+Hand 31 · level 4 (50/100) · button Vex
+Stacks: You (SB) 1921, Mika (BB) 1338, Vex (BTN) 5741
+You: 5c 7c
+You: posts the small blind 50
+Mika: posts the big blind 100
+Vex: raises to 220
+You: calls 170
+Mika: folds
+*** FLOP *** 3d 7d 9h
+You: checks
+Vex: bets 178
+You: folds
+Board: 3d 7d 9h
+Vex wins 718
+
+Hand 32 · level 4 (50/100) · button You
+Stacks: You (BTN) 1701, Mika (SB) 1238, Vex (BB) 6061
+You: Td Tc
+Mika: posts the small blind 50
+Vex: posts the big blind 100
+You: folds
+Mika: raises to 1238 (all-in)
+Vex: folds
+Mika wins 1338
+
+Hand 33 · level 5 (75/150) · button Mika
+Stacks: You (BB) 1701, Mika (BTN) 1338, Vex (SB) 5961
+You: 6s Ts
+Vex: posts the small blind 75
+You: posts the big blind 150
+Mika: folds
+Vex: folds
+You wins 225
+
+Hand 34 · level 5 (75/150) · button Vex
+Stacks: You (SB) 1776, Mika (BB) 1338, Vex (BTN) 5886
+You: Ad Ac
+You: posts the small blind 75
+Mika: posts the big blind 150
+Vex: raises to 5886 (all-in)
+You: calls 5811 (all-in)
+Mika: calls 5736 (all-in)
+You shows Ad Ac
+Mika shows Td Th
+Vex shows 7c 7d
+Board: Js 3s 6d 4d 2s
+You wins 4890
+Vex wins 4110
+
+Hand 35 · level 5 (75/150) · button You
+Stacks: You (BTN) 4890, Vex (BB) 4110
+You: 8h Qd
+You: posts the small blind 75
+Vex: posts the big blind 150
+You: folds
+Vex wins 225
+
+Hand 36 · level 5 (75/150) · button Vex
+Stacks: You (BB) 4815, Vex (BTN) 4185
+You: Ah 4d
+Vex: posts the small blind 75
+You: posts the big blind 150
+Vex: raises to 300
+You: folds
+Vex wins 450
+
+Hand 37 · level 5 (75/150) · button You
+Stacks: You (BTN) 4665, Vex (BB) 4335
+You: 2h 4s
+You: posts the small blind 75
+Vex: posts the big blind 150
+You: folds
+Vex wins 225
+
+Hand 38 · level 5 (75/150) · button Vex
+Stacks: You (BB) 4590, Vex (BTN) 4410
+You: 9h Ts
+Vex: posts the small blind 75
+You: posts the big blind 150
+Vex: raises to 300
+You: calls 150
+*** FLOP *** 8h Th Tc
+You: checks
+Vex: bets 198
+You: folds
+Board: 8h Th Tc
+Vex wins 798
+
+Hand 39 · level 5 (75/150) · button You
+Stacks: You (BTN) 4290, Vex (BB) 4710
+You: 3d Qs
+You: posts the small blind 75
+Vex: posts the big blind 150
+You: folds
+Vex wins 225
+
+Hand 40 · level 5 (75/150) · button Vex
+Stacks: You (BB) 4215, Vex (BTN) 4785
+You: Qh Js
+Vex: posts the small blind 75
+You: posts the big blind 150
+Vex: raises to 300
+You: calls 150
+*** FLOP *** 6s 7h 7d
+You: checks
+Vex: bets 198
+You: folds
+Board: 6s 7h 7d
+Vex wins 798
+
+Hand 41 · level 6 (100/200) · button You
+Stacks: You (BTN) 3915, Vex (BB) 5085
+You: Qh 9s
+You: posts the small blind 100
+Vex: posts the big blind 200
+You: folds
+Vex wins 300
+
+Hand 42 · level 6 (100/200) · button Vex
+Stacks: You (BB) 3815, Vex (BTN) 5185
+You: 3c 6h
+Vex: posts the small blind 100
+You: posts the big blind 200
+Vex: raises to 400
+You: calls 200
+*** FLOP *** 7h 6c 5c
+You: checks
+Vex: bets 264
+You: folds
+Board: 7h 6c 5c
+Vex wins 1064
+
+Hand 43 · level 6 (100/200) · button You
+Stacks: You (BTN) 3415, Vex (BB) 5585
+You: 7c 4d
+You: posts the small blind 100
+Vex: posts the big blind 200
+You: folds
+Vex wins 300
+
+Hand 44 · level 6 (100/200) · button Vex
+Stacks: You (BB) 3315, Vex (BTN) 5685
+You: Qh 9c
+Vex: posts the small blind 100
+You: posts the big blind 200
+Vex: raises to 400
+You: calls 200
+*** FLOP *** Qd 3c Kd
+You: checks
+Vex: bets 480
+You: folds
+Board: Qd 3c Kd
+Vex wins 1280
+
+Hand 45 · level 6 (100/200) · button You
+Stacks: You (BTN) 2915, Vex (BB) 6085
+You: 4d 9c
+You: posts the small blind 100
+Vex: posts the big blind 200
+You: folds
+Vex wins 300
+
+Hand 46 · level 6 (100/200) · button Vex
+Stacks: You (BB) 2815, Vex (BTN) 6185
+You: 6c 5c
+Vex: posts the small blind 100
+You: posts the big blind 200
+Vex: raises to 400
+You: calls 200
+*** FLOP *** Ad 4h Kd
+You: checks
+Vex: bets 264
+You: folds
+Board: Ad 4h Kd
+Vex wins 1064
+
+Hand 47 · level 6 (100/200) · button You
+Stacks: You (BTN) 2415, Vex (BB) 6585
+You: Jc 8d
+You: posts the small blind 100
+Vex: posts the big blind 200
+You: folds
+Vex wins 300
+
+Hand 48 · level 6 (100/200) · button Vex
+Stacks: You (BB) 2315, Vex (BTN) 6685
+You: 4s Ac
+Vex: posts the small blind 100
+You: posts the big blind 200
+Vex: folds
+You wins 300
+
+Hand 49 · level 7 (150/300) · button You
+Stacks: You (BTN) 2415, Vex (BB) 6585
+You: As 9h
+You: posts the small blind 150
+Vex: posts the big blind 300
+You: calls 150
+Vex: checks
+*** FLOP *** 8h 5d 9s
+Vex: checks
+You: checks
+*** TURN *** 8h 5d 9s 4s
+Vex: checks
+You: checks
+*** RIVER *** 8h 5d 9s 4s Qh
+Vex: checks
+You: checks
+You shows As 9h
+Vex shows Ac Jc
+Board: 8h 5d 9s 4s Qh
+You wins 600
+
+Hand 50 · level 7 (150/300) · button Vex
+Stacks: You (BB) 2715, Vex (BTN) 6285
+You: 2h 6s
+Vex: posts the small blind 150
+You: posts the big blind 300
+Vex: raises to 6285 (all-in)
+You: calls 5985 (all-in)
+You shows 2h 6s
+Vex shows Jh Td
+Board: 7h 3h 4h Ks 7c
+Vex wins 9000

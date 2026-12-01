@@ -1,0 +1,17 @@
+ok   the minimum raise: UTG's raise to 30 made 40 (a full big blind more); HJ's to 70 kept (+30); CO's to 80 made 100 (the last raise, +30, again) (2:40 3:70 4:100)
+FAIL an all-in for less than a full raise doesn't reopen the raising: UTG, who raised to 60, faced HJ's all-in to 70 (+10) and could RAISE again (r 60, r 300)
+ok   a full raise reopens it: UTG re-raises to 300 after HJ's raise to 100 (r 60, r 300)
+ok   side pots: the main pot 4 x 100 to the aces (400), the first side 3 x 200 to the kings (600), the second 2 x 300 to the queens (600), the 900 nobody matched back to its owner (400, 600, 600, 900)
+ok   side pots: every chip kept (2500 → 2500)
+FAIL a call kept as what it put in: You "calls 1490" (all-in), put in 90; Mika "calls 1480" (all-in), put in 280
+ok   nobody busted there (all four still in)
+ok   a split pot with an odd chip: 63 split 32/31, the third out (32, 31, 0)
+ok   heads-up, button seat 0: posts the small blind (0), the other the big (3); first preflop 0, first on the flop 3; positions {"0":"BTN","3":"BB"}
+ok   heads-up, button seat 3: posts the small blind (3), the other the big (0); first preflop 3, first on the flop 0; positions {"0":"BB","3":"BTN"}
+ok   30 tournaments played to the end (yours or the whole) with the real bots (30)
+ok   the chips: 9000 at the start of every hand you saw, and at the end (all)
+ok   the blind levels: up every 8 hands, 10/20, 15/30, 25/50, … (all)
+ok   the places: 1st to 6th, each once (all)
+ok   heads-up hands with the real bots: the button posts the small blind (7 hands, 0 wrong)
+NOTE hands you saw per tournament: 1–89; prizes by place: {"2":21,"3":0,"4":0,"6":0}
+sng-engine: 2 failed

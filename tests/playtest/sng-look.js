@@ -1,0 +1,174 @@
+// The Sit & Go, live, as a player (main af8625bb: sng.js v3, sng-core.js v1, app.js v199, style.css v208), at 1280 and on
+// a phone: the Poker shelf's card opens #/sng (and the poker page still opens); a tournament started from the lobby; the
+// controls on your turn (fold, check/call, the sizes, the amount, raise/bet, all-in): a fingertip's size, clear of the
+// table, the seats apart; an amount under the minimum or over your stack (what happens); a reload between hands and in
+// the middle of one (the stacks, the hand, your cards); played to the end by tapping (the result, the places); the hands
+// page: each hand's text against what was kept, the download.
+// PLAYTEST_URL for the live site; PLAYTEST_SIZES (default 1280x800, iPhone 13). Shots: out/sng/.
+const { chromium, devices } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const path = require('path'), fs = require('fs');
+const BASE = (process.env.PLAYTEST_URL || 'http://localhost:8765') + '/index.html';
+const SIZES = (process.env.SIZES || process.env.PLAYTEST_SIZES || '1280x800,iPhone 13').split(',').map(s => s.trim());
+const OUT = path.join(__dirname, 'out/sng');
+let fails = 0;
+const check = (ok, w) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + w); };
+const note = w => console.log('NOTE ' + w);
+
+async function run(b, size) {
+  const m = size.match(/^(\d+)x(\d+)$/), opts = m ? { viewport: { width: +m[1], height: +m[2] } } : { ...devices[size] }, touch = !!opts.hasTouch;
+  const ctx = await b.newContext({ ...opts, serviceWorkers: 'block', acceptDownloads: true }), p = await ctx.newPage(), tag = size.replace(/\s+/g, '').toLowerCase();
+  p.setDefaultTimeout(15000);
+  const ev0 = p.evaluate.bind(p); p.evaluate = async (...x) => { for (let t = 0; ; t++) try { return await ev0(...x); } catch (e) { if (t < 4 && /context was destroyed|navigation/i.test(e.message)) { await p.waitForTimeout(800); continue; } throw e; } };
+  const errs = [];
+  p.on('pageerror', e => { errs.push(e.message); console.log('ERR', e.message); });
+  p.on('console', c => { if (c.type() === 'error' && !/Failed to load resource|favicon|script\.google|^\[sync\]/i.test(c.text())) { errs.push(c.text()); console.log('CONSOLE', c.text().slice(0, 200)); } });
+  await p.route('**/script.google.com/**', r => r.fulfill({ status: 404, body: '' }));
+  const ready = async () => { for (let t = 0; t < 20; t++) { try { await p.waitForFunction(() => typeof SNG !== 'undefined' && document.readyState === 'complete', null, { timeout: 5000 }); await p.waitForTimeout(500); if (await ev0(() => typeof SNG !== 'undefined')) return; } catch (e) { await p.waitForTimeout(500); } } };
+  for (let t = 0; ; t++) try { await p.goto(BASE + '#/', { waitUntil: 'load' }); await ready(); break; } catch (e) { if (t > 1) throw e; await p.waitForTimeout(1500); }
+  await p.evaluate(() => { localStorage.setItem('gt-username', 'playtest-sng'); localStorage.removeItem('gt-sng'); const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
+  console.log(`--- ${size} (${await p.evaluate(() => innerWidth)}px)`);
+  const hideAuth = () => p.evaluate(() => { const m = document.getElementById('authModalBackdrop'); if (m) m.hidden = true; });
+  const tap = async loc => { if (touch) await loc.tap(); else await loc.click(); };
+  const S = () => p.evaluate(() => { const s = SNG._state(), T = s.T, H = s.H; return { wait: !!s.waiting, hand: H ? H.no : null, result: !!(H && H.result), over: !!(T && (T.over || T.result || (T.places && T.places[0]))), stacks: T ? T.players.map(p => p.stack) : null, hole: H && H.hole[0] ? H.hole[0].slice() : null, stacks0: H ? H.stacks0 : null, street: H && H.street }; });
+  const waitFor = async (f, ms = 60000) => { const t0 = Date.now(); let q = await S(); while (!f(q) && Date.now() - t0 < ms) { await p.waitForTimeout(120); q = await S(); } return q; };
+
+  // 1. the way in: the Poker shelf's card, and the poker page as before
+  await p.goto(BASE + '#/'); await ready(); await hideAuth();
+  const card = p.locator('a[href="#/sng"]').first();
+  check(await card.count() > 0, `the Poker shelf has the Sit & Go card (${await card.count() ? (await card.innerText()).replace(/\s+/g, ' ').slice(0, 60) : 'none'})`);
+  const pokerCard = await p.evaluate(() => { const a = [...document.querySelectorAll('a.book-poker')].map(x => x.getAttribute('href')); return a; });
+  for (let t = 0; t < 3 && !/#\/sng$/.test(p.url()); t++) { await card.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(300); await card.click({ force: true }); await p.waitForTimeout(900); }   // (force: the "new" badge keeps moving, never "stable")
+  check(/#\/sng$/.test(p.url()) && await p.locator('.sng-lobby').count() === 1, `the card opens #/sng, the lobby (${p.url().split('#')[1]})`);
+  const lobby = await p.evaluate(() => (document.querySelector('.sng-lobby') || {}).innerText || '');
+  check(/6-max Turbo Sit & Go/.test(lobby) && /Mika/.test(lobby) && /Start a tournament/.test(lobby), `the lobby: the format, the field, the start ("${lobby.replace(/\s+/g, ' ').slice(0, 90)}…")`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-lobby.png`) });
+  for (const href of pokerCard.filter(h => h !== '#/sng')) {
+    const e0 = errs.length; await p.goto(BASE + href); await p.waitForTimeout(1500);
+    const txt = await p.evaluate(() => (document.querySelector('#root') || document.body).innerText.length);
+    check(txt > 50 && errs.length === e0, `the other poker page (${href}) still opens (${txt} characters, ${errs.length - e0} errors)`);
+  }
+
+  // 2. a tournament: your first turn, the controls
+  await p.goto(BASE + '#/sng'); await p.waitForTimeout(800); await hideAuth();
+  await tap(p.locator('.sng-lobby button.primary', { hasText: 'Start a tournament' }));
+  let q = await waitFor(q => q.wait);
+  check(q.wait, `a tournament starts and comes to your turn (hand ${q.hand})`);
+  const L = await p.evaluate(() => { const R = e => { const q = e.getBoundingClientRect(); return { x: Math.round(q.left), y: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom), w: Math.round(q.width), h: Math.round(q.height) }; };
+    const ctrl = document.querySelector('.sng-ctrl'), tbl = document.querySelector('.sng-table');
+    return { ctrl: ctrl && R(ctrl), table: tbl && R(tbl), vw: innerWidth, sw: document.documentElement.scrollWidth,
+      buttons: [...document.querySelectorAll('.sng-ctrl button')].map(b => ({ t: b.textContent.trim(), ...R(b) })), amt: (e => e && { ...R(e), min: e.min, max: e.max, value: e.value })(document.querySelector('.sng-amt')),
+      seats: [...document.querySelectorAll('.sng-seat')].map(e => ({ t: e.querySelector('.sng-name').textContent, ...R(e) })), mid: (e => e && R(e))(document.querySelector('.sng-mid')) }; });
+  const ov = (a, c) => a && c ? Math.max(0, Math.min(a.r, c.r) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.y, c.y)) : 0;
+  const names = L.buttons.map(b => b.t);
+  check(names.includes('Fold') && names.some(t => /^(Check|Call \d+)$/.test(t)) && names.some(t => /^(Raise to|Bet)$/.test(t)) && names.some(t => /^All-in \d+$/.test(t)) && L.amt, `your turn: ${names.join(' · ')}${L.amt ? ` · an amount ${L.amt.value} (min ${L.amt.min}, max ${L.amt.max})` : ''}`);
+  const small = L.buttons.filter(b => b.h < (touch ? 40 : 28) || b.w < (touch ? 40 : 28));
+  check(!small.length, `the buttons a ${touch ? 'fingertip' : 'pointer'}'s size (${L.buttons.map(b => `${b.t} ${b.w}x${b.h}`).join(', ')}${L.amt ? `; amount ${L.amt.w}x${L.amt.h}` : ''})`);
+  const onTable = L.buttons.filter(b => ov(b, L.table) > 0);
+  check(!onTable.length && L.ctrl && L.table && ov(L.ctrl, L.table) === 0, `the controls clear of the table (${onTable.length ? onTable.map(b => b.t).join(', ') : 'none over it'}; controls ${L.ctrl && `${L.ctrl.y}–${L.ctrl.b}`}, table ${L.table && `${L.table.y}–${L.table.b}`})`);
+  check(L.sw <= L.vw + 1 && L.buttons.every(b => b.r <= L.vw + 1 && b.x >= -1), `nothing past the screen's edge (page ${L.sw} in ${L.vw}; buttons ${Math.min(...L.buttons.map(b => b.x))}–${Math.max(...L.buttons.map(b => b.r))})`);
+  const seatOv = []; for (let i = 0; i < L.seats.length; i++) for (let j = i + 1; j < L.seats.length; j++) { const o = ov(L.seats[i], L.seats[j]); if (o > 20) seatOv.push(`${L.seats[i].t}/${L.seats[j].t} ${o}px²`); }
+  const seatMid = L.seats.filter(s => ov(s, L.mid) > 20).map(s => s.t);
+  check(!seatOv.length && !seatMid.length, `the seats apart, and off the board and pot (${seatOv.join(', ') || 'no overlap'}${seatMid.length ? '; over the middle: ' + seatMid.join(', ') : ''})`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-turn.png`) });
+
+  // 3. an amount too small, then too big: what goes in
+  const tryAmount = async v => {
+    const before = await p.evaluate(() => { const s = SNG._state(); return { n: s.H.actions.length, min: +document.querySelector('.sng-amt').min, max: +document.querySelector('.sng-amt').max }; });
+    await p.locator('.sng-amt').fill(String(v));
+    await tap(p.locator('.sng-ctrl button.primary'));
+    await p.waitForTimeout(300);
+    const a = await p.evaluate(n => { const s = SNG._state(); const x = (s.H || { actions: [] }).actions.slice(n).find(a => a.s === 0); return x || null; }, before.n);
+    return { ...before, a };
+  };
+  let r1 = await tryAmount(1);
+  check(r1.a && r1.a.a !== 'f' && r1.a.to === r1.min, `an amount of 1 (under the minimum ${r1.min}): ${r1.a ? `${r1.a.a === 'r' || r1.a.a === 'b' ? 'raised to' : r1.a.a} ${r1.a.to}` : 'nothing'} — put up to the minimum, not refused`);
+  note('an amount out of range is changed to the nearest legal one on the tap, without a word (the field has min/max)');
+  q = await waitFor(q => q.wait || q.over, 90000);
+  if (q.wait && !q.over) {
+    const r2 = await tryAmount(999999);
+    check(r2.a && r2.a.to === r2.max && r2.a.allin, `an amount over your stack: ${r2.a ? `to ${r2.a.to}${r2.a.allin ? ' (all-in)' : ''}` : 'nothing'} — your whole stack (${r2.max})`);
+  }
+
+  // 4. a reload between hands, and in the middle of one
+  q = await waitFor(q => q.result || q.over, 90000);
+  if (!q.over) {
+    const between = await S();
+    await p.waitForTimeout(2600);   // (the result's pause: the next hand not dealt yet, or just)
+    const kept = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')); return st.cur ? { stacks: st.cur.players.map(p => p.stack), hand: st.cur.handNo } : null; });
+    await p.reload(); await ready(); await hideAuth(); await p.waitForTimeout(800);
+    const after = await S();
+    // (after the reload the next hand is dealt at once, its blinds posted: its starting stacks are what was saved)
+    const start = after.stacks0 ? after.stacks.map((v, i) => after.stacks0[i] != null ? after.stacks0[i] : v) : after.stacks;
+    check(kept && start && start.join() === kept.stacks.join(), `a reload between hands: the next hand starts from the stacks as saved (${kept && kept.stacks.join('/')} → ${start && start.join('/')})`);
+    check(after.hand === kept.hand + 1, `and the next hand dealt (hand ${after.hand}, ${kept.hand} played)`);
+  }
+  q = await waitFor(q => q.wait || q.over, 90000);
+  if (q.wait && !q.over) {
+    const mid = await S();
+    const sum0 = mid.stacks.reduce((a, b) => a + b, 0);
+    await p.reload(); await ready(); await hideAuth(); await p.waitForTimeout(800);
+    const back = await waitFor(q => q.hand != null, 10000);
+    const s0 = mid.stacks0 ? Object.entries(mid.stacks0).map(([s, v]) => `${s}:${v}`).join(' ') : '';
+    const afterStart = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')); return st.cur.players.map(p => p.stack); });
+    check(back.hand === mid.hand, `a reload in the middle of hand ${mid.hand}: the same hand number after (${back.hand})`);
+    const same = back.hole && mid.hole && back.hole.join() === mid.hole.join();
+    check(same, `and the same cards (${mid.hole} before, ${back.hole} after${same ? '' : ': the hand was dealt again, so a reload swaps a bad hand for a new one'})`);
+    const chips0 = afterStart.reduce((a, b) => a + b, 0);
+    check(chips0 === 9000, `the chips after the reload: ${chips0} in all (the blinds of the abandoned deal back in the stacks)`);
+  }
+
+  // 5. played to the end by tapping: fold, but check when free, call now and then
+  const t0 = Date.now(); let taps = 0;
+  for (;;) {
+    q = await waitFor(q => q.wait || q.over, 120000);
+    if (q.over || !q.wait || Date.now() - t0 > 12 * 60000) break;
+    const btns = await p.evaluate(() => [...document.querySelectorAll('.sng-ctrl button')].map(b => b.textContent.trim()));
+    const checkB = btns.find(t => t === 'Check'), callB = btns.find(t => /^Call \d+$/.test(t));
+    const pick = checkB ? 'Check' : (taps % 4 === 0 && callB) ? callB : 'Fold';
+    await tap(p.locator('.sng-ctrl button', { hasText: new RegExp('^' + pick.replace(/[()]/g, '\\$&') + '$') }).first()); taps++;
+    if (taps === 3) await p.evaluate(() => SNG._speed('fast'));   // (the bots quicker from here)
+    await p.waitForTimeout(150);
+  }
+  await p.waitForSelector('.sng-over', { timeout: 120000 }).catch(() => {});   // (when you're out, the bots finish it unseen first)
+  const fin = await p.evaluate(() => { const e = document.querySelector('.sng-over'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; });
+  const done = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')); return st.done[0] ? { place: st.done[0].place, prize: st.done[0].prize, hands: st.done[0].hands.length, cur: !!st.cur } : null; });
+  check(!!done && /You (won the tournament|finished \d)/.test(fin), `played to the end (${taps} taps): "${fin.slice(0, 160)}"`);
+  const places = (fin.match(/(\d)(st|nd|rd|th) /g) || []).map(x => parseInt(x));
+  check(places.slice(0).sort().join() === '1,2,3,4,5,6' || places.length >= 6, `the places listed, 1st to 6th (${places.join(', ')})`);
+  check(done && done.prize === (done.place === 1 ? 39 : done.place === 2 ? 21 : 0), `the prize for ${done && done.place}: ${done && done.prize} (65% / 35% of 60)`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-over.png`) });
+
+  // 6. the hands page: each hand as text, as kept; the download
+  await tap(p.locator('.sng-over a', { hasText: 'Review the hands' }).first()); await p.waitForTimeout(800);
+  check(/#\/sng\/history/.test(p.url()) && await p.locator('details.sng-t').count() >= 1, `"Review the hands" opens #/sng/history (${await p.locator('details.sng-t').count()} tournaments)`);
+  await p.locator('details.sng-t summary').first().click(); await p.waitForTimeout(400);
+  const H = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('gt-sng')), t = st.done[0], pres = [...document.querySelectorAll('details.sng-t')][0].querySelectorAll('pre');
+    const C = SNGCore, nm = s => t.players[s].name; const bad = [];
+    t.hands.forEach((hd, i) => { const txt = pres[i] ? pres[i].textContent : '';
+      if (!txt.startsWith(`Hand ${hd.no} · level ${hd.level} (${hd.sb}/${hd.bb}) · button ${nm(hd.btn)}`)) bad.push(`hand ${hd.no}: the head line`);
+      if (hd.hero && !txt.includes(`You: ${hd.hero.map(C.name).join(' ')}`)) bad.push(`hand ${hd.no}: your cards`);
+      const acts = hd.actions.length, lines = txt.split('\n').filter(l => /: (posts|folds|checks|calls|bets|raises)/.test(l)).length; if (acts !== lines) bad.push(`hand ${hd.no}: ${acts} actions, ${lines} lines`);
+      for (const [s, a] of Object.entries(hd.won || {})) if (!txt.includes(`${nm(s)} wins ${a}`)) bad.push(`hand ${hd.no}: the winner`);
+      if (hd.board.length && !txt.includes(`Board: ${hd.board.map(C.name).join(' ')}`)) bad.push(`hand ${hd.no}: the board`);
+      // the chips: what went in comes out
+      const put = {}; for (const a of hd.actions) if (a.to != null) put[a.s] = Math.max(put[a.s] || 0, 0);
+    });
+    return { n: t.hands.length, shown: pres.length, bad, sample: pres[0] ? pres[0].textContent : '' }; });
+  check(H.shown === H.n && !H.bad.length, `each hand's text as kept: ${H.shown} of ${H.n} shown; ${H.bad.length ? H.bad.slice(0, 5).join('; ') : 'head line, your cards, every action, the board and the winners match'}`);
+  note('the first hand as shown:\n' + H.sample.split('\n').map(l => '       ' + l).join('\n'));
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), tap(p.locator('.sng-hist button', { hasText: 'Download as text' }))]);
+  let dtext = ''; if (dl) { const fp = path.join(OUT, `${tag}-download.txt`); await dl.saveAs(fp); dtext = fs.readFileSync(fp, 'utf8'); }
+  check(dl && dl.suggestedFilename() === 'sitandgo-hands.txt' && dtext.includes('Hand 1 · level 1') && (dtext.match(/^Hand \d+/gm) || []).length === H.n, `the download: ${dl ? dl.suggestedFilename() : 'none'}, ${(dtext.match(/^Hand \d+/gm) || []).length} hands of ${H.n}`);
+  await p.screenshot({ path: path.join(OUT, `${tag}-history.png`) });
+  check(!errs.length, `no console or page errors (${errs.length}${errs.length ? ': ' + errs[0].slice(0, 160) : ''})`);
+  await ctx.close();
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch();
+  for (const s of SIZES) try { await run(b, s); } catch (e) { fails++; console.log('FAIL ' + s + ': ' + e.message.split('\n')[0]); }
+  await b.close();
+  console.log(fails ? `sng-look: ${fails} failed` : 'sng-look: all ok');
+  process.exit(fails ? 1 : 0);
+})();

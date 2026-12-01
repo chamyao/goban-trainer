@@ -1,0 +1,40 @@
+--- 1280x800 (1280px)
+ok   the Poker shelf has the Sit & Go card (☆ Poker · Sit & Go a 6-max turbo tournament against five bot)
+ok   the card opens #/sng, the lobby (/sng)
+ok   the lobby: the format, the field, the start ("6-max Turbo Sit & Go You and five bots, 1500 chips each, blinds up every 8 hands; the top …")
+ok   the other poker page (#/poker) still opens (237 characters, 0 errors)
+ok   a tournament starts and comes to your turn (hand 1)
+ok   your turn: Fold · Call 20 · 2.2bb · 3bb · Raise to · All-in 1500 · an amount 40 (min 40, max 1500)
+ok   the buttons a pointer's size (Fold 65x43, Call 20 85x43, 2.2bb 59x34, 3bb 47x34, Raise to 91x43, All-in 1500 112x43; amount 90x41)
+ok   the controls clear of the table (none over it; controls 649–693, table 165–635)
+ok   nothing past the screen's edge (page 1280 in 1280; buttons 150–738)
+ok   the seats apart, and off the board and pot (no overlap)
+ok   an amount of 1 (under the minimum 40): raised to 40 — put up to the minimum, not refused
+NOTE an amount out of range is changed to the nearest legal one on the tap, without a word (the field has min/max)
+ok   an amount over your stack: to 1530 (all-in) — your whole stack (1530)
+ok   a reload between hands: the next hand starts from the stacks as saved (3040/1500/1490/1470/0/1500 → 3040/1500/1490/1470/0/1500)
+ok   and the next hand dealt (hand 3, 2 played)
+ok   a reload in the middle of hand 3: the same hand number after (3)
+FAIL and the same cards (8,22 before, 19,49 after: the hand was dealt again, so a reload swaps a bad hand for a new one)
+ok   the chips after the reload: 9000 in all (the blinds of the abandoned deal back in the stacks)
+ok   played to the end (81 taps): "You finished 2nd. Prize 21 (buy-in 10). 1st Vex · 2nd You · 3rd Mika · 4th Old Tom · 5th Dara · 6th Sunny Play another Review the hands →"
+ok   the places listed, 1st to 6th (1, 2, 3, 4, 5, 6)
+ok   the prize for 2: 21 (65% / 35% of 60)
+ok   "Review the hands" opens #/sng/history (1 tournaments)
+ok   each hand's text as kept: 50 of 50 shown; head line, your cards, every action, the board and the winners match
+NOTE the first hand as shown:
+       Hand 1 · level 1 (10/20) · button Mika
+       Stacks: You (CO) 1500, Mika (BTN) 1500, Dara (SB) 1500, Old Tom (BB) 1500, Sunny (UTG) 1500, Vex (HJ) 1500
+       You: Tc 2h
+       Dara: posts the small blind 10
+       Old Tom: posts the big blind 20
+       Sunny: folds
+       Vex: folds
+       You: raises to 40
+       Mika: folds
+       Dara: folds
+       Old Tom: folds
+       You wins 70
+ok   the download: sitandgo-hands.txt, 50 hands of 50
+ok   no console or page errors (0)
+sng-look: 1 failed
