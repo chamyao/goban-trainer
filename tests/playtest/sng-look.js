@@ -106,7 +106,7 @@ async function run(b, size) {
   check(r1.a && r1.a.a !== 'f' && r1.a.to === r1.min, `an amount of 1 (under the minimum ${r1.min}): ${r1.a ? `${r1.a.a === 'r' || r1.a.a === 'b' ? 'raised to' : r1.a.a} ${r1.a.to}` : 'nothing'} — put up to the minimum, not refused`);
   note('an amount out of range is changed to the nearest legal one on the tap, without a word (the field has min/max)');
   q = await waitFor(q => q.wait || q.over, 90000);
-  if (q.wait && !q.over) {
+  if (q.wait && !q.over && !process.env.NO_SHOVE) {   // (NO_SHOVE=1: keep your stack for the turns later on)
     const r2 = await tryAmount(999999);
     check(r2.a && r2.a.to === r2.max && r2.a.allin, `an amount over your stack: ${r2.a ? `to ${r2.a.to}${r2.a.allin ? ' (all-in)' : ''}` : 'nothing'} — your whole stack (${r2.max})`);
   }
