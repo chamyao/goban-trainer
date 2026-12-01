@@ -1,0 +1,43 @@
+--- 1280x800 (1280px)
+ok   kids: both challengers shown (Minho 158x250, Jiwoo 204x275)
+ok   kids: on the right of the board (board ends 771, the challengers centred at 1045 and 1178)
+ok   kids: the heads the same size (height ÷ k: Minho 250/0.78 = 321, Jiwoo 275/0.86 = 320; --pt-fh clamp(220px, 40vh, 380px))
+ok   kids: your partner's the same (hana 288/0.9 = 320)
+ok   kids: the turn toward the board applied (minho, jiwoo mirrored)
+ok   kids: clear of the board: no part of a person behind the board card (0, 0 solid px; the pictures' boxes meet it by 0, 0 px², clear background)
+ok   kids: the side panel on top where they meet (3950, 4050 px² behind it; on top at 2/2)
+NOTE kids: each challenger shows 0%, 60% of their width beyond the side panel; the board 303–771, the panel 797–1157, the challengers 966–1124 and 1076–1280, partner 8–231
+ok   kids: no fight-reader debug view without gt-fight (log false, rings 0)
+ok   office: both challengers shown (Mr. Park 266x368, Ms. Ito 184x310)
+ok   office: on the right of the board (board ends 857, the challengers centred at 1011 and 1188)
+ok   office: the heads the same size (height ÷ k: Mr. Park 368/1.15 = 320, Ms. Ito 310/0.97 = 320; --pt-fh clamp(220px, 40vh, 380px))
+ok   office: your partner's the same (hana 288/0.9 = 320)
+ok   office: the turn toward the board applied (park, ito)
+ok   office: clear of the board: no part of a person behind the board card (0, 0 solid px; the pictures' boxes meet it by 0, 0 px², clear background)
+ok   office: the side panel on top where they meet (46458, 17640 px² behind it; on top at 2/2)
+NOTE office: each challenger shows 0%, 20% of their width beyond the side panel; the board 217–857, the panel 883–1243, the challengers 878–1144 and 1096–1280, partner 8–231
+ok   office: no fight-reader debug view without gt-fight (log false, rings 0)
+ok   club: both challengers shown (Mr. Oh 247x339, Mrs. Han 186x330)
+ok   club: on the right of the board (board ends 857, the challengers centred at 1019 and 1187)
+ok   club: the heads the same size (height ÷ k: Mr. Oh 339/1.06 = 320, Mrs. Han 330/1.03 = 320; --pt-fh clamp(220px, 40vh, 380px))
+ok   club: your partner's the same (hana 288/0.9 = 320)
+ok   club: the turn toward the board applied (oh, han mirrored)
+ok   club: clear of the board: no part of a person behind the board card (0, 0 solid px; the pictures' boxes meet it by 0, 0 px², clear background)
+ok   club: the side panel on top where they meet (36803, 20860 px² behind it; on top at 2/2)
+NOTE club: each challenger shows 0%, 20% of their width beyond the side panel; the board 217–857, the panel 883–1243, the challengers 895–1142 and 1094–1280, partner 8–231
+ok   club: no fight-reader debug view without gt-fight (log false, rings 0)
+NOTE with gt-fight=1: log none, 0 weak-group rings (it reads with KataGo: "KataGo: click to load")
+ok   with gt-fight=1 the fight reader is switched on (TownPlay.reader)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+ok   kids: no challengers at 390px (.pt-foes none)
+ok   kids: the phone's layout: the board 22–368 in 390px, no sideways scroll (390)
+NOTE kids: the partner's portrait on the phone: 0x0 at 0,0
+ok   office: no challengers at 390px (.pt-foes none)
+ok   office: the phone's layout: the board 22–368 in 390px, no sideways scroll (390)
+NOTE office: the partner's portrait on the phone: 0x0 at 0,0
+ok   club: no challengers at 390px (.pt-foes none)
+ok   club: the phone's layout: the board 22–368 in 390px, no sideways scroll (390)
+NOTE club: the partner's portrait on the phone: 0x0 at 0,0
+ok   no console or page errors (0)
+town-foes-look: all ok
