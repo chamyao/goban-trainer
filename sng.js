@@ -156,6 +156,8 @@ const SNG = (() => {
       const eq = C.equity(H.hole[s], H.board, inHand().filter(x => x !== s).map(x => H.ranges[x]), 300);
       return eq >= toCall / (pot() + toCall) - 0.02 ? { a: "c" } : { a: "f" };
     }
+    // a price no hand folds to: a tenth of the pot or less (Testing: an all-in for a few chips more, folded)
+    if (toCall > 0 && toCall <= 0.1 * (pot() + toCall)) return { a: "c" };
     if (pf) {
       const pc = C.pct(...H.hole[s]), pos = H.pos[s];
       const behind = H.live.length - 1 - H.live.indexOf(s) + (pos === "SB" || pos === "BB" ? 0 : 2);
