@@ -343,7 +343,8 @@ const TownPlay = {
       const big = RANK[x.type] >= 7;
       if (now.n < (S.size === 19 ? 16 : 6) && !RANK[x.type]) return false;
       if (n - now.n > 6 && !big) return false;   // (a reading fallen more than a round and a half behind: only the big news)
-      if ((x.type === "lost" || x.type === "kill") && x.stones.some(i => gone.has(i))) return false;   // (a group dies once; Testing: said twice after flip-flopping)
+      if ((x.type === "lost" || x.type === "kill") && x.stones.some(i => gone.has(i))) return false;
+      if (!big && this.bubble && n - this.bubble.k < 4) return false;   // (a line a round, small talk included; Testing, round 8)   // (a group dies once; Testing: said twice after flip-flopping)
       if (S.said[x.key] != null && n - S.said[x.key] < 16) return false;
       if (S.said[x.type + x.place] != null && n - S.said[x.type + x.place] < 10) return false;
       return big || S.saidAt == null || n - S.saidAt >= 4;
@@ -478,10 +479,14 @@ const TownPlay = {
         g.S.sure = value > 0.8 ? (g.S.sure || 0) + 1 : 0;
         if (g.S.sure >= 4 && k >= 90) { g.S.offered = 1; this.offer = true; }
       }
-      // the challengers resign a lost game (the user: "can you implement resignation by the bots"): their own network
-      // sure it's lost (under 5%) four of their turns running, from move 100
+      // the challengers resign a lost game (the user: "can you implement resignation by the bots"): both their networks
+      // sure it's lost (their latest readings averaging under -0.8, neither above -0.7) four of their turns running,
+      // from move 100. (Each net reads a lost game its own way: one of every pair never went under -0.9; Testing,
+      // round 8)
       if (sz === 19 && (seat === 1 || seat === 3) && typeof value === "number") {
-        g.S.down = value < -0.9 ? (g.S.down || 0) + 1 : 0;
+        g.S.vals = Object.assign({}, g.S.vals, { [seat]: value });
+        const v1 = g.S.vals[1], v3 = g.S.vals[3], both = v1 != null && v3 != null;
+        g.S.down = both && (v1 + v3) / 2 < -0.8 && Math.max(v1, v3) < -0.7 ? (g.S.down || 0) + 1 : 0;
         if (g.S.down >= 4 && k >= 100) {
           const wait = think - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
           if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;

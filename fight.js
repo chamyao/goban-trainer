@@ -167,7 +167,11 @@ const FightRead = (() => {
         const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz));
         const ask = p => ScoreEngine.analyze({ board, currentPlayer: p, moveHistory: [], komi, rules: "chinese",
           visits: 1, ownershipMode: "root", topK: 1, analysisPvLen: 1, reuseTree: false }, { background: true });
-        const b = await ask("black"), w = await ask("white");
+        const b = await ask("black");
+        // (on 9x9 the challengers need the engine now: the second half waits, the reading starts over on your turn;
+        // Testing, round 8: a reading begun on your turn held their moves up)
+        if (opts.canRun && !opts.canRun()) { if (!want) want = job; busy = false; return pump(); }
+        const w = await ask("white");
         if (b && w && b.ownership && w.ownership && b.ownership.length >= sz * sz) {
           const now = carry(last, { ...read(grid, sz, b.ownership, w.ownership), n, moves: job.moves });
           if (last && last.n < n) { const ev = events(last, now, job.moves.slice(last.n)); now.events = ev; onEvents(ev, now); }
