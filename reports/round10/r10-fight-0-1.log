@@ -1,0 +1,41 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 2.9 min; 13 readings, 6 lines
+     pauses: after you 1.02–1.79 s, median 1.41 s (30); your partner 1.04–1.80 s, median 1.40 s (30); after your partner 2.08–2.84 s, median 2.36 s (30)
+ok   the pauses as round 5's (medians 1.41 / 1.40 / 2.36 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 8 moves, worst 10
+     move 10 [talk]: "They pushed; I'll hold the line."  ·  reader at 0: no weak groups
+     move 19 [talk]: "I'll shore up our corner."  ·  reader at 9: W2 weak @the top-right corner
+     move 35 [trapped]: "They're shut in at the top-right corner. Don't touch it yet, just watch."  ·  reader at 27: W2 weak @the top side; W2 weak @the top-right corner; W1 weak @the top side; W2 weak shut-in @the top-right corner; W1 weak @the top-right corner; W1 dead @the top-right corner; W1 weak @the top-right corner; W1 dead @the top-right corner
+     move 54 [talk]: "They pushed; I'll hold the line."  ·  reader at 43: W2 weak @the top-right corner; W9 weak @the top-right corner
+     move 87 [talk]: "Careful. I'll answer this one solidly."  ·  reader at 74: W2 weak @the top-right corner; W1 weak @the top-left corner; W1 weak @the left side; B1 weak @the left side; B1 weak @the left side; W4 weak @the bottom-left corner; B4 weak @the bottom-left corner; B1 weak @the bottom-left corner; W3 weak @the bottom-left corner; W3 weak @the bottom-left corner
+     move 98 [trapped]: "The bottom-left corner has nowhere to go now."  ·  reader at 90: W2 weak @the top-right corner; W1 weak @the left side; W1 weak @the left side; W1 weak @the left side; B2 weak @the left side; W7 weak @the bottom-left corner; W1 weak shut-in @the bottom-left corner; W3 weak shut-in @the bottom-left corner; W1 weak @the bottom-left corner
+NOTE 6 lines, 2 from the fight; repeated: "They pushed; I'll hold the line." ×2
+     each line up for (moves): 10t:1 19t:4 35:4 54t:1 87t:2 98:4
+FAIL small talk stays up (1, 4, 1, 2 moves; under 3: move 10, move 54, move 87)
+ok   no small talk then a fight line within 4 moves (none)
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two 9 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+NOTE the game: 120 moves, phase play, 2.9 min; 14 readings, 6 lines
+     pauses: after you 1.01–1.81 s, median 1.44 s (30); your partner 1.16–1.83 s, median 1.48 s (30); after your partner 2.08–2.84 s, median 2.52 s (30)
+ok   the pauses as round 5's (medians 1.44 / 1.48 / 2.52 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 8 moves, worst 9
+     move 10 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 22 [talk]: "I'll shore up our corner."  ·  reader at 8: B1 weak @the top-right corner; B1 weak @the top-right corner
+     move 38 [talk]: "Careful. I'll answer this one solidly."  ·  reader at 25: B1 weak @the top-right corner; B1 weak @the right side
+     move 55 [talk]: "Nice. I saw what you were doing."  ·  reader at 42: B1 weak @the top-right corner; B1 weak @the right side; B1 weak @the bottom side; B1 weak @the bottom-left corner
+     move 86 [talk]: "They pushed; I'll hold the line."  ·  reader at 73: B1 weak @the top-right corner; B1 weak @the right side; B3 weak @the left side; W1 weak @the bottom-left corner; B5 weak @the bottom-left corner; B1 weak shut-in @the bottom-left corner; W1 weak @the bottom-left corner; W1 weak @the bottom side; B1 weak @the bottom side
+     move 103 [escaped]: "They're out at the right side. Never mind, look at our wall."  ·  reader at 97: B2 weak @the top-right corner; W3 weak @the right side; B2 weak @the right side; B1 weak @the right side; W1 weak @the right side; B1 weak @the right side; B3 weak @the left side; W1 weak @the bottom-left corner; B5 weak @the bottom-left corner; B1 weak @the bottom side
+NOTE 6 lines, 1 from the fight; repeated: none
+     each line up for (moves): 10t:1 22t:1 38t:1 55t:2 86t:1 103:4
+FAIL small talk stays up (1, 1, 1, 2, 1 moves; under 3: move 10, move 22, move 38, move 55, move 86)
+ok   no small talk then a fight line within 4 moves (none)
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two 12 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: 2 failed
