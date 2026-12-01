@@ -1,0 +1,28 @@
+--- 1280x800 (1280px)
+NOTE the game: 120 moves, phase play, 4.5 min; 22 readings, 12 lines
+     pauses: after you 1.09–1.78 s, median 1.51 s (30); your partner 1.08–1.84 s, median 1.52 s (30); after your partner 2.08–2.85 s, median 2.59 s (30)
+ok   the pauses as round 5's (medians 1.51 / 1.52 / 2.59 s against about 1.4 / 1.5 / 2.6)
+NOTE 0 pauses over 4 s
+NOTE the reader's lag behind the game: median 5 moves, worst 7
+     move 8 [talk]: "No overplay. Just a firm block."  ·  reader at 0: no weak groups
+     move 20 [talk]: "They pushed; I'll hold the line."  ·  reader at 11: W2 weak @the top-right corner; W1 weak @the top-right corner
+     move 25 [escaped]: "They're out at the top-right corner. Never mind, look at our wall."  ·  reader at 20: no weak groups
+     move 36 [talk]: "Careful. I'll answer this one solidly."  ·  reader at 31: B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 51 [talk]: "That group of ours is fine. Don't worry."  ·  reader at 46: B1 weak @the right side; B1 weak @the right side; B1 weak @the bottom-left corner; B1 weak @the bottom side; B1 weak @the bottom-left corner; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 55 [settle]: "A small base at the bottom-left corner. Enough to live."  ·  reader at 51: B1 weak @the right side; B5 weak @the bottom-left corner; B1 weak @the right side; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 64 [safe]: "The bottom-left corner is settled. Let's look for the next fight."  ·  reader at 60: B1 weak @the right side; B1 weak @the right side; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B1 weak @the bottom-left corner; B1 weak @the bottom-left corner
+     move 71 [threat]: "The bottom-left corner only has one way out. Let's keep it open."  ·  reader at 64: B1 weak @the right side; B7 weak @the bottom-left corner; B1 weak @the right side; B1 weak @the bottom side; B1 weak @the bottom-right corner; B1 weak @the bottom-right corner; B2 weak @the bottom-left corner
+     move 76 [attack]: "A stone from a distance, so the bottom-left corner can't settle."  ·  reader at 71: W1 weak @the centre; W1 weak @the centre; W4 weak @the bottom-left corner; W1 weak @the bottom-left corner; B1 weak @the bottom-left corner; B3 weak @the bottom-left corner
+     move 80 [safe]: "The bottom-left corner has its eyes. Good."  ·  reader at 76: B1 weak @the right side; B1 weak @the bottom-right corner
+     move 108 [invade]: "An invasion at the bottom-right corner. If it gets hard, we give up a stone."  ·  reader at 103: B1 weak shut-in @the bottom-right corner; W1 weak @the bottom-right corner; B1 weak @the bottom-right corner
+     move 114 [lost]: "The bottom-right corner is gone. Let's make them pay for it elsewhere."  ·  reader at 108: B1 dead @the bottom-right corner; B3 dead @the bottom-right corner
+NOTE 12 lines, 8 from the fight; repeated: none
+     each line up for (moves): 8t:5 20t:5 25:4 36t:5 51t:4 55:4 64:5 71:4 76:4 80:5 108:5 114:4
+ok   small talk stays up (5, 5, 5, 4 moves; under 3: none)
+ok   no small talk then a fight line within 4 moves (none)
+ok   a death said once per place in 30 moves (lost@? 114)
+ok   the wording: no "Their the …" (none; "Their group at": 0)
+ok   at most a line a round (the closest two 4 moves apart)
+ok   the bubble clear of the board and of the Pass / Resign card (every line)
+ok   no console or page errors (0)
+town-fight-look: all ok

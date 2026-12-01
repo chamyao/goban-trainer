@@ -89,6 +89,11 @@ async function run(b, size) {
   check(!shortTalk.length, `small talk stays up (${talkUp.length ? talkUp.map(x => x.moves).join(', ') : 'none'} moves; under 3: ${shortTalk.length ? shortTalk.map(x => 'move ' + x.l.n).join(', ') : 'none'})`);
   const tf = L.lines.map((l, i) => i && !L.lines[i - 1].fight && l.fight && l.n - L.lines[i - 1].n < 4 ? `${L.lines[i - 1].n}→${l.n} [${l.fight}]` : null).filter(Boolean);
   check(!tf.length, `no small talk then a fight line within 4 moves (${tf.length ? tf.join(', ') : 'none'})`);
+  // a death (kill / lost) said once per place every 30 moves (town.js v42)
+  const placeOf = t => (/the (top-left corner|top-right corner|bottom-left corner|bottom-right corner|top side|bottom side|left side|right side|centre)/i.exec(t) || [])[1];
+  const deaths = L.lines.filter(l => l.fight === 'kill' || l.fight === 'lost').map(l => ({ n: l.n, place: placeOf(l.text), type: l.fight }));
+  const again = deaths.filter((d, i) => d.place && deaths.slice(0, i).some(e => e.place === d.place && d.n - e.n < 30));
+  check(!again.length, `a death said once per place in 30 moves (${deaths.map(d => `${d.type}@${d.place || '?'} ${d.n}`).join(', ') || 'none'}${again.length ? '; again: ' + again.map(d => `${d.place} ${d.n}`).join(', ') : ''})`);
   const bad = L.lines.filter(l => /\bTheir the\b|\b(?:at|in|from|to) the the\b/i.test(l.text));
   check(!bad.length, `the wording: no "Their the …" (${bad.length ? bad.map(l => `"${l.text}"`).join(', ') : 'none'}; "Their group at": ${L.lines.filter(l => /Their group at/.test(l.text)).length})`);
   const gapsL = L.lines.map((l, i) => i ? l.n - L.lines[i - 1].n : null).filter(x => x != null);
