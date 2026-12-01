@@ -1,0 +1,30 @@
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 3001 (SEED=3001 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 3002 (SEED=3002 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 3003 (SEED=3003 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 202 (SEED=202 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: 1 failed
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 202 (SEED=202 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: 1 failed
+ok   heads-up, you all-in for 15 from the big blind, the bot (7-2 off) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (9-8 suited) in the small blind, 5 more to call into 25: it calls (c c c c c)
+ok   heads-up, you all-in for 15 from the big blind, the bot (A-K) in the small blind, 5 more to call into 25: it calls (c c c c c)
+     seed 203 (SEED=203 replays this run; ONLY_T=n plays only tournament n)
+sng-engine: all ok

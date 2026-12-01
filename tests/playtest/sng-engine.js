@@ -104,6 +104,22 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
     check(sbBy === btn && bbBy === other && firstPre === btn && firstFlop === other && h2.pos[btn] === 'BTN' && h2.pos[other] === 'BB', `heads-up, button seat ${btn}: posts the small blind (${sbBy}), the other the big (${bbBy}); first preflop ${firstPre}, first on the flop ${firstFlop}; positions ${JSON.stringify(h2.pos)}`);
   }
 
+  // ---- 4b. heads-up, you short and all-in from the big blind: the bot in the small blind, facing only a few chips more,
+  // must be able to call (sng.js v6: it only knew shove or fold here, so it always folded: the stack cycle in the stress
+  // logs, 1584 <-> 3084 for ever). A weak hand (7-2), a middling one and a good one, five deals each with the real bots
+  for (const [botHand, label] of [[['7c', '2d'], '7-2 off'], [['9c', '8c'], '9-8 suited'], [['Ac', 'Kd'], 'A-K']]) {
+    let calls = 0, folds = 0; const acts = [];
+    for (let k = 0; k < 5; k++) {
+      T = table([15, 0, 0, 3000, 0, 0], 3); T.handNo = 0;   // (10/20: you post 15, all-in; the bot on the button posts 10)
+      rig([['5h', '4s'], botHand], ['Kh', 'Qd', 'Js', '3c', '2h']);
+      ctx.__script = null; ctx.__hero = () => ({ a: 'x' });
+      await E.playHand(); const h4 = E.T.hands[E.T.hands.length - 1];
+      const a = h4.actions.find(x => x.s === 3 && x.a !== 'sb'); acts.push(a ? a.a : '-');
+      if (a && (a.a === 'c' || a.a === 'r')) calls++; else folds++;
+    }
+    check(calls === 5, `heads-up, you all-in for 15 from the big blind, the bot (${label}) in the small blind, 5 more to call into 25: it calls (${acts.join(' ')})`);
+  }
+
   // ---- 5. whole tournaments with the real bots: you play a simple plan; after every hand the chips, the levels;
   // at the end the places
   const N = +(process.argv[2] || 30);
@@ -143,7 +159,8 @@ const chips = T => T.players.reduce((a, p) => a + p.stack, 0);
     minHands = Math.min(minHands, T.hands.length); maxHands = Math.max(maxHands, T.hands.length);
     const r = (T.result || {}); prizes[r.place] = r.prize;
   }
-  check(done === N, `${N} tournaments played to the end (yours or the whole) with the real bots (${done})`);
+  const NP = ONLY_T != null ? 1 : N;
+  check(done === NP, `${NP} tournaments played to the end (yours or the whole) with the real bots (${done})`);
   check(!bad.length, `the chips: 9000 at the start of every hand you saw, and at the end (${bad.length ? bad.slice(0, 5).join('; ') : 'all'})`);
   check(!levels.length, `the blind levels: up every 8 hands, 10/20, 15/30, 25/50, … (${levels.length ? levels.slice(0, 5).join('; ') : 'all'})`);
   check(!placesBad.length, `the places: 1st to 6th, each once (${placesBad.length ? placesBad.slice(0, 3).join('; ') : 'all'})`);
