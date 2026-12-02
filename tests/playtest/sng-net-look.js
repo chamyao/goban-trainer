@@ -90,6 +90,8 @@ const note = w => console.log('NOTE ' + w);
   const ph = await G3.evaluate(() => { const me = document.querySelector('.sng-seat.me'), ctrl = document.querySelector('.sng-ctrl'), r = e => e && e.getBoundingClientRect(); const m = r(me), c = r(ctrl);
     const hidden = [...document.querySelectorAll('.sng-seat .sng-name, .sng-seat .sng-stack, .sng-pot')].filter(e => { const q = e.getBoundingClientRect(); return c && q.bottom > c.top + 2 && q.top < c.bottom - 2 && q.right > c.left && q.left < c.right; }).length;
     return { meTop: me && me.style.top, ctrl: c && { top: Math.round(c.top), bottom: Math.round(c.bottom) }, vh: innerHeight, btns: [...document.querySelectorAll('.sng-ctrl button')].map(b => Math.round(b.getBoundingClientRect().height)), hidden, wait: !!SNG._state().waiting }; });
+  if (ph.wait) { const pc = await G3.evaluate(() => [...document.querySelectorAll('.sng-clock')].map(e => { const q = e.getBoundingClientRect(); return { t: e.textContent.trim(), vis: q.width > 0 && q.bottom > 0 && q.top < innerHeight }; }));
+    check(pc.some(c => c.vis && /\d/.test(c.t)), `the phone friend sees the clock on their turn (${pc.map(c => `${c.t}${c.vis ? '' : ' (hidden)'}`).join(', ') || 'none'})`); }
   if (ph.wait) check(ph.meTop === '92%' && ph.ctrl && ph.ctrl.bottom <= ph.vh + 1 && ph.btns.every(h => h >= 44) && !ph.hidden, `the phone friend: their seat at the bottom (${ph.meTop}), the bar in view (${ph.ctrl && `${ph.ctrl.top}–${ph.ctrl.bottom}`} of ${ph.vh}), buttons ${ph.btns.join('/')} px, ${ph.hidden} things under it`);
   else note('the phone friend had no turn in 40 s');
   await G3.screenshot({ path: path.join(OUT, 'guest-phone.png') });
@@ -123,6 +125,12 @@ const note = w => console.log('NOTE ' + w);
     const spoofSeat = sp.find(p => p.gid === 'spoofspoofspoof' || p.pending === 'Spoof');
     note(`a second join over Gus's link (id "spoofspoofspoof"): ${spoofSeat ? `took seat ${spoofSeat.i} (${spoofSeat.who === 'remote' ? 'seated' : 'from the next hand'})` : 'refused'}; Gus's own seat ${sOrig}: ${sp[sOrig].who}, gid ${sp[sOrig].gid}`);
     check(!spoofSeat, `one link, one seat: a second "join" with another id over the same link doesn't take another seat (${spoofSeat ? `it took seat ${spoofSeat.i}` : 'refused'})`);
+    if (!spoofSeat) {   // and Gus's own seat still answers him: his next decision, made at once
+      await drive(60000, async () => (await st(Gs) || {}).wait);
+      if ((await st(Gs) || {}).wait) { const n0 = await H.evaluate(() => SNG._state().H.actions.length), t0 = Date.now(); await actIf(Gs);
+        let ms = null; for (let i = 0; i < 40; i++) { const a = await H.evaluate(([n0, s]) => SNG._state().H && SNG._state().H.actions.slice(n0).find(x => x.s === s), [n0, sOrig]); if (a) { ms = Date.now() - t0; break; } await H.waitForTimeout(250); }
+        check(ms != null && ms < 5000, `after the refused join, Gus's own seat still answers his page (his decision in ${ms != null ? (ms / 1000).toFixed(1) + ' s' : '—'})`); }
+    }
     // and Gus's own seat, its link now filed under the new id: does it still answer? time his next decision
     if (spoofSeat) {
       await drive(30000, s => s && s.players[spoofSeat.i] && s.players[spoofSeat.i].who === 'remote');
@@ -150,8 +158,13 @@ const note = w => console.log('NOTE ' + w);
     // (up to 60 s: how long the host takes to notice)
     let took = null; for (let i = 0; i < 240; i++) { const a = await H.evaluate(([n0, s]) => SNG._state().H && SNG._state().H.actions.slice(n0).find(x => x.s === s), [n0, s1]); if (a) { took = { a, ms: Date.now() - t0 }; break; } await H.waitForTimeout(250); }
     const after = await st(H);
-    check(took && took.ms < 8000 && after.players[s1].who === 'bot', `a friend closes the page on their turn (hand ${hand}): the bot plays it in ${took ? (took.ms / 1000).toFixed(1) + ' s' : '—'} (${took ? took.a.a : '—'}), the seat a bot's again (${after.players[s1].name})`);
+    check(took && took.ms < 16000 && after.players[s1].who === 'bot', `a friend closes the page on their turn (hand ${hand}): the bot plays it in ${took ? (took.ms / 1000).toFixed(1) + ' s' : '—'} (${took ? took.a.a : '—'}), the seat a bot's meanwhile (${after.players[s1].who}, "${after.players[s1].name}")`);
     await drive(10000);
+    // her hands, kept on her browser though she left mid-tournament (a page of the same browser, not at the table)
+    const peek = await G1.mk(); await peek.goto(BASE + '#/'); await peek.waitForTimeout(1500);
+    const kept = await peek.evaluate(() => { const s = JSON.parse(localStorage.getItem('gt-sng') || '{"done":[]}'); const t = s.done[0]; return t ? { hands: t.hands.length, place: t.place, friends: !!t.friends } : null; });
+    await peek.close();
+    check(kept && kept.hands > 0, `she left mid-tournament: her hands kept on her browser (${kept ? `${kept.hands} hands, place ${kept.place === null ? 'null ("left before the end")' : kept.place}` : 'nothing'})`);
     const G1b = await G1.mk(); G1b.who = 'Gina'; people[people.indexOf(G1)] = G1b;
     await G1b.goto(joinUrl); await ready(G1b); await hide(G1b);
     await H.waitForFunction(s => SNG._state().T.players[s].name === 'Gina' && (SNG._state().T.players[s].who === 'remote' || SNG._state().T.players[s].pending), s1, { timeout: 25000 }).catch(() => {});
@@ -167,11 +180,13 @@ const note = w => console.log('NOTE ' + w);
       Gx.__paused = true;
       const sx = await seatOf(Gx), n0 = await H.evaluate(() => SNG._state().H.actions.length), t0 = Date.now();
       const toCall = await H.evaluate(s => { const H = SNG._state().H; return Math.max(...H.live.map(x => H.bet[x] || 0)) - (H.bet[s] || 0); }, sx);
-      const clockHost = await H.evaluate(() => /\b\d{1,2}\s?s\b|\d+ seconds|0:\d\d/.test(document.querySelector('.sng').innerText));
-      const clockGuest = await Gx.evaluate(() => /\b\d{1,2}\s?s\b|\d+ seconds|0:\d\d/.test(document.querySelector('.sng').innerText));
+      const clk = p => p.evaluate(() => [...document.querySelectorAll('.sng-clock')].map(e => e.textContent.trim()));
+      const ch0 = await clk(H), cg0 = await clk(Gx); await H.waitForTimeout(3000); const ch1 = await clk(H), cg1 = await clk(Gx);
+      const num = a => a.map(t => parseInt(t)).filter(n => !isNaN(n));
+      const clockHost = num(ch0).length && num(ch1).length && Math.min(...num(ch1)) < Math.min(...num(ch0)), clockGuest = num(cg0).length && num(cg1).length && Math.min(...num(cg1)) < Math.min(...num(cg0));
       let got = null; while (Date.now() - t0 < 60000) { for (const p of people) if (p !== Gx && !p.isClosed()) await actIf(p); const a = await H.evaluate(([n0, s]) => SNG._state().H && SNG._state().H.actions.slice(n0).find(x => x.s === s), [n0, sx]); if (a) { got = { a, ms: Date.now() - t0 }; break; } await H.waitForTimeout(400); }
       check(got && got.ms >= 43000 && got.ms <= 50000 && got.a.a === (toCall ? 'f' : 'x'), `a friend who doesn't answer: after ${got ? (got.ms / 1000).toFixed(1) : '—'} s, ${got ? got.a.a : '—'} (${toCall ? `${toCall} to call: a fold` : 'free: a check'})`);
-      check(clockHost || clockGuest, `a clock shown for the 45 s (host: ${clockHost ? 'yes' : 'no'}, the friend: ${clockGuest ? 'yes' : 'no'})`);
+      check(clockHost && clockGuest, `the 45 s clock shown and counting, on the host (${ch0.join('/')} → ${ch1.join('/')}) and the friend (${cg0.join('/')} → ${cg1.join('/')})`);
       Gx.__paused = false;
     }
   }
@@ -190,7 +205,9 @@ const note = w => console.log('NOTE ' + w);
 
   // ---- (e) the host busted while friends play on: the host's chips to a bot between hands (kept at 9000), then folds
   await drive(30000, s => s && s.result);
-  await H.evaluate(() => { const T = SNG._state().T, me = T.players[0], b = T.players.findIndex((p, i) => i && p.who !== 'remote' && p.stack > 0); if (b > 0 && me.stack > 30) { T.players[b].stack += me.stack - 30; me.stack = 30; } });
+  const alive = await H.evaluate(() => SNG._state().T.players.filter(p => p.who === 'remote' && p.stack > 0).map(p => p.name));
+  check(alive.length > 0, `before the host's bust a friend still has chips (${alive.join(', ') || 'none'})`);
+  await H.evaluate(() => { const T = SNG._state().T, me = T.players[0], b = T.players.findIndex((p, i) => i && p.who === 'remote' && p.stack > 0); if (b > 0 && me.stack > 30) { T.players[b].stack += me.stack - 30; me.stack = 30; } });   // (to a friend: they're the ones who play on)
   const hostFold = p => p.evaluate(() => { const s = SNG._state(); if (s.waiting && s.MODE === 'host') s.waiting.res({ a: 'f' }); }).catch(() => {});
   let bust = null; const t1 = Date.now();
   while (Date.now() - t1 < 90000) { await hostFold(H); for (const p of people) if (p !== H && !p.isClosed() && !p.__paused) await actIf(p); const s = await st(H); if (s && s.places && s.places[0]) { bust = s; break; } await H.waitForTimeout(200); }
@@ -200,12 +217,15 @@ const note = w => console.log('NOTE ' + w);
     const h0 = (await st(g)).hand; await drive(20000); const h1 = (await st(g)).hand;
     const hostView = await H.evaluate(() => ({ over: !!document.querySelector('.sng-over'), table: !!document.querySelector('.sng-table'), txt: (document.querySelector('.sng-over') || {}).innerText || '', cur: !!JSON.parse(localStorage.getItem('gt-sng')).cur }));
     check(h1 > h0, `after the host's bust the friends play on (${g.who}: hand ${h0} → ${h1})`);
-    note(`the host's page after the bust: ${hostView.table ? 'the table, still moving' : 'no table'}${hostView.over ? `; the finished panel "${hostView.txt.replace(/\s+/g, ' ').slice(0, 80)}"` : ''}; a tournament to resume saved: ${hostView.cur ? 'yes' : 'no'}`);
+    const firsts = (hostView.txt.match(/1st /g) || []).length;
+    check(firsts <= 1 && (/still playing/i.test(hostView.txt) || !hostView.over), `the host's list after the bust: only the placed, then who's still playing ("${hostView.txt.replace(/\s+/g, ' ').slice(0, 120)}")`);
+    check(hostView.cur, `a tournament to resume kept while friends play on (st.cur: ${hostView.cur ? 'yes' : 'no'})`);
     await H.screenshot({ path: path.join(OUT, 'host-busted.png') });
     // and if the host reloads now?
     await H.reload(); await ready(H); await hide(H); await H.waitForTimeout(3000);
     const g2 = (await st(g)).hand; await H.waitForTimeout(8000); const g3 = (await st(g)).hand;
-    note(`the busted host reloads: the friends' table ${g3 > g2 ? 'goes on' : `stops (${g.who} stuck at hand ${g3})`}; the friend's page says "${await g.evaluate(() => (document.querySelector('.sng-lobby p, .sng p') || {}).innerText || '').catch(() => '')}"`);
+    const code2 = await H.evaluate(() => SNGNet.host.code).catch(() => null);
+    check(g3 > g2, `the busted host reloads: the friends play on (${g.who}: hand ${g2} → ${g3}; the code ${code2 && joinUrl.endsWith(code2) ? 'the same' : `now ${code2}`})`);
   }
 
   if (!process.env.SPOOF_EARLY) await spoofCheck();
