@@ -43,9 +43,10 @@ const SNG = (() => {
   // ---------------------------------------------------------------- the engine
   let T = null, H = null, waiting = null, speed = "normal", listeners = new Set(), running = false;
   // with friends (sng-net.js): MODE "host" runs the tournament here, "guest" only shows a host's; ME, your seat
-  let MODE = "solo", ME = 0, remoteWait = null, actingSeat = null;
+  let MODE = "solo", ME = 0, remoteWait = null, actingSeat = null, clockTick = null, actUntil = null;
   const remoteOf = s => T && T.players[s] && T.players[s].who === "remote" ? T.players[s].gid : null;
-  const remoteAlive = () => !!T && T.players.some(p => p.who === "remote" && p.stack > 0);
+  // a friend's seat stays theirs (p.gid) while they're away and its bot plays it, so they can come back to it
+  const remoteAlive = () => !!T && T.players.some((p, i) => i > 0 && p.gid && p.stack > 0);
   const emit = () => { for (const f of listeners) f(); if (MODE === "host") broadcast(); };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const think = () => sleep(speed === "fast" ? 60 : 550 + Math.random() * 600);
@@ -252,10 +253,11 @@ const SNG = (() => {
   function netJoin(gid, name) {
     if (MODE !== "host" || !T) return;
     let s = T.players.findIndex(p => p.gid === gid);
-    if (s < 0) s = T.players.findIndex((p, i) => i > 0 && p.who !== "remote" && !p.pending && (T.lobby || p.stack > 0));
+    if (s < 0) s = T.players.findIndex((p, i) => i > 0 && !p.gid && !p.pending && (T.lobby || p.stack > 0));   // (a seat kept for a friend who stepped away isn't free)
     if (s < 0) { SNGNet.host.send(gid, { t: "full" }); return; }
     const p = T.players[s];
     if (p.gid === gid && p.who === "remote") { p.name = name; emit(); return; }
+    if (p.gid === gid) { if (T.lobby || !H || H.result || !H.live.includes(s)) seat(s, gid, name); else p.pending = { gid, name }; emit(); return; }   // (back to their own seat)
     if (T.lobby || !H || H.result || !H.live.includes(s)) seat(s, gid, name); else p.pending = { gid, name };
     emit();
   }
@@ -263,7 +265,8 @@ const SNG = (() => {
   function netLeave(gid) {
     if (!T) return;
     const s = T.players.findIndex(p => p.gid === gid); if (s < 0) return;
-    const p = T.players[s]; delete p.pending; p.who = "bot"; p.gid = null; p.name = p.botName || p.name;
+    const p = T.players[s]; delete p.pending; if (p.who !== "remote") return emit();
+    p.who = "bot";   // (the seat kept for them: gid stays, the bot plays it meanwhile, under their name)
     if (remoteWait && remoteWait.s === s) remoteWait.done(botAct(s, remoteWait.lastRaise));
     emit();
   }
@@ -273,7 +276,7 @@ const SNG = (() => {
     const pub = H && { no: H.no, level: H.level, sb: H.sb, bb: H.bb, btn: H.btn, live: H.live, pos: H.pos, board: H.board, bet: H.bet, contrib: H.contrib, stacks0: H.stacks0,
       folded: [...H.folded], allin: [...H.allin], actions: H.actions, street: H.street, raises: H.raises, result: H.result, shown: H.shown, hole: mine && H.hole[g] ? { [g]: H.hole[g] } : {} };
     return { me: g, seated: mine, players: T.players.map((p, i) => ({ name: p.name, stack: p.stack, friend: p.who === "remote", host: i === 0 })), btn: T.btn, handNo: T.handNo, places: T.places, over: T.over,
-      lobby: !!T.lobby, H: pub, w: remoteWait && remoteWait.s === g ? { lastRaise: remoteWait.lastRaise, cap: remoteWait.cap, until: remoteWait.until } : null, acting: actingSeat, id: T.id, started: T.started };
+      lobby: !!T.lobby, H: pub, w: remoteWait && remoteWait.s === g ? { lastRaise: remoteWait.lastRaise, cap: remoteWait.cap, until: remoteWait.until } : null, acting: actingSeat, actUntil: remoteWait ? remoteWait.until : null, id: T.id, started: T.started };
   }
   function broadcast() {
     if (!T || typeof SNGNet === "undefined") return;
@@ -285,17 +288,20 @@ const SNG = (() => {
     MODE = "guest"; ME = v.me;
     T = { players: v.players.map(p => ({ name: p.name, stack: p.stack, style: p.host ? "host" : p.friend ? "friend" : "bot" })), btn: v.btn, handNo: v.handNo, places: v.places, over: v.over, lobby: v.lobby, id: v.id, started: v.started, hands: [] };
     H = v.H ? { ...v.H, folded: new Set(v.H.folded), allin: new Set(v.H.allin) } : null;
-    actingSeat = v.acting;
+    actingSeat = v.acting; actUntil = v.actUntil;
     waiting = v.w ? { s: ME, lastRaise: v.w.lastRaise, cap: v.w.cap, until: v.w.until, res: ch => { waiting = null; SNGNet.guest.act(H.no, ch); emit(); } } : null;
     // your hands at this table, kept as your own tournaments are
     if (guestHands.id !== v.id) { guestHands.id = v.id; guestHands.hands = []; guestHands.saved = false; }
     if (v.seated && H && H.result && H.hole[ME] && !guestHands.hands.some(x => x.no === H.no))
       guestHands.hands.push({ no: H.no, level: H.level, sb: H.sb, bb: H.bb, btn: H.btn, pos: H.pos, stacks0: H.stacks0, hero: H.hole[ME], shown: H.shown, board: H.board.slice(), actions: H.actions, won: H.result.won });
     const place = v.places[ME];
-    if (place && v.seated !== undefined) T.result = { place, prize: place <= PAY.length ? Math.round(BUYIN * 6 * PAY[place - 1]) : 0, guest: true };
-    if (place && !guestHands.saved && guestHands.hands.length) {
-      guestHands.saved = true;
-      const st = load(); st.done.unshift({ id: v.id, started: v.started, place, prize: T.result.prize, hands: guestHands.hands, me: ME, friends: true, players: T.players.map(p => ({ name: p.name })) });
+    if (place) T.result = { place, prize: place <= PAY.length ? Math.round(BUYIN * 6 * PAY[place - 1]) : 0, guest: true };
+    // kept as it goes, after every hand (Testing: saved only once your place was known, so leaving early kept nothing)
+    if (guestHands.hands.length && (guestHands.n !== guestHands.hands.length || (place && !guestHands.saved))) {
+      guestHands.n = guestHands.hands.length; if (place) guestHands.saved = true;
+      const st = load(), entry = { id: v.id, started: v.started, place: place || null, prize: place ? T.result.prize : 0, hands: guestHands.hands, me: ME, friends: true, players: T.players.map(p => ({ name: p.name })) };
+      const i = st.done.findIndex(x => x.id === v.id && x.friends && x.me === ME);
+      if (i >= 0) st.done[i] = entry; else st.done.unshift(entry);
       st.done = st.done.slice(0, 20); save(st);
     }
     emit();
@@ -405,7 +411,7 @@ const SNG = (() => {
         st.done.unshift({ id: T.id, started: T.started, place, prize, hands: T.hands, friends: MODE === "host", players: T.players.map(p => ({ name: p.name, style: p.style })) });
         st.done = st.done.slice(0, 20);
       }
-      st.cur = null;
+      st.cur = MODE === "host" && !T.over && remoteAlive() ? T : null;   // (friends still playing: the table carries on, a reload included)
       T.result = { place, prize };
     } else st.cur = T;
     save(st);
@@ -446,17 +452,24 @@ const SNG = (() => {
       }
     };
     listeners.add(draw);
+    clearInterval(clockTick);
+    clockTick = setInterval(() => { if (!wrap.isConnected) return clearInterval(clockTick); for (const el of wrap.querySelectorAll(".sng-clock")) el.textContent = `${Math.max(0, Math.ceil((+el.dataset.until - Date.now()) / 1000))} s`; }, 500);
     if (!T && MODE !== "guest") {
       const st = load();
-      if (st.cur) { T = st.cur; for (const p of T.players) { if (p.who === "remote") { p.who = "bot"; p.gid = null; p.name = p.botName || p.name; } delete p.pending; } T.lobby = false; }
+      if (st.cur) {
+        T = st.cur;
+        for (const p of T.players) { if (p.who === "remote") p.who = "bot"; delete p.pending; }   // (friends come back to their seats when they reconnect)
+        if (T.netCode) { MODE = "host"; const code = T.netCode; SNGNet.host.open(code).then(() => emit(), e => { SNGNet.host.status = e.message || String(e); emit(); }); }
+        else T.lobby = false;
+      }
     }
     draw();
-    if (MODE !== "guest" && T && !T.lobby && !T.over && !T.places[0]) run();
+    if (MODE !== "guest" && T && !T.lobby && !T.over && (!T.places[0] || remoteAlive())) run();
   }
   // a table for friends: a link to share; each friend who opens it takes a bot's seat; you start when ready
   async function hostTable() {
     MODE = "host"; ME = 0; T = newTournament(); T.lobby = true; view();
-    try { await SNGNet.host.open(); } catch (e) { SNGNet.host.status = e.message || String(e); }
+    try { T.netCode = await SNGNet.host.open(); } catch (e) { SNGNet.host.status = e.message || String(e); }
     emit();
   }
   function hostedLobby() {
@@ -509,6 +522,8 @@ const SNG = (() => {
         h("div", { class: "sng-cards" }, cards),
         h("div", { class: "sng-name" }, [p.name, H && H.btn === s ? h("span", { class: "sng-btn" }, "D") : "", H && H.pos[s] ? h("small", {}, ` ${H.pos[s]}`) : ""]),
         h("div", { class: "sng-stack" }, out ? (T.places[s] ? `out · ${ord(T.places[s])}` : "out") : `${p.stack}`),
+        (() => { const until = MODE === "host" && remoteWait && remoteWait.s === s ? remoteWait.until : MODE === "guest" && actingSeat === s && actUntil ? actUntil : null;
+          return until ? h("div", { class: "sng-clock", "data-until": until }, `${Math.max(0, Math.ceil((until - Date.now()) / 1000))} s`) : ""; })(),
       ]));
       if (H && H.bet[s] && !H.result) felt.append(h("div", { class: "sng-bet", style: `left:${x + (50 - x) * 0.42}%;top:${y + (47 - y) * (y > 80 ? 0.62 : 0.42)}%` }, String(H.bet[s])));   // (yours further in: your cards stand above your seat)   // (between the seat and the pot)
     });
@@ -524,9 +539,10 @@ const SNG = (() => {
   const ord = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
   function finished() {
     const R = T.result;
-    const places = T.players.map((p, s) => [T.places[s] || 1, p.name]).sort((a, b) => a[0] - b[0]);
+    const places = T.players.map((p, s) => [T.places[s], p.name]).filter(x => x[0]).sort((a, b) => a[0] - b[0]);
+    const playing = T.players.filter((p, s) => !T.places[s]).map(p => p.name);
     return h("div", { class: "sng-over" }, [h("b", {}, R.place === 1 ? "You won the tournament!" : `You finished ${ord(R.place)}.`), R.prize ? ` Prize ${R.prize} (buy-in ${BUYIN}).` : "",
-      h("div", { class: "meta-sub" }, places.map(([pl, n]) => `${ord(pl)} ${n}`).join(" · ")),
+      h("div", { class: "meta-sub" }, places.map(([pl, n]) => `${ord(pl)} ${n}`).join(" · ") + (playing.length && !T.over ? ` · still playing: ${playing.join(", ")}` : "")),
       h("div", { class: "row" }, [MODE === "guest" ? h("a", { href: "#/sng" }, "Leave the table") : h("button", { class: "primary", onclick: () => {
           const gids = MODE === "host" ? T.players.filter(p => p.who === "remote").map(p => [p.gid, p.name]) : [];
           T = newTournament(); if (MODE === "host") { T.lobby = true; for (const [g, n] of gids) netJoin(g, n); }
@@ -546,6 +562,7 @@ const SNG = (() => {
     const sizes = pre ? (H.raises ? [["3x", cur() * 3], ["4x", cur() * 4]] : [["2.2bb", Math.round(H.bb * 2.2)], ["3bb", H.bb * 3]])
       : [["⅓ pot", Math.round(H.bet[s] + toCall + (potNow + toCall) / 3)], ["½", Math.round(H.bet[s] + toCall + (potNow + toCall) / 2)], ["¾", Math.round(H.bet[s] + toCall + (potNow + toCall) * 0.75)], ["pot", Math.round(H.bet[s] + toCall + potNow + toCall)]];
     return h("div", { class: "sng-ctrl" }, [
+      waiting.until ? h("span", { class: "sng-clock", "data-until": waiting.until }, `${Math.max(0, Math.ceil((waiting.until - Date.now()) / 1000))} s`) : "",
       h("span", { class: "sng-mine" }, [...H.hole[s].map(cardEl), h("small", {}, toCall ? `to call ${Math.min(toCall, p.stack)} · pot ${potNow}` : `pot ${potNow}`)]),
       h("button", { onclick: () => go({ a: "f" }) }, "Fold"),
       h("button", { onclick: () => go({ a: toCall ? "c" : "x" }) }, toCall ? `Call ${Math.min(toCall, p.stack)}` : "Check"),
@@ -566,7 +583,7 @@ const SNG = (() => {
       h("div", { class: "row" }, [h("a", { href: MODE === "guest" && SNGNet.guest.code ? `#/sng/join/${SNGNet.guest.code}` : "#/sng" }, "← Back to the table"), st.done.length ? h("button", { onclick: () => exportText(st) }, "Download as text") : ""]));
     if (!st.done.length) { wrap.append(h("p", {}, "No finished tournaments yet.")); return; }
     for (const t of st.done) {
-      const det = h("details", { class: "sng-t" }, [h("summary", {}, `${new Date(t.started).toLocaleString()} · ${ord(t.place)}${t.prize ? ` · +${t.prize}` : ""} · ${t.hands.length} hands`)]);
+      const det = h("details", { class: "sng-t" }, [h("summary", {}, `${new Date(t.started).toLocaleString()} · ${t.place ? ord(t.place) : "left before the end"}${t.friends ? " · with friends" : ""}${t.prize ? ` · +${t.prize}` : ""} · ${t.hands.length} hands`)]);
       det.addEventListener("toggle", () => { if (det.open && det.childElementCount === 1) for (const hd of t.hands) det.append(handEl(t, hd)); }, { once: false });
       wrap.append(det);
     }

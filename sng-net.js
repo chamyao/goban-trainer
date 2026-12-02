@@ -14,7 +14,7 @@ const SNGNet = (() => {
 
   // ---------------------------------------------------------------- the host
   const host = {
-    code: null, peer: null, links: new Map(),   // guest id -> link
+    code: null, peer: null, links: new Map(), seen: new Map(),   // guest id -> link, -> last heard
     status: "",
     async open(code) {
       this.code = code || code6();
@@ -24,28 +24,42 @@ const SNGNet = (() => {
       peer.on("disconnected", () => { try { peer.reconnect(); } catch {} });
       await new Promise((ok, no) => { peer.on("open", ok); setTimeout(() => no(new Error("The connection server didn't answer.")), 15000); });
       Wire.listen(peer, link => {
-        let gid = null;
+        // one seat a link: its first join names it (Testing: a second join on one link took another seat and orphaned
+        // the first); a "bye" (the page closing), a closed link, or 12 s without a word hands the seat back to its bot
+        let gid = null, name = "Guest";
+        const gone = () => { if (gid && this.links.get(gid) === link) { this.links.delete(gid); this.seen.delete(gid); SNG.netLeave(gid); } };
         link.on("data", m => {
           if (!m || typeof m !== "object") return;
-          if (m.t === "join") { gid = String(m.id || "").slice(0, 20); this.links.set(gid, link); SNG.netJoin(gid, String(m.name || "Guest").slice(0, 16)); }
+          if (gid) this.seen.set(gid, Date.now());
+          if (m.t === "join") {
+            const id = String(m.id || "").slice(0, 20); if (!id || (gid && id !== gid)) return;
+            gid = id; name = String(m.name || "Guest").slice(0, 16);
+            const old = this.links.get(gid); if (old && old !== link) try { old.close(); } catch {}
+            this.links.set(gid, link); this.seen.set(gid, Date.now()); SNG.netJoin(gid, name);
+          }
           else if (m.t === "act" && gid) SNG.netAct(gid, m.ch);
+          else if (m.t === "ping" && gid) { if (this.links.get(gid) !== link) { this.links.set(gid, link); SNG.netJoin(gid, name); } }
+          else if (m.t === "bye") gone();
         });
-        link.on("close", () => { if (gid && this.links.get(gid) === link) { this.links.delete(gid); SNG.netLeave(gid); } });
+        link.on("close", gone);
       });
+      clearInterval(this.beat);
+      this.beat = setInterval(() => { for (const [g, t] of this.seen) if (Date.now() - t > 12000) { const l = this.links.get(g); this.links.delete(g); this.seen.delete(g); if (l) try { l.close(); } catch {} SNG.netLeave(g); } }, 2000);
       this.status = "";
       return this.code;
     },
     send(gid, msg) { const l = this.links.get(gid); if (l && l.open) l.send(msg); },
-    close() { for (const l of this.links.values()) try { l.close(); } catch {} this.links.clear(); if (this.peer) try { this.peer.destroy(); } catch {} this.peer = null; this.code = null; },
+    close() { clearInterval(this.beat); for (const l of this.links.values()) try { l.close(); } catch {} this.links.clear(); this.seen.clear(); if (this.peer) try { this.peer.destroy(); } catch {} this.peer = null; this.code = null; },
     link() { return `${location.origin}${location.pathname}#/sng/join/${this.code}`; },
   };
 
   // ---------------------------------------------------------------- a friend
   const guest = {
     peer: null, link: null, code: null, status: "", view: null,
-    async join(code) {
+    async join(code, again) {
       if (this.code === code && this.link && this.link.open) return;
-      this.leave();
+      const tries = again ? this.tries : 0;
+      this.leave(); this.tries = tries;
       this.code = code; this.status = "Connecting to the table…"; SNG.refresh();
       try {
         const P = await Peer0();
@@ -53,13 +67,24 @@ const SNGNet = (() => {
         peer.on("error", e => { if ((e.type || "") === "peer-unavailable") { this.status = "That table isn't open (the host's page may be closed)."; SNG.refresh(); } });
         await new Promise((ok, no) => { peer.on("open", ok); setTimeout(() => no(new Error("The connection server didn't answer.")), 15000); });
         const link = this.link = Wire.dial(peer, PREFIX + code);
-        link.on("open", () => { this.status = ""; link.send({ t: "join", id: myId(), name: (typeof Sync !== "undefined" && Sync.username) || "Guest" }); SNG.refresh(); });
+        link.on("open", () => {
+          this.status = ""; this.tries = 0; link.send({ t: "join", id: myId(), name: (typeof Sync !== "undefined" && Sync.username) || "Guest" }); SNG.refresh();
+          clearInterval(this.beat); this.beat = setInterval(() => { if (link.open) link.send({ t: "ping" }); }, 5000);   // (the host hands a silent seat to its bot)
+        });
         link.on("data", m => { if (m && m.t === "view") { this.view = m.v; SNG.netView(m.v); } else if (m && m.t === "full") { this.status = "The table is full: every seat has a person in it."; SNG.refresh(); } });
-        link.on("close", () => { if (this.link === link) { this.status = "The host left; the table has closed."; SNG.refresh(); } });
+        link.on("close", () => {
+          if (this.link !== link) return;
+          clearInterval(this.beat);
+          // the host's page reloaded or the line dropped: try again for two minutes (the seat is kept for you)
+          if (this.code === code && (this.tries = (this.tries || 0) + 1) <= 24) { this.status = "Reconnecting to the table…"; SNG.refresh(); setTimeout(() => { if (this.code === code) { this.link = null; this.join(code, true); } }, 5000); }
+          else { this.status = "The host left; the table has closed."; SNG.refresh(); }
+        });
       } catch (e) { this.status = e.message || String(e); SNG.refresh(); }
     },
     act(no, ch) { if (this.link && this.link.open) this.link.send({ t: "act", no, ch }); },
-    leave() { if (this.link) try { this.link.close(); } catch {} if (this.peer) try { this.peer.destroy(); } catch {} this.link = this.peer = null; this.view = null; this.code = null; },
+    leave() { clearInterval(this.beat); if (this.link) try { this.link.send({ t: "bye" }); this.link.close(); } catch {} if (this.peer) try { this.peer.destroy(); } catch {} this.link = this.peer = null; this.view = null; this.code = null; },
   };
+  // a page closing says so (Testing: a closed tab wasn't noticed, its seat timing out 45 s a turn)
+  addEventListener("pagehide", () => { if (guest.link && guest.link.open) try { guest.link.send({ t: "bye" }); } catch {} });
   return { host, guest, myId };
 })();

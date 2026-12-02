@@ -1723,3 +1723,4 @@ body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; 
   .sng-ctrl button { padding: 10px 14px; min-height: 44px; }
 }
 .sng-link { flex: 1; min-width: 220px; font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: #1d1a16; }
+.sng-clock { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 8px; background: #e8590c; color: #fff; font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; }
