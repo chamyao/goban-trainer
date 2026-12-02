@@ -1,0 +1,13 @@
+ok   hosting gives a link (#/sng/join/yug7gu) and a Copy button (1)
+ok   two friends seated before the start (Hostie, Gina*, Gus*, Old Tom, Sunny, Vex)
+ok   the friends' pages: the lobby, "seated, waiting for the host" (Sit & Go with friends You're seated. Waiting for the host to start… Hostie · hos)
+ok   the tournament under way with two friends (hand 3)
+ok   a third friend (a phone, by the relay) joins during hand 3: waiting for the next hand in seat 3
+ok   seated from the next hand (hand 4, seat 3, that seat's 1446 chips)
+ok   the phone friend sees the clock on their turn (45 s, 45 s)
+ok   the phone friend: their seat at the bottom (92%), the bar in view (408–649 of 664), buttons 45/45/44/44/45/45 px, 0 things under it
+ok   junk and out-of-turn acts from a friend: the host carries on (hand 4 → 6, chips 9000, no errors)
+ok   a raise "to 10¹²" on a friend's turn: r to 1062 (all-in) — clamped to the stack
+NOTE a second join over Gus's link (id "spoofspoofspoof"): refused; Gus's own seat 2: remote, gid uh8qwnef
+ok   one link, one seat: a second "join" with another id over the same link doesn't take another seat (refused)
+sng-net-look: all ok

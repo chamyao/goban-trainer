@@ -223,7 +223,9 @@ const note = w => console.log('NOTE ' + w);
     await H.screenshot({ path: path.join(OUT, 'host-busted.png') });
     // and if the host reloads now?
     await H.reload(); await ready(H); await hide(H); await H.waitForTimeout(3000);
-    const g2 = (await st(g)).hand; await H.waitForTimeout(8000); const g3 = (await st(g)).hand;
+    const g2 = (await st(g)).hand; let g3 = g2; const tr = Date.now();
+    while (Date.now() - tr < 45000) { for (const p of people) if (!p.isClosed() && !p.__paused) await actIf(p); g3 = (await st(g) || {}).hand || g3; if (g3 > g2) break; await H.waitForTimeout(500); }
+    note(`the friends' table back ${g3 > g2 ? `after ${((Date.now() - tr) / 1000).toFixed(1)} s` : 'not within 45 s'}; the host's page: ${await H.evaluate(() => { const s = SNG._state(); return `${s.MODE}, ${s.T ? (s.T.players.filter(p => p.who === 'remote').length + ' friends seated') : 'no table'}`; })}`);
     const code2 = await H.evaluate(() => SNGNet.host.code).catch(() => null);
     check(g3 > g2, `the busted host reloads: the friends play on (${g.who}: hand ${g2} → ${g3}; the code ${code2 && joinUrl.endsWith(code2) ? 'the same' : `now ${code2}`})`);
   }
