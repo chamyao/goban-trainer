@@ -1722,3 +1722,4 @@ body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; 
   .sng-mine .pk-card { width: 30px; height: 42px; } .sng-mine .pk-card b { font-size: 14px; } .sng-mine .pk-card i { font-size: 12px; }
   .sng-ctrl button { padding: 10px 14px; min-height: 44px; }
 }
+.sng-link { flex: 1; min-width: 220px; font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: #1d1a16; }

@@ -5975,7 +5975,7 @@ async function route() {
   else if (parts[0] === "review") viewReview();
   else if (parts[0] === "joseki") await viewJoseki();
   else if (parts[0] === "poker") await Poker.view(parts[1]);
-  else if (parts[0] === "sng") SNG.view(parts[1]);   // (sng.js: the sit & go)
+  else if (parts[0] === "sng") SNG.view(parts[1], parts[2]);   // (#/sng/join/<code>: a friend's table, sng-net.js)   // (sng.js: the sit & go)
   else if (parts[0] === "town" && parts[1] === "play") viewTownPlay();   // (town.js: Baduk Society)
   else if (parts[0] === "town") viewTown(parts[1]);   // (the map, or a place on it: #/town/<place>)
   else if (parts[0] === "ai") viewAI();
