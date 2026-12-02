@@ -1,0 +1,34 @@
+ok   hosting gives a link (#/sng/join/9ypqtq) and a Copy button (1)
+ok   two friends seated before the start (Hostie, Gina*, Gus*, Old Tom, Sunny, Vex)
+ok   the friends' pages: the lobby, "seated, waiting for the host" (Sit & Go with friends You're seated. Waiting for the host to start… Hostie · hos)
+ok   the tournament under way with two friends (hand 3)
+ok   a third friend (a phone, by the relay) joins during hand 3: waiting for the next hand in seat 3
+ok   seated from the next hand (hand 4, seat 3, that seat's 1276 chips)
+ok   the phone friend sees the clock on their turn (45 s, 45 s)
+ok   the phone friend: their seat at the bottom (92%), the bar in view (408–649 of 664), buttons 45/45/44/44/45/45 px, 0 things under it
+ok   junk and out-of-turn acts from a friend: the host carries on (hand 4 → 6, chips 9000, no errors)
+ok   a raise "to 10¹²" on a friend's turn: r to 2646 (all-in) — clamped to the stack
+ok   a friend closes the page on their turn (hand 8): the bot plays it in 0.0 s (x), the seat a bot's meanwhile (bot, "Gina")
+ok   she left mid-tournament: her hands kept on her browser (7 hands, place null ("left before the end"))
+ok   she reopens the link: the same seat (1: Gina, from the next hand)
+NOTE Gina: 1 views received
+NOTE Gus: 677 views received
+NOTE Gemma: 515 views received
+ok   no friend was sent anyone else's cards before a showdown, nor the deck (clean)
+ok   the chips 9000 at every sample on the host (all)
+ok   before the host's bust a friend still has chips (Gus, Gemma)
+ok   the host busts (place 6)
+ok   after the host's bust the friends play on (Gemma: hand 14 → 22)
+ok   the host's list after the bust: only the placed, then who's still playing ("You finished 6th. 6th Hostie · still playing: Gina, Gus, Gemma, Sunny, Vex Play another Review the hands →")
+ok   a tournament to resume kept while friends play on (st.cur: yes)
+NOTE host after reload: {"handNo":26,"H":{"no":27,"street":"river","acts":11,"result":false,"last":[{"st":"turn","s":2,"a":"x"},{"st":"turn","s":5,"a":"x"}]},"waiting":false,"players":["Hostie:undefined:0","Gina:remote+:828","Gus:remote+:2447","Gemma:bot+:0","Sunny:undefined:0","Vex:undefined:5065"],"places":{"0":6,"3":5,"4":4},"mid":false}
+NOTE host after reload: {"handNo":26,"H":{"no":27,"street":"river","acts":11,"result":false,"last":[{"st":"turn","s":2,"a":"x"},{"st":"turn","s":5,"a":"x"}]},"waiting":false,"players":["Hostie:undefined:0","Gina:remote+:828","Gus:remote+:2447","Gemma:bot+:0","Sunny:undefined:0","Vex:undefined:5065"],"places":{"0":6,"3":5,"4":4},"mid":false}
+NOTE host after reload: {"handNo":26,"H":{"no":27,"street":"river","acts":11,"result":false,"last":[{"st":"turn","s":2,"a":"x"},{"st":"turn","s":5,"a":"x"}]},"waiting":false,"players":["Hostie:undefined:0","Gina:remote+:828","Gus:remote+:2447","Gemma:remote+:0","Sunny:undefined:0","Vex:undefined:5065"],"places":{"0":6,"3":5,"4":4},"mid":false}
+NOTE the friends' table back not within 45 s; the host's page: host, 3 friends seated
+FAIL the busted host reloads: the friends play on (Gemma: hand 22 → 22; the code the same)
+ok   the host's history: the tournament kept with 13 hands (players Hostie, Gina, Gus, Gemma, Sunny, Vex)
+NOTE Gina's own history: a tournament, place null, 13 of their hands
+NOTE Gus's own history: a tournament, place null, 25 of their hands
+NOTE Gemma's own history: a tournament, place 5, 18 of their hands
+ok   no page errors (0)
+sng-net-look: 1 failed

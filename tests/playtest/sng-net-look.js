@@ -213,7 +213,9 @@ const note = w => console.log('NOTE ' + w);
   while (Date.now() - t1 < 90000) { await hostFold(H); for (const p of people) if (p !== H && !p.isClosed() && !p.__paused) await actIf(p); const s = await st(H); if (s && s.places && s.places[0]) { bust = s; break; } await H.waitForTimeout(200); }
   check(!!bust, `the host busts (${bust ? `place ${bust.places[0]}` : 'not in 90 s'})`);
   if (bust) {
-    const g = people.find(p => p !== H && !p.isClosed() && p.who === 'Gemma') || people.find(p => p !== H && !p.isClosed());
+    // (a friend who still has chips: one who's out sees no new hands)
+    const holders = await H.evaluate(() => SNG._state().T.players.map(p => p.who === 'remote' && p.stack > 0 ? p.name : null).filter(Boolean));
+    const g = people.find(p => p !== H && !p.isClosed() && holders.includes(p.who)) || people.find(p => p !== H && !p.isClosed());
     const h0 = (await st(g)).hand; await drive(20000); const h1 = (await st(g)).hand;
     const hostView = await H.evaluate(() => ({ over: !!document.querySelector('.sng-over'), table: !!document.querySelector('.sng-table'), txt: (document.querySelector('.sng-over') || {}).innerText || '', cur: !!JSON.parse(localStorage.getItem('gt-sng')).cur }));
     check(h1 > h0, `after the host's bust the friends play on (${g.who}: hand ${h0} → ${h1})`);
@@ -225,6 +227,7 @@ const note = w => console.log('NOTE ' + w);
     await H.reload(); await ready(H); await hide(H); await H.waitForTimeout(3000);
     const g2 = (await st(g)).hand; let g3 = g2; const tr = Date.now();
     while (Date.now() - tr < 45000) { for (const p of people) if (!p.isClosed() && !p.__paused) await actIf(p); g3 = (await st(g) || {}).hand || g3; if (g3 > g2) break; await H.waitForTimeout(500); }
+    for (let i = 0; i < 12; i++) { for (const p of people) if (!p.isClosed() && !p.__paused) await actIf(p); note('host after reload: ' + await H.evaluate(() => { const s = SNG._state(), T = s.T, Hh = s.H; return JSON.stringify({ handNo: T && T.handNo, H: Hh && { no: Hh.no, street: Hh.street, acts: Hh.actions.length, result: !!Hh.result, last: Hh.actions.slice(-2) }, waiting: !!s.waiting, players: T && T.players.map(p => `${p.name}:${p.who}${p.gid ? '+' : ''}${p.pending ? 'P' : ''}:${p.stack}`), acting: (document.querySelector('.sng-seat.acting .sng-name') || {}).textContent, clock: (document.querySelector('.sng-clock') || {}).textContent, places: T && T.places }); }).catch(e => e.message)); await H.waitForTimeout(5000); }
     note(`the friends' table back ${g3 > g2 ? `after ${((Date.now() - tr) / 1000).toFixed(1)} s` : 'not within 45 s'}; the host's page: ${await H.evaluate(() => { const s = SNG._state(); return `${s.MODE}, ${s.T ? (s.T.players.filter(p => p.who === 'remote').length + ' friends seated') : 'no table'}`; })}`);
     const code2 = await H.evaluate(() => SNGNet.host.code).catch(() => null);
     check(g3 > g2, `the busted host reloads: the friends play on (${g.who}: hand ${g2} → ${g3}; the code ${code2 && joinUrl.endsWith(code2) ? 'the same' : `now ${code2}`})`);
