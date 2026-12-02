@@ -372,7 +372,7 @@ const SNG = (() => {
     return h("div", { class: "sng-lobby" }, [
       h("h2", {}, "6-max Turbo Sit & Go"),
       h("p", { class: "meta-sub" }, `You and five bots, ${START} chips each, blinds up every ${PER_LEVEL} hands; the top two are paid (${Math.round(PAY[0] * 100)}% / ${Math.round(PAY[1] * 100)}%). Every hand is saved, so your decisions can be checked against a solver.`),
-      h("div", { class: "sng-field" }, FIELD.map(([n, s]) => h("span", { class: "sng-chip" }, [h("b", {}, n), " · ", STYLES[s].tag]))),
+      h("div", { class: "sng-field" }, FIELD.map(([n]) => h("span", { class: "sng-chip" }, [h("b", {}, n)]))   /* (their styles aren't labelled: you find out by playing them; the user) */),
       h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => { T = newTournament(); const s2 = load(); s2.cur = T; save(s2); view(); } }, "Start a tournament"),
         st.done.length ? h("a", { href: "#/sng/history" }, `Your tournaments and hands (${st.done.length}) →`) : ""]),
     ]);
@@ -394,7 +394,6 @@ const SNG = (() => {
         h("div", { class: "sng-cards" }, cards),
         h("div", { class: "sng-name" }, [p.name, H && H.btn === s ? h("span", { class: "sng-btn" }, "D") : "", H && H.pos[s] ? h("small", {}, ` ${H.pos[s]}`) : ""]),
         h("div", { class: "sng-stack" }, out ? (T.places[s] ? `out · ${ord(T.places[s])}` : "out") : `${p.stack}`),
-        s ? h("div", { class: "sng-style" }, STYLES[p.style].tag) : "",
       ]));
       if (H && H.bet[s] && !H.result) felt.append(h("div", { class: "sng-bet", style: `left:${x + (50 - x) * 0.42}%;top:${y + (47 - y) * (y > 80 ? 0.62 : 0.42)}%` }, String(H.bet[s])));   // (yours further in: your cards stand above your seat)   // (between the seat and the pot)
     });
