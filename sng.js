@@ -257,10 +257,11 @@ const SNG = (() => {
     if (s < 0) { SNGNet.host.send(gid, { t: "full" }); return; }
     const p = T.players[s];
     if (p.gid === gid && p.who === "remote") { p.name = name; emit(); return; }
-    if (p.gid === gid) { if (T.lobby || !H || H.result || !H.live.includes(s)) seat(s, gid, name); else p.pending = { gid, name }; emit(); return; }   // (back to their own seat)
+    if (p.gid === gid) { if (T.lobby || !H || H.result || !H.live.includes(s)) seat(s, gid, name); else p.pending = { gid, name }; emit(); kick(); return; }   // (back to their own seat)
     if (T.lobby || !H || H.result || !H.live.includes(s)) seat(s, gid, name); else p.pending = { gid, name };
-    emit();
+    emit(); kick();
   }
+  function kick() { if (MODE === "host" && !running && T && !T.lobby && !T.over && (!T.places[0] || remoteAlive())) run(); }   // (a busted host's reload: the table waits for a friend, then carries on)
   function seat(s, gid, name) { const p = T.players[s]; p.botName = p.botName || p.name; p.who = "remote"; p.gid = gid; p.name = name; delete p.pending; }
   function netLeave(gid) {
     if (!T) return;
