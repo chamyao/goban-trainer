@@ -1,0 +1,112 @@
+--- 1280x800 (1280px)
+ok   the Poker shelf has the Sit & Go card (☆ Poker · Sit & Go a 6-max turbo tournament against five bot)
+ok   the card opens #/sng, the lobby (/sng)
+ok   the lobby: the format, the field, the start ("6-max Turbo Sit & Go You and five bots, 1500 chips each, blinds up every 8 hands; the top …")
+ok   the other poker page (#/poker) still opens (237 characters, 0 errors)
+ok   a tournament starts and comes to your turn (hand 1)
+ok   your turn: Fold · Call 20 · 2.2bb · 3bb · Raise to · All-in 1500 · an amount 40 (min 40, max 1500)
+ok   the buttons a pointer's size (Fold 65x43, Call 20 85x43, 2.2bb 59x44, 3bb 47x44, Raise to 91x43, All-in 1500 112x43; amount 90x41)
+ok   the controls clear of the table (none over it; controls 649–693, table 165–635)
+ok   nothing past the screen's edge (page 1280 in 1280; buttons 150–793)
+ok   the seats apart, and off the board and pot (no overlap)
+ok   on your turn the controls in view without scrolling (649–693 of 800, page at 0, static)
+ok   the bets between the seats and the pot, off the cards (10, 20)
+ok   nothing over the seats' names (the mascot hidden here) (all clear)
+ok   the amount's range shown ("40–1500")
+ok   an amount under the range marked ("at least 40", marked)
+ok   an amount of 1 (under the minimum 40): raised to 40 — put up to the minimum, not refused
+NOTE an amount out of range is changed to the nearest legal one on the tap, without a word (the field has min/max)
+ok   a reload between hands: the next hand starts from the stacks as saved (1530/1500/1490/1480/1500/1500 → 1530/1500/1490/1480/1500/1500)
+ok   and the next hand dealt (hand 2, 1 played)
+ok   a reload on your turn, pre, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   a reload on your turn, flop, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   a reload on your turn, river, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   at each of your 41 turns nothing of the table under the bar or off screen (all clear)
+ok   the page doesn't jump while the bots act (steady)
+ok   played to the end (41 taps): "You finished 4th. 1st Old Tom · 2nd Dara · 3rd Mika · 4th You · 5th Sunny · 6th Vex Play another Review the hands →"
+ok   the places listed, 1st to 6th (1, 2, 3, 4, 5, 6)
+ok   the prize for 4: 0 (65% / 35% of 60)
+ok   "Review the hands" opens #/sng/history (1 tournaments)
+ok   each hand's text as kept: 28 of 28 shown; head line, your cards, every action, the board and the winners match
+NOTE the first hand as shown:
+       Hand 1 · level 1 (10/20) · button Mika
+       Stacks: You (CO) 1500, Mika (BTN) 1500, Dara (SB) 1500, Old Tom (BB) 1500, Sunny (UTG) 1500, Vex (HJ) 1500
+       You: 3d 2d
+       Dara: posts the small blind 10
+       Old Tom: posts the big blind 20
+       Sunny: folds
+       Vex: folds
+       You: raises to 40
+       Mika: folds
+       Dara: folds
+       Old Tom: folds
+       You wins 70
+ok   the download: sitandgo-hands.txt, 28 hands of 28
+ok   no console or page errors (0)
+--- iPhone 13 (390px)
+ok   the Poker shelf has the Sit & Go card (☆ Poker · Sit & Go a 6-max turbo tournament against five bot)
+ok   the card opens #/sng, the lobby (/sng)
+ok   the lobby: the format, the field, the start ("6-max Turbo Sit & Go You and five bots, 1500 chips each, blinds up every 8 hands; the top …")
+ok   the other poker page (#/poker) still opens (237 characters, 0 errors)
+ok   a tournament starts and comes to your turn (hand 1)
+ok   your turn: Fold · Call 20 · 2.2bb · 3bb · Raise to · All-in 1500 · an amount 40 (min 40, max 1500)
+ok   the buttons a fingertip's size (Fold 61x45, Call 20 81x45, 2.2bb 59x44, 3bb 47x44, Raise to 87x45, All-in 1500 108x45; amount 90x41)
+ok   phones: the controls in view at the bottom (408–622 of 664)
+ok   nothing past the screen's edge (page 390 in 390; buttons 16–371)
+ok   the seats apart, and off the board and pot (no overlap)
+ok   on your turn the controls in view without scrolling (408–622 of 664, page at 316, sticky)
+ok   on the phone every button 44 px or more (Fold 61x45, Call 20 81x45, 2.2bb 59x44, 3bb 47x44, Raise to 87x45, All-in 1500 108x45)
+ok   the bar shows your cards, the call and the pot ("7 ♠ 2 ♥ to call 20 · pot 30")
+ok   the bets between the seats and the pot, off the cards (10, 20)
+ok   nothing over the seats' names (the mascot hidden here) (all clear)
+ok   the amount's range shown ("40–1500")
+ok   an amount under the range marked ("at least 40", marked)
+ok   an amount of 1 (under the minimum 40): raised to 40 — put up to the minimum, not refused
+NOTE an amount out of range is changed to the nearest legal one on the tap, without a word (the field has min/max)
+ok   a reload between hands: the next hand starts from the stacks as saved (1500/1500/1500/1500/1500/1500 → 1500/1500/1500/1500/1500/1500)
+ok   and the next hand dealt (hand 1, 0 played)
+ok   a reload on your turn, pre, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   a reload on your turn, flop, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   a reload on your turn, river, hand 2: the same cards, board, actions and stacks after
+ok   and every chip there (9000)
+ok   at each of your 68 turns nothing of the table under the bar or off screen (all clear)
+ok   the page doesn't jump while the bots act (steady)
+ok   while it isn't your turn the lower seats can be scrolled to (all reachable)
+ok   played to the end (68 taps): "You finished 4th. 1st Dara · 2nd Sunny · 3rd Old Tom · 4th You · 5th Mika · 6th Vex Play another Review the hands →"
+ok   the places listed, 1st to 6th (1, 2, 3, 4, 5, 6)
+ok   the prize for 4: 0 (65% / 35% of 60)
+ok   "Review the hands" opens #/sng/history (1 tournaments)
+ok   each hand's text as kept: 40 of 40 shown; head line, your cards, every action, the board and the winners match
+NOTE the first hand as shown:
+       Hand 1 · level 1 (10/20) · button Dara
+       Stacks: You (HJ) 1500, Mika (CO) 1500, Dara (BTN) 1500, Old Tom (SB) 1500, Sunny (BB) 1500, Vex (UTG) 1500
+       You: 7s 2h
+       Old Tom: posts the small blind 10
+       Sunny: posts the big blind 20
+       Vex: folds
+       You: raises to 40
+       Mika: folds
+       Dara: folds
+       Old Tom: folds
+       Sunny: calls 20
+       *** FLOP *** Tc 7h 9c
+       Sunny: checks
+       You: checks
+       *** TURN *** Tc 7h 9c 2s
+       Sunny: checks
+       You: checks
+       *** RIVER *** Tc 7h 9c 2s Ts
+       Sunny: checks
+       You: checks
+       You shows 7s 2h
+       Sunny shows Qs Jd
+       Board: Tc 7h 9c 2s Ts
+       You wins 90
+ok   the download: sitandgo-hands.txt, 40 hands of 40
+ok   no console or page errors (0)
+sng-look: all ok

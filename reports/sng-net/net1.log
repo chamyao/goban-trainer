@@ -1,0 +1,22 @@
+ok   hosting gives a link (#/sng/join/vg8bg6) and a Copy button (1)
+ok   two friends seated before the start (Hostie, Gina*, Gus*, Old Tom, Sunny, Vex)
+ok   the friends' pages: the lobby, "seated, waiting for the host" (Sit & Go with friends You're seated. Waiting for the host to start… Hostie · hos)
+ok   the tournament under way with two friends (hand 3)
+ok   a third friend (a phone, by the relay) joins during hand 3: waiting for the next hand in seat 3
+ok   seated from the next hand (hand 4, seat 3, that seat's 1446 chips)
+ok   the phone friend: their seat at the bottom (92%), the bar in view (408–621 of 664), buttons 45/45/44/44/45/45 px, 0 things under it
+ok   junk and out-of-turn acts from a friend: the host carries on (hand 4 → 4, chips 9000, no errors)
+NOTE a second "join" from the same link with another id took a seat: no
+NOTE Gina had no turn in 60 s
+NOTE Gina: 296 views received
+NOTE Gus: 257 views received
+NOTE Gemma: 95 views received
+ok   no friend was sent anyone else's cards before a showdown, nor the deck (clean)
+ok   the chips 9000 at every sample on the host (all)
+FAIL the host busts (not in 90 s)
+FAIL the host's history: the tournament kept with 0 hands (players )
+NOTE Gina's own history: nothing yet (kept when their place is known)
+NOTE Gus's own history: nothing yet (kept when their place is known)
+NOTE Gemma's own history: nothing yet (kept when their place is known)
+ok   no page errors (0)
+sng-net-look: 2 failed
