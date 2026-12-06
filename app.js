@@ -5716,9 +5716,9 @@ function friendName() { try { return localStorage.getItem("gt-friend-name") || S
 // the Play tab's first panel: host a game, or go back to one
 function friendLobby() {
   const sel = (name, opts, val) => h("select", { class: "rec-field", name }, opts.map(([v, t]) => h("option", { value: v, ...(v === val ? { selected: "" } : {}) }, t)));
-  const kind = sel("kind", [["go", "Go"], ["xiangqi", "Xiangqi 象棋"]], localStorage.getItem("gt-friend-kind") || "go");
+  const kind = sel("kind", [["go", "Go"], ["xiangqi", "Xiangqi 象棋"], ["hu", "Heads-up poker"]], localStorage.getItem("gt-friend-kind") || "go");
   const size = sel("size", [["19", "19×19"], ["13", "13×13"], ["9", "9×9"]], "19");
-  const color0 = () => { size.style.display = kind.value === "xiangqi" ? "none" : ""; color.querySelector('[value="black"]').textContent = kind.value === "xiangqi" ? "I take Red (first)" : "I take Black"; color.querySelector('[value="white"]').textContent = kind.value === "xiangqi" ? "I take Black" : "I take White"; };
+  const color0 = () => { size.style.display = kind.value !== "go" ? "none" : ""; time.style.display = color.style.display = kind.value === "hu" ? "none" : ""; color.querySelector('[value="black"]').textContent = kind.value === "xiangqi" ? "I take Red (first)" : "I take Black"; color.querySelector('[value="white"]').textContent = kind.value === "xiangqi" ? "I take Black" : "I take White"; };
   const time = sel("time", [["20m", FRIEND_TIMES["20m"].label], ["10m", FRIEND_TIMES["10m"].label], ["3m", FRIEND_TIMES["3m"].label], ["none", "No clock"]], "20m");
   const color = sel("color", [["random", "Colors: random"], ["black", "I take Black"], ["white", "I take White"]], "random");
   kind.addEventListener("change", () => { try { localStorage.setItem("gt-friend-kind", kind.value); } catch {} color0(); }); color0();
@@ -5726,6 +5726,7 @@ function friendLobby() {
   const listed = h("input", { type: "checkbox", class: "friend-listed", checked: "" });
   const go = () => {
     try { localStorage.setItem("gt-friend-name", name.value.trim()); } catch {}
+    if (kind.value === "hu") return HU.hostFriend({ name: name.value.trim(), listed: listed.checked });   // (hu.js: a long heads-up match against a person)
     FriendPlay.host({ size: +size.value, time: time.value, color: color.value, name: name.value.trim(), listed: listed.checked, kind: kind.value });
   };
   // the open games, kept current as the lobby's list changes
@@ -5739,10 +5740,10 @@ function friendLobby() {
     for (const g of games) {
       const own = mine.has(g.code);
       const row = h("div", { class: "history-item friend-game" }, [h("div", { class: "hi-open" }, [
-        h("div", { class: "t" }, `${own ? "Your game" : (g.name || "Someone")} · ${g.kind === "xiangqi" ? "Xiangqi" : `${g.size}×${g.size}`}`),
-        h("div", { class: "n" }, `${g.time} · ${own ? "waiting for someone to join" : `you'd play ${g.kind === "xiangqi" ? (g.hostColor === BLACK ? "Black" : "Red") : g.hostColor === BLACK ? "White" : "Black"}`}`),
+        h("div", { class: "t" }, `${own || g.kind === "hu" && HU.friendMatches().some(m => m.friend.code === g.code && m.friend.role === "host") ? "Your game" : (g.name || "Someone")} · ${g.kind === "hu" ? "Heads-up poker" : g.kind === "xiangqi" ? "Xiangqi" : `${g.size}×${g.size}`}`),
+        h("div", { class: "n" }, g.kind === "hu" ? `${g.time} · a long match` : `${g.time} · ${own ? "waiting for someone to join" : `you'd play ${g.kind === "xiangqi" ? (g.hostColor === BLACK ? "Black" : "Red") : g.hostColor === BLACK ? "White" : "Black"}`}`),
       ])]);
-      row.addEventListener("click", () => { location.hash = `#/friend/${g.code}`; });
+      row.addEventListener("click", () => { location.hash = g.kind === "hu" ? (HU.friendMatches().some(m => m.friend.code === g.code && m.friend.role === "host") ? `#/hu/f/${g.code}` : `#/hu/join/${g.code}`) : `#/friend/${g.code}`; });
       open.append(row);
     }
   };
@@ -5756,7 +5757,14 @@ function friendLobby() {
     ])]);
     row.addEventListener("click", () => { location.hash = `#/friend/${v.S.code}`; });
     return row;
-  });
+  }).concat(HU.friendMatches().slice(0, 5).map(m => {   // heads-up poker against a person (hu.js), kept until ended
+    const row = h("div", { class: "history-item" }, [h("div", { class: "hi-open" }, [
+      h("div", { class: "t" }, `${m.friend.role === "host" && !m.friend.gid ? "Waiting for a friend" : `Resume vs ${HU.oppName(m)}`} · Heads-up poker`),
+      h("div", { class: "n" }, `${m.hands.length} hands · ${m.friend.role === "host" ? "you host" : "you joined"}`),
+    ])]);
+    row.addEventListener("click", () => { location.hash = m.friend.role === "host" ? `#/hu/f/${m.friend.code}` : `#/hu/join/${m.friend.code}`; });
+    return row;
+  }));
   return h("div", { class: "sgf-loader friend-lobby" }, [
     h("div", { class: "cat-title" }, "Play a friend"),
     h("div", {}, "No login: join an open game below, or host one. Anyone on this page sees it, or send the link. Chinese rules, komi 7.5."),
