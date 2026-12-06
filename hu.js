@@ -36,7 +36,9 @@ const HU = (() => {
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.matches)) return v; } catch {} return { cur: null, matches: [] }; };
   let saveErr = "";
   const save = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); saveErr = ""; } catch (e) { saveErr = "This browser's storage is full: the newest hands aren't being kept. Download the hands and delete an old match."; console.error("[hu] save", e); } };
-  const curMatch = st => st.matches.find(m => m.id === st.cur && !m.closed) || null;
+  const curMatch = st => st.matches.find(m => m.id === st.cur && !m.closed && !m.friend) || null;
+  const oppName = m => m.friend ? (m.friend.name || "Your friend") : oppOf(m.opp).name;
+  const oppKey = m => m.friend ? "p:" + (m.friend.name || "Your friend").toLowerCase() : m.opp;
 
   // ---------------------------------------------------------------- the engine: a hand from its deck and its decisions
   // (pure: the same deck and choices always give the same hand, so a hand broken off by a reload is replayed exactly)
@@ -245,11 +247,14 @@ const HU = (() => {
 
   // ---------------------------------------------------------------- the match
   let M = null, S = null, R = null, waiting = null, gen = 0, speed = "normal", listeners = new Set(), seen = 0;
+  // against a person (the user: "heads up vs human"): MODE "host" deals here (the only copy of the deck), "guest" shows
+  // the host's table as sent, your own cards only; remote, the host waiting on the guest's decision
+  let MODE = "bot", remote = null;
   // one loop at a time: a new one (the page drawn again) retires the last, which stops at its next step
-  function stopLoop() { gen++; const w = waiting; waiting = null; if (w) { if (w.res) w.res({ stop: true }); else if (w.next) w.next(); } }
-  const emit = () => { for (const f of listeners) f(); };
+  function stopLoop() { gen++; const w = waiting; waiting = null; if (w) { if (w.res) w.res({ stop: true }); else if (w.next) w.next(); } const r = remote; remote = null; if (r) r.res({ stop: true }); }
+  const emit = () => { for (const f of listeners) f(); if (MODE === "host") Net.send(); };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  function persist(fn) { const st = load(); const i = st.matches.findIndex(x => x.id === M.id); if (fn) fn(); if (i >= 0) st.matches[i] = M; else st.matches.unshift(M); st.cur = M.closed ? null : M.id; save(st); }
+  function persist(fn) { const st = load(); const i = st.matches.findIndex(x => x.id === M.id); if (fn) fn(); if (i >= 0) st.matches[i] = M; else st.matches.unshift(M); if (!M.friend) st.cur = M.closed ? null : M.id; save(st); }
   function newMatch(opp, depth) {
     M = { id: Date.now(), opp, depth, started: new Date().toISOString(), last: new Date().toISOString(), btn0: Math.random() < 0.5 ? 0 : 1, hands: [], mid: null, closed: false, sittings: 1 };
     S = null; persist(); return M;
@@ -267,7 +272,7 @@ const HU = (() => {
   async function loop() {
     const g = ++gen;
     {
-      while (g === gen && M && !M.closed) {
+      while (g === gen && M && !M.closed && (!M.friend || M.friend.gid)) {
         if (!S || S.done) startHand();
         emit();
         while (!S.done) {
@@ -277,6 +282,10 @@ const HU = (() => {
             if (g !== gen || !ch || ch.stop || !M) return;
             waiting = null;
             yourRange(R, S, ch, R.tend);
+          } else if (M.friend) {
+            ch = await new Promise(res => { remote = { res, no: S.no }; emit(); });
+            if (g !== gen || !ch || ch.stop || !M) return;
+            remote = null;
           } else {
             await sleep(speed === "fast" ? 80 : 450 + Math.random() * 650);
             if (g !== gen || !M || M.closed) return;
@@ -289,16 +298,144 @@ const HU = (() => {
         }
         // kept
         const ev = allinEv(S);
-        const hd = { no: S.no, b: S.btn, d: [...S.hole[0], ...S.hole[1], ...S.boardAll], a: S.actions, net: S.net, sd: S.sd };
+        const hd = { no: S.no, b: S.btn, d: [...S.hole[0], ...S.hole[1], ...S.boardAll], a: S.actions, net: S.net, sd: S.sd, bs: S.board.length };
         if (ev != null) hd.ev = ev;
         M.hands.push(hd); M.mid = null; M.last = new Date().toISOString(); persist();
         emit();
-        await new Promise(res => { const t = setTimeout(res, speed === "fast" ? 700 : 2200); waiting = { next: () => { clearTimeout(t); res(); } }; emit(); });
+        await new Promise(res => { const t = setTimeout(res, M.friend ? 3500 : speed === "fast" ? 700 : 2200); waiting = { next: () => { clearTimeout(t); res(); } }; emit(); });
         if (g !== gen) return;
         waiting = null;
       }
     }
   }
+
+
+  // ---------------------------------------------------------------- against a person
+  // The host's page deals and runs the hand; the friend's page joins by a link (#/hu/join/<code>), or from Open games on
+  // the Play tab, linked as friend games are (app.js Wire, PeerJS). After every action the host sends the friend the
+  // table from their side (their own cards; the host's only at a showdown) and asks for their decisions. A long match:
+  // either can leave and come back by the same link; the hand waits for them. Each side keeps its own history.
+  const code6 = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+  const myName = () => { try { return (typeof friendName === "function" && friendName()) || "Guest"; } catch { return "Guest"; } };
+  const myId = () => { try { let v = localStorage.getItem("gt-hu-id"); if (!v) localStorage.setItem("gt-hu-id", v = Math.random().toString(36).slice(2, 10)); return v; } catch { return "anon"; } };
+  function hostFriend({ name, listed = true, depth = 100 } = {}) {
+    stopLoop();
+    M = { id: Date.now(), opp: "friend", friend: { code: code6(), role: "host", me: name || myName(), name: "", gid: null, listed }, depth, started: new Date().toISOString(),
+      last: new Date().toISOString(), btn0: Math.random() < 0.5 ? 0 : 1, hands: [], mid: null, closed: false, sittings: 1 };
+    S = null; persist();
+    location.hash = `#/hu/f/${M.friend.code}`;
+  }
+  function hostWaiting() {
+    const url = Net.url(M.friend.code, "join"), box = h("input", { class: "sng-link", readonly: "", value: url });
+    return h("div", { class: "sng-lobby" }, [h("h2", {}, "Heads-up match against a person"),
+      h("p", { class: "meta-sub" }, `${M.depth} big blinds deep, blinds ${SB}/${BB}, a long match: you can both leave and come back to it by the same link. ${M.friend.listed ? "It's in Open games on the Play tab, or send" : "Send"} this link, and keep this page open while you play.`),
+      h("div", { class: "row" }, [box, h("button", { onclick: () => { box.select(); try { navigator.clipboard.writeText(url); } catch {} } }, "Copy")]),
+      h("p", {}, Net.status || "Waiting for someone to join…"),
+      h("div", { class: "row" }, [h("button", { onclick: () => { const m = M; persist(() => { m.closed = true; }); Net.close(); stopLoop(); M = null; const s2 = load(); s2.matches = s2.matches.filter(x => x.id !== m.id); save(s2); location.hash = "#/play"; } }, "Cancel")])]);
+  }
+  // the table from the friend's side: seats swapped, the host's cards hidden until a showdown
+  function flip(S0) {
+    const f = a => a && [a[1], a[0]];
+    return { no: S0.no, btn: 1 - S0.btn, depth: S0.depth, hole: [S0.hole[1], S0.done && S0.sd ? S0.hole[0] : null], board: S0.board, street: S0.street,
+      stack: f(S0.stack), bet: f(S0.bet), contrib: f(S0.contrib), acted: f(S0.acted), capped: f(S0.capped), lastRaise: S0.lastRaise, raises: S0.raises,
+      folded: S0.folded < 0 ? -1 : 1 - S0.folded, actions: S0.actions.map(x => [x[0], 1 - x[1], x[2], x[3]]), toAct: S0.toAct < 0 ? -1 : 1 - S0.toAct,
+      done: S0.done, sd: S0.sd, win: f(S0.win), vals: f(S0.vals), net: S0.done ? -S0.net : 0 };
+  }
+  function viewForGuest() {
+    const last = M.hands[M.hands.length - 1];
+    const hand = last && { no: last.no, b: 1 - last.b, d: [last.d[2], last.d[3], ...(last.sd ? [last.d[0], last.d[1]] : [-1, -1]), ...last.d.slice(4).map((c, i) => i < (last.bs != null ? last.bs : 5) ? c : -1)],
+      a: last.a.map(x => [x[0], 1 - x[1], x[2], x[3]]), net: -last.net, sd: last.sd, ...(last.ev != null ? { ev: -last.ev } : {}) };
+    return { t: "view", id: M.id, code: M.friend.code, depth: M.depth, host: M.friend.me || "Host", S: S ? flip(S) : null, hand, closed: M.closed };
+  }
+  const Net = {
+    PREFIX: "tczw-hu-", role: null, code: null, peer: null, link: null, status: "", seen: 0,
+    url(code, kind) { return `${location.origin}${location.pathname}#/hu/${kind}/${code}`; },
+    async open(code) {
+      if (this.role === "host" && this.code === code && this.peer && !this.peer.destroyed) return;
+      this.close(); this.role = "host"; this.code = code; this.status = "Opening the table…";
+      try {
+        await FriendPlay.lib();
+        const peer = this.peer = new window.Peer(this.PREFIX + code, FriendPlay.opts());
+        peer.on("open", () => { this.status = ""; this.advertise(); emit(); });
+        peer.on("error", e => { if (this.peer !== peer) return; this.status = e.type === "unavailable-id" ? "Reopening the table…" : `Connection trouble (${e.type || e.message}); retrying…`; emit();
+          setTimeout(() => { if (this.peer === peer && this.code === code) { try { peer.destroy(); } catch {} this.peer = null; this.code = null; this.open(code); } }, 3000); });
+        peer.on("disconnected", () => { if (!peer.destroyed) try { peer.reconnect(); } catch {} });
+        Wire.listen(peer, link => {
+          link.on("data", d => {
+            if (!d || typeof d !== "object" || !M || !M.friend || M.friend.code !== code) return;
+            if (d.t === "join") {
+              const id = String(d.id || "").slice(0, 20);
+              if (M.friend.gid && M.friend.gid !== id) { link.send({ t: "full" }); return; }
+              if (this.link && this.link !== link) try { this.link.close(); } catch {}
+              this.link = link;
+              const fresh = !M.friend.gid;
+              M.friend.gid = id; M.friend.name = String(d.name || "Guest").slice(0, 24); persist();
+              this.advertise(); emit();
+              if (fresh) loop();
+            } else if (d.t === "act" && this.link === link && remote && S && S.toAct === 1 && d.no === S.no && d.ch && ["f", "x", "c", "r"].includes(d.ch.a)) {
+              const r = remote; remote = null; r.res(d.ch.a === "r" ? { a: "r", to: Math.max(0, Math.floor(+d.ch.to || 0)) } : { a: d.ch.a });
+            }
+          });
+          link.on("close", () => { if (this.link === link) { this.link = null; emit(); } });
+        });
+      } catch (e) { this.status = e.message || String(e); emit(); }
+    },
+    advertise() {
+      if (typeof FriendLobby === "undefined" || !M || !M.friend) return;
+      if (!M.friend.gid && M.friend.listed !== false && !M.closed) FriendLobby.offer({ code: M.friend.code, kind: "hu", size: 0, time: `${M.depth} bb deep`, name: M.friend.me || "", hostColor: 0, at: M.id });
+      else FriendLobby.withdraw(M.friend.code);
+    },
+    send() { if (this.role === "host" && this.link && this.link.open && M && M.friend) try { this.link.send(viewForGuest()); } catch {} },
+    end() { if (this.role === "host" && this.link && this.link.open) try { this.link.send({ t: "end" }); } catch {} if (typeof FriendLobby !== "undefined" && this.code) FriendLobby.withdraw(this.code); this.close(); },
+    // the friend's side
+    async join(code) {
+      if (this.role === "guest" && this.code === code && this.peer && !this.peer.destroyed) return;
+      this.close(); this.role = "guest"; this.code = code; this.status = "Connecting to the table…"; emit();
+      try {
+        await FriendPlay.lib();
+        const peer = this.peer = new window.Peer(undefined, FriendPlay.opts());
+        const dial = () => {
+          if (this.peer !== peer || peer.destroyed) return;
+          const link = Wire.dial(peer, this.PREFIX + code);
+          link.on("open", () => { this.link = link; this.status = ""; link.send({ t: "join", id: myId(), name: myName() }); emit(); });
+          link.on("data", d => guestData(code, d));
+          link.on("close", () => { if (this.link === link) this.link = null; if (this.peer === peer && this.code === code && !this.over) { this.status = "Lost the host: reconnecting…"; emit(); setTimeout(dial, 4000); } });
+        };
+        peer.on("open", dial);
+        peer.on("error", e => { if (this.peer !== peer) return; if (e.type === "peer-unavailable") { this.status = "The host's page isn't open. Retrying… (the match waits: come back any time)"; emit(); setTimeout(dial, 5000); } });
+        peer.on("disconnected", () => { if (!peer.destroyed) try { peer.reconnect(); } catch {} });
+      } catch (e) { this.status = e.message || String(e); emit(); }
+    },
+    act(ch) { if (this.link && this.link.open && S) this.link.send({ t: "act", no: S.no, ch }); },
+    leave() { this.close(); },
+    close() { if (this.link) try { this.link.close(); } catch {} if (this.peer) try { this.peer.destroy(); } catch {} this.link = this.peer = null; this.code = null; this.role = null; this.over = false; },
+  };
+  addEventListener("pagehide", () => { if (Net.link && Net.link.open) try { Net.link.close(); } catch {} });
+  // the friend's page: its own record of the match (keyed by the code), the table as the host sends it
+  function guestData(code, d) {
+    if (!d || typeof d !== "object") return;
+    if (d.t === "full") { Net.status = "Someone else is already playing this match."; Net.over = true; return emit(); }
+    if (d.t === "end") { Net.status = "The host ended the match."; Net.over = true; if (M) persist(() => { M.closed = true; }); S = null; waiting = null; return emit(); }
+    if (d.t !== "view" || Net.code !== code) return;
+    const st = load();
+    let m = st.matches.find(x => x.friend && x.friend.role === "guest" && x.friend.code === code);
+    if (!m) { m = { id: d.id, opp: "friend", friend: { code, role: "guest", name: d.host }, depth: d.depth, started: new Date().toISOString(), last: new Date().toISOString(), hands: [], closed: false, sittings: 1 }; st.matches.unshift(m); save(st); }
+    M = m; M.friend.name = d.host;
+    if (d.hand && !M.hands.some(x => x.no === d.hand.no)) { M.hands.push(d.hand); M.hands.sort((a, b) => a.no - b.no); M.last = new Date().toISOString(); persist(); }
+    S = d.S;
+    waiting = S && !S.done && S.toAct === 0 ? { res: ch => { waiting = null; Net.act(ch); emit(); } } : null;
+    emit();
+  }
+  function guestView(wrap, code) {
+    stopLoop(); if (Net.role === "host") Net.close();
+    if (MODE !== "guest" || Net.code !== code) { MODE = "guest"; S = null; waiting = null;
+      M = load().matches.find(x => x.friend && x.friend.role === "guest" && x.friend.code === code) || { id: 0, opp: "friend", friend: { code, role: "guest", name: "" }, depth: 100, hands: [], closed: false };
+      Net.join(code); }
+    const draw = () => { if (!wrap.isConnected) { listeners.delete(draw); return; } wrap.textContent = ""; wrap.append(table()); };
+    listeners.add(draw); draw();
+  }
+  // in-play matches against people, for the Play tab
+  const friendMatches = () => load().matches.filter(m => m.friend && !m.closed);
 
   // ---------------------------------------------------------------- stats
   function stats(hands) {
@@ -348,7 +485,6 @@ const HU = (() => {
   const SUIT = { s: "♠", h: "♥", d: "♦", c: "♣" };
   const cardEl = c => { const n = C.name(c); return h("span", { class: `pk-card pk-${n[1]}` }, [h("b", {}, n[0] === "T" ? "10" : n[0]), h("i", {}, SUIT[n[1]])]); };
   const backEl = () => h("span", { class: "pk-card pk-back" });
-  const nm = (m, s) => s === 0 ? "You" : oppOf(m.opp).name;
   const words = x => ({ sb: "post the small blind", bb: "post the big blind", f: "fold", x: "check", c: "call", b: "bet", r: "raise to" })[x[2]] + (["f", "x"].includes(x[2]) ? "" : ` ${x[3]}`);
   const theirs = w => w.replace(/^(post|fold|check|call|bet|raise)/, v => v + "s").replace(/^raises to/, "raises to");
 
@@ -363,7 +499,12 @@ const HU = (() => {
     if (sub === "m") return matchPage(wrap, +arg);
     if (sub === "players") return playersPage(wrap);
     const st = load();
-    const m2 = curMatch(st);
+    if (sub === "join" && arg) return guestView(wrap, arg);
+    if (MODE === "guest") { Net.leave(); MODE = "bot"; M = null; S = null; }
+    const m2 = sub === "f" ? st.matches.find(m => m.friend && m.friend.role === "host" && m.friend.code === arg && !m.closed) || null : curMatch(st);
+    if (sub === "f" && !m2) { wrap.append(h("p", {}, "That match is over or isn't on this browser."), h("a", { href: "#/play" }, "← Play")); return; }
+    MODE = m2 && m2.friend ? "host" : "bot";
+    if (MODE === "host") Net.open(m2.friend.code); else if (Net.code && Net.role === "host") Net.close();
     if (!m2 || !M || m2.id !== M.id) S = null;
     M = m2;
     if (M && S && (S.done || S.no !== M.hands.length + 1)) S = null;
@@ -397,6 +538,7 @@ const HU = (() => {
       h("div", { class: "meta-sub" }, "Opponent"), opps,
       h("label", { class: "row" }, ["Stacks ", dsel]),
       h("div", { class: "row" }, [h("button", { class: "primary", onclick: () => { newMatch(pick, depth); view(); } }, "Start the match"),
+        h("a", { href: "#/play" }, "Play a person (Play tab) →"),
         past.length ? h("a", { href: "#/hu/players" }, "Player history →") : ""]),
       past.length ? h("h3", {}, "Matches") : "",
       ...past.slice(0, 12).map(matchRow),
@@ -405,19 +547,24 @@ const HU = (() => {
   }
   function matchRow(m) {
     const hs = m.hands;
-    return h("a", { class: "hu-row", href: `#/hu/m/${m.id}` }, [h("b", {}, oppOf(m.opp).name), ` · ${m.depth} bb · ${new Date(m.started).toLocaleDateString()} · ${hs.length} hands · `,
+    const href = m.friend && !m.closed ? (m.friend.role === "host" ? `#/hu/f/${m.friend.code}` : `#/hu/join/${m.friend.code}`) : `#/hu/m/${m.id}`;
+    return h("a", { class: "hu-row", href }, [h("b", {}, oppName(m)), m.friend ? " (person)" : "", ` · ${m.depth} bb · ${new Date(m.started).toLocaleDateString()} · ${hs.length} hands · `,
       h("span", { class: net(hs) >= 0 ? "hu-up" : "hu-down" }, `${sign(net(hs) / BB)} bb`), hs.length >= 50 ? ` (${sign(per100(hs))} bb/100)` : "", m.closed ? " · closed" : " · in play"]);
   }
 
   const SEATS = [[50, 84], [50, 13]];
   function table() {
-    const opp = oppOf(M.opp), hs = M.hands, N = net(hs) / BB;
+    const opp = { name: oppName(M) }, hs = M.hands, N = net(hs) / BB;
+    if (M.friend && MODE !== "guest" && !M.friend.gid) return hostWaiting();
+    if (MODE === "guest" && !S) return h("div", { class: "sng-lobby" }, [h("h2", {}, "Heads-up match"), h("p", {}, Net.status || "Connecting…"), h("a", { href: "#/play" }, "← Play")]);
     const head = h("div", { class: "sng-head" }, [
       h("b", {}, `vs ${opp.name}`), ` · hand ${S ? S.no : hs.length + 1} · `,
       h("span", { class: N >= 0 ? "hu-up" : "hu-down" }, `${sign(N)} bb`), hs.length >= 20 ? ` · ${sign(per100(hs))} bb/100` : "",
+      M.friend ? h("span", { class: "sng-fast meta-sub" }, Net.status || (MODE === "host" ? (Net.link && Net.link.open ? "connected" : `${opp.name} is away: the match waits for them`) : "connected")) :
       h("label", { class: "sng-fast" }, [h("input", { type: "checkbox", ...(speed === "fast" ? { checked: "" } : {}), onchange: e => { speed = e.target.checked ? "fast" : "normal"; } }), " Fast"]),
+      M.friend && MODE === "host" ? h("button", { class: "sng-size", onclick: () => { try { navigator.clipboard.writeText(Net.url(M.friend.code, "join")); } catch {} } }, "Copy link") : "",
       h("a", { href: `#/hu/m/${M.id}` }, "Stats & hands"),
-      h("button", { class: "sng-size", onclick: () => { if (!confirm(`Close this match against ${opp.name} after ${hs.length} hands? It stays in your history; a closed match can't be played on.`)) return; const m = M; persist(() => { m.closed = true; m.mid = null; }); stopLoop(); M = null; S = null; location.hash = `#/hu/m/${m.id}`; } }, "End match"),
+      h("button", { class: "sng-size", onclick: () => { if (!confirm(`Close this match against ${opp.name} after ${hs.length} hands? It stays in your history; a closed match can't be played on.`)) return; const m = M; persist(() => { m.closed = true; m.mid = null; }); if (m.friend) Net.end(); stopLoop(); M = null; S = null; location.hash = `#/hu/m/${m.id}`; } }, "End match"),
     ]);
     const felt = h("div", { class: "sng-table hu-table" });
     if (S) for (const s of [0, 1]) {
@@ -440,11 +587,13 @@ const HU = (() => {
       h("div", { class: "sng-pot" }, S ? `Pot ${pot(S)}` : ""),
       res ? h("div", { class: "sng-result" }, res) : "",
     ]));
+    const turnNote = M.friend && S && !S.done && S.toAct === 1 ? h("div", { class: "meta-sub" }, `${opp.name} to act…`) : "";
     const log = S ? S.actions.filter(x => x[2] !== "sb" && x[2] !== "bb").slice(-6).map(x => h("div", {}, x[1] === 0 ? `You ${words(x)}` : `${opp.name} ${theirs(words(x))}`)) : [];
-    return h("div", {}, [head, felt, controls(), h("div", { class: "sng-log meta-sub" }, log), saveErr ? h("p", { class: "hu-warn" }, saveErr) : ""]);
+    return h("div", {}, [head, felt, controls(), turnNote, h("div", { class: "sng-log meta-sub" }, log), saveErr ? h("p", { class: "hu-warn" }, saveErr) : ""]);
   }
   function controls() {
     if (waiting && waiting.next) return h("div", { class: "sng-ctrl" }, [h("button", { class: "primary", onclick: () => waiting && waiting.next && waiting.next() }, "Next hand"), h("small", { class: "sng-hint" }, "Space")]);
+    if (MODE === "guest" && S && S.done) return h("div", { class: "sng-ctrl" }, [h("small", { class: "sng-hint" }, "Next hand in a moment…")]);
     if (!waiting || !waiting.res || !S || S.toAct !== 0) return h("div", { class: "sng-ctrl" });
     const L = legal(S), go = ch => { const w = waiting; if (w && w.res) w.res(ch); };
     const hint = h("small", { class: "sng-hint" }, `${L.minTo}–${L.maxTo}`);
@@ -470,7 +619,7 @@ const HU = (() => {
   }
   // keys, for a long session: F fold, C check or call, R bet or raise the amount in the box, Space the next hand
   document.addEventListener("keydown", e => {
-    if (location.hash !== "#/hu" || !M || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!/^#\/hu(\/f\/|\/join\/|$)/.test(location.hash) || !M || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target && /TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const inBox = e.target && e.target.tagName === "INPUT" && e.target.type === "number";
     if (waiting && waiting.next && (e.key === " " || e.key === "Enter")) { e.preventDefault(); waiting.next(); return; }
@@ -507,7 +656,7 @@ const HU = (() => {
       ...rows.map(([l, f]) => h("tr", {}, [h("td", {}, l), h("td", {}, f(y)), h("td", {}, f(t))]))]);
   }
   function handText(m, hd) {
-    const opp = oppOf(m.opp).name, who = s => s === 0 ? "You" : opp, out = [];
+    const opp = oppName(m), who = s => s === 0 ? "You" : opp, out = [];
     out.push(`Hand ${hd.no} · blinds ${SB}/${BB} · ${m.depth * BB} each · button: ${who(hd.b)}`);
     out.push(`You: ${C.name(hd.d[0])} ${C.name(hd.d[1])}`);
     let st = 0;
@@ -515,21 +664,21 @@ const HU = (() => {
       if (x[0] !== st) { st = x[0]; out.push(`*** ${STREETS[st].toUpperCase()} *** ${hd.d.slice(4, 4 + st + 2).map(C.name).join(" ")}`); }
       out.push(`${who(x[1])}: ${x[1] === 0 ? words(x) : theirs(words(x))}`);
     }
-    if (hd.sd) { out.push(`${opp} shows ${C.name(hd.d[2])} ${C.name(hd.d[3])}`); out.push(`Board: ${hd.d.slice(4, 9).map(C.name).join(" ")}`); }
+    if (hd.sd && hd.d[2] >= 0) { out.push(`${opp} shows ${C.name(hd.d[2])} ${C.name(hd.d[3])}`); out.push(`Board: ${hd.d.slice(4, 9).map(C.name).join(" ")}`); }
     out.push(`Result: ${sign(hd.net / BB)} bb` + (hd.ev != null ? ` (all-in adjusted ${sign(hd.ev / BB)} bb)` : ""));
     return out.join("\n");
   }
   function matchPage(wrap, id) {
     const st = load(), m = st.matches.find(x => x.id === id);
     if (!m) { wrap.append(h("p", {}, "No such match."), h("a", { href: "#/hu" }, "← Heads-up")); return; }
-    const opp = oppOf(m.opp).name, hs = m.hands;
+    const opp = oppName(m), hs = m.hands;
     let filter = "all", shown = 50;
     const list = h("div", { class: "hu-hands" });
     const pick = () => hs.filter(hd => filter === "all" || (filter === "sd" ? hd.sd : filter === "big" ? Math.abs(hd.net) >= 20 * BB : filter === "allin" ? hd.ev != null : filter === "lost" ? hd.net < 0 : true)).slice().reverse();
     const fill = () => {
       list.textContent = ""; const sel = pick();
       for (const hd of sel.slice(0, shown)) {
-        const d = h("details", { class: "sng-t" }, [h("summary", {}, [`#${hd.no} · `, ...hd.d.slice(0, 2).map(cardEl), hd.sd ? h("span", { class: "hu-vs" }, [" vs ", ...hd.d.slice(2, 4).map(cardEl)]) : "", " ", h("span", { class: hd.net >= 0 ? "hu-up" : "hu-down" }, `${sign(hd.net / BB)} bb`)])]);
+        const d = h("details", { class: "sng-t" }, [h("summary", {}, [`#${hd.no} · `, ...hd.d.slice(0, 2).map(cardEl), hd.sd && hd.d[2] >= 0 ? h("span", { class: "hu-vs" }, [" vs ", ...hd.d.slice(2, 4).map(cardEl)]) : "", " ", h("span", { class: hd.net >= 0 ? "hu-up" : "hu-down" }, `${sign(hd.net / BB)} bb`)])]);
         d.addEventListener("toggle", () => { if (d.open && d.childElementCount === 1) d.append(h("pre", {}, handText(m, hd))); });
         list.append(d);
       }
@@ -560,8 +709,9 @@ const HU = (() => {
   function playersPage(wrap) {
     const st = load();
     wrap.append(h("div", { class: "sng-hist" }, [h("h2", {}, "Player history"), h("p", { class: "meta-sub" }, "Your record against each opponent across all your matches, and how each of you has played."), h("a", { href: "#/hu" }, "← Heads-up")]));
-    for (const o of OPPS) {
-      const ms = st.matches.filter(m => m.opp === o.id), hs = ms.flatMap(m => m.hands);
+    const keys = [...new Set(st.matches.map(oppKey))];
+    for (const k of keys) {
+      const ms = st.matches.filter(m => oppKey(m) === k), hs = ms.flatMap(m => m.hands), o = { name: oppName(ms[0]) + (ms[0].friend ? " (person)" : "") };
       if (!hs.length) continue;
       const N = net(hs) / BB;
       wrap.append(h("section", { class: "hu-player" }, [
@@ -574,6 +724,6 @@ const HU = (() => {
     if (!st.matches.some(m => m.hands.length)) wrap.append(h("p", {}, "No hands played yet."));
   }
 
-  return { view, _state: () => ({ M, S, R, waiting }), _speed: v => { speed = v; }, _engine: { deal, act, legal, replay, allinEv, stats, tendencies, madeOn, botAct, yourRange, OPPS } };
+  return { view, hostFriend, friendMatches, oppName, _state: () => ({ M, S, R, waiting }), _speed: v => { speed = v; }, _engine: { deal, act, legal, replay, allinEv, stats, tendencies, madeOn, botAct, yourRange, OPPS } };
 })();
 if (typeof module !== "undefined") module.exports = HU;
