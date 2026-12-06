@@ -1724,3 +1724,28 @@ body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; 
 }
 .sng-link { flex: 1; min-width: 220px; font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: #1d1a16; }
 .sng-clock { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 8px; background: #e8590c; color: #fff; font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* heads-up match (hu.js) */
+.hu .hu-table { height: 400px; }
+.hu-opps { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.hu-opp { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; }
+.hu-opp small { opacity: .7; font-weight: 400; }
+.hu-opp.on { outline: 2px solid var(--accent); }
+.hu-row { display: block; padding: 6px 0; border-bottom: 1px solid rgba(127,127,127,.2); color: inherit; text-decoration: none; }
+.hu-up { color: #2e9d55; font-weight: 700; } .hu-down { color: #d64545; font-weight: 700; }
+.hu-warn { color: #d64545; }
+.hu-score { font-size: 20px; }
+.hu-graph { width: 100%; max-width: 720px; height: auto; display: block; background: var(--card); border-radius: 8px; }
+.hu-graph .hu-zero { stroke: rgba(127,127,127,.5); stroke-dasharray: 4 4; }
+.hu-graph path { fill: none; stroke-width: 2; }
+.hu-graph .hu-net { stroke: #2e9d55; } .hu-graph .hu-ev { stroke: #e0a030; opacity: .8; }
+.hu-legend { display: flex; gap: 16px; margin: 4px 0 8px; }
+.hu-k-net::before, .hu-k-ev::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: #2e9d55; }
+.hu-k-ev::before { background: #e0a030; }
+.hu-stats { border-collapse: collapse; font-size: 14px; margin: 4px 0 12px; }
+.hu-stats th, .hu-stats td { padding: 4px 12px; text-align: right; border-bottom: 1px solid rgba(127,127,127,.2); font-variant-numeric: tabular-nums; }
+.hu-stats td:first-child, .hu-stats th:first-child { text-align: left; }
+.hu-hands summary .pk-card, .hu-vs .pk-card { width: 26px; height: 36px; vertical-align: middle; }
+.hu-hands summary .pk-card b { font-size: 13px; } .hu-hands summary .pk-card i { font-size: 12px; }
+.hu-player { margin: 18px 0; }
+@media (max-width: 700px) { .hu .hu-table { height: 320px; } }
