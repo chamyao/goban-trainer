@@ -508,10 +508,16 @@ const HU = (() => {
     if (!m2 || !M || m2.id !== M.id) S = null;
     M = m2;
     if (M && S && (S.done || S.no !== M.hands.length + 1)) S = null;
+    let turnSeen = null;
     const draw = () => {
       if (!wrap.isConnected) { listeners.delete(draw); return; }
       wrap.textContent = "";
       wrap.append(M ? table() : lobby());
+      // phones: on your turn, bring the table up under the top of the screen so the controls bar doesn't cover it
+      if (waiting && waiting.res && waiting !== turnSeen && matchMedia("(max-width: 700px)").matches) {
+        turnSeen = waiting; const tb = wrap.querySelector(".sng-table");
+        if (tb && (t => t > 8 || t < 0)(tb.getBoundingClientRect().top)) tb.scrollIntoView({ block: "start" });
+      }
     };
     listeners.add(draw); draw();
     if (M) { if (seen !== M.id) { seen = M.id; persist(() => { M.sittings = (M.sittings || 0) + (M.hands.length ? 1 : 0); }); } loop(); }
