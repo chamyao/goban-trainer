@@ -431,8 +431,17 @@ const HU = (() => {
     if (MODE !== "guest" || Net.code !== code) { MODE = "guest"; S = null; waiting = null;
       M = load().matches.find(x => x.friend && x.friend.role === "guest" && x.friend.code === code) || { id: 0, opp: "friend", friend: { code, role: "guest", name: "" }, depth: 100, hands: [], closed: false };
       Net.join(code); }
-    const draw = () => { if (!wrap.isConnected) { listeners.delete(draw); return; } wrap.textContent = ""; wrap.append(table()); };
+    let turnSeen = null;
+    const draw = () => { if (!wrap.isConnected) { listeners.delete(draw); return; } wrap.textContent = ""; wrap.append(table()); turnSeen = bringUp(wrap, turnSeen); };
     listeners.add(draw); draw();
+  }
+  // phones: on your turn, bring the table up under the top of the screen so the controls bar doesn't cover it
+  // (once a decision; returns the decision now seen)
+  function bringUp(wrap, seen) {
+    if (!waiting || !waiting.res || waiting === seen || !matchMedia("(max-width: 700px)").matches) return seen;
+    const tb = wrap.querySelector(".sng-table");
+    if (tb && (t => t > 8 || t < 0)(tb.getBoundingClientRect().top)) tb.scrollIntoView({ block: "start" });
+    return waiting;
   }
   // in-play matches against people, for the Play tab
   const friendMatches = () => load().matches.filter(m => m.friend && !m.closed);
@@ -513,11 +522,7 @@ const HU = (() => {
       if (!wrap.isConnected) { listeners.delete(draw); return; }
       wrap.textContent = "";
       wrap.append(M ? table() : lobby());
-      // phones: on your turn, bring the table up under the top of the screen so the controls bar doesn't cover it
-      if (waiting && waiting.res && waiting !== turnSeen && matchMedia("(max-width: 700px)").matches) {
-        turnSeen = waiting; const tb = wrap.querySelector(".sng-table");
-        if (tb && (t => t > 8 || t < 0)(tb.getBoundingClientRect().top)) tb.scrollIntoView({ block: "start" });
-      }
+      turnSeen = bringUp(wrap, turnSeen);
     };
     listeners.add(draw); draw();
     if (M) { if (seen !== M.id) { seen = M.id; persist(() => { M.sittings = (M.sittings || 0) + (M.hands.length ? 1 : 0); }); } loop(); }
