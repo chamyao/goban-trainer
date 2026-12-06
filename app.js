@@ -1704,7 +1704,11 @@ const Review = {
   titleFor() {
     const m = this.game.meta;
     const who = `${m.black || "Black"} vs ${m.white || "White"}`;
-    return m.result ? `${who} · ${m.result}` : `${who} · ${this.game.n} moves`;
+    if (m.result) return `${who} · ${m.result}`;
+    if (this.game.n) return `${who} · ${this.game.n} moves`;
+    let k = 0;   // an explored board: count the first line
+    for (let n = this.mainNodes[0]; n && n.children && n.children[0]; n = n.children[0]) k++;
+    return `Explored board · ${k} moves`;
   },
 
   loadHistory() {
@@ -1784,7 +1788,7 @@ const Review = {
   applyState(raw) {
     if (!raw || !raw.sgf) return false;
     try {
-      this.load(raw.sgf);
+      this.load(raw.sgf, true);   // an explored board saves an empty main line; its moves are in the tree
       this.currentId = raw.id || this.newId();
       if (raw.tree) {
         const root = this.mainNodes[0];
