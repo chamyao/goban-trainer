@@ -1553,7 +1553,7 @@ function parseSgf(text) {
   return nodes;
 }
 
-function gameFromSgf(text) {
+function gameFromSgf(text, allowEmpty) {
   const nodes = parseSgf(text);
   if (!nodes.length) throw new Error("empty SGF");
   const head = nodes[0];
@@ -1576,7 +1576,7 @@ function gameFromSgf(text) {
         moves.push(pass ? { color, pass: true } : { color, c: v.charCodeAt(0) - 97, r: v.charCodeAt(1) - 97 });
       }
   }
-  if (!moves.length) throw new Error("no moves found");
+  if (!moves.length && !allowEmpty) throw new Error("no moves found");   // (a blank board on purpose: "Explore a board")
 
   // What KataGo's komi input actually is under territory scoring (Japanese, the
   // rules we always evaluate with): komi plus (black minus white) stones on the
@@ -1638,8 +1638,8 @@ const Review = {
     return run;
   },
 
-  load(text) {
-    this.game = gameFromSgf(text);
+  load(text, allowEmpty) {
+    this.game = gameFromSgf(text, allowEmpty);
     this.sgfText = text;
     this.analyses = new Array(this.game.n + 1);
     this.losses = new Array(this.game.n);   // win rate (percentage points) lost by move k, from a search of the position before it
@@ -4341,7 +4341,9 @@ function viewReview() {
       h("div", { class: "row" }, [
         h("button", { class: "primary", onclick: () => tryLoad(ta.value) }, "Load SGF"),
         h("button", { onclick: () => viewRecord() }, "Record a game"),
-        h("button", { onclick: () => viewExplore() }, "Explore a board"),
+        // a blank board in the Review itself (apo110: "explore a board should just direct to a blank review board
+        // instead"): stones go down as moves, branches and the engine as in any game
+        h("button", { onclick: () => { Review.giveBack(); Review.load("(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5])", true); Review.currentId = Review.newId(); Review.saveState(); if (location.hash === "#/review") route(); else location.hash = "#/review"; } }, "Explore a board"),
         (() => { const l = h("label", { class: "file" }, "Choose file…");
                  l.append(file); l.addEventListener("click", () => file.click()); return l; })(),
         err,
@@ -5994,6 +5996,12 @@ async function route() {
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target && /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  // a Baduk Society game's history by the arrows (apo110: "arrow keys to navigaet through move history"): back and
+  // forward a move, Home the first, End back to live
+  if (location.hash.startsWith("#/town/play") && typeof TownPlay !== "undefined" && TownPlay.game && TownPlay.game.S.moves.length) {
+    const d = { ArrowLeft: -1, ArrowRight: 1, Home: -Infinity, End: Infinity }[e.key];
+    if (d !== undefined) { e.preventDefault(); TownPlay.step(d); return; }
+  }
   if (window.__joseki && location.hash.startsWith("#/joseki") && window.__joseki.key(e.key)) { e.preventDefault(); return; }
   if (window.__turning && /^#\/(turning|keymoves)/.test(location.hash) && !/\/all$/.test(location.hash) && /^Arrow(Left|Right)$/.test(e.key)) {
     e.preventDefault(); window.__turning.step(e.key === "ArrowLeft" ? -1 : 1); return;
@@ -6007,7 +6015,11 @@ document.addEventListener("keydown", e => {
     else if (e.key === "ArrowUp") Review.sibling(-1);
     else if (e.key === "ArrowDown") Review.sibling(1);
     else if (e.key === "Home") Review.jump(0);
-    else if (e.key === "End") Review.jump(Review.game.n);
+    else if (e.key === "End") {
+      // (the end of the line on screen: a board explored from empty, or a variation, has no main line to jump to)
+      if (Review.node.main !== undefined && Review.game.n) Review.jump(Review.game.n);
+      else { let n = Review.node; while (n.children.length) n = n.children[0]; Review.setNode(n); }
+    }
     else if (e.key === "j") Review.judge();
     else if (e.key === "e") Review.setNode(Review.mainAncestor());
     else if (e.key === "m") Review.engineMove();
