@@ -1,0 +1,83 @@
+--- 1280x800 (1280px), against Vex
+ok   the Poker shelf: #/poker ☆Poker · postflopheads-up 100bb hands played from  | #/sng ☆Poker · Sit & Goa 6-max turbo tournament against  | #/hu ☆Poker · Heads-upa long-form match against one opp
+ok   the "~hu" card opens #/hu
+ok   the lobby: "Heads-up match"; opponents Mika, Vex, Old Tom, Sunny, Dara; stacks 50 big blinds / 100 big blinds / 200 big blinds
+ok   a size button after a bad amount: "at least 200" (bad) → 300, hint "200–10000", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 100" (bad) → 200, hint "100–9900", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 260" (bad) → 590, hint "260–9900", no longer bad, 0 page errors
+ok   hand 1 (call, you on the button): showdown; pot 460, you +230; stacks 10230,9770 (sum 20000); "You win 460 with two pair · +2.3 bb"; their cards shown: 2
+ok   hand 2 (fold, you in the big blind): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Vex wins 200 · −1 bb"
+ok   hand 3 (allin, you on the button): all-in (pre), showdown; pot 20000, you +10000; stacks 20000,0 (sum 20000); "You win 20000 with a straight · +100 bb"; their cards shown: 2
+ok   a reload between hands: 3 hands kept, hand 4 dealt next
+ok   hand 4 (raise, you in the big blind): they fold; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 · +2.5 bb"
+ok   hand 5 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Vex wins 100 · −0.5 bb"
+ok   hand 6 (mix, you in the big blind): they fold; pot 100, you +50; stacks 10050,9950 (sum 20000); "You win 100 · +0.5 bb"
+ok   a reload in the middle of hand 7 (street 0): the same hand, cards, board and stacks, your turn again (hand 7, 2 actions, stacks 9950,9900)
+ok     and the stacks on screen (9950,9900) are the hand's
+ok   hand 7 (call, you on the button): showdown; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 with two pair · +1 bb"; their cards shown: 2
+ok   hand 8 (raise, you in the big blind): they fold; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 · +2.5 bb"
+ok   hand 9 (allin, you on the button): all-in (pre), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Vex wins 20000 with a pair · −100 bb"; their cards shown: 2
+ok   hand 10 (mix, you in the big blind): all-in (river), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Vex wins 20000 with a pair · −100 bb"; their cards shown: 2
+ok   hand 11 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Vex wins 100 · −0.5 bb"
+ok   hand 12 (mix, you in the big blind): they fold; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 · +2.5 bb"
+ok   hand 13 (call, you on the button): showdown; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 with two pair · +1 bb"; their cards shown: 2
+ok   hand 14 (raise, you in the big blind): they fold; pot 2500, you +1250; stacks 11250,8750 (sum 20000); "You win 2500 · +12.5 bb"
+ok   hand 15 (allin, you on the button): all-in (pre), showdown; pot 20000, you +0; stacks 10000,10000 (sum 20000); "Split pot with a pair"; their cards shown: 2
+ok   hand 16 (mix, you in the big blind): showdown; pot 1940, you -970; stacks 9030,10970 (sum 20000); "Vex wins 1940 with a pair · −9.7 bb"; their cards shown: 2
+ok   played: 8 showdowns, you folded 3, they folded 5, you went all-in 3 times; 4 hands all-in and called (4 to a showdown); mid-hand reload done
+ok   your turn: nothing wider than the screen
+ok   every turn (35): board, pot and both seats on screen above the controls
+ok   no control's text clipped
+ok   the key hints: 3 of 3 shown (desktop: shown)
+ok   #/hu/m/<id>: "You vs Vex", "−86.9 bb · −543.1 bb/100 · all-in adjusted −144.1 bb", 10 stat rows, 16 hands listed (16 kept), graph drawn
+NOTE a hand opened: #16 · 5 ♠ 6 ♦ vs 3 ♠ 3 ♦ −9.7 bb Hand 16 · blinds 50/100 · 10000 each · button: Vex You: 5s 6d Vex: posts the small blind 50 You: post the big blind 100 Vex: raises to 250 You: call 250 *** FLOP *** 9c Ks Ac You: bet 170
+ok   #/hu/players: Vex 1 match · 16 hands · −86.9 bb · −543.1 bb/100 You Vex Hands 16 16 VPIP 75% 63% PFR 50% 44% 3-bet 71% 0% Fold to 3-bet – 60% C-bet (flop)
+ok   back at #/hu: the same match goes on (16 hands, hand 17)
+ok   #/sng: the lobby (Start a tournament)
+ok   a Sit & Go starts and comes to your turn
+ok   the Sit & Go's controls: Fold | Call 20 | 2.2bb | 3bb | Raise to | All-in 1500; key hints 0/0 shown; clipped: none
+ok   #/poker opens
+ok   no page errors ()
+--- iPhone 13 (390px), against Vex
+ok   the Poker shelf: #/poker ☆Poker · postflopheads-up 100bb hands played from  | #/sng ☆Poker · Sit & Goa 6-max turbo tournament against  | #/hu ☆Poker · Heads-upa long-form match against one opp
+ok   the "~hu" card opens #/hu
+ok   the lobby: "Heads-up match"; opponents Mika, Vex, Old Tom, Sunny, Dara; stacks 50 big blinds / 100 big blinds / 200 big blinds
+NOTE (right after tapping Fast in the header, which scrolled the page: hand 1 street 0: board 454–518, pot 524–546, your seat 587–639)
+ok   a size button after a bad amount: "at least 400" (bad) → 1000, hint "400–10000", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 100" (bad) → 500, hint "100–9750", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 340" (bad) → 1010, hint "340–9750", no longer bad, 0 page errors
+ok   hand 1 (call, you in the big blind): showdown; pot 840, you -420; stacks 9580,10420 (sum 20000); "Vex wins 840 with a pair · −4.2 bb"; their cards shown: 2
+ok   hand 2 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Vex wins 100 · −0.5 bb"
+ok   hand 3 (allin, you in the big blind): all-in (pre), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Vex wins 20000 with a pair · −100 bb"; their cards shown: 2
+ok   a reload between hands: 3 hands kept, hand 4 dealt next
+NOTE (right after tapping Fast in the header, which scrolled the page: hand 4 street 0: board 457–521, pot 527–550, your seat 590–642)
+ok   a reload in the middle of hand 4 (street 1): the same hand, cards, board and stacks, your turn again (hand 4, 5 actions, stacks 9800,9540)
+ok     and the stacks on screen (9800,9540) are the hand's
+ok   hand 4 (raise, you on the button): they fold; pot 13120, you +6560; stacks 16560,3440 (sum 20000); "You win 13120 · +65.6 bb"
+ok   hand 5 (fold, you in the big blind): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Vex wins 200 · −1 bb"
+ok   hand 6 (mix, you on the button): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Vex wins 200 · −1 bb"
+ok   hand 7 (call, you in the big blind): showdown; pot 2100, you -1050; stacks 8950,11050 (sum 20000); "Vex wins 2100 with a pair · −10.5 bb"; their cards shown: 2
+ok   hand 8 (raise, you on the button): they fold; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 · +1 bb"
+ok   hand 9 (allin, you in the big blind): they fold; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 · +2.5 bb"
+ok   hand 10 (mix, you on the button): showdown; pot 2200, you -1100; stacks 8900,11100 (sum 20000); "Vex wins 2200 with high card · −11 bb"; their cards shown: 2
+ok   hand 11 (fold, you in the big blind): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Vex wins 200 · −1 bb"
+ok   hand 12 (mix, you on the button): showdown; pot 9700, you -4850; stacks 5150,14850 (sum 20000); "Vex wins 9700 with two pair · −48.5 bb"; their cards shown: 2
+ok   hand 13 (call, you in the big blind): showdown; pot 1760, you -880; stacks 9120,10880 (sum 20000); "Vex wins 1760 with two pair · −8.8 bb"; their cards shown: 2
+ok   hand 14 (raise, you on the button): they fold; pot 400, you +200; stacks 10200,9800 (sum 20000); "You win 400 · +2 bb"
+ok   hand 15 (allin, you in the big blind): all-in (pre), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Vex wins 20000 with three of a kind · −100 bb"; their cards shown: 2
+ok   hand 16 (mix, you on the button): showdown; pot 3860, you +1930; stacks 11930,8070 (sum 20000); "You win 3860 with a pair · +19.3 bb"; their cards shown: 2
+ok   played: 8 showdowns, you folded 4, they folded 4, you went all-in 3 times; 2 hands all-in and called (2 to a showdown); mid-hand reload done
+ok   your turn: nothing wider than the screen
+ok   every turn (48): board, pot and both seats on screen above the controls
+ok   no control's text clipped
+ok   the key hints: 0 of 3 shown (touch: hidden)
+ok   #/hu/m/<id>: "You vs Vex", "−196.1 bb · −1225.6 bb/100 · all-in adjusted −75.7 bb", 10 stat rows, 16 hands listed (16 kept), graph drawn
+NOTE a hand opened: #16 · A ♠ 10 ♦ vs 10 ♠ K ♥ +19.3 bb Hand 16 · blinds 50/100 · 10000 each · button: You You: As Td You: post the small blind 50 Vex: posts the big blind 100 You: raise to 200 Vex: raises to 700 You: call 700 *** FLOP *** 
+ok   #/hu/players: Vex 1 match · 16 hands · −196.1 bb · −1225.6 bb/100 You Vex Hands 16 16 VPIP 81% 75% PFR 44% 63% 3-bet 38% 25% Fold to 3-bet 0% 33% C-bet (f
+ok   back at #/hu: the same match goes on (16 hands, hand 17)
+ok   #/sng: the lobby (Start a tournament)
+ok   a Sit & Go starts and comes to your turn
+ok   the Sit & Go's controls: Fold | Call 20 | 2.2bb | 3bb | Raise to | All-in 1500; key hints 0/0 shown; clipped: none
+ok   #/poker opens
+ok   no page errors ()
+hu-look: all ok

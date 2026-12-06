@@ -16,6 +16,7 @@ const note = w => console.log('NOTE ' + w);
 
 async function run(b, size, oppName) {
   const m = size.match(/^(\d+)x(\d+)$/), opts = m ? { viewport: { width: +m[1], height: +m[2] } } : { ...devices[size] }, touch = !!opts.hasTouch;
+  let afterFast = false;
   const ctx = await b.newContext({ ...opts, serviceWorkers: 'block' }), p = await ctx.newPage(), tag = size.replace(/\s+/g, '').toLowerCase();
   p.setDefaultTimeout(15000);
   const ev0 = p.evaluate.bind(p); p.evaluate = async (...x) => { for (let t = 0; ; t++) try { return await ev0(...x); } catch (e) { if (t < 6 && /context was destroyed|navigation|HU is not defined/i.test(e.message)) { await p.waitForTimeout(800); continue; } throw e; } };
@@ -46,7 +47,7 @@ async function run(b, size, oppName) {
   await tap(p.locator('.hu-opp', { hasText: oppName }).first());
   await tap(p.locator('.hu button.primary', { hasText: 'Start the match' }));
   await p.waitForTimeout(800);
-  await tap(p.locator('.hu .sng-fast input'));   // (the Fast box, for the bot's pace)
+  await tap(p.locator('.hu .sng-fast input')); afterFast = true;   // (the Fast box, for the bot's pace; tapping it scrolls the header into view)
 
   const Q = () => p.evaluate(() => { if (typeof HU === 'undefined') return null; const { M, S, waiting } = HU._state(); if (!M) return { noMatch: true };
     return { id: M.id, depth: M.depth, kept: M.hands.length, last: M.hands[M.hands.length - 1] || null, mine: !!(waiting && waiting.res && S && S.toAct === 0), next: !!(waiting && waiting.next),
@@ -54,6 +55,7 @@ async function run(b, size, oppName) {
   const waitQ = async (f, ms = 30000) => { const t0 = Date.now(); let q = await Q(); while (!(q && f(q)) && Date.now() - t0 < ms) { await p.waitForTimeout(100); q = await Q(); } return q; };
   const btn = re => p.locator('.hu .sng-ctrl button', { hasText: re }).first();
   const tally = { shove: 0, sd: 0, iFold: 0, theyFold: 0, allin: 0, allinSd: 0, mid: false, between: false };
+  let turns = 0, coverBad = [], clipBad = [], kbdSeen = 0, kbdAll = 0, sizeTests = 0;
   let shotMine = false, shotRes = false, wideMine = true;
 
   for (let k = 0; k < HANDS; k++) {
@@ -64,6 +66,17 @@ async function run(b, size, oppName) {
     while (guard++ < 40) {
       q = await waitQ(q => q.mine || (q.S && q.S.done) || q.next || q.kept >= no, 30000);
       if (!q.mine) break;
+      { const c = await p.evaluate(() => { const ctrl = document.querySelector('.hu .sng-ctrl'); if (!ctrl) return null; const cb = ctrl.getBoundingClientRect(), out = [];
+          for (const [n, sel] of [['board', '.hu .sng-board'], ['pot', '.hu .sng-pot'], ['your seat', '.hu .sng-seat.me'], ['their seat', '.hu .sng-seat:not(.me)']]) { const e = document.querySelector(sel); if (!e) continue; const b = e.getBoundingClientRect(); if (n === 'board' && !b.height) continue; if (b.top < -1 || b.bottom > cb.top + 1) out.push(`${n} ${Math.round(b.top)}–${Math.round(b.bottom)}`); }
+          const kbd = [...ctrl.querySelectorAll('kbd')].map(k => getComputedStyle(k).display !== 'none').filter(Boolean).length, clip = [...ctrl.querySelectorAll('button')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent);
+          return { out, bar: Math.round(cb.top), y: Math.round(scrollY), kbd, kbdAll: ctrl.querySelectorAll('kbd').length, clip }; });
+        if (c) { turns++; if (c.out.length && afterFast) note(`(right after tapping Fast in the header, which scrolled the page: hand ${q.S.no} street ${q.S.street}: ${c.out.join(', ')})`); else if (c.out.length) coverBad.push(`hand ${q.S.no} street ${q.S.street} (scroll ${c.y}, bar at ${c.y >= 0 ? c.bar : '?'}): ${c.out.join(', ')}`); if (c.clip.length) clipBad.push(c.clip.join('/')); afterFast = false; kbdSeen = Math.max(kbdSeen, c.kbd); kbdAll = Math.max(kbdAll, c.kbdAll); }
+        const sz = p.locator('.hu .sng-raise .sng-size');
+        if (sizeTests < 3 && await sz.count()) { sizeTests++; const amt = p.locator('.hu .sng-amt'); await amt.fill('1'); await p.waitForTimeout(100);
+          const bad0 = await p.evaluate(() => ({ bad: document.querySelector('.hu .sng-amt').classList.contains('bad'), hint: document.querySelector('.hu .sng-hint').textContent }));
+          const e0 = errs.length; await tap(sz.last()); await p.waitForTimeout(150);
+          const aft = await p.evaluate(() => ({ v: document.querySelector('.hu .sng-amt').value, bad: document.querySelector('.hu .sng-amt').classList.contains('bad'), hint: document.querySelector('.hu .sng-hint').textContent }));
+          check(bad0.bad && !aft.bad && errs.length === e0 && /^\d+–\d+$/.test(aft.hint), `a size button after a bad amount: "${bad0.hint}" (bad) → ${aft.v}, hint "${aft.hint}", ${aft.bad ? 'still bad' : 'no longer bad'}, ${errs.length - e0} page errors`); } }
       if (!shotMine && q.S.street >= 1) { shotMine = true; await p.screenshot({ path: `${OUT}/${tag}-turn.png` }); wideMine = await wide('your turn'); }
       // a reload in the middle of a hand (once, on the flop or later; from hand 6 preflop too)
       if (!tally.mid && (q.S.street >= 1 || k >= 6) && k >= 3) {
@@ -74,7 +87,7 @@ async function run(b, size, oppName) {
           `a reload in the middle of hand ${no} (street ${q.S.street}): the same hand, cards, board and stacks, your turn again (${r.S ? `hand ${r.S.no}, ${r.S.acts} actions, stacks ${r.S.stack}` : 'no hand'})`);
         const shown = await p.evaluate(() => [...document.querySelectorAll('.hu .sng-stack')].map(e => +e.textContent));
         check(shown.join() === r.S.stack.join(), `  and the stacks on screen (${shown}) are the hand's`);
-        if (!(await p.evaluate(() => document.querySelector('.hu .sng-fast input').checked))) await tap(p.locator('.hu .sng-fast input'));
+        if (!(await p.evaluate(() => document.querySelector('.hu .sng-fast input').checked))) { await tap(p.locator('.hu .sng-fast input')); afterFast = true; }
         q = r;
       }
       const has = async re => (await btn(re).count()) > 0;
@@ -105,7 +118,7 @@ async function run(b, size, oppName) {
       const r = await waitQ(r => r.S && !r.S.done, 15000);
       tally.between = true;
       check(r.kept === no && r.S.no === no + 1, `a reload between hands: ${r.kept} hands kept, hand ${r.S && r.S.no} dealt next`);
-      if (!(await p.evaluate(() => document.querySelector('.hu .sng-fast input').checked))) await tap(p.locator('.hu .sng-fast input'));
+      if (!(await p.evaluate(() => document.querySelector('.hu .sng-fast input').checked))) { await tap(p.locator('.hu .sng-fast input')); afterFast = true; }
     } else {
       // the next hand: its button (or its own time)
       const nb = btn(/^Next hand/); if (await nb.count()) await tap(nb).catch(() => {});
@@ -114,6 +127,9 @@ async function run(b, size, oppName) {
   check(tally.sd > 0 && tally.iFold > 0 && tally.shove > 0, `played: ${tally.sd} showdowns, you folded ${tally.iFold}, they folded ${tally.theyFold}, you went all-in ${tally.shove} times; ${tally.allin} hands all-in and called (${tally.allinSd} to a showdown); mid-hand reload ${tally.mid ? 'done' : 'not reached'}`);
   if (!tally.theyFold) note('the opponent never folded in these hands');
   if (wideMine) check(true, 'your turn: nothing wider than the screen');
+  check(!coverBad.length, `every turn (${turns}): board, pot and both seats on screen above the controls${coverBad.length ? ': ' + coverBad.slice(0, 5).join(' | ') : ''}`);
+  check(!clipBad.length, `no control's text clipped${clipBad.length ? ': ' + [...new Set(clipBad)].slice(0, 4).join(' | ') : ''}`);
+  check(touch ? kbdSeen === 0 : kbdSeen > 0, `the key hints: ${kbdSeen} of ${kbdAll} shown (${touch ? 'touch: hidden' : 'desktop: shown'})`);
 
   // 3. the match page, the players page
   const st = await Q();
@@ -136,7 +152,10 @@ async function run(b, size, oppName) {
   const sb = p.locator('.sng button.primary').first();
   check(await sb.count() > 0, `#/sng: the lobby (${await sb.count() ? await sb.innerText() : 'no start button'})`);
   if (await sb.count()) { await tap(sb); const t0 = Date.now(); let ok = false; while (Date.now() - t0 < 60000 && !(ok = await p.evaluate(() => { const s = SNG._state(); return !!(s.H && s.waiting); }))) await p.waitForTimeout(300);
-    check(ok, `a Sit & Go starts and comes to your turn`); }
+    check(ok, `a Sit & Go starts and comes to your turn`);
+    if (ok) { await p.waitForTimeout(500); const c = await p.evaluate(() => { const ctrl = document.querySelector('.sng .sng-ctrl'); if (!ctrl) return null; return { kbd: [...ctrl.querySelectorAll('kbd')].filter(k => getComputedStyle(k).display !== 'none').length, all: ctrl.querySelectorAll('kbd').length, clip: [...ctrl.querySelectorAll('button')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent), btns: [...ctrl.querySelectorAll('button')].map(x => x.textContent.trim()).join(' | ') }; });
+      check(c && (touch || !c.all ? c.kbd === 0 : c.kbd > 0) && !c.clip.length, `the Sit & Go's controls: ${c && c.btns}; key hints ${c && c.kbd}/${c && c.all} shown; clipped: ${c && c.clip.join('/') || 'none'}`);
+      await wide('the Sit & Go'); await p.screenshot({ path: `${OUT}/${tag}-sng.png` }); } }
   await p.goto(BASE + '#/poker'); await p.waitForTimeout(1500); await hide();
   check((await p.evaluate(() => document.querySelector('#root').innerText.length)) > 100, `#/poker opens`);
   check(errs.length === 0, `no page errors (${errs.slice(0, 3).join(' | ')})`);
