@@ -1749,3 +1749,5 @@ body:has(.sng) #wukong { visibility: hidden; }   /* (the mascot covered a seat; 
 .hu-hands summary .pk-card b { font-size: 13px; } .hu-hands summary .pk-card i { font-size: 12px; }
 .hu-player { margin: 18px 0; }
 @media (max-width: 700px) { .hu .hu-table { height: 320px; } }
+
+@media (hover: none) { .sng-ctrl kbd { display: none; } }   /* no keyboard on a phone: the key hints only clip the buttons */
