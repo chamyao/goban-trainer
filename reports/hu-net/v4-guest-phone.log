@@ -1,0 +1,33 @@
+ok   the Play tab with "Heads-up poker": size hidden, time hidden, color hidden
+ok   hosting: the page #/hu/f/ew2xdg, the link #/hu/join/ew2xdg
+ok   the guest's Open games: "Hostie · Heads-up poker 100 bb deep · a long match"
+ok   the row opens #/hu/join/ew2xdg
+ok   joined: the host plays "Gemma", the guest plays "Hostie"; hand 1 on the guest's page
+ok   once joined, the match leaves Open games (0 listed)
+ok   hand 1 (host call, guest call): showdown; pot 200; host -100, stacks 9900,10100 (sum 20000); the guest's page: stacks 10100,9900, kept net 100 (1 hands), "You win 200 with a straight · +1 bb"
+ok   hand 2 (host fold, guest fold): the host folds; pot 100; host -50, stacks 9950,10050 (sum 20000); the guest's page: stacks 10050,9950, kept net 50 (2 hands), "You win 100 · +0.5 bb"
+ok   hand 3 (host allin, guest call): all-in, showdown; pot 20000; host -10000, stacks 0,20000 (sum 20000); the guest's page: stacks 20000,0, kept net 10000 (3 hands), "You win 20000 with a pair · +100 bb"
+ok   the guest's reload mid-hand (hand 4, street 1): the same hand, cards, board, stacks, its turn again (5 actions, stacks 9800,9800)
+ok   hand 4 (host call, guest raise): showdown; pot 400; host +200, stacks 10200,9800 (sum 20000); the guest's page: stacks 9800,10200, kept net -200 (4 hands), "Hostie wins 400 with a pair · −2 bb"
+ok   hand 5 (host fold, guest allin): the host folds; pot 200; host -100, stacks 9900,10100 (sum 20000); the guest's page: stacks 10100,9900, kept net 100 (5 hands), "You win 200 · +1 bb"
+ok   the host's reload mid-hand (hand 6, street 0): the same hand back (2 actions, stacks 9950,9900), the host's turn again
+ok     and the guest's page back on the same hand (hand 6, 2 actions; "Lost the host: reconnecting…")
+ok   hand 6 (host call, guest call): showdown; pot 200; host +100, stacks 10100,9900 (sum 20000); the guest's page: stacks 9900,10100, kept net -100 (6 hands), "Hostie wins 200 with two pair · −1 bb"
+ok   the guest closes the page on its turn: the host's page says "Gemma is away: the match waits for them"
+ok   the guest's Play tab: "Resume vs Hostie · Heads-up poker 6 hands · you joined"
+ok     back from the resume row: hand 7, 2 actions, the same cards, its turn (#/hu/join/ew2xdg)
+ok   hand 7 (host raise, guest call): showdown; pot 400; host +200, stacks 10200,9800 (sum 20000); the guest's page: stacks 9800,10200, kept net -200 (7 hands), "Hostie wins 400 with high card · −2 bb"
+ok   hand 8 (host call, guest fold): showdown; pot 200; host +100, stacks 10100,9900 (sum 20000); the guest's page: stacks 9900,10100, kept net -100 (8 hands), "Hostie wins 200 with a straight · −1 bb"
+ok   hand 9 (host allin, guest call): all-in, showdown; pot 20000; host -10000, stacks 0,20000 (sum 20000); the guest's page: stacks 20000,0, kept net 10000 (9 hands), "You win 20000 with a pair · +100 bb"
+ok   played: 7 showdowns (2 all-in), 2 folds
+ok   the guest's page: 50 messages since its last load (50 views), the host's cards only at a showdown, no board card early
+ok   the guest's phone on its turn (34 turns): board, pot and both seats above the controls
+ok   the host's Play tab: "Resume vs Gemma · Heads-up poker 9 hands · you host"
+ok     its row opens #/hu/f/ew2xdg: hand 10
+ok   the history pages: the host's "You vs Gemma" −196.5 bb · −2183.3 bb/100 · all-in adjusted −3.3 bb (9 hands), the guest's "You vs Hostie" +196.5 bb · +2183.3 bb/100 · all-in adjusted +3.3 bb (9 hands)
+NOTE the guest's first hand: #1 · Q ♠ K ♣ vs 4 ♦ 6 ♠ +1 bb
+NOTE the host's first hand: #1 · 4 ♦ 6 ♠ vs Q ♠ K ♣ −1 bb
+ok   #/hu/players: the host's "Gemma (person) 1 match · 9 hands · −196.5 bb · −2183.3 bb/100 You Gemma (person) Hands 9 9"; the guest's "Hostie (person) 1 match · 9 hands · +196.5 bb · +2183.3 bb/100 You Hostie (person) Hands 9"
+ok   the guest's pages fit the phone (0px over)
+ok   no page errors ()
+hu-net-look: all ok

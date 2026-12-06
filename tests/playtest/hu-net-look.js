@@ -44,7 +44,8 @@ const note = w => console.log('NOTE ' + w);
       S: S && { no: S.no, done: S.done, street: S.street, stack: S.stack.slice(), contrib: S.contrib.slice(), bet: S.bet.slice(), win: S.win, net: S.net, sd: S.sd, folded: S.folded, board: S.board.slice(), hole0: S.hole[0] && S.hole[0].slice(), hole1: S.hole[1] && S.hole[1].slice(), acts: S.actions.length, btn: S.btn, toAct: S.toAct } }; }).catch(() => null);
 
   // ---- the host: the Play tab, Heads-up poker, Host a game
-  const H = await dev('Hostie', { viewport: { width: 1280, height: 800 } }), G = await dev('Gemma', { ...devices['iPhone 13'] });
+  const SWAP = !!process.env.HOST_PHONE, PHONE = { ...devices['iPhone 13'] }, DESK = { viewport: { width: 1280, height: 800 } };   // HOST_PHONE=1: the host on the phone, the guest at 1280
+  const H = await dev('Hostie', SWAP ? PHONE : DESK), G = await dev('Gemma', SWAP ? DESK : PHONE);
   for (let t = 0; ; t++) try { await H.goto(BASE + '#/play', { waitUntil: 'load' }); break; } catch (e) { if (t > 1) throw e; await H.waitForTimeout(1500); }
   await ready(H); await hide(H);
   await H.evaluate(() => localStorage.removeItem('gt-hu')); await H.reload(); await ready(H); await hide(H);
@@ -117,10 +118,11 @@ const note = w => console.log('NOTE ' + w);
           const gStat = await G.evaluate(() => (document.querySelector('.hu .sng-head .sng-fast') || {}).textContent).catch(() => '');
           check(g2 && g2.S && g2.S.no === no, `  and the guest's page back on the same hand (${g2 && g2.S ? `hand ${g2.S.no}, ${g2.S.acts} actions` : 'none'}; "${gStat}")`);
           continue; }
+        if (SWAP) { const c = await cover(H); tally.hTurns = (tally.hTurns || 0) + 1; if (c && c.out.length) (tally.hCover = tally.hCover || []).push(`hand ${no} street ${hq.S.street} (scroll ${c.y}, bar at ${c.bar}): ${c.out.join(', ')}`); }
         await decide(H, hm, ctl); await H.waitForTimeout(250); continue; }
       if (gq && gq.mine) { stall = 0; gActs++;
-        if (H && G) { const c = await cover(G); tally.gTurns++; if (c && c.out.length) tally.gCover.push(`hand ${no} street ${gq.S.street} (scroll ${c.y}, bar at ${c.bar}): ${c.out.join(', ')}`); }
-        if (tally.gTurns === 2) await G.screenshot({ path: `${OUT}/guest-turn.png` });
+        if (!SWAP) { const c = await cover(G); tally.gTurns++; if (c && c.out.length) tally.gCover.push(`hand ${no} street ${gq.S.street} (scroll ${c.y}, bar at ${c.bar}): ${c.out.join(', ')}`); }
+        if (tally.gTurns === 2 && !SWAP) await G.screenshot({ path: `${OUT}/guest-turn.png` });
         // the guest's reload mid-hand (hand 4, its second turn)
         if (k === 3 && gActs >= 2 && !mids.guest) { mids.guest = true; const before = gq.S; await G.reload(); await ready(G); await hide(G);
           let r = null; for (let i = 0; i < 60; i++) { r = await st(G); if (r && r.mine) break; await G.waitForTimeout(250); }
@@ -169,7 +171,8 @@ const note = w => console.log('NOTE ' + w);
     if (d.hand && !d.hand.sd && (d.hand.d[2] !== -1 || d.hand.d[3] !== -1)) tally.leaks.push(`hand ${d.hand.no} record: the host's cards without a showdown`);
     if (d.hand && d.hand.d.slice(4).filter(c => c >= 0).length > 5) tally.leaks.push(`hand ${d.hand.no} record: too many board cards`); }
   check(views > 20 && !tally.leaks.length, `the guest's page: ${msgs.length} messages since its last load (${views} views), the host's cards only at a showdown, no board card early${tally.leaks.length ? ': ' + [...new Set(tally.leaks)].slice(0, 5).join(' | ') : ''}`);
-  check(!tally.gCover.length, `the guest's phone on its turn (${tally.gTurns} turns): board, pot and both seats above the controls${tally.gCover.length ? ': ' + tally.gCover.slice(0, 4).join(' | ') : ''}`);
+  if (SWAP) check(!(tally.hCover || []).length, `the host's phone on its turn (${tally.hTurns} turns): board, pot and both seats above the controls${(tally.hCover || []).length ? ': ' + tally.hCover.slice(0, 4).join(' | ') : ''}`);
+  else   check(!tally.gCover.length, `the guest's phone on its turn (${tally.gTurns} turns): board, pot and both seats above the controls${tally.gCover.length ? ': ' + tally.gCover.slice(0, 4).join(' | ') : ''}`);
 
   // ---- the host's resume row (its page left for the Play tab)
   await H.goto(BASE + '#/play'); await H.waitForTimeout(1500); await hide(H);
@@ -196,7 +199,7 @@ const note = w => console.log('NOTE ' + w);
   const hpl = await pl(H), gpl = await pl(G);
   check(/Gemma/.test(hpl) && /Hostie/.test(gpl), `#/hu/players: the host's "${hpl}"; the guest's "${gpl}"`);
   const wide = await G.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  check(wide <= 1, `the guest's pages fit the phone (${wide}px over)`);
+  if (!SWAP) check(wide <= 1, `the guest's pages fit the phone (${wide}px over)`);
   check(errs.length === 0, `no page errors (${errs.slice(0, 4).join(' | ')})`);
   await b.close(); srv.close();
   console.log(`hu-net-look: ${fails ? fails + ' failed' : 'all ok'}`);
