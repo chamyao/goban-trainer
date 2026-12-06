@@ -1,0 +1,33 @@
+ok   the Play tab with "Heads-up poker": size hidden, time hidden, color hidden
+ok   hosting: the page #/hu/f/9a66fn, the link #/hu/join/9a66fn
+ok   the guest's Open games: "Hostie · Heads-up poker 100 bb deep · a long match"
+ok   the row opens #/hu/join/9a66fn
+ok   joined: the host plays "Gemma", the guest plays "Hostie"; hand 1 on the guest's page
+ok   once joined, the match leaves Open games (0 listed)
+ok   hand 1 (host call, guest call): showdown; pot 200; host -100, stacks 9900,10100 (sum 20000); the guest's page: stacks 10100,9900, kept net 100 (1 hands), "You win 200 with a straight · +1 bb"
+ok   hand 2 (host fold, guest fold): the guest folds; pot 100; host +50, stacks 10050,9950 (sum 20000); the guest's page: stacks 9950,10050, kept net -50 (2 hands), "Hostie wins 100 · −0.5 bb"
+ok   hand 3 (host allin, guest call): all-in, showdown; pot 20000; host -10000, stacks 0,20000 (sum 20000); the guest's page: stacks 20000,0, kept net 10000 (3 hands), "You win 20000 with a pair · +100 bb"
+ok   the guest's reload mid-hand (hand 4, street 1): the same hand, cards, board, stacks, its turn again (5 actions, stacks 9800,9800)
+ok   hand 4 (host call, guest raise): showdown; pot 400; host -200, stacks 9800,10200 (sum 20000); the guest's page: stacks 10200,9800, kept net 200 (4 hands), "You win 400 with a straight · +2 bb"
+ok   hand 5 (host fold, guest allin): the host folds; pot 100; host -50, stacks 9950,10050 (sum 20000); the guest's page: stacks 10050,9950, kept net 50 (5 hands), "You win 100 · +0.5 bb"
+ok   the host's reload mid-hand (hand 6, street 0): the same hand back (3 actions, stacks 9900,9900), the host's turn again
+ok     and the guest's page back on the same hand (hand 6, 3 actions; "Lost the host: reconnecting…")
+ok   hand 6 (host call, guest call): showdown; pot 200; host -100, stacks 9900,10100 (sum 20000); the guest's page: stacks 10100,9900, kept net 100 (6 hands), "You win 200 with a pair · +1 bb"
+ok   the guest closes the page on its turn: the host's page says "Gemma is away: the match waits for them"
+ok   the guest's Play tab: "Resume vs Hostie · Heads-up poker 6 hands · you joined"
+ok     back from the resume row: hand 7, 3 actions, the same cards, its turn (#/hu/join/9a66fn)
+ok   hand 7 (host raise, guest call): showdown; pot 400; host -200, stacks 9800,10200 (sum 20000); the guest's page: stacks 10200,9800, kept net 200 (7 hands), "You win 400 with two pair · +2 bb"
+ok   hand 8 (host call, guest fold): the guest folds; pot 100; host +50, stacks 10050,9950 (sum 20000); the guest's page: stacks 9950,10050, kept net -50 (8 hands), "Hostie wins 100 · −0.5 bb"
+ok   hand 9 (host allin, guest call): all-in, showdown; pot 20000; host +10000, stacks 20000,0 (sum 20000); the guest's page: stacks 0,20000, kept net -10000 (9 hands), "Hostie wins 20000 with high card · −100 bb"
+ok   played: 6 showdowns (2 all-in), 3 folds
+ok   the guest's page: 30 messages since its last load (30 views), the host's cards only at a showdown, no board card early
+FAIL the guest's phone on its turn (27 turns): board, pot and both seats above the controls: hand 1 street 0 (scroll 641, bar at 44): board -186–-122, pot -116–-93, your seat -53–-1, their seat -269–-217 | hand 1 street 1 (scroll 641, bar at 44): board -186–-122, pot -116–-93, your seat -53–-1, their seat -269–-217 | hand 1 street 2 (scroll 641, bar at 44): board -186–-122, pot -116–-93, your seat -53–-1, their seat -269–-217 | hand 1 street 2 (scroll 643, bar at 44): board -186–-122, pot -116–-93, your seat -53–-1, their seat -269–-217
+ok   the host's Play tab: "Resume vs Gemma · Heads-up poker 9 hands · you host"
+ok     its row opens #/hu/f/9a66fn: hand 10
+ok   the history pages: the host's "You vs Gemma" −5.5 bb · −61.1 bb/100 · all-in adjusted +10.1 bb (9 hands), the guest's "You vs Hostie" +5.5 bb · +61.1 bb/100 · all-in adjusted −10.1 bb (9 hands)
+NOTE the guest's first hand: #1 · A ♥ 6 ♦ vs A ♠ K ♦ +1 bb
+NOTE the host's first hand: #1 · A ♠ K ♦ vs A ♥ 6 ♦ −1 bb
+ok   #/hu/players: the host's "Gemma (person) 1 match · 9 hands · −5.5 bb · −61.1 bb/100 You Gemma (person) Hands 9 9 VPI"; the guest's "Hostie (person) 1 match · 9 hands · +5.5 bb · +61.1 bb/100 You Hostie (person) Hands 9 9 V"
+ok   the guest's pages fit the phone (0px over)
+ok   no page errors ()
+hu-net-look: 1 failed

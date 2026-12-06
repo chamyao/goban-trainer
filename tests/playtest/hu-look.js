@@ -114,10 +114,11 @@ async function run(b, size, oppName) {
     if (!shotRes && s.sd) { shotRes = true; await p.screenshot({ path: `${OUT}/${tag}-showdown.png` }); await wide('a showdown'); }
     // a reload between hands (once, after hand 3)
     if (k === 2) {
+      const k0 = (await Q()).kept;   // (a hand can end without you: their fold on the button)
       await p.reload(); await ready(); await hide(); await p.waitForTimeout(600);
       const r = await waitQ(r => r.S && !r.S.done, 15000);
       tally.between = true;
-      check(r.kept === no && r.S.no === no + 1, `a reload between hands: ${r.kept} hands kept, hand ${r.S && r.S.no} dealt next`);
+      check(r.kept >= k0 && r.kept <= k0 + 1 && r.S.no === r.kept + 1, `a reload between hands: ${r.kept} hands kept (${k0} before it), hand ${r.S && r.S.no} dealt next`);
       if (!(await p.evaluate(() => document.querySelector('.hu .sng-fast input').checked))) { await tap(p.locator('.hu .sng-fast input')); afterFast = true; }
     } else {
       // the next hand: its button (or its own time)
@@ -145,7 +146,7 @@ async function run(b, size, oppName) {
   await wide('the players page'); await p.screenshot({ path: `${OUT}/${tag}-players.png`, fullPage: true });
   await p.goto(BASE + '#/hu'); await p.waitForTimeout(1000); await hide();
   const back = await waitQ(q => q.S && !q.S.done && q.mine || q.next, 20000);
-  check(back && back.id === st.id && back.kept === kept, `back at #/hu: the same match goes on (${back && back.kept} hands, hand ${back && back.S && back.S.no})`);
+  check(back && back.id === st.id && back.kept >= kept && back.kept <= kept + 1, `back at #/hu: the same match goes on (${back && back.kept} hands, hand ${back && back.S && back.S.no})`);
 
   // 4. as before: the Sit & Go, the poker page
   await p.goto(BASE + '#/sng'); await p.waitForTimeout(1000); await hide();
