@@ -1,0 +1,53 @@
+--- 1280x800 (1280px)
+ok   the Review page has "Explore a board"
+ok   a blank Review board (moves 0, at #/review)
+ok   three stones placed by tapping: the line 3,3 15,15 15,3 (3 stones drawn)
+ok   back a move and another point: a variation (3,3 15,15 3,15; 2 branches here)
+ok   ↑/↓ between the branches (3,3 15,15 15,3 ↔ 3,3 15,15 3,15)
+ok   Home: the empty board (depth 0)
+ok   End with no main line: the end of the line on screen, the first branch from the start (3,3 15,15 15,3)
+ok   End inside the variation: the end of that line (3,3 15,15 3,15 → 3,3 15,15 3,15 9,9)
+ok   the explored board listed as "Explored board · N moves", N the first line's length (3): "Explored board · 3 moves"
+NOTE the explored board as kept: 5 moves in its saved tree, its SGF "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5])"
+NOTE after the reload: the Review page's list (16 games); the explored board's entry: "Explored board · 3 moves"
+ok   reopened, the variation there too (after 3,3 15,15: 15,3 3,15)
+ok   the explored board kept across a reload, under "Recent games" (5 moves in its tree, at 3,3 15,15 3,15 9,9, #/review)
+ok   ← ← →: moves 7, 6, 7 of 8 (as "Back a move" / "Forward a move")
+ok   Home: move 0; End: back to live (live)
+ok   browsing by keys, a tap on the board plays nothing (moves 8, still 8)
+ok   typing in an input, ← and Home don't browse (still live)
+ok   Load SGF: a game of 8 moves
+ok   End: the main line's end (move 8, depth 8)
+ok   ← ← →: move 7
+ok   a variation off the game (10,10 10,12, off the main line)
+ok   End inside a variation: the variation's end (depth 8, off the main line)
+ok   End from the start: the main line's end again (move 8)
+ok   a game from "Recent games" opens in Review ("Black vs White · 8 moves": 8 moves); the list: Black vs gomoon68 | White vs Duskan | Black vs aawtsper | Black vs Thiên Lang
+ok   no page errors (0)
+--- iPhone 13 (390px)
+ok   the Review page has "Explore a board"
+ok   a blank Review board (moves 0, at #/review)
+ok   three stones placed by tapping: the line 3,3 15,15 15,3 (3 stones drawn)
+ok   back a move and another point: a variation (3,3 15,15 3,15; 2 branches here)
+ok   ↑/↓ between the branches (3,3 15,15 15,3 ↔ 3,3 15,15 3,15)
+ok   Home: the empty board (depth 0)
+ok   End with no main line: the end of the line on screen, the first branch from the start (3,3 15,15 15,3)
+ok   End inside the variation: the end of that line (3,3 15,15 3,15 → 3,3 15,15 3,15 9,9)
+ok   the explored board listed as "Explored board · N moves", N the first line's length (3): "Explored board · 3 moves"
+NOTE the explored board as kept: 5 moves in its saved tree, its SGF "(;GM[1]FF[4]CA[UTF-8]SZ[19]KM[6.5])"
+NOTE after the reload: the Review page's list (16 games); the explored board's entry: "Explored board · 3 moves"
+ok   reopened, the variation there too (after 3,3 15,15: 15,3 3,15)
+ok   the explored board kept across a reload, under "Recent games" (5 moves in its tree, at 3,3 15,15 3,15 9,9, #/review)
+ok   ← ← →: moves 7, 6, 7 of 8 (as "Back a move" / "Forward a move")
+ok   Home: move 0; End: back to live (live)
+ok   browsing by keys, a tap on the board plays nothing (moves 8, still 8)
+ok   typing in an input, ← and Home don't browse (still live)
+ok   Load SGF: a game of 8 moves
+ok   End: the main line's end (move 8, depth 8)
+ok   ← ← →: move 7
+ok   a variation off the game (10,10 10,12, off the main line)
+ok   End inside a variation: the variation's end (depth 8, off the main line)
+ok   End from the start: the main line's end again (move 8)
+ok   a game from "Recent games" opens in Review ("Black vs White · 8 moves": 8 moves); the list: Black vs gomoon68 | White vs Duskan | Black vs aawtsper | Black vs Thiên Lang
+ok   no page errors (0)
+review-explore-look: all ok

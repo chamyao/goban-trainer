@@ -73,15 +73,18 @@ async function run(b, size) {
   const listed = await p.evaluate(() => [...document.querySelectorAll('.history-item .hi-open .t')].map(e => e.textContent));
   // (the explored board's entry: found by its id in the kept list)
   const at = await p.evaluate(id => { const h = JSON.parse(localStorage.getItem('gt-review-history') || '[]'), g = h.find(x => x.id === id); return g ? (g.name || g.title) : null; }, exploredId);
-  if (!(await p.evaluate(() => !!Review.game)) && at) { await p.evaluate(id => { Review.openFromHistory(id); viewReview(); }, exploredId); await p.waitForTimeout(1200); await hide(); }
+  check(/^Explored board · 3 moves$/.test(at || ''), `the explored board listed as "Explored board · N moves", N the first line's length (3): "${at}"`);
+  // reopened as a player would: its entry in the list, by its title
+  if (!(await p.evaluate(() => !!Review.game)) && at) { await p.locator('.history-item .hi-open', { hasText: at }).first().click(); await p.waitForTimeout(1200); await hide(); }
   else if (!at) note('the explored board is not in the review history');
   const savedTree = await p.evaluate(id => { const g = JSON.parse(localStorage.getItem('gt-review-history') || '[]').find(x => x.id === id); if (!g || !g.tree) return null; let k = 0; const walk = n => { k++; (n.children || []).forEach(walk); }; walk(g.tree); return { moves: k - 1, sgf: g.sgf }; }, exploredId);
   note(`the explored board as kept: ${savedTree ? `${savedTree.moves} moves in its saved tree, its SGF "${savedTree.sgf}"` : 'no tree'}`);
-  const openErr = await p.evaluate(id => { try { const e = JSON.parse(localStorage.getItem('gt-review-history')).find(x => x.id === id); gameFromSgf(e.sgf); return 'parses'; } catch (e) { return e.message; } }, exploredId);
-  note(`its SGF through gameFromSgf (as applyState loads it, without allowEmpty): ${openErr}`);
   note(`after the reload: the Review page's list (${listed.length} games); the explored board's entry: "${at}"`);
+  s = await R();
   const kept = await p.evaluate(() => { if (!Review.game) return null; let n = Review.node; while (n.parent) n = n.parent; let k = 0; const walk = x => { k++; x.children.forEach(walk); }; walk(n); return { nodes: k - 1, hash: location.hash, id: Review.currentId }; });
-  check(kept && kept.nodes >= 5, `the explored board kept across a reload, under "Recent games" (${kept ? `${kept.nodes} moves in its tree, at ${s.path || 'the start'}, ${kept.hash}` : 'no board'})`);
+  const branches = await p.evaluate(() => { if (!Review.game) return null; let n = Review.node; while (n.parent) n = n.parent; const a = n.children[0], b2 = a && a.children[0]; return b2 ? b2.children.map(c => c.move.c + ',' + c.move.r).join(' ') : null; });
+  check(branches === '15,3 3,15', `reopened, the variation there too (after 3,3 15,15: ${branches})`);
+  check(kept && kept.nodes >= 5, `the explored board kept across a reload, under "Recent games" (${kept ? `${kept.nodes} moves in its tree, at ${(s && s.path) || 'the start'}, ${kept.hash}` : 'no board'})`);
 
   // ---- 2. the town game's history keys
   await p.evaluate(() => { localStorage.setItem('gt-town', JSON.stringify({ name: 'Tester', coins: 100, partner: 'hana', partners: { hana: { bond: 2 } }, won: 2, beat: { kids: 1, rivals: 1 }, wonWith: {}, goals: { first: 1, three: 1, all: 1, rival: 1, bond: 1, trio: 1, champ: 1 }, game: null, played: 3 })); });
@@ -112,7 +115,8 @@ async function run(b, size) {
   if (sel) note('the town page has a <select>: arrow keys there would browse the game (the guard covers INPUT and TEXTAREA only)');
 
   // ---- 3. a normal SGF in Review: End to the main line's end; a variation; the entry points
-  await p.goto(BASE + '#/review'); await p.waitForTimeout(800); await hide();
+  // (the explored board is still open in Review: a reload goes back to the loader and the list)
+  await p.goto(BASE + '#/review'); await p.reload(); await ready(); await p.waitForTimeout(800); await hide();
   await p.locator('.sgf-loader textarea').fill(SGF); await p.locator('.sgf-loader button.primary', { hasText: 'Load SGF' }).click(); await p.waitForTimeout(1500); await hide();
   s = await R();
   check(s && s.n === 8, `Load SGF: a game of ${s && s.n} moves`);
@@ -130,7 +134,7 @@ async function run(b, size) {
   await p.reload(); await ready(); await hide(); await p.waitForTimeout(800);   // (the Review page's list: after a reload, as a game loaded shows its board)
   // the other way in: a game from "Recent games" (the SGF loaded above)
   const items = await p.evaluate(() => [...document.querySelectorAll('.history-item .hi-open .t')].map(e => e.textContent));
-  const idx = await p.evaluate(() => [...document.querySelectorAll('.history-item .hi-open')].findIndex(e => !/explor|blank|empty/i.test(e.textContent)));
+  const idx = await p.evaluate(() => [...document.querySelectorAll('.history-item .hi-open')].findIndex(e => /8 moves/.test(e.textContent)));   // (the SGF loaded above)
   if (items.length) { await p.locator('.history-item .hi-open').nth(Math.max(0, idx)).click(); await p.waitForTimeout(1500); await hide(); s = await R();
     check(s && s.n > 0, `a game from "Recent games" opens in Review ("${items[Math.max(0, idx)]}": ${s && s.n} moves); the list: ${items.slice(0, 4).join(' | ')}`); }
   else check(false, 'the Review page lists recent games');
