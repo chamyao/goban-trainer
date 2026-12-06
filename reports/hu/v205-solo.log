@@ -1,0 +1,75 @@
+--- 1280x800 (1280px), against Dara
+ok   the Poker shelf: #/poker ☆Poker · postflopheads-up 100bb hands played from  | #/sng ☆Poker · Sit & Goa 6-max turbo tournament against  | #/hu ☆Poker · Heads-upa long-form match against one opp
+ok   the "~hu" card opens #/hu
+ok   the lobby: "Heads-up match"; opponents Mika, Vex, Old Tom, Sunny, Dara; stacks 50 big blinds / 100 big blinds / 200 big blinds
+ok   a size button after a bad amount: "at least 200" (bad) → 300, hint "200–10000", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 220" (bad) → 530, hint "220–9900", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 460" (bad) → 1110, hint "460–9790", no longer bad, 0 page errors
+ok   hand 1 (call, you on the button): showdown; pot 1840, you +920; stacks 10920,9080 (sum 20000); "You win 1840 with two pair · +9.2 bb"; their cards shown: 2
+ok   hand 2 (fold, you in the big blind): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Dara wins 200 · −1 bb"
+ok   hand 3 (allin, you on the button): they fold; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 · +1 bb"
+ok   a reload between hands: 3 hands kept (3 before it), hand 4 dealt next
+ok   a reload in the middle of hand 4 (street 1): the same hand, cards, board and stacks, your turn again (hand 4, 5 actions, stacks 9250,9250)
+ok     and the stacks on screen (9250,9250) are the hand's
+ok   hand 4 (raise, you in the big blind): showdown; pot 4160, you +2080; stacks 12080,7920 (sum 20000); "You win 4160 with a pair · +20.8 bb"; their cards shown: 2
+ok   hand 5 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Dara wins 100 · −0.5 bb"
+ok   hand 6 (mix, you in the big blind): showdown; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 with three of a kind · +2.5 bb"; their cards shown: 2
+ok   hand 7 (call, you on the button): showdown; pot 420, you -210; stacks 9790,10210 (sum 20000); "Dara wins 420 with two pair · −2.1 bb"; their cards shown: 2
+ok   hand 8 (raise, you in the big blind): they fold; pot 1500, you +750; stacks 10750,9250 (sum 20000); "You win 1500 · +7.5 bb"
+ok   hand 9 (allin, you on the button): they fold; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 · +1 bb"
+ok   hand 10 (mix, you in the big blind): they fold; pot 100, you +50; stacks 10050,9950 (sum 20000); "You win 100 · +0.5 bb"
+ok   hand 11 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Dara wins 100 · −0.5 bb"
+ok   hand 12 (mix, you in the big blind): they fold; pot 100, you +50; stacks 10050,9950 (sum 20000); "You win 100 · +0.5 bb"
+ok   played: 4 showdowns, you folded 3, they folded 5, you went all-in 2 times; 0 hands all-in and called (0 to a showdown); mid-hand reload done
+ok   your turn: nothing wider than the screen
+ok   every turn (23): board, pot and both seats on screen above the controls
+ok   no control's text clipped
+ok   the key hints: 3 of 3 shown (desktop: shown)
+ok   #/hu/m/<id>: "You vs Dara", "+38.9 bb · +324.2 bb/100", 10 stat rows, 12 hands listed (12 kept), graph drawn
+NOTE a hand opened: #12 · 6 ♦ A ♠ +0.5 bb Hand 12 · blinds 50/100 · 10000 each · button: Dara You: 6d As Dara: posts the small blind 50 You: post the big blind 100 Dara: folds Result: +0.5 bb
+ok   #/hu/players: Dara 1 match · 12 hands · +38.9 bb · +324.2 bb/100 You Dara Hands 12 12 VPIP 58% 33% PFR 33% 33% 3-bet 50% 0% Fold to 3-bet – 0% C-bet (flop
+ok   back at #/hu: the same match goes on (12 hands, hand 13)
+ok   #/sng: the lobby (Start a tournament)
+ok   a Sit & Go starts and comes to your turn
+ok   the Sit & Go's controls: Fold | Call 44 | 3x | 4x | Raise to | All-in 1500; key hints 0/0 shown; clipped: none
+ok   #/poker opens
+ok   no page errors ()
+--- iPhone 13 (390px), against Mika
+ok   the Poker shelf: #/poker ☆Poker · postflopheads-up 100bb hands played from  | #/sng ☆Poker · Sit & Goa 6-max turbo tournament against  | #/hu ☆Poker · Heads-upa long-form match against one opp
+ok   the "~hu" card opens #/hu
+ok   the lobby: "Heads-up match"; opponents Mika, Vex, Old Tom, Sunny, Dara; stacks 50 big blinds / 100 big blinds / 200 big blinds
+NOTE (right after tapping Fast in the header, which scrolled the page: hand 1 street 0: board 454–518, pot 524–546, your seat 587–639)
+ok   a size button after a bad amount: "at least 200" (bad) → 300, hint "200–10000", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 100" (bad) → 200, hint "100–9900", no longer bad, 0 page errors
+ok   a size button after a bad amount: "at least 100" (bad) → 200, hint "100–9900", no longer bad, 0 page errors
+ok   hand 1 (call, you on the button): showdown; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 with a full house · +1 bb"; their cards shown: 2
+ok   hand 2 (fold, you in the big blind): you fold; pot 200, you -100; stacks 9900,10100 (sum 20000); "Mika wins 200 · −1 bb"
+ok   hand 3 (allin, you on the button): all-in (pre), showdown; pot 20000, you +10000; stacks 20000,0 (sum 20000); "You win 20000 with a pair · +100 bb"; their cards shown: 2
+ok   a reload between hands: 3 hands kept (3 before it), hand 4 dealt next
+NOTE (right after tapping Fast in the header, which scrolled the page: hand 4 street 0: board 457–521, pot 527–550, your seat 590–642)
+ok   a reload in the middle of hand 4 (street 1): the same hand, cards, board and stacks, your turn again (hand 4, 5 actions, stacks 9250,9250)
+ok     and the stacks on screen (9250,9250) are the hand's
+ok   hand 4 (raise, you in the big blind): all-in (turn), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Mika wins 20000 with three of a kind · −100 bb"; their cards shown: 2
+ok   hand 5 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Mika wins 100 · −0.5 bb"
+ok   hand 6 (mix, you in the big blind): showdown; pot 3160, you -1580; stacks 8420,11580 (sum 20000); "Mika wins 3160 with two pair · −15.8 bb"; their cards shown: 2
+ok   hand 7 (call, you on the button): showdown; pot 200, you +100; stacks 10100,9900 (sum 20000); "You win 200 with two pair · +1 bb"; their cards shown: 2
+ok   hand 8 (raise, you in the big blind): they fold; pot 500, you +250; stacks 10250,9750 (sum 20000); "You win 500 · +2.5 bb"
+ok   hand 9 (allin, you on the button): all-in (pre), showdown; pot 20000, you -10000; stacks 0,20000 (sum 20000); "Mika wins 20000 with two pair · −100 bb"; their cards shown: 2
+ok   hand 10 (mix, you in the big blind): they fold; pot 100, you +50; stacks 10050,9950 (sum 20000); "You win 100 · +0.5 bb"
+ok   hand 11 (fold, you on the button): you fold; pot 100, you -50; stacks 9950,10050 (sum 20000); "Mika wins 100 · −0.5 bb"
+ok   hand 12 (mix, you in the big blind): showdown; pot 1260, you -630; stacks 9370,10630 (sum 20000); "Mika wins 1260 with two pair · −6.3 bb"; their cards shown: 2
+ok   played: 7 showdowns, you folded 3, they folded 2, you went all-in 2 times; 3 hands all-in and called (3 to a showdown); mid-hand reload done
+ok   your turn: nothing wider than the screen
+ok   every turn (30): board, pot and both seats on screen above the controls
+ok   no control's text clipped
+ok   the key hints: 0 of 3 shown (touch: hidden)
+ok   #/hu/m/<id>: "You vs Mika", "−119.1 bb · −992.5 bb/100 · all-in adjusted −134.3 bb", 10 stat rows, 12 hands listed (12 kept), graph drawn
+NOTE a hand opened: #12 · 10 ♥ 6 ♠ vs K ♠ Q ♥ −6.3 bb Hand 12 · blinds 50/100 · 10000 each · button: Mika You: Th 6s Mika: posts the small blind 50 You: post the big blind 100 Mika: raises to 250 You: call 250 *** FLOP *** 6d 7s Qs You: che
+ok   #/hu/players: Mika 1 match · 12 hands · −119.1 bb · −992.5 bb/100 You Mika Hands 12 12 VPIP 67% 58% PFR 33% 42% 3-bet 40% 0% Fold to 3-bet – 50% C-bet (fl
+ok   back at #/hu: the same match goes on (12 hands, hand 13)
+ok   #/sng: the lobby (Start a tournament)
+ok   a Sit & Go starts and comes to your turn
+ok   the Sit & Go's controls: Fold | Call 10 | 2.2bb | 3bb | Raise to | All-in 1500; key hints 0/0 shown; clipped: none
+ok   #/poker opens
+ok   no page errors ()
+hu-look: all ok
