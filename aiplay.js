@@ -384,14 +384,22 @@ async function cosmicMove(g, grid, me, sz, hist) {
   g.S.down = ref0 < 0.03 ? (g.S.down || 0) + 1 : 0;
   if (g.S.down >= 4 && n >= (sz === 19 ? 100 : 40)) return { resign: true };
   if (n >= 50 && lastPass) {
-    // after your pass: pass when passing costs nothing. The search may not list a pass (its visits spread thin over
-    // fills in its own area), so ask directly: the position after its pass, you to move, a short search
-    const pp = a.policy || [], passP = pp[sz * sz] ?? 0;
-    let topP = 0; for (let i = 0; i < sz * sz; i++) if (pp[i] > topP && g.legal(i % sz, Math.floor(i / sz))) topP = pp[i];
-    const pm = moves.find(m => m.x < 0);
-    if (passP >= topP || topP < 0.05 || (pm && mine(pm.winRate) >= ref0 - 0.01)) return null;
-    const c = await ask(board, 3 - me, COSMIC.probe, 1);
-    if (typeof c.rootWinRate === "number" && mine(c.rootWinRate) >= ref0 - 0.01) return null;
+    // after your pass: pass when its move is worth no more than a point. Judged in points by the score network (Testing:
+    // by win rate, 1% was nothing when far ahead, so it passed with the board open; and at the true end, near 100%, a
+    // short search's noise was more than 1%, so it filled its own area again and again): Black's lead with Cosmic to
+    // play against Black's lead after its pass, you to play. A move left on the board is worth its tempo; none, ~0
+    if (typeof ScoreEngine !== "undefined") {
+      const lead = p => ScoreEngine.analyze({ board, currentPlayer: p === BLACK ? "black" : "white", moveHistory: [], komi: g.S.komi, rules: "chinese",
+        visits: 16, maxTimeMs: 8000, ownershipMode: "none", topK: 1, analysisPvLen: 1, reuseTree: false }).then(r => r.rootScoreLead);
+      try {
+        const sgn = me === BLACK ? 1 : -1, play = sgn * await lead(me), pass = sgn * await lead(3 - me);
+        if (Number.isFinite(play) && Number.isFinite(pass) && play - pass <= 1) return null;
+      } catch (e) { console.error("[cosmic] pass check", e); }
+    } else {
+      const pp = a.policy || [], passP = pp[sz * sz] ?? 0;
+      let topP = 0; for (let i = 0; i < sz * sz; i++) if (pp[i] > topP && g.legal(i % sz, Math.floor(i / sz))) topP = pp[i];
+      if (passP >= topP) return null;
+    }
   }
   const ref = mine(top.winRate), before = cosmicInfluence(grid, sz, me), gain = new Map();
   const gainAt = i => { if (gain.has(i)) return gain.get(i); const x = i % sz, y = Math.floor(i / sz); const g2 = applyMove(grid, x, y, me); const v = g2 ? cosmicInfluence(g2, sz, me) - before : -1e9; gain.set(i, v); return v; };
