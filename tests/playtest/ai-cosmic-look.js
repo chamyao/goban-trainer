@@ -82,14 +82,14 @@ async function run(b, size, stones) {
     if (best < 0 || passP >= bp || (lastPass && bp < 0.05 && passP > 0.02)) return { pass: true, bp, passP };
     return { c: best % sz, r: Math.floor(best / sz), bp, passP }; });
 
-  const times = [], cos = [], mine = []; let reloaded = false, midPass = false, shot = false, t0 = Date.now(), n0 = (await G()).n, slow = [];
+  const times = [], cos = [], mine = []; const afterPass = [], ownPass = []; let reloaded = false, midPass = false, shot = false, t0 = Date.now(), n0 = (await G()).n, slow = [];
   let q = await G(), stuck = 0;
   while (q.phase === 'play' && q.n < MAXMOVES) {
     // Cosmic's turn: time it
     if (!q.my) {
       const tA = Date.now(), nA = q.n;
       for (let i = 0; i < 1200; i++) { q = await G(); if (q.n > nA || q.phase !== 'play' || q.my) break; await p.waitForTimeout(100); }
-      if (q.n > nA) { const dt = (Date.now() - tA) / 1000; times.push(dt); if (dt > 20) slow.push(`move ${q.n}: ${dt.toFixed(1)} s`); cos.push({ k: q.n, mv: q.last }); }
+      if (q.n > nA) { const dt = (Date.now() - tA) / 1000; times.push(dt); const prevPass = await p.evaluate(n => { const m = AIPlay.game.S.moves; return !!(m[n - 1] && m[n - 1][0] < 0); }, nA); if (prevPass) afterPass.push(`${nA + 1}: ${q.last && q.last[0] < 0 ? 'pass' : name(q.last)} ${dt.toFixed(1)} s`); else if (q.last && q.last[0] < 0) ownPass.push(nA + 1); if (dt > 20) slow.push(`move ${q.n}: ${dt.toFixed(1)} s`); cos.push({ k: q.n, mv: q.last }); }
       else if (q.phase === 'play' && !q.my) { check(false, `Cosmic answers within 120 s (move ${q.n + 1}: "${q.status}")`); break; }
       continue;
     }
@@ -123,11 +123,13 @@ async function run(b, size, stones) {
   const mins = ((Date.now() - t0) / 60000).toFixed(1);
   const srt = times.slice().sort((a, b) => a - b), med = srt[Math.floor(srt.length / 2)] || 0, max = srt[srt.length - 1] || 0, avg = times.reduce((a, x) => a + x, 0) / (times.length || 1);
   note(`Cosmic's time per move (${times.length} moves, the pause of 1-2.5 s included): median ${med.toFixed(1)} s, mean ${avg.toFixed(1)} s, max ${max.toFixed(1)} s; the game ${mins} min${slow.length ? '; over 20 s: ' + slow.slice(0, 5).join(', ') : ''}`);
+  note(`Cosmic's answers to your passes (move: reply, time): ${afterPass.join(' | ') || 'none'}`);
+  check(!ownPass.length, `Cosmic never passes unless you just passed${ownPass.length ? ` (it did at ${ownPass.join(', ')})` : ''}`);
   check(max < 30, `Cosmic's slowest move under 30 s (${max.toFixed(1)} s)`);
 
   // 4. the end: passes, the dead stones, the score
   q = await G();
-  check(q.phase === 'stone removal' || q.phase === 'finished', `the game ends by passes at move ${q.n} (phase ${q.phase}; the last moves ${(await p.evaluate(() => AIPlay.game.S.moves.slice(-4).map(m => m[0] < 0 ? 'pass' : m.join(',')).join(' ')))})`);
+  check(q.phase === 'stone removal' || q.phase === 'finished', `the game ends (${q.result ? q.result.how : 'by passes'})  at move ${q.n} (phase ${q.phase}; the last moves ${(await p.evaluate(() => AIPlay.game.S.moves.slice(-4).map(m => m[0] < 0 ? 'pass' : m.join(',')).join(' ')))})`);
   if (q.phase === 'stone removal') {
     for (let i = 0; i < 60 && !/marked|No dead|Mark the dead/.test((await G()).status); i++) await p.waitForTimeout(500);
     const sr = await p.evaluate(() => ({ status: AIPlay.status, removed: AIPlay.game.S.removed.length, msg: (document.querySelector('#root .status, #root .meta-sub') || {}).textContent, score: AIPlay.game.score ? AIPlay.game.score().text : '' }));
