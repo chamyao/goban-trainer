@@ -656,7 +656,7 @@ const AIPlay = {
       g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
       if (lvl && lvl.cosmic) {
         // after your pass it counts (two score-network reads: ~15 s on a phone without a GPU), so say so (Testing)
-        if (g.S.moves.length && g.S.moves[g.S.moves.length - 1][0] < 0) { this.status = "Cosmic is counting…"; this.emit(); }
+        if (g.S.moves.length >= Math.round(sz * sz * 0.4) && g.S.moves[g.S.moves.length - 1][0] < 0) { this.status = "Cosmic is counting…"; this.emit(); }   // (only when it counts: from the move cosmicMove reads the score)
         const pick = await cosmicMove(g, grid, me, sz, hist);
         const wait = think - (Date.now() - t0);
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
