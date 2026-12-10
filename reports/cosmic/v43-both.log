@@ -1,0 +1,48 @@
+--- 1280x800 (1280px), even
+ok   the AI lobby's Cosmic section: "COSMIC · THE INFLUENCE AI KataGo's search, choosing for influence: high moves, walls and the centre over early territory, while giving up almost nothing in strength. Strong (dan level); take stones if you like. Not ranke"; Even game / You take 2 stones / You take 3 stones / You take 4 stones / You take 5 stones / You take 6 stones / You take 9 stones; buttons Play Cosmic
+ok   the Play tab: nothing wider than the screen (page 1280/1280px)
+ok   2 stones: D4 Q16 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   3 stones: D4 Q16 Q4 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   4 stones: D16 D4 Q16 Q4 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   5 stones: D16 D4 K10 Q16 Q4 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   6 stones: D10 D16 D4 Q10 Q16 Q4 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   9 stones: D10 D16 D4 K10 K16 K4 Q10 Q16 Q4 (you B, W moves first, komi 0.5, #/ai/cosmic)
+ok   an even game: your colour by lot (W7.5 B7.5 W7.5 W7.5 B7.5 W7.5 B7.5 B7.5), komi 7.5
+ok   the section starts the game: #/ai/cosmic, "vs Cosmic · the influence AI", you Black, 0 stones, komi 7.5
+ok   the game: nothing wider than the screen (page 1280/1280px)
+ok   a reload at move 60: the same 60 moves, your turn, #/ai/cosmic
+ok     the lobby offers "Resume vs Cosmic (move 61)"
+NOTE Cosmic's time per move (165 moves, the pause of 1-2.5 s included): median 5.0 s, mean 5.3 s, max 8.1 s; the game 16.6 min
+ok   Cosmic's slowest move under 30 s (8.1 s)
+FAIL the game ends by passes at move 330 (phase play; the last moves pass 4,4 pass 5,4)
+FAIL accepted: null (Cosmic wins); on the page: "null"
+NOTE moves 1-30: Cosmic 15 moves, mean line 4.00, on the 4th line or higher 80%, 5th+ 13%; you (KataGo's network) 15 moves, mean line 2.80, on the 4th line or higher 13%, 5th+ 0%
+NOTE moves 31-80: Cosmic 25 moves, mean line 4.20, on the 4th line or higher 56%, 5th+ 48%; you 25 moves, mean line 4.12, on the 4th line or higher 52%, 5th+ 36%
+NOTE Cosmic's opening: D15 E4 Q16 F4 H4 Q5 G5 F16 D14 P3 P4 R3
+NOTE your opening: D17 C4 Q3 E3 F3 D4 G4 G3 C15 C16 P2 O2
+NOTE Cosmic's win rate given up for influence (S.cosmicLoss): 23.3%
+NOTE the Play tab: the friend lobby there; the AI lobby's buttons: Start a game | New game instead | Resume vs Cosmic (move 331) | New game instead
+ok   an avatar game still plays: vs Li Su, 1 moves, your turn (#/ai/lisu)
+ok   the Play tab's friend lobby is there
+ok   no page errors ()
+--- iPhone 13 (390px), 4 stones
+ok   the AI lobby's Cosmic section: "COSMIC · THE INFLUENCE AI KataGo's search, choosing for influence: high moves, walls and the centre over early territory, while giving up almost nothing in strength. Strong (dan level); take stones if you like. Not ranke"; Even game / You take 2 stones / You take 3 stones / You take 4 stones / You take 5 stones / You take 6 stones / You take 9 stones; buttons Play Cosmic
+ok   the Play tab: nothing wider than the screen (page 390/390px)
+ok   the section starts the game: #/ai/cosmic, "vs Cosmic · the influence AI", you Black, 4 stones, komi 0.5
+ok   the game: nothing wider than the screen (page 390/390px)
+ok   a reload at move 61: the same 61 moves, your turn, #/ai/cosmic
+ok     the lobby offers "Resume vs Cosmic (move 62)"
+NOTE Cosmic's time per move (165 moves, the pause of 1-2.5 s included): median 4.8 s, mean 5.0 s, max 8.7 s; the game 16.7 min
+ok   Cosmic's slowest move under 30 s (8.7 s)
+FAIL the game ends by passes at move 330 (phase play; the last moves 1,17 1,16 13,5 1,2)
+FAIL accepted: null (Cosmic wins); on the page: "null"
+NOTE moves 1-30: Cosmic 15 moves, mean line 4.87, on the 4th line or higher 67%, 5th+ 53%; you (KataGo's network) 15 moves, mean line 4.07, on the 4th line or higher 53%, 5th+ 40%
+NOTE moves 31-80: Cosmic 25 moves, mean line 5.48, on the 4th line or higher 100%, 5th+ 72%; you 25 moves, mean line 4.76, on the 4th line or higher 64%, 5th+ 48%
+NOTE Cosmic's opening: K9 F17 G16 G15 F14 R14 G13 J15 J14 P14 R7 O3
+NOTE your opening: F3 F16 F15 E17 G17 G14 H14 F13 E14 O17 R15 S14
+NOTE Cosmic's win rate given up for influence (S.cosmicLoss): 1.4%
+NOTE the Play tab: the friend lobby there; the AI lobby's buttons: Start a game | New game instead | Resume vs Cosmic (move 331) | New game instead
+ok   an avatar game still plays: vs Li Su, 1 moves, your turn (#/ai/lisu)
+ok   the Play tab's friend lobby is there
+ok   no page errors ()
+ai-cosmic-look: 4 failed
