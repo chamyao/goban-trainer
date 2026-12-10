@@ -88,8 +88,9 @@ async function run(b, size, stones) {
     // Cosmic's turn: time it
     if (!q.my) {
       const tA = Date.now(), nA = q.n;
-      for (let i = 0; i < 1200; i++) { q = await G(); if (q.n > nA || q.phase !== 'play' || q.my) break; await p.waitForTimeout(100); }
-      if (q.n > nA) { const dt = (Date.now() - tA) / 1000; times.push(dt); const prevPass = await p.evaluate(n => { const m = AIPlay.game.S.moves; return !!(m[n - 1] && m[n - 1][0] < 0); }, nA); if (prevPass) afterPass.push(`${nA + 1}: ${q.last && q.last[0] < 0 ? 'pass' : name(q.last)} ${dt.toFixed(1)} s`); else if (q.last && q.last[0] < 0) ownPass.push(nA + 1); if (dt > 20) slow.push(`move ${q.n}: ${dt.toFixed(1)} s`); cos.push({ k: q.n, mv: q.last }); }
+      let said = '';
+      for (let i = 0; i < 1200; i++) { q = await G(); if (/counting/i.test(q.status) && !said) said = q.status; const shown = await p.evaluate(() => /Cosmic is counting/i.test(document.querySelector('#root').innerText)); if (shown && !said.includes('(on the page)')) said += ' (on the page)'; if (q.n > nA || q.phase !== 'play' || q.my) break; await p.waitForTimeout(100); }
+      if (q.n > nA) { const dt = (Date.now() - tA) / 1000; times.push(dt); const prevPass = await p.evaluate(n => { const m = AIPlay.game.S.moves; return !!(m[n - 1] && m[n - 1][0] < 0); }, nA); if (prevPass) afterPass.push(`${nA + 1}: ${q.last && q.last[0] < 0 ? 'pass' : name(q.last)} ${dt.toFixed(1)} s${said ? `, "${said}"` : ', no counting status'}`); else if (q.last && q.last[0] < 0) ownPass.push(nA + 1); if (dt > 20) slow.push(`move ${q.n}: ${dt.toFixed(1)} s`); cos.push({ k: q.n, mv: q.last }); }
       else if (q.phase === 'play' && !q.my) { check(false, `Cosmic answers within 120 s (move ${q.n + 1}: "${q.status}")`); break; }
       continue;
     }
@@ -109,7 +110,9 @@ async function run(b, size, stones) {
     if (!shot && q.n >= 40) { shot = true; await p.screenshot({ path: `${OUT}/${tag}-game.png` }); await wide('the game'); }
     // a pass in the middle game (move 100 or so, play still on the board): Cosmic should play on
     if (!midPass && q.n >= 100) { midPass = true; const nP = q.n; await tap(p.locator('button', { hasText: /^Pass$/ }).first());
-      for (let i = 0; i < 600; i++) { q = await G(); if (q.n >= nP + 2 || q.phase !== 'play') break; await p.waitForTimeout(100); }
+      const tP = Date.now(); let midSaid = '';
+      for (let i = 0; i < 600; i++) { q = await G(); if (/counting/i.test(q.status)) midSaid = q.status; if (q.n >= nP + 2 || q.phase !== 'play') break; await p.waitForTimeout(100); }
+      note(`your mid-game pass: Cosmic replied in ${((Date.now() - tP) / 1000).toFixed(1)} s${midSaid ? ` ("${midSaid}" shown)` : ', no counting status'}`);
       const rep = await p.evaluate(n => AIPlay.game.S.moves[n + 1] || null, nP);
       check(q.phase === 'play' && rep && rep[0] >= 0, `your pass at move ${nP + 1}, play still on: Cosmic plays on (${rep ? name(rep) : 'nothing'}; phase ${q.phase})`);
       mine.push({ k: nP + 1, mv: [-1, -1] }); continue; }
