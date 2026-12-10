@@ -377,14 +377,21 @@ async function cosmicMove(g, grid, me, sz, hist) {
   const top = moves[0];
   if (top.x < 0) return null;   // (its search would pass)
   // passing, as the other levels do (Testing: in a settled position the search spreads its visits thin, so a pass was
-  // seldom its top move and the influence choice always found a point: Cosmic never passed and games couldn't end):
-  // the network likes passing best, or you just passed and passing costs it nothing (or nothing is worth playing)
-  {
+  // seldom its top move and the influence choice always found a point: Cosmic never passed and games couldn't end)
+  const ref0 = mine(top.winRate), lastPass = n > 0 && g.S.moves[n - 1][0] < 0;
+  // hopelessly lost (under 3% four of its turns running, late enough): it resigns, as the avatars do, rather than pass
+  // mid-game (Testing: a lost Cosmic's network liked passing, and it passed 8 times with the board unsettled)
+  g.S.down = ref0 < 0.03 ? (g.S.down || 0) + 1 : 0;
+  if (g.S.down >= 4 && n >= (sz === 19 ? 100 : 40)) return { resign: true };
+  if (n >= 50 && lastPass) {
+    // after your pass: pass when passing costs nothing. The search may not list a pass (its visits spread thin over
+    // fills in its own area), so ask directly: the position after its pass, you to move, a short search
     const pp = a.policy || [], passP = pp[sz * sz] ?? 0;
     let topP = 0; for (let i = 0; i < sz * sz; i++) if (pp[i] > topP && g.legal(i % sz, Math.floor(i / sz))) topP = pp[i];
-    const lastPass = n > 0 && g.S.moves[n - 1][0] < 0, pm = moves.find(m => m.x < 0);
-    const passFree = pm && mine(pm.winRate) >= mine(top.winRate) - 0.01;
-    if (n >= 50 && (passP >= topP || (lastPass && (passFree || topP < 0.05)))) return null;
+    const pm = moves.find(m => m.x < 0);
+    if (passP >= topP || topP < 0.05 || (pm && mine(pm.winRate) >= ref0 - 0.01)) return null;
+    const c = await ask(board, 3 - me, COSMIC.probe, 1);
+    if (typeof c.rootWinRate === "number" && mine(c.rootWinRate) >= ref0 - 0.01) return null;
   }
   const ref = mine(top.winRate), before = cosmicInfluence(grid, sz, me), gain = new Map();
   const gainAt = i => { if (gain.has(i)) return gain.get(i); const x = i % sz, y = Math.floor(i / sz); const g2 = applyMove(grid, x, y, me); const v = g2 ? cosmicInfluence(g2, sz, me) - before : -1e9; gain.set(i, v); return v; };
@@ -644,6 +651,11 @@ const AIPlay = {
         const wait = think - (Date.now() - t0);
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
         if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+        if (pick && pick.resign) {   // it counts as your win, as any resignation
+          this.change(S => { S.phase = "finished"; S.result = { winner: g.myColor, how: "resignation", text: `${g.myColor === BLACK ? "B" : "W"}+R` }; });
+          this.status = "Cosmic resigns.";
+          return;
+        }
         this.status = pick ? "" : "Cosmic passes.";
         this.play(pick ? pick.x : -1, pick ? pick.y : -1);
         return;
