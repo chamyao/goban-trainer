@@ -390,7 +390,7 @@ async function cosmicMove(g, grid, me, sz, hist) {
     // play against Black's lead after its pass, you to play. A move left on the board is worth its tempo; none, ~0
     if (typeof ScoreEngine !== "undefined") {
       const lead = p => ScoreEngine.analyze({ board, currentPlayer: p === BLACK ? "black" : "white", moveHistory: [], komi: g.S.komi, rules: "chinese",
-        visits: 16, maxTimeMs: 8000, ownershipMode: "none", topK: 1, analysisPvLen: 1, reuseTree: false }).then(r => r.rootScoreLead);
+        visits: 4, maxTimeMs: 8000, ownershipMode: "none", topK: 1, analysisPvLen: 1, reuseTree: false }).then(r => r.rootScoreLead);   // (4 visits: a slow phone pays ~5 s a visit)
       try {
         const sgn = me === BLACK ? 1 : -1, play = sgn * await lead(me), pass = sgn * await lead(3 - me);
         if (Number.isFinite(play) && Number.isFinite(pass) && play - pass <= 1) return null;
