@@ -1,0 +1,22 @@
+--- iPhone 13 (390px), even
+ok   the section starts the game: #/ai/cosmic, "vs Cosmic · the influence AI", you Black, 0 stones, komi 7.5
+ok   the game: nothing wider than the screen (page 390/390px)
+ok   a reload at move 60: the same 60 moves, your turn, #/ai/cosmic
+ok     the lobby offers "Resume vs Cosmic (move 61)"
+NOTE your mid-game pass: Cosmic replied in 5.4 s ("Cosmic is counting…" shown)
+ok   your pass at move 101, play still on: Cosmic plays on (O9; phase play)
+NOTE Cosmic's time per move (143 moves, the pause of 1-2.5 s included): median 4.6 s, mean 4.7 s, max 20.8 s; the game 13.9 min; over 20 s: move 288: 20.8 s
+NOTE Cosmic's answers to your passes (move: reply, time): 288: pass 20.8 s, "Cosmic is counting… (on the page)"
+ok   Cosmic never passes unless you just passed
+ok   Cosmic's slowest move under 30 s (20.8 s)
+ok   the game ends (by passes)  at move 288 (phase stone removal; the last moves 8,12 8,13 pass pass)
+NOTE the stones marked: "Dead stones marked: tap a group to change, then accept." (5 marked dead); the score as it stands: W+2.5
+ok   the scoring: nothing wider than the screen (page 390/390px)
+ok   accepted: W+2.5 (Cosmic wins); on the page: "You lost: W+2.5"
+NOTE moves 1-30: Cosmic 15 moves, mean line 4.07, on the 4th line or higher 87%, 5th+ 13%; you (KataGo's network) 15 moves, mean line 2.80, on the 4th line or higher 13%, 5th+ 0%
+NOTE Cosmic's win rate given up for influence (S.cosmicLoss): 21.8%
+ok   an avatar game still plays: vs Li Su, 1 moves, your turn (#/ai/lisu)
+ok   no page errors ()
+ai-cosmic-look: all ok
+
+[exited with code 0]
