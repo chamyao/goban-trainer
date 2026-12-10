@@ -30,6 +30,8 @@ const AI_LEVELS = {
   // step 80,000 (the finished run): apo110 (~10k): "Its stonger than me I think"; ~50% against GnuGo (OGS ~10k), ~5k
   // on the human-SL benchmark, which runs ~4 ranks generous. (Step 12,500 felt 13-14k.)
   ours: { name: "Our AI · experimental", kyu: 9, own: true },
+  // influence first, strong (cosmicMove): KataGo's search, choosing for influence among the moves that cost almost nothing
+  cosmic: { name: "Cosmic · influence", kyu: -2, cosmic: true },
 };
 // the opponents (the user: "just choose one per and we only need 7 opponents ... collected only"): seven avatars,
 // each the site's own network fine-tuned on one professional's games (tools/ownnet: run 2, ~OGS 6.5k, + 1,500 steps
@@ -333,6 +335,80 @@ function aiFit(style, grid, me, sz, x, y, rank) {
   }
 }
 
+// ---------------------------------------------------------------- Cosmic: influence first, and still strong
+// (the user: "a baduk ai that is extremely focused on influence over taking early territory and is still strong").
+// KataGo can't be told a style, so the style is in the choosing: a real search (the play network, COSMIC.visits),
+// then, of the moves that cost next to nothing by the search's win rate (a band that narrows as the game goes on, and
+// shuts once its losses add up), the one that builds the most influence. Influence: each stone's reach spreading over
+// the board (a smooth field, the opponent's subtracted), counted on the empty points with the centre weighted most and
+// the first three lines least, so a move gains by facing the centre and pushing the other side low, and gains little
+// by taking corners and sides. Moves the search didn't look at but that build a lot (high, wide, pressing) are tried
+// too, each with a short search of its own, so the 5-4, 5-5, tengen and the cap get a hearing.
+const COSMIC = { visits: 200, probe: 24, extra: 5 };
+function cosmicField(grid, sz) {
+  const F = new Float32Array(sz * sz), R = 5, K = [];
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) K.push([dx, dy, Math.exp(-(dx * dx + dy * dy) / 9.7)]);
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    const v = grid[y][x]; if (v !== BLACK && v !== WHITE) continue;
+    const sg = v === BLACK ? 1 : -1;
+    for (const [dx, dy, k] of K) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < sz && yy < sz) F[yy * sz + xx] += sg * k; }
+  }
+  return F;
+}
+const COSMIC_W = [0, 0.06, 0.12, 0.3, 0.7, 1, 1.15, 1.25, 1.3, 1.3, 1.3];
+function cosmicInfluence(grid, sz, me) {
+  const F = cosmicField(grid, sz), sg = me === BLACK ? 1 : -1;
+  let t = 0;
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    if (grid[y][x] !== EMPTY) continue;
+    const line = Math.min(x, y, sz - 1 - x, sz - 1 - y) + 1;
+    t += COSMIC_W[Math.min(line, 10)] * Math.tanh(1.4 * sg * F[y * sz + x]);
+  }
+  return t;
+}
+async function cosmicMove(g, grid, me, sz, hist) {
+  const mine = w => me === BLACK ? w : 1 - w, n = g.S.moves.length;
+  const ask = (board, player, visits, topK) => Engine.analyze({ board, currentPlayer: player === BLACK ? "black" : "white", moveHistory: hist, komi: g.S.komi, rules: "chinese",
+    visits, maxTimeMs: 60000, ownershipMode: "none", topK, analysisPvLen: 1, reuseTree: false });
+  const board = gridToBoardState(grid).slice(0, sz).map(row => row.slice(0, sz));
+  const a = await ask(board, me, COSMIC.visits, 16);
+  const moves = (a.moves || []).filter(m => m.x >= 0 || m.x === -1);
+  if (!moves.length) return null;
+  const top = moves[0];
+  if (top.x < 0) return null;   // (its search would pass)
+  const ref = mine(top.winRate), before = cosmicInfluence(grid, sz, me), gain = new Map();
+  const gainAt = i => { if (gain.has(i)) return gain.get(i); const x = i % sz, y = Math.floor(i / sz); const g2 = applyMove(grid, x, y, me); const v = g2 ? cosmicInfluence(g2, sz, me) - before : -1e9; gain.set(i, v); return v; };
+  const cands = [];
+  for (const m of moves) if (m.x >= 0 && m.visits >= Math.max(4, top.visits * 0.04) && g.legal(m.x, m.y)) cands.push({ i: m.y * sz + m.x, wr: mine(m.winRate), searched: true });
+  // the influence moves the search passed over: the network's plausible points (by its policy), the best builders
+  const pol = a.policy || [], seen = new Set(cands.map(c => c.i));
+  const plaus = [];
+  for (let i = 0; i < sz * sz; i++) if (pol[i] >= 0.002 && !seen.has(i) && g.legal(i % sz, Math.floor(i / sz))) plaus.push(i);
+  plaus.sort((p, q) => gainAt(q) - gainAt(p));
+  for (const i of plaus.slice(0, n < 150 ? COSMIC.extra : 0)) {
+    if (gainAt(i) <= (cands.length ? Math.max(...cands.map(c => gainAt(c.i))) : 0)) break;   // (no better builder than what's already in hand)
+    const g2 = applyMove(grid, i % sz, Math.floor(i / sz), me); if (!g2) continue;
+    const b2 = gridToBoardState(g2).slice(0, sz).map(row => row.slice(0, sz));
+    const c = await ask(b2, 3 - me, COSMIC.probe, 1);
+    cands.push({ i, wr: mine(c.rootWinRate) - 0.01, searched: false });   // (a short search: a point's doubt held against it)
+  }
+  // how much it may give up for influence: wide in the opening, narrow later, shut once its losses add up; narrower too
+  // when the game is decided either way (win rates there move little)
+  // (a first cut, 5% early and capped at 30%, gave away 32% over its first 12 moves of a self-play opening: too much)
+  let band = n < 40 ? 0.035 : n < 100 ? 0.02 : n < 160 ? 0.008 : 0.004;   // (2.5% early played nearly KataGo's own opening)
+  if ((g.S.cosmicLoss || 0) > 0.2) band = Math.min(band, 0.006);
+  band *= Math.max(0.25, Math.min(1, 4 * ref * (1 - ref)));
+  let best = null, bestScore = -1e9;
+  for (const c of cands) {
+    const loss = ref - c.wr; if (loss > band) continue;
+    const sc = gainAt(c.i) - 60 * Math.max(0, loss);
+    if (sc > bestScore) { bestScore = sc; best = c; }
+  }
+  if (!best) best = { i: top.y * sz + top.x, wr: ref };
+  g.S.cosmicLoss = (g.S.cosmicLoss || 0) + Math.max(0, ref - best.wr);
+  return { x: best.i % sz, y: Math.floor(best.i / sz) };
+}
+
 // handicap stones on 19x19, Black's, as Go places them (the user: "I would like it to be able to play handicap games"):
 // the star points, 2 to 9 (5, 7, 9 add the centre)
 function AI_HANDICAP(n) {
@@ -348,8 +424,8 @@ function AI_HANDICAP(n) {
 // FriendGame, so the Play tab can show its panel on the first page)
 let AIGameClass = null;
 const aiGame = (S, me) => new (AIGameClass || (AIGameClass = class extends FriendGame {
-  get title() { const L = AI_LEVELS[this.S.level] || {}; return this.S.foe ? `vs ${this.S.foe.name}` : L.own ? `vs ${L.name} · ${this.S.size}×${this.S.size}` : `vs KataGo · ${L.name} · ${this.S.size}×${this.S.size}`; }
-  player(color) { const L = AI_LEVELS[this.S.level] || {}; return { username: color === this.S.hostColor ? (this.S.names[color] || "You") : this.S.foe ? this.S.foe.name : L.own ? "Our AI" : `KataGo (${L.name})` }; }
+  get title() { const L = AI_LEVELS[this.S.level] || {}; return this.S.foe ? `vs ${this.S.foe.name}` : L.cosmic ? "vs Cosmic · the influence AI" : L.own ? `vs ${L.name} · ${this.S.size}×${this.S.size}` : `vs KataGo · ${L.name} · ${this.S.size}×${this.S.size}`; }
+  player(color) { const L = AI_LEVELS[this.S.level] || {}; return { username: color === this.S.hostColor ? (this.S.names[color] || "You") : this.S.foe ? this.S.foe.name : L.cosmic ? "Cosmic" : L.own ? "Our AI" : `KataGo (${L.name})` }; }
 }))(S, me);
 
 const AIPlay = {
@@ -407,6 +483,17 @@ const AIPlay = {
     S.promo = { target: st.target, d: st.d };
     S.gid = Date.now();   // (the game's id: its win's candies are paid once)
     this.game = aiGame(S, { role: "host", color: hostColor, token: null }); this.cur = foe.who; this.status = "";
+    this.persist();
+    location.hash = `#/ai/${this.cur}`;
+    this.maybeAI();
+  },
+  // a game against a level, no avatar (the Cosmic AI): even, colours by lot, or handicap stones for you
+  startLevel({ level, stones = 0, size = 19 }) {
+    const hostColor = stones > 0 ? BLACK : (Math.random() < .5 ? BLACK : WHITE);
+    const S = FriendPlay.fresh({ size, T: null, hostColor, names: { [hostColor]: Sync.username || "You" }, listed: false });
+    if (stones >= 2) { S.setup = AI_HANDICAP(stones); S.komi = 0.5; } else if (stones === 1) S.komi = 0.5;
+    S.phase = "play"; S.level = level; S.foe = null; S.gid = Date.now();
+    this.game = aiGame(S, { role: "host", color: hostColor, token: null }); this.cur = level; this.status = "";
     this.persist();
     location.hash = `#/ai/${this.cur}`;
     this.maybeAI();
@@ -542,6 +629,15 @@ const AIPlay = {
       const hist = [];
       // (passes too, as x -1: the network's pass sense needs them)
       g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
+      if (lvl && lvl.cosmic) {
+        const pick = await cosmicMove(g, grid, me, sz, hist);
+        const wait = think - (Date.now() - t0);
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
+        if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;
+        this.status = pick ? "" : "Cosmic passes.";
+        this.play(pick ? pick.x : -1, pick ? pick.y : -1);
+        return;
+      }
       const a = own ? await OwnPlay.analyze(g, grid, me, pro ? aiProUrl(foe.who, g.S.tier) : undefined) : await Engine.analyze({ board, currentPlayer: me === BLACK ? "black" : "white", moveHistory: hist, komi: g.S.komi, rules: "chinese",
         visits: 1, topK: 1, ownershipMode: "none", analysisPvLen: 1, reuseTree: false });
       if (this.game !== g || g.phase !== "play" || g.S.seq !== seq0) return;   // (taken back meanwhile: Undo)
@@ -631,12 +727,23 @@ function aiLobby() {
     }
   }).catch(() => {});
   const old = going("_");   // a game against a strength level, from before the avatars
+  // the Cosmic AI (cosmicMove): influence first, about the strength of the site's KataGo searched
+  const cg = going("cosmic");
+  const stones = h("select", { class: "rec-field" }, [0, 2, 3, 4, 5, 6, 9].map(k => h("option", { value: k }, k ? `You take ${k} stones` : "Even game")));
+  const cosmic = h("div", { class: "ai-cosmic" }, [
+    h("div", { class: "cat-title" }, "Cosmic · the influence AI"),
+    h("div", { class: "meta-sub" }, "KataGo's search, choosing for influence: high moves, walls and the centre over early territory, while giving up almost nothing in strength. Strong (dan level); take stones if you like. Not ranked."),
+    h("div", { class: "row" }, cg ? [h("button", { class: "primary", onclick: () => { location.hash = "#/ai/cosmic"; } }, `Resume vs Cosmic (move ${cg.moves.length + 1})`),
+      h("button", { onclick: () => { if (confirm("Drop your game against Cosmic and start a new one?")) AIPlay.startLevel({ level: "cosmic", stones: +stones.value }); } }, "New game instead"), stones]
+      : [stones, h("button", { class: "primary", onclick: () => AIPlay.startLevel({ level: "cosmic", stones: +stones.value }) }, "Play Cosmic")]),
+  ]);
   const marks = (r.series || []).map(x => h("span", { class: x ? "ai-w" : "ai-l" }, x ? "W" : "L"));
   return h("div", { class: "sgf-loader ai-lobby" }, [
     h("div", { class: "cat-title" }, "Play an avatar"),
     h("div", { class: "ai-rank" }, [h("b", {}, `Your rank: ${AIRank.text(r.kyu)}`), ` · promotion to ${next}: 2 wins in any 3 games `, ...marks]),
     cast,
     h("div", { class: "row" }, [startBtn, overBtn, old ? h("button", { onclick: () => { location.hash = "#/ai/_"; } }, "Resume your earlier game") : ""]),
+    cosmic,
   ]);
 }
 
