@@ -383,7 +383,7 @@ async function cosmicMove(g, grid, me, sz, hist) {
   // mid-game (Testing: a lost Cosmic's network liked passing, and it passed 8 times with the board unsettled)
   g.S.down = ref0 < 0.03 ? (g.S.down || 0) + 1 : 0;
   if (g.S.down >= 4 && n >= (sz === 19 ? 100 : 40)) return { resign: true };
-  if (n >= 50 && lastPass) {
+  if (n >= Math.round(sz * sz * 0.4) && lastPass) {   // (earlier, a pass of yours leaves plenty to play: it plays on, without the slow reads)
     // after your pass: pass when its move is worth no more than a point. Judged in points by the score network (Testing:
     // by win rate, 1% was nothing when far ahead, so it passed with the board open; and at the true end, near 100%, a
     // short search's noise was more than 1%, so it filled its own area again and again): Black's lead with Cosmic to
@@ -655,6 +655,8 @@ const AIPlay = {
       // (passes too, as x -1: the network's pass sense needs them)
       g.S.moves.slice(-6).forEach(([c, r], i, arr) => { const k = g.S.moves.length - arr.length + i; hist.push({ x: c >= 0 ? c : -1, y: c >= 0 ? r : -1, player: g.colorOf(k) === WHITE ? "white" : "black" }); });
       if (lvl && lvl.cosmic) {
+        // after your pass it counts (two score-network reads: ~15 s on a phone without a GPU), so say so (Testing)
+        if (g.S.moves.length && g.S.moves[g.S.moves.length - 1][0] < 0) { this.status = "Cosmic is counting…"; this.emit(); }
         const pick = await cosmicMove(g, grid, me, sz, hist);
         const wait = think - (Date.now() - t0);
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
