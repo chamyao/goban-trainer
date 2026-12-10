@@ -82,7 +82,7 @@ async function run(b, size, stones) {
     if (best < 0 || passP >= bp || (lastPass && bp < 0.05 && passP > 0.02)) return { pass: true, bp, passP };
     return { c: best % sz, r: Math.floor(best / sz), bp, passP }; });
 
-  const times = [], cos = [], mine = []; let reloaded = false, shot = false, t0 = Date.now(), n0 = (await G()).n, slow = [];
+  const times = [], cos = [], mine = []; let reloaded = false, midPass = false, shot = false, t0 = Date.now(), n0 = (await G()).n, slow = [];
   let q = await G(), stuck = 0;
   while (q.phase === 'play' && q.n < MAXMOVES) {
     // Cosmic's turn: time it
@@ -107,6 +107,12 @@ async function run(b, size, stones) {
       if (await rb.count()) await tap(rb); else await p.goto(BASE + '#/ai/cosmic');
       await p.waitForTimeout(1200); q = await G(); continue; }
     if (!shot && q.n >= 40) { shot = true; await p.screenshot({ path: `${OUT}/${tag}-game.png` }); await wide('the game'); }
+    // a pass in the middle game (move 100 or so, play still on the board): Cosmic should play on
+    if (!midPass && q.n >= 100) { midPass = true; const nP = q.n; await tap(p.locator('button', { hasText: /^Pass$/ }).first());
+      for (let i = 0; i < 600; i++) { q = await G(); if (q.n >= nP + 2 || q.phase !== 'play') break; await p.waitForTimeout(100); }
+      const rep = await p.evaluate(n => AIPlay.game.S.moves[n + 1] || null, nP);
+      check(q.phase === 'play' && rep && rep[0] >= 0, `your pass at move ${nP + 1}, play still on: Cosmic plays on (${rep ? name(rep) : 'nothing'}; phase ${q.phase})`);
+      mine.push({ k: nP + 1, mv: [-1, -1] }); continue; }
     const ch = await choose();
     const nB = q.n;
     if (ch.pass) { await tap(p.locator('.rv-actions button, button', { hasText: /^Pass$/ }).first()); mine.push({ k: nB + 1, mv: [-1, -1] }); }
