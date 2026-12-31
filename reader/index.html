@@ -52,6 +52,7 @@ dialog>div{display:flex;flex-direction:column;height:100%}
 .item{display:flex;align-items:center}.item>button:first-child{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:start;border-radius:0;padding:9px 20px}
 .item b{font:400 19px/1.45 "Noto Serif SC",serif}.item small{grid-column:1/-1;font-size:14px;color:var(--soft)}.item i{font-style:normal;font-size:13px;color:var(--soft);align-self:center}
 .item em{font:600 13px/1 "Source Sans 3",sans-serif;display:inline-block;margin-inline-start:10px;padding:4px 7px;border-radius:5px;background:var(--sel);color:var(--ink)}
+.lv{color:var(--keep);letter-spacing:1px;font-size:14px}.lv span{opacity:.28}.pc{margin-inline-end:10px}.item em.no{visibility:hidden}.key{margin:0;padding:10px 20px 6px;font-size:14px;color:var(--soft)}
 .item.now{background:var(--mark)}.item mark{background:var(--sel);color:inherit}.item button.x{color:var(--soft)}
 .none{padding:20px;color:var(--soft);margin:0}
 #credit{font-size:13px;color:var(--soft);padding:12px 20px;margin:0}
@@ -269,13 +270,15 @@ function jump(s,p,then){
 let going2=null;
 
 // ---- contents, bookmarks, words
+// how hard each story's vocabulary is, 1 to 3: its share of less common characters and words
+const LEVEL='321313132112232122213123221232223121122222132232322222212213', HARD=['','Easier','Middling','Harder'];
 let tab='c';
 const item=(main,x)=>{const d=mk('div','item'),b=mk('button');b.append(...main);d.append(b);if(x){const c=mk('button','x','✕');c.setAttribute('aria-label','Remove');c.onclick=x;d.append(c)}return [d,b]};
 function lists(){
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const L=$('list'), out=[];
   if(tab==='c')TOC.forEach(([t,len,en],n)=>{
-    const a=pos.at[n], right=mk('i');if(a?.max)right.append(a.max>=98?'✓':a.max+'%');if(en){const t=mk('em','','EN');t.title='Has a published English translation';right.append(t)}
+    const a=pos.at[n], right=mk('i'),lv=+LEVEL[n]||0;if(lv){const s=mk('span','lv','★'.repeat(lv));s.append(mk('span','','★'.repeat(3-lv)));s.setAttribute('role','img');s.setAttribute('aria-label',HARD[lv]+' vocabulary');right.append(s)}if(a?.max)right.prepend(mk('span','pc',a.max>=98?'✓':a.max+'%'));if(en){const t=mk('em','','EN');t.title='Has a published English translation';right.append(t)}else right.append(mk('em','no','EN'))
     const [d,b]=item([mk('b','zh',t),right]); if(n===sid){d.classList.add('now');b.setAttribute('aria-current','page')}
     b.onclick=()=>{$('toc').close();visit(n)}; out.push(d);
   });
@@ -287,6 +290,7 @@ function lists(){
     const [d,b]=item([mk('b','zh',k.zh),mk('i','',k.py),mk('small','zh',TOC[k.s][0])],()=>{kept=kept.filter(x=>x!==k);store.set('kept',kept);paint();star();lists()});
     b.onclick=()=>{$('toc').close();jump(k.s,k.p,()=>{if(words[k.i]?.zh===k.f)k.i===k.j?pick(k.i):range(k.i,k.j)})}; out.push(d);
   });
+  if(tab==='c')out.unshift(mk('p','key','Vocabulary: ★ easier, ★★★ harder'));
   L.replaceChildren(...(out.length?out:[mk('p','none',tab==='b'?'No bookmarks yet. Tap the ribbon at the top to mark your place.':'No saved words yet. Tap a word, then the star.')]));
   if(tab==='c'){const c=mk('p','',BOOK.credit);c.id='credit';L.append(c)};
   if(tab==='c')L.querySelector('.now')?.scrollIntoView({block:'center'});
