@@ -58,7 +58,8 @@ dialog>div{display:flex;flex-direction:column;height:100%}
 #q{flex:1;height:44px;border:1px solid var(--mark);border-radius:8px;padding:0 12px;background:var(--bg);font-size:17px}
 #look section{padding:4px 20px 18px}#look fieldset{border:0;margin:12px 0 0;padding:0}#look legend{padding:0 0 4px;color:var(--soft)}
 #empty{max-width:460px;margin:14vh auto 0;padding:0 20px;font-size:18px}#empty h2{font-size:32px;line-height:1.2}
-.file{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid currentColor;cursor:pointer;position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:2px solid currentColor;outline-offset:2px}#swap{margin-top:18px}#swap p{margin:6px 0 0}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid currentColor;cursor:pointer;position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:2px solid currentColor;outline-offset:2px}#lock label{display:block;color:var(--soft)}.pw{display:flex;gap:8px;margin:4px 0 12px}#pass{flex:1;height:48px;border:1px solid var(--soft);border-radius:10px;padding:0 14px;background:var(--bg);font-size:18px}#lock .go{width:100%;height:50px;background:#173b31;color:#fff;font-weight:600;font-size:18px;border-radius:10px}#lock .go:disabled{opacity:.6}#load{height:6px;border-radius:3px;background:var(--mark);margin-top:16px;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--ink)}.or{margin-top:44px;color:var(--soft);font-size:16px}.or .file{margin-top:8px}
+#swap{margin-top:18px}#swap p{margin:6px 0 0}
 .seg{display:flex;border:1px solid var(--mark);border-radius:10px;overflow:hidden}.seg button{flex:1;border-radius:0;padding:0 4px}.seg button+button{border-inline-start:1px solid var(--mark)}.seg button[aria-pressed=true]{background:var(--sel)}.seg button:disabled{opacity:.4;cursor:default}
 aside{position:fixed;z-index:3;inset:auto 0 0 0;background:var(--panel);color:var(--pink);max-height:52vh;display:flex;flex-direction:column}
 .in{width:100%;max-width:760px;margin:auto;padding:0 20px}
@@ -91,7 +92,10 @@ aside ::selection{background:#ffffff55}
 <button id="search" hidden aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg></button>
 <button id="gear" hidden aria-label="Text and voice settings"><b style="font-size:18px">Aa</b></button>
 </div><div id="bar" style="padding:0;margin-inline:0"></div></header>
-<div id="empty" hidden><h2>Open your book file</h2><p>Choose <b>palm-stories.html</b>. It stays on this device, so you only do this once.</p><label class="file">Choose file<input id="pickfile" type="file" accept=".html,text/html"></label><p id="why" role="status"></p></div>
+<div id="empty" hidden><h2>Open your book</h2>
+<form id="lock"><label for="pass">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" id="peek" aria-pressed="false">Show</button></div><button class="go">Open</button></form>
+<div id="load" hidden><i></i></div><p id="why" role="status">You only do this once on each device.</p>
+<p class="or">Or use the file palm-stories.html: <label class="file">Choose file<input id="pickfile" type="file" accept=".html,text/html"></label></p></div>
 <div id="book"><main>
 <h1 id="title" lang="zh-Hans"></h1>
 <article id="story" class="zh" lang="zh-Hans"><p>…</p></article>
@@ -141,12 +145,35 @@ async function unpack(file){
   d.querySelectorAll('script[id^="file:"]').forEach(s=>m[s.id.slice(5)]=s.textContent);
   const b=JSON.parse(d.getElementById('data')?.textContent||'null'); if(!b?.toc||!Object.keys(m).length)throw Error('not a book'); return {book:b,files:m};
 }
+// the locked copy beside this page: AES-256-GCM, key from the password (PBKDF2)
+async function unlock(pw,progress){
+  const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), h=await (await get('book.json')).json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(h.salt),iterations:h.rounds},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:un(h.checkIv)},key,un(h.check))}catch(e){throw Error('password')}
+  const r=await get(h.file), rd=r.body.getReader(), all=new Uint8Array(h.size); let n=0; progress(0);
+  for(;;){const {done,value}=await rd.read();if(done)break;all.set(value,n);n+=value.length;progress(Math.min(.99,n/h.size))}
+  if(n!==h.size)throw Error('short'); progress(1);
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(h.iv)},key,all), x=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  await idb('readwrite',s=>s.put(x,'pack')); return x;
+}
+const get=async f=>{const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw Error(f);return r};
 async function choose1(file){const x=await unpack(file);await idb('readwrite',s=>s.put(x,'pack'));return x}
 if(!BOOK){
   try{pack=await idb('readonly',s=>s.get('pack'))}catch(e){}
   if(!pack){
     $('empty').hidden=false; $('book').hidden=true;
-    pack=await new Promise(ok=>$('pickfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('why').textContent='Opening…';try{ok(await choose1(f))}catch(x){$('why').textContent='That doesn’t look like the book file. Choose palm-stories.html.'}});
+    pack=await new Promise(ok=>{
+      const say=t=>$('why').textContent=t;
+      $('pickfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Opening…');try{ok(await choose1(f))}catch(x){say('That doesn’t look like the book file. Choose palm-stories.html.')}};
+      $('peek').onclick=()=>{const s=$('pass').type==='password';$('pass').type=s?'text':'password';$('peek').textContent=s?'Hide':'Show';$('peek').setAttribute('aria-pressed',s)};
+      $('lock').onsubmit=async e=>{
+        e.preventDefault(); const go=$('lock').querySelector('.go'), pw=$('pass').value.trim().toLowerCase().replace(/[\s\-–—]+/g,'-'); if(!pw)return; go.disabled=true; say('Checking…');
+        try{const x=await unlock(pw,f=>{$('load').hidden=false;$('load').firstChild.style.width=f*100+'%';say(f<1?'Downloading the book… '+Math.round(f*100)+'%':'Opening…')});ok(x)}
+        catch(x){$('load').hidden=true;say(x.message==='password'?'That password isn’t right. Check it and try again.':'The book didn’t download. Check your connection and try again.')}
+        go.disabled=false;
+      };
+    });
     $('empty').hidden=true; $('book').hidden=false;
   }
   navigator.storage?.persist?.().catch(()=>{});
