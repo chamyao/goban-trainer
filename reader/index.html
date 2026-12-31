@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reader</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Reader">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a17);--ink:light-dark(#18211e,#dfe6e1);--soft:light-dark(#56635e,#a3b0aa);--panel:light-dark(#173b31,#1d3a31);--deep:light-dark(#0f2b23,#142a23);--pink:#f3f7f4;--psoft:#b9cec4;--mark:light-dark(#d5dde1,#46595a);--sel:light-dark(#b9d9c9,#2f6350);--keep:light-dark(#8a5a00,#e3b45c);--size:22px;--lead:2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+:root[data-look=sepia]{color-scheme:light;--bg:#f3e7d0;--ink:#3b2f20;--soft:#75634a;--mark:#ddcba8;--sel:#cfd6a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.zh,h1,h2{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;border-radius:8px;min-width:44px;min-height:44px;padding:0 8px}
+svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] svg.fill{fill:currentColor}
+button:focus-visible,a:focus-visible,input:focus-visible,.d:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--mark)}
+header>div{max-width:760px;margin:auto;display:flex;align-items:center;padding:2px 8px}
+#where{flex:1;text-align:center;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+header button:hover,dialog button:hover{background:var(--mark)}
+#bar{height:2px;background:var(--soft);width:0;margin-bottom:-2px}
+main{max-width:760px;margin:auto;padding:28px 20px 60px;min-height:80vh}
+.open main{padding-bottom:56vh}
+h1{font-size:calc(var(--size)*1.7);line-height:1.25;font-weight:600;margin:0}
+#story{font-size:var(--size);line-height:var(--lead);margin-top:24px}
+#story p{margin:0 0 .5em;text-indent:2em;overflow-wrap:anywhere}
+#story p.gap{margin-top:2.2em}#story p.q{padding-inline-start:1.5em}#story p.h{text-indent:0;text-align:center;margin:1.6em 0 .8em}
+#story p.b{box-shadow:-10px 0 0 var(--bg),-13px 0 0 var(--keep)}
+#story p.flash{animation:f 2s}@keyframes f{0%,60%{background:var(--sel)}}
+@media(prefers-reduced-motion:reduce){#story p.flash{animation:none;background:var(--sel)}}
+.w{cursor:pointer;border-radius:3px}.w.on{background:var(--sel)}.w.k{text-decoration:underline 2px var(--keep);text-underline-offset:.28em}
+@media(hover:hover){.w:hover{background:var(--mark)}.w.on:hover{background:var(--sel)}}
+main ::selection{background:var(--sel)}
+.fn{font:600 14px/1 "Source Sans 3",sans-serif;vertical-align:super;min-width:0;min-height:0;padding:4px 5px;color:var(--soft);text-indent:0}
+#turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:56px;border-top:1px solid var(--mark);padding-top:16px}
+#turn button{text-align:start;color:var(--soft);font-size:15px;padding:8px}#turn button:hover{background:var(--mark)}#turn b{display:block;font:400 19px "Noto Serif SC",serif;color:var(--ink)}#turn button:last-child{text-align:end;grid-column:2}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 auto 0 0}
+dialog::backdrop{background:#0007}
+dialog>div{display:flex;flex-direction:column;height:100%}
+#look{height:fit-content;margin:60px 12px auto auto;width:min(360px,calc(100vw - 24px));border-radius:14px;border:1px solid var(--mark)}
+.head{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 20px;border-bottom:1px solid var(--mark)}.head h2{flex:1;font-size:20px;font-weight:600;margin:0}
+.tabs{display:flex;flex:1;gap:4px;margin-inline-start:-12px}.tabs button{padding:0 12px;color:var(--soft)}.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink);border-radius:0}
+.list{overflow-y:auto;flex:1;padding:6px 0 24px}
+.item{display:flex;align-items:center}.item>button:first-child{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:start;border-radius:0;padding:9px 20px}
+.item b{font:400 19px/1.45 "Noto Serif SC",serif}.item small{grid-column:1/-1;font-size:14px;color:var(--soft)}.item i{font-style:normal;font-size:13px;color:var(--soft);align-self:center}
+.item em{font:600 13px/1 "Source Sans 3",sans-serif;display:inline-block;margin-inline-start:10px;padding:4px 7px;border-radius:5px;background:var(--sel);color:var(--ink)}
+.item.now{background:var(--mark)}.item mark{background:var(--sel);color:inherit}.item button.x{color:var(--soft)}
+.none{padding:20px;color:var(--soft);margin:0}
+#credit{font-size:13px;color:var(--soft);padding:12px 20px;margin:0}
+#q{flex:1;height:44px;border:1px solid var(--mark);border-radius:8px;padding:0 12px;background:var(--bg);font-size:17px}
+#look section{padding:4px 20px 18px}#look fieldset{border:0;margin:12px 0 0;padding:0}#look legend{padding:0 0 4px;color:var(--soft)}
+#empty{max-width:460px;margin:14vh auto 0;padding:0 20px;font-size:18px}#empty h2{font-size:32px;line-height:1.2}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid currentColor;cursor:pointer;position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:2px solid currentColor;outline-offset:2px}#swap{margin-top:18px}#swap p{margin:6px 0 0}
+.seg{display:flex;border:1px solid var(--mark);border-radius:10px;overflow:hidden}.seg button{flex:1;border-radius:0;padding:0 4px}.seg button+button{border-inline-start:1px solid var(--mark)}.seg button[aria-pressed=true]{background:var(--sel)}.seg button:disabled{opacity:.4;cursor:default}
+aside{position:fixed;z-index:3;inset:auto 0 0 0;background:var(--panel);color:var(--pink);max-height:52vh;display:flex;flex-direction:column}
+.in{width:100%;max-width:760px;margin:auto;padding:0 20px}
+#scroll{overflow-y:auto;padding-bottom:14px}
+#stick{position:sticky;top:0;z-index:1;background:var(--panel);padding-top:4px}
+#tools{display:flex;align-items:center;margin-inline:-10px}
+aside #tools>button{min-width:42px;font-weight:600;font-size:15px}aside button:hover{background:#ffffff1f}#tools .big{font-size:24px;font-weight:400!important}
+aside .talking,#eng[aria-pressed=true]{background:#ffffff33}#keep[aria-pressed=true]{color:#ffd37a}
+#trail{flex:1;display:flex;overflow-x:auto;align-self:stretch;align-items:center}
+#trail button{flex:none;min-width:0;color:var(--psoft)}#trail button::after{content:"›";margin-inline-start:8px;opacity:.6}
+#head{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;max-height:18vh;overflow-y:auto}
+#hz{font-size:26px;line-height:1.4;font-weight:600;cursor:pointer}#hz.long{font-size:18px}
+#py{font-size:20px;color:var(--psoft)}#py.long{font-size:16px}
+#def{font-size:18px;line-height:1.75}#def p{margin:6px 0 0}
+#def ol{margin:2px 0 0 -8px;padding:0;list-style:none}#def li{position:relative;padding:1px 6px 1px 40px;border-radius:6px}#def li.on{background:#ffffff2b}
+aside .num{position:absolute;inset:0 auto auto 0;min-width:36px;min-height:34px;padding:0 4px 0 0;text-align:end;font-size:15px;color:var(--psoft)}
+#def small{font-size:14px;color:var(--psoft);margin-inline-end:6px}#def h3{font:600 19px/1.4 "Noto Serif SC",serif;margin:10px 0 0}
+.eg{display:block;color:var(--psoft);font-size:.94em}
+.d{cursor:pointer;border-radius:3px}@media(hover:hover){.d:hover{background:#ffffff26}}
+aside ::selection{background:#ffffff55}
+.out{display:inline-block;margin-top:8px;padding:6px 0;font-size:15px;color:var(--psoft)}
+.src{font-size:13px!important;color:var(--psoft);margin-top:8px!important}
+#en{background:var(--deep);padding-block:10px max(12px,env(safe-area-inset-bottom,0px));max-height:26vh;overflow-y:auto;flex:none}
+#en p{margin:0}.row{padding:5px 0;line-height:1.45}.row+.row{border-top:1px solid #ffffff24}.row b{font:600 18px "Noto Serif SC",serif;margin-inline-end:8px}.row span{color:var(--psoft);margin-inline-end:8px}
+</style></head><body>
+<header><div>
+<button id="menu" hidden aria-label="Contents"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<span id="where"></span>
+<button id="mark" hidden aria-label="Bookmark this place" aria-pressed="false"><svg class="fill" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+<button id="search" hidden aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg></button>
+<button id="gear" hidden aria-label="Text and voice settings"><b style="font-size:18px">Aa</b></button>
+</div><div id="bar" style="padding:0;margin-inline:0"></div></header>
+<div id="empty" hidden><h2>Open your book file</h2><p>Choose <b>palm-stories.html</b>. It stays on this device, so you only do this once.</p><label class="file">Choose file<input id="pickfile" type="file" accept=".html,text/html"></label><p id="why" role="status"></p></div>
+<div id="book"><main>
+<h1 id="title" lang="zh-Hans"></h1>
+<article id="story" class="zh" lang="zh-Hans"><p>…</p></article>
+<nav id="turn" aria-label="Stories"></nav>
+</main></div>
+
+<dialog id="toc" aria-label="Contents"><div>
+<div class="head"><div class="tabs" role="tablist"><button role="tab" data-t="c">Contents</button><button role="tab" data-t="b">Bookmarks</button><button role="tab" data-t="w">Words</button></div><button class="x" aria-label="Close">✕</button></div>
+<div class="list" id="list"></div>
+</div></dialog>
+<dialog id="find" aria-label="Search"><div>
+<div class="head"><input id="q" type="search" lang="zh-Hans" placeholder="Search the book" aria-label="Search the book" autocomplete="off"><button class="x" aria-label="Close">✕</button></div>
+<div class="list" id="hits"></div>
+</div></dialog>
+<dialog id="look" aria-label="Settings"><section>
+<fieldset><legend>Text size</legend><div class="seg"><button id="less" aria-label="Smaller text" style="font-size:15px">A</button><button id="more" aria-label="Larger text" style="font-size:22px">A</button></div></fieldset>
+<fieldset><legend>Line spacing</legend><div class="seg" data-k="lead"><button data-v="1.7">Tight</button><button data-v="2">Normal</button><button data-v="2.4">Wide</button></div></fieldset>
+<fieldset><legend>Page</legend><div class="seg" data-k="look"><button data-v="">Auto</button><button data-v="light">White</button><button data-v="sepia">Sepia</button><button data-v="dark">Dark</button></div></fieldset>
+<fieldset><legend>Voice</legend><div class="seg" data-k="accent"><button data-v="tw">Taiwan</button><button data-v="cn">Mainland</button></div></fieldset>
+<fieldset><legend>Voice speed</legend><div class="seg" data-k="speed"><button data-v="0.6">0.6×</button><button data-v="0.8">0.8×</button><button data-v="1">1×</button></div></fieldset>
+<div id="swap" hidden><label class="file">Replace the book file<input id="swapfile" type="file" accept=".html,text/html"></label><p id="swapnote" role="status"></p></div>
+</section></dialog>
+
+<aside id="panel" hidden>
+<div id="scroll" aria-live="polite"><div class="in">
+<div id="stick"><div id="tools"><nav id="trail" class="zh" aria-label="Back" lang="zh-Hans"></nav>
+<button id="prev" class="big" aria-label="Previous word">‹</button><button id="next" class="big" aria-label="Next word">›</button>
+<button id="say" aria-label="Read it"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg></button>
+<button id="keep" aria-label="Save to Words" aria-pressed="false"><svg class="fill" viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.8-4.100 4 1 5.700L12 17l-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg></button>
+<button id="eng" aria-label="Show English" aria-pressed="false">EN</button>
+<button id="shut" aria-label="Close dictionary">✕</button></div>
+<div id="head"><span id="hz" class="zh" lang="zh-Hans"></span><span id="py"></span></div></div>
+<div id="def" class="zh" lang="zh-Hans"></div>
+</div></div>
+<div id="en" hidden><div class="in" id="entry"></div></div>
+</aside>
+<script type="application/json" id="data">null</script>
+<script type="module">
+{
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+// the book: in this page, or (where the page comes without one) in a book file you open once on each device
+let BOOK=JSON.parse($('data').textContent), pack=null;
+const idb=(mode,f)=>new Promise((ok,no)=>{const q=indexedDB.open('zhang-reader',1);q.onupgradeneeded=()=>q.result.createObjectStore('book');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('book',mode),x=f(t.objectStore('book'));t.oncomplete=()=>ok(x?.result);t.onerror=()=>no(t.error)}});
+async function unpack(file){
+  const d=new DOMParser().parseFromString(await file.text(),'text/html'), m={};
+  d.querySelectorAll('script[id^="file:"]').forEach(s=>m[s.id.slice(5)]=s.textContent);
+  const b=JSON.parse(d.getElementById('data')?.textContent||'null'); if(!b?.toc||!Object.keys(m).length)throw Error('not a book'); return {book:b,files:m};
+}
+async function choose1(file){const x=await unpack(file);await idb('readwrite',s=>s.put(x,'pack'));return x}
+if(!BOOK){
+  try{pack=await idb('readonly',s=>s.get('pack'))}catch(e){}
+  if(!pack){
+    $('empty').hidden=false; $('book').hidden=true;
+    pack=await new Promise(ok=>$('pickfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('why').textContent='Opening…';try{ok(await choose1(f))}catch(x){$('why').textContent='That doesn’t look like the book file. Choose palm-stories.html.'}});
+    $('empty').hidden=true; $('book').hidden=false;
+  }
+  navigator.storage?.persist?.().catch(()=>{});
+  BOOK=pack.book; $('swap').hidden=false;
+  $('swapfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await choose1(f);location.reload()}catch(x){$('swapnote').textContent='That doesn’t look like the book file.'}};
+}
+const TOC=BOOK.toc, N=TOC.length, HAN=/[\u3400-\u9fff]/;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('zhang-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('zhang-'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---- files: packed inside the page, or beside it
+const load=async f=>{
+  const el=pack?pack.files[f]:$('file:'+f)?.textContent;
+  if(el){const s=atob(el),b=Uint8Array.from(s,c=>c.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
+  const r=await fetch(f); if(!r.ok)throw Error(f); return r.json();
+};
+const once=new Map(), cached=f=>{if(!once.has(f)){const p=load(f);once.set(f,p);p.catch(()=>once.delete(f))}return once.get(f)};
+const tale=async n=>(await cached('s/'+Math.floor(n/10)+'.json'))[n%10];
+const maps=new Map();
+async function entry(w){   // [Chinese, English, parts for English]
+  const k=w.charCodeAt(0)%40; if(!maps.has(k))maps.set(k,new Map((await cached('d/'+k+'.json')).map(([w,...e])=>[w,e])));
+  return maps.get(k).get(w)||[['n',[]],[]];
+}
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g,'').toLowerCase();
+const join=py=>py.split(' ').reduce((a,s)=>a+(a&&/^[aeo]/.test(plain(s))?'’':'')+s,'');
+// the readings of an entry that fit this word here
+function fit(list,at,py){
+  if(!py)return list; const p=join(py), same=list.filter(x=>x[at].toLowerCase()===p.toLowerCase());
+  const r=same.length?same:list.filter(x=>plain(x[at])===plain(p)); if(!r.length)return list;
+  const low=r.filter(x=>x[at][0]===x[at][0].toLowerCase()); return low.length?low:r;
+}
+const front=(list,at,trad)=>trad?[...list].sort((a,b)=>(b[at]===trad)-(a[at]===trad)):list;
+
+// ---- the story
+let sid=0, story=null, words=[], sents=[], paras=[], on=-1, now='', lastSel='';
+const pos=store.get('pos',{last:0,at:{}}); let marks=store.get('marks',[]), kept=store.get('kept',[]);
+function put(box,w,s,p){
+  if(typeof w==='string'){
+    for(const x of w.split(/(⟨\d+⟩)/)){
+      const m=/^⟨(\d+)⟩$/.exec(x);
+      if(m){const b=mk('button','fn',m[1]);b.setAttribute('aria-label','Note '+m[1]);b.onclick=()=>note(+m[1]-1);box.append(b)} else if(x)box.append(x);
+    }
+    return;
+  }
+  const e=mk('span','w',w[0]); e.dataset.i=words.length; words.push({e,zh:w[0],py:w[1],trad:w[2],s,p}); box.append(e);
+}
+let going=0;
+async function open(n,to){
+  n=Math.max(0,Math.min(N-1,n)); const g=++going; close(); let d;
+  try{d=await tale(n)}catch(e){if(g===going)$('story').replaceChildren(mk('p','','The story didn’t load. Reload the page to try again.'));return}
+  if(g!==going)return; sid=n; story=d; words=[]; sents=[]; paras=[]; on=-1;
+  $('title').textContent=''; d.title.forEach(w=>put($('title'),w,-1,-1)); document.title=TOC[n][0]+' · '+BOOK.title;
+  const box=document.createDocumentFragment();
+  d.paras.forEach(([k,ss],p)=>{
+    const el=mk('p'); if(k&4)el.classList.add('gap'); if((k&3)===1)el.classList.add('q'); if((k&3)===2)el.classList.add('h');
+    for(const [u,ws] of ss){const b=mk('span');sents.push({u,b});ws.forEach(w=>put(b,w,sents.length-1,p));el.append(b)}
+    paras.push(el); box.append(el);
+  });
+  $('story').replaceChildren(box);
+  $('turn').replaceChildren(...[[n-1,'Previous'],[n+1,'Next']].filter(([k])=>TOC[k]).map(([k,t])=>{const b=mk('button','',t);b.append(mk('b','zh',TOC[k][0]));b.onclick=()=>visit(k,0);return b}));
+  paint(); const at=to??pos.at[n]?.p??0;
+  if(at>0){paras[at]?.scrollIntoView({block:'start'})} else scrollTo(0,0);
+  place(); load2(n+1);
+}
+const load2=n=>{if(TOC[n])tale(n).catch(()=>{})};
+function visit(n,to){pending=to;const h='#s'+(n+1);if(location.hash===h){pending=undefined;open(n,to)}else location.hash=h}
+let pending;
+const fromHash=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:null};
+addEventListener('hashchange',()=>{const n=fromHash();const to=pending;pending=undefined;if(n!==null)open(n,to)});
+
+// ---- your place, bookmarks and saved words
+const topPara=()=>{const y=70;for(let i=0;i<paras.length;i++)if(paras[i].getBoundingClientRect().bottom>y)return i;return Math.max(0,paras.length-1)};
+function place(){
+  if(!story)return; const p=topPara(), max=document.documentElement.scrollHeight-innerHeight, pct=max>8?Math.min(100,Math.round(scrollY/max*100)):100;
+  $('bar').style.width=pct+'%'; $('where').textContent=TOC[sid][0]+' · '+pct+'%';
+  const old=pos.at[sid]||{}; pos.last=sid; pos.at[sid]={p:scrollY<8?0:p,pct,max:Math.max(pct,old.max||0)}; store.set('pos',pos);
+  $('mark').setAttribute('aria-pressed',marks.some(m=>m.s===sid&&m.p===p));
+}
+let tick=0; addEventListener('scroll',()=>{if(!tick)tick=setTimeout(()=>{tick=0;place()},150)},{passive:true}); addEventListener('resize',place);
+const snip=p=>paras[p].textContent.replace(/\s+/g,'').slice(0,44);
+$('mark').onclick=()=>{
+  const p=topPara(), i=marks.findIndex(m=>m.s===sid&&m.p===p);
+  if(i>=0)marks.splice(i,1); else marks.push({s:sid,p,t:snip(p)}); store.set('marks',marks); paint(); place();
+};
+function paint(){
+  paras.forEach((e,p)=>e.classList.toggle('b',marks.some(m=>m.s===sid&&m.p===p)));
+  words.forEach(w=>w.e.classList.remove('k'));
+  for(const k of kept)if(k.s===sid&&words[k.i]&&words[k.i].zh===k.f)for(let i=k.i;i<=k.j;i++)words[i]?.e.classList.add('k');
+}
+function jump(s,p,then){
+  const go=()=>{const e=paras[p];if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');place();then?.()};
+  if(s===sid&&story)return go(); going2=go; visit(s,p);
+}
+let going2=null;
+
+// ---- contents, bookmarks, words
+let tab='c';
+const item=(main,x)=>{const d=mk('div','item'),b=mk('button');b.append(...main);d.append(b);if(x){const c=mk('button','x','✕');c.setAttribute('aria-label','Remove');c.onclick=x;d.append(c)}return [d,b]};
+function lists(){
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const L=$('list'), out=[];
+  if(tab==='c')TOC.forEach(([t,len,en],n)=>{
+    const a=pos.at[n], right=mk('i');if(a?.max)right.append(a.max>=98?'✓':a.max+'%');if(en){const t=mk('em','','EN');t.title='Has a published English translation';right.append(t)}
+    const [d,b]=item([mk('b','zh',t),right]); if(n===sid){d.classList.add('now');b.setAttribute('aria-current','page')}
+    b.onclick=()=>{$('toc').close();visit(n)}; out.push(d);
+  });
+  if(tab==='b')[...marks].sort((a,b)=>a.s-b.s||a.p-b.p).forEach(m=>{
+    const [d,b]=item([mk('b','zh',TOC[m.s][0]),mk('small','zh',m.t+'…')],()=>{marks=marks.filter(x=>x!==m);store.set('marks',marks);paint();place();lists()});
+    b.onclick=()=>{$('toc').close();jump(m.s,m.p)}; out.push(d);
+  });
+  if(tab==='w')[...kept].reverse().forEach(k=>{
+    const [d,b]=item([mk('b','zh',k.zh),mk('i','',k.py),mk('small','zh',TOC[k.s][0])],()=>{kept=kept.filter(x=>x!==k);store.set('kept',kept);paint();star();lists()});
+    b.onclick=()=>{$('toc').close();jump(k.s,k.p,()=>{if(words[k.i]?.zh===k.f)k.i===k.j?pick(k.i):range(k.i,k.j)})}; out.push(d);
+  });
+  L.replaceChildren(...(out.length?out:[mk('p','none',tab==='b'?'No bookmarks yet. Tap the ribbon at the top to mark your place.':'No saved words yet. Tap a word, then the star.')]));
+  if(tab==='c'){const c=mk('p','',BOOK.credit);c.id='credit';L.append(c)};
+  if(tab==='c')L.querySelector('.now')?.scrollIntoView({block:'center'});
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;lists()});
+$('menu').onclick=()=>{$('toc').showModal();lists()};
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.head>.x'))d.close()})});
+
+// ---- search
+let st=0;
+$('search').onclick=()=>{$('find').showModal();$('q').select()};
+$('q').oninput=()=>{clearTimeout(st);st=setTimeout(find,250)};
+async function find(){
+  const q=$('q').value.replace(/\s+/g,''), H=$('hits'); if(!q){H.replaceChildren();return}
+  H.replaceChildren(mk('p','none','Searching…')); let all; try{all=await Promise.all(TOC.map((_,n)=>tale(n)))}catch(e){H.replaceChildren(mk('p','none','The book didn’t load. Try again.'));return}
+  if(q!==$('q').value.replace(/\s+/g,''))return; const out=[]; let total=0;
+  all.forEach((d,n)=>d.paras.forEach(([,ss],p)=>{
+    const t=ss.map(s=>s[1].map(w=>typeof w==='string'?w:w[0]).join('')).join('').replace(/⟨\d+⟩/g,''); let i=t.indexOf(q); if(i<0)return;
+    for(let j=i;j>=0;j=t.indexOf(q,j+q.length))total++;
+    if(out.length>=200)return; const s=mk('small','zh'), a=Math.max(0,i-14); s.append((a?'…':'')+t.slice(a,i),mk('mark','',q),t.slice(i+q.length,i+q.length+26)+'…');
+    const [el,b]=item([mk('b','zh',TOC[n][0]),s]); b.onclick=()=>{$('find').close();jump(n,p)}; out.push(el);
+  }));
+  H.replaceChildren(mk('p','none',total?total+(total===1?' match':' matches')+(out.length>=200?', first 200 passages shown':''):'No matches.'),...out);
+}
+
+// ---- settings
+const set={size:22,lead:'2',look:'',accent:'tw',speed:'1',...store.get('set',{})};
+function apply(){
+  const r=document.documentElement; r.style.setProperty('--size',set.size+'px'); r.style.setProperty('--lead',set.lead); if(set.look)r.dataset.look=set.look; else delete r.dataset.look;
+  $$('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===set[g.dataset.k]))); $('less').disabled=set.size<=16; $('more').disabled=set.size>=38; store.set('set',set);
+}
+function still(f){const p=paras.length?topPara():0,y=paras[p]?.getBoundingClientRect().top;f();if(paras[p])scrollBy(0,paras[p].getBoundingClientRect().top-y);place()}
+$('gear').hidden=false; $('gear').onclick=()=>$('look').showModal();
+$('less').onclick=()=>still(()=>{set.size-=2;apply()}); $('more').onclick=()=>still(()=>{set.size+=2;apply()});
+$$('.seg[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;still(()=>{set[k]=b.dataset.v;apply()});if(k==='accent'||k==='speed'){voices();stop();const n=run;speak(now||TOC[sid][0]).catch(e=>{if(n===run&&!quiet(e))alertVoice(e)})}});
+
+// ---- the dictionary panel
+let view=0, trail=[], makeEnglish=null, main=()=>{}, lastDef='', here=null;
+function show(){if($('panel').hidden){$('panel').hidden=false;document.body.classList.add('open')}}
+function close(){stop();$('panel').hidden=true;document.body.classList.remove('open');mark(-1);now='';lastSel='';here=null;trail=[]}
+$('shut').onclick=close;
+function mark(i){words[on]?.e.classList.remove('on');on=i;words[on]?.e.classList.add('on')}
+function aim(text,make){stop();reading='';$('def').querySelector('li.on')?.classList.remove('on');now=text;makeEnglish=make;$('eng').setAttribute('aria-pressed','false');$('en').hidden=true}
+$('eng').onclick=async()=>{
+  if($('eng').getAttribute('aria-pressed')==='true'){$('eng').setAttribute('aria-pressed','false');$('en').hidden=true;return}
+  const m=makeEnglish; $('eng').setAttribute('aria-pressed','true'); let n; try{n=await m()}catch(e){n=[mk('p','','The dictionary didn’t load. Try again.')]} if(m!==makeEnglish||$('eng').getAttribute('aria-pressed')!=='true')return;
+  $('entry').replaceChildren(...n); $('en').hidden=false; $('en').scrollTop=0;
+};
+function head(zh,py){
+  view++; show(); $('hz').textContent=zh; $('py').textContent=py; const l=zh.length>12; $('hz').classList.toggle('long',l); $('py').classList.toggle('long',l);
+  $('def').replaceChildren(); lastDef=''; $('scroll').scrollTop=0; $('prev').hidden=$('next').hidden=on<0||trail.length>1; $('keep').hidden=!here||trail.length>1; star();
+}
+function crumbs(){$('trail').replaceChildren(...trail.slice(0,-1).map((t,k)=>{const b=mk('button','',t.zh.length>6?t.zh.slice(0,5)+'…':t.zh);b.onclick=()=>back(k);return b}));$('trail').scrollLeft=1e5}
+function start(zh,f){trail=[{zh,f}];crumbs();return f()}
+async function back(k){const t=trail[k];trail.length=k+1;crumbs();await t.f();$('scroll').scrollTop=t.top||0}
+const failed=()=>$('def').replaceChildren(mk('p','','The dictionary didn’t load. Try again.'));
+const online=w=>{const a=mk('a','out','汉典 ↗');a.href='https://www.zdic.net/hans/'+encodeURIComponent(w);a.target='_blank';a.rel='noopener';return a};
+function tap(el,text){for(const w of text.split('`'))if(HAN.test(w))el.append(mk('span','d',w));else el.append(w);return el}
+async function senses(box,w,py,trad,deep){
+  const [e]=await entry(w), [kind,forms]=e;
+  if(kind==='n'){box.append(mk('p','','—'));return}
+  if(kind==='p'){if(deep)for(const x of forms){const h=mk('h3');h.append(mk('span','d',x));box.append(h);await senses(box,x)}else box.append(mk('p','',forms.join(' ')));return}
+  const list=kind==='m'?front(fit(forms,0,py),1,trad):forms;
+  for(const [p,t,defs] of list){
+    if(list.length>1)box.append(mk('p','src',[t,p].filter(Boolean).join(' ')));
+    const ol=mk('ol');
+    defs.forEach(([type,d],k)=>{
+      const li=mk('li'), num=mk('button','num',k+1+'.'), line=mk('span','line'); num.setAttribute('aria-label','Select definition '+(k+1)); li.append(num); if(type)li.append(mk('small','',type));
+      const [mean,...eg]=d.split('\x02'); tap(line,mean.replace(/^[\s`]*\d+[\s`]*[.．][\s`]*/,'')); for(const x of eg)line.append(tap(mk('span','eg'),x)); li.append(line); ol.append(li);
+      num.onclick=()=>{const again=li.classList.contains('on');lastDef='';if(again)return main();aim([...line.childNodes].map(x=>x.textContent).join(''),()=>glosses(line.querySelectorAll('.d')));li.classList.add('on')};
+    });
+    box.append(ol);
+  }
+}
+function pick(i,scroll){
+  if(i<0||i>=words.length)return; lastSel=''; mark(i); const w=words[i]; here={i,j:i};
+  start(w.zh,async()=>{
+    here={i,j:i}; head(w.zh,join(w.py)); main=()=>{aim(w.zh,()=>rows(w.zh,w.py,w.trad));reading=w.py}; main(); const v=view, box=document.createDocumentFragment();
+    try{await senses(box,w.zh,w.py,w.trad,true);if(v!==view)return;box.append(online(w.zh));$('def').replaceChildren(box);if(scroll!==false)seen(w.e)}catch(x){if(v===view)failed()}
+  });
+}
+function seen(e){const r=e.getBoundingClientRect(),floor=$('panel').getBoundingClientRect().top;if(r.top<60||r.bottom>floor-6)scrollBy({top:r.top-Math.max(70,(floor-r.height)/2)})}
+function openWord(w){
+  if(w===trail.at(-1)?.zh)return; if(trail.length)trail.at(-1).top=$('scroll').scrollTop;
+  const f=async()=>{
+    head(w,''); main=()=>aim(w,()=>rows(w)); main(); const v=view, box=document.createDocumentFragment();
+    try{
+      const [e,en]=await entry(w); if(v!==view)return; const py=e[0]==='m'?[...new Set(e[1].map(f=>f[0]).filter(Boolean))]:[];
+      $('py').textContent=(py.length?py:[...new Set(en.map(x=>x[1]))]).join(' / ');
+      await senses(box,w,'','',true); if(v!==view)return; box.append(online(w)); $('def').replaceChildren(box);
+    }catch(x){if(v===view)failed()}
+  };
+  trail.push({zh:w,f}); crumbs(); f();
+}
+$('def').addEventListener('click',e=>{const d=e.target.closest('.d');if(d&&getSelection().isCollapsed)openWord(d.textContent)});
+$('hz').onclick=()=>{lastDef='';main()};
+$('prev').onclick=()=>pick(on-1); $('next').onclick=()=>pick(on+1);
+function note(k){
+  mark(-1); here=null; const ws=story.notes[k]; if(!ws)return; const line=mk('p'), t=ws.map(w=>typeof w==='string'?w:w[0]).join('');
+  start('('+(k+1)+')',()=>{head('('+(k+1)+')','');for(const w of ws)line.append(typeof w==='string'?w:mk('span','d',w[0]));main=()=>aim(t.replace(/^\(\d+\)/,''),()=>glosses(line.querySelectorAll('.d')));main();$('def').replaceChildren(line)});
+}
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'&&!$('panel').hidden)close();
+  if(on<0)return; if(e.key==='ArrowLeft'){e.preventDefault();pick(on-1)} if(e.key==='ArrowRight'){e.preventDefault();pick(on+1)}
+});
+document.querySelector('main').addEventListener('click',e=>{
+  if(!getSelection().isCollapsed)return; const w=e.target.closest('.w'); if(w)return pick(+w.dataset.i); if(!e.target.closest('button')&&!justSelected)close();
+});
+
+// ---- saved words
+const keptAt=()=>here&&kept.find(k=>k.s===sid&&k.i===here.i&&k.j===here.j);
+function star(){$('keep').setAttribute('aria-pressed',!!keptAt())}
+$('keep').onclick=()=>{
+  const k=keptAt(); if(k)kept=kept.filter(x=>x!==k); else if(here)kept.push({s:sid,p:Math.max(0,words[here.i].p),i:here.i,j:here.j,f:words[here.i].zh,zh:$('hz').textContent,py:$('py').textContent});
+  store.set('kept',kept); paint(); star();
+};
+
+// ---- English, only when asked for
+const p2=(zh,py,s)=>{const r=mk('p','row');r.append(mk('b','',zh),mk('span','',py),s);return r};
+async function rows(w,py,trad){
+  const [,en,parts]=await entry(w);
+  if(en.length)return front(fit(en,1,py),0,trad).map(([t,p,s])=>p2(w+(t?'（'+t+'）':''),p,s.join('; ')));
+  if(parts)return (await Promise.all(parts.map(x=>rows(x)))).flat();
+  return [p2(w,py?join(py):'','No entry in CC-CEDICT.')];
+}
+const glosses=async ds=>(await Promise.all([...new Set([...ds].map(d=>d.textContent))].map(w=>rows(w)))).flat();
+const isWhole=h=>{const z=h.at(-1);return h[0].a===0&&words[h[0].i-1]?.s!==h[0].w.s&&z.b===z.w.zh.length&&words[z.i+1]?.s!==z.w.s};
+async function phraseEnglish(hit){
+  const ids=[...new Set(hit.map(h=>h.w.s))], whole=isWhole(hit), out=[], [,,title,who]=TOC[sid];
+  if(whole&&ids.length===1&&ids[0]<0&&title)return [mk('p','',title),mk('p','src',who?'Translated by '+who+'.':'')];
+  const units=[...new Set(ids.filter(i=>i>=0).map(i=>sents[i].u))].filter(u=>u>=0);
+  if(units.length){
+    const t=units.map(u=>story.units[u]).filter(Boolean).join(' '), gap=units.some(u=>!story.units[u]), wide=t&&sents.some((s,i)=>units.includes(s.u)&&!ids.includes(i)), n=[];
+    if(t)out.push(mk('p','',t));
+    if(!whole&&t)n.push('Published English of the whole sentence'); if(gap)n.push(t?'Part of this has no match in the published English':'No match for this sentence in the published English'); if(wide)n.push('The published English joins this with the sentence beside it');
+    if(n.length)out.push(mk('p','src',n.join('. ')+'.')); if(whole&&t)return out;
+  }
+  const done=new Set(); for(const {w} of hit){if(done.has(w.zh+w.py))continue;done.add(w.zh+w.py);out.push(...await rows(w.zh,w.py,w.trad))}
+  return out;
+}
+
+// ---- highlighting
+function between(a,i,b,j){const r=document.createRange();r.setStart(a.firstChild,i);r.setEnd(b.firstChild,j);const f=r.cloneContents();f.querySelectorAll?.('.fn').forEach(x=>x.remove());return f.textContent.replace(/\s+/g,'')}
+let justSelected=false;
+function phrase(){
+  const g=getSelection(); if(!g.rangeCount||g.isCollapsed)return; const r=g.getRangeAt(0), from=r.startContainer;
+  if($('def').contains(from))return inside(r); if($('panel').contains(from)||!document.querySelector('main').contains(from))return;
+  const hit=[]; words.forEach((w,i)=>{if(!r.intersectsNode(w.e))return;const n=w.e.firstChild,a=r.startContainer===n?r.startOffset:0,b=r.endContainer===n?r.endOffset:n.length;if(b>a)hit.push({i,a,b,w})});
+  if(hit.length)choose(hit);
+}
+const range=(i,j)=>choose(words.slice(i,j+1).map((w,k)=>({i:i+k,a:0,b:w.zh.length,w})));
+function choose(hit){
+  const text=between(hit[0].w.e,hit[0].a,hit.at(-1).w.e,hit.at(-1).b); if(text===lastSel)return;
+  if(hit.length===1&&!hit[0].a&&hit[0].b===hit[0].w.zh.length){pick(hit[0].i,false);lastSel=text;return}
+  mark(-1); lastSel=text; const spot={i:hit[0].i,j:hit.at(-1).i};
+  const part=h=>{const y=h.w.py.split(' ');return y.length===h.w.zh.length?y.slice(h.a,h.b).join(' '):h.w.py};
+  start(text,async()=>{
+    here=spot; head(text,hit.map(h=>join(part(h))).join(' ')); main=()=>aim(text,()=>phraseEnglish(hit)); main(); const v=view;
+    if(hit[0].w.s>=0&&isWhole(hit)&&hit.length>4)return;   // a whole sentence would be too long a list
+    const box=document.createDocumentFragment(), done=new Set();
+    try{for(const {w} of hit){if(done.has(w.zh+w.py))continue;done.add(w.zh+w.py);const h=mk('h3');h.append(mk('span','d',w.zh),mk('small','',' '+join(w.py)));box.append(h);await senses(box,w.zh,w.py,w.trad)}if(v===view)$('def').replaceChildren(box)}catch(e){if(v===view)failed()}
+  });
+}
+function inside(r){
+  const ds=[...$('def').querySelectorAll('.d')].filter(d=>{if(!r.intersectsNode(d))return false;const n=d.firstChild;return (r.endContainer===n?r.endOffset:n.length)>(r.startContainer===n?r.startOffset:0)});
+  if(!ds.length)return; const a=ds[0], z=ds.at(-1), text=between(a,r.startContainer===a.firstChild?r.startOffset:0,z,r.endContainer===z.firstChild?r.endOffset:z.firstChild.length);
+  if(text===lastDef)return; lastDef=text; aim(text,()=>glosses(ds));
+}
+let timer=0, down=false;
+const later=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!down)phrase()},400)};
+addEventListener('pointerdown',()=>{down=true;justSelected=!getSelection().isCollapsed},true);
+for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{down=false;later()},true);
+document.addEventListener('selectionchange',later);
+
+// ---- hearing it: the device's Mandarin voice, or Claude's where there is none
+const synth=self.speechSynthesis; let voice=null, run=0, claudeVoice=null, hold=null;
+const female=/mei-?jia|美佳|ting-?ting|婷婷|hanhan|yating|hsiao(chen|yu)|曉臻|曉雨|xiao(xiao|yi|bei|ni|han|meng|mo|qiu|rui|shuang|xuan|yan|you|zhen)|huihui|yaoyao|google|flo\b|sandy|shelley|grandma|yu-?shu/i;
+const male=/zhiwei|yun(jhe|xi|jian|yang|xia|ye|feng|hao)|kangkang|danny|li-?mu|eddy|reed|rocko|grandpa/i, novelty=/eddy|flo\b|reed|rocko|sandy|shelley|grandma|grandpa/i;
+function voices(){
+  const rank=v=>!female.test(v.name)*20+novelty.test(v.name)*10-/premium|enhanced|natural|优质|高音质|增强/i.test(v.name)*5;
+  const list=(synth?.getVoices()||[]).filter(v=>!male.test(v.name)).sort((a,b)=>rank(a)-rank(b)), re={tw:/^(zh|cmn)(-hant)?-tw$/i,cn:/^(zh|cmn)(-hans)?-cn$/i};
+  const f={}; for(const k in re)f[k]=list.find(v=>re[k].test(v.lang.replace('_','-'))); voice=f[set.accent]||f.tw||f.cn||null;
+  $$('[data-k=accent] button').forEach(b=>b.disabled=!!list.length&&!f[b.dataset.v]);
+}
+self.claude?.use?.('tts').then(t=>claudeVoice=t).catch(()=>{});
+// a voice guesses the commonest reading, so give it a character that sounds right where the word here is read another way
+const SAY={颈gěng:'梗',地de:'的',得de:'的',还huán:'环',重chóng:'虫',长zhǎng:'掌',行háng:'航',倒dǎo:'导',倒dào:'到',为wéi:'围',为wèi:'位',只zhī:'之',只zhǐ:'纸',干gān:'甘',干gàn:'赣',应yīng:'英',应yìng:'映',好hào:'号',中zhòng:'众',曾céng:'层',系xì:'戏',尽jǐn:'仅',尽jìn:'近',教jiāo:'交',数shǔ:'鼠',空kòng:'控',种zhòng:'众',处chǔ:'楚',背bēi:'杯',挨ái:'癌',朝cháo:'潮',朝zhāo:'招',藏zàng:'葬',转zhuàn:'赚',觉jiào:'叫',落là:'辣',调diào:'掉',弹tán:'谈',弹dàn:'蛋',率lǜ:'绿',差chāi:'拆',降xiáng:'祥',都dū:'督'};
+let reading='';
+function speak(text){
+  text=(text.length===1&&SAY[text+reading])||text.replaceAll('脖颈','脖梗');
+  if(synth&&voice)return new Promise((ok,no)=>{const u=hold=new SpeechSynthesisUtterance(text);u.lang=voice.lang;u.voice=voice;u.rate=+set.speed;u.onend=()=>ok();u.onerror=e=>no({code:e.error});synth.speak(u)});
+  if(claudeVoice)return claudeVoice.speak(text.slice(0,1900),{rate:Math.max(.7,+set.speed)});
+  return Promise.reject({code:'none'});
+}
+function stop(){run++;synth?.cancel();if(!voice)try{claudeVoice?.stop()}catch(e){}$('say').classList.remove('talking')}
+const quiet=e=>['canceled','interrupted','cancelled','viewer_stopped'].includes(e?.code);
+function alertVoice(e){$('noise')?.remove();const n=mk('p','src',e?.code==='none'?'This device has no Mandarin voice. You can add one in its speech or accessibility settings.':'That couldn’t be read out. Try again.');n.id='noise';n.lang='en';($('look').open?$('look').firstElementChild:$('def')).prepend(n)}
+$('say').onclick=async()=>{const again=$('say').classList.contains('talking');stop();if(again||!now)return;const r=run;$('say').classList.add('talking');try{await speak(now)}catch(e){if(r===run&&!quiet(e))alertVoice(e)}if(r===run)$('say').classList.remove('talking')};
+addEventListener('pagehide',stop);
+
+$('mark').hidden=$('search').hidden=$('menu').hidden=false;
+apply(); voices(); synth?.addEventListener?.('voiceschanged',voices);
+const watch=new MutationObserver(()=>{if(going2&&story){const f=going2;going2=null;requestAnimationFrame(f)}}); watch.observe($('turn'),{childList:true});
+open(fromHash()??pos.last??0);
+}
+</script><script>navigator.serviceWorker?.register("sw.js").catch(()=>{})</script>
+</body></html>
